@@ -48,6 +48,9 @@ jobs:
           python -m py_compile simulations/layer2_motion_cavity_reflection.py tests/verify_layer2_motion_cavity_reflection.py
           python simulations/layer2_motion_cavity_reflection.py --expect-blocked
           python tests/verify_layer2_motion_cavity_reflection.py
+          python -m py_compile simulations/layer2_controlled_reflection_gate.py tests/verify_layer2_controlled_reflection_gate.py
+          python simulations/layer2_controlled_reflection_gate.py --expect-blocked
+          python tests/verify_layer2_controlled_reflection_gate.py
       - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
         run: |
           python -m py_compile simulations/quantum_gate_fidelity.py simulations/gate_realism_scaling.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
