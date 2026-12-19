@@ -129,16 +129,16 @@ def transfer_fixture() -> dict:
             "taper_sections": [
                 {
                     "material": "diamond",
-                    "x_start_um": -4.5,
-                    "x_end_um": 4.5,
+                    "x_start_um": -5.0,
+                    "x_end_um": 5.0,
                     "width_start_um": 0.260,
                     "width_end_um": 0.050,
                     "height_um": 0.201,
                 },
                 {
                     "material": "sin",
-                    "x_start_um": -2.0,
-                    "x_end_um": 2.0,
+                    "x_start_um": -5.0,
+                    "x_end_um": 5.0,
                     "width_start_um": 1.000,
                     "width_end_um": 0.010,
                     "height_um": 0.100,
