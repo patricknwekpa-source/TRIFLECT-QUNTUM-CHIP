@@ -67,7 +67,30 @@ Run with a separate reviewed tensor input file:
 python simulations/aln_piezo_optical_model.py --config config/aln_piezo_optical_reviewed.json
 ```
 
-## 5. Two-node spin-photon protocol: density-matrix engine
+## 5. SnV cavity-QED spin-dependent reflection
+
+Files:
+- `config/sn_v_cavity_qed_template.json`
+- `simulations/sn_v_cavity_qed_input_output.py`
+
+The model implements a single-sided, one-port, weak-excitation cavity input-output expression:
+
+```text
+r(Delta_c, Delta_a) = 1 - kappa_ex /
+  [kappa/2 - i*Delta_c + g^2/(gamma_perp - i*Delta_a)]
+```
+
+where `kappa = kappa_ex + kappa_i` is the total cavity energy-decay rate and `gamma_perp = gamma/2 + gamma_phi` is the emitter optical-coherence half-width. The code accepts different user-supplied spin-branch transition-coupling flags, computes complex reflection for both branches, reflection probability/phase contrast and the cooperativity `C = 4*g^2/(kappa*gamma)` under the stated gamma convention.
+
+This supplies a reusable cavity-QED screening layer for spin-dependent reflection, but it does not derive SnV optical selection rules or supply the physical values of g, kappa, gamma, pure dephasing or cavity detunings. It is not a multi-level SnV Hamiltonian, pulsed wavepacket simulation, optical Bloch model or detector-level quantum trajectory. The default template is blocked and the CI benchmark uses synthetic rates only.
+
+Run only with reviewed sample/device inputs:
+
+```bash
+python simulations/sn_v_cavity_qed_input_output.py --config config/sn_v_cavity_qed_reviewed.json
+```
+
+## 6. Two-node spin-photon protocol: density-matrix engine
 
 Files:
 - `config/spin_photon_density_matrix_template.json`
@@ -83,7 +106,7 @@ Run only after a complete protocol is reviewed:
 python simulations/spin_photon_heralding.py --config config/spin_photon_protocol_reviewed.json
 ```
 
-## 6. Automated checks and acceptance
+## 7. Automated checks and acceptance
 
 Run the model-gate and algebraic checks:
 
