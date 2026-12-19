@@ -63,6 +63,14 @@ The follow-on nominal reference now fills the previous engineering input gaps wi
 
 [Nominal design report](docs/NOMINAL_INTEGRATION_DESIGN_V0_2.md) · [Canonical design JSON](design/nominal_integration_design_v0_2.json) · [Nominal cavity input](config/diamond_cavity_nominal_v0_2.json) · [Nominal transfer input](config/diamond_sin_transfer_nominal_v0_2.json) · [Nominal design validator](tools/validate_nominal_integration_design.py)
 
+## Physical characterisation and full-stack solver update v0.3
+
+The follow-on engineering update adds an explicit cavity output-taper and finite support-solid geometry builder, and a temperature/wavelength-bounded Meep Lorentzian dispersion input path for the diamond-to-SiN transfer solver. It also adds a seven-package physical-characterisation intake for cryogenic SnV spectroscopy, SEM/AFM/FIB metrology, stack/interface cross-section, same-process optical constants, DBR witness coupons, optical port calibration and AlN actuator characterisation.
+
+All physical measurement packages intentionally start at `NOT_MEASURED`; no sample measurements are fabricated. The cavity and transfer configs remain blocked until actual data and independent review are available. The cavity mode-volume/Purcell implementation remains restricted to nondispersive material models.
+
+[Physical characterisation and calibration plan](docs/PHYSICAL_CHARACTERIZATION_AND_CALIBRATION_PLAN.md) · [Measurement intake JSON](data/physical_characterization/intake_v0_1.json) · [Intake validator](tools/validate_physical_characterization_intake.py)
+
 **Original dimensioned reference redraws:**
 
 ![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)
