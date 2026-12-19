@@ -65,6 +65,8 @@ The reference package keeps the 230 nm cavity design-table thickness versus appr
 
 ![12-pair DBR reference stack](docs/drawings/dbr_quarter_wave_reference.svg)
 
+![AlN cantilever strain-control reference](docs/drawings/aln_cantilever_strain_control_reference.svg)
+
 <sub>Drawings are original schematic redraws based on cited publications, not reproduced paper figures, measured TRIFLECT cross-sections, or fabrication masks. See the report for exact source context and unassigned dimensions.</sub>
 
 ## Architecture at a glance
