@@ -32,7 +32,7 @@ def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
     """Describe the published taper geometry without creating fields or running FDTD."""
     if cfg.get("status") != "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED":
         raise TransferInputError("Geometry-only mode requires a reference-only diamond/SiN preset.")
-    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False:
+    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False or cfg.get("fabrication_authorized") is not False:
         raise TransferInputError("Reference transfer presets must remain unauthorized.")
     reference = cfg.get("reference_geometry") or {}
     dimensions = reference.get("measured_reference_dimensions") or {}
