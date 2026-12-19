@@ -183,7 +183,8 @@
           3.2,
           2.4
         ],
-        "note": "Single-case higher-order screening only; every returned higher-order candidate requires mesh and domain convergence before design use."
+        "note": "Single-case higher-order screening only; every returned higher-order candidate requires mesh and domain convergence before design use.",
+        "k_bracket_samples": 9
       }
     }
   }

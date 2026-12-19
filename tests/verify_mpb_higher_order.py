@@ -28,6 +28,10 @@ def main() -> int:
     assert summary["geometry_status"] == "LEGACY_V6_ASSUMED_NOT_MEASURED"
     assert summary["bands_requested"] == len(expected_bands)
     assert len(summary["band_results"]) == len(expected_bands)
+    target_frequency = float(cfg["wavelength_nm"]) ** -1 * 1000.0
+    # frequency is in 1/um while the shared wavelength is in nm.
+    target_frequency = 1000.0 / float(cfg["wavelength_nm"])
+
 
     rows = list(csv.DictReader(TABLE.open("r", newline="", encoding="utf-8")))
     assert len(rows) == len(expected_bands)
@@ -35,6 +39,12 @@ def main() -> int:
 
     found = [row for row in summary["band_results"] if row["status"] == "ROOT_FOUND"]
     assert len(found) >= 2, "The known fundamental branches must remain bracketed."
+    assert all(row["band"] in expected_bands for row in summary["band_results"])
+    for row in found:
+        assert abs(float(row["frequency_per_um"]) - target_frequency) / target_frequency < 2e-5
+        assert abs(float(row["wavelength_nm"]) - float(cfg["wavelength_nm"])) < 0.02
+        assert float(row["relative_frequency_residual"]) < 2e-5
+
     for row in found:
         neff = float(row["effective_index"])
         core_fraction = float(row["core_electric_energy_fraction_from_D"])
@@ -50,7 +60,7 @@ def main() -> int:
 
     allowed_statuses = {
         "ROOT_FOUND",
-        "NO_ROOT_BRACKETED_IN_SEARCH_INTERVAL",
+        "NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE",
         "ROOT_RETURNED_WITHOUT_MODE_RECORD",
     }
     assert all(row["status"] in allowed_statuses for row in summary["band_results"])
@@ -59,7 +69,8 @@ def main() -> int:
     print(f"Bands requested: {len(expected_bands)}")
     print(f"Roots found: {summary['roots_found']}")
     print(f"Core-guided candidates: {summary['core_guided_candidates']}")
-    print("Unbracketed bands are reported individually; they do not abort the survey.")
+    print("Bands without a sampled sign change are reported individually.")
+    print("Every accepted root is checked against the target optical frequency.")
     print("The geometry remains a legacy assumption, not a confirmed device cross-section.")
     return 0
 

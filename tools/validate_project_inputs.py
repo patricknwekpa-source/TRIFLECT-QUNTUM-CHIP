@@ -119,6 +119,8 @@ def main() -> int:
     require([float(x) for x in survey["transverse_supercell_um"]] in
             [[float(y) for y in pair] for pair in mpb["transverse_supercells_um"]],
             "Higher-order survey supercell must match a configured MPB transverse supercell.")
+    require(int(survey["k_bracket_samples"]) >= 3,
+            "Higher-order direct root search needs at least three sampled k points.")
 
     device_template_path = ROOT / "config" / "device_cross_section_template.json"
     require(device_template_path.is_file(), "Missing device cross-section input template.")
