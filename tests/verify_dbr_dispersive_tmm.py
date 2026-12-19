@@ -53,11 +53,11 @@ def main() -> int:
     ):
         synthetic_table[name] = {
             "wavelength_nm": np.array([600.0, 640.0]),
-            "temperature_K": __import__("numpy").array([3.0, 3.0]),
-            "n_real": __import__("numpy").array([n_value, n_value]),
-            "k_imag": __import__("numpy").array([0.0, 0.0]),
-            "uncertainty_n": __import__("numpy").array([n_sigma, n_sigma]),
-            "uncertainty_k": __import__("numpy").array([0.0, 0.0]),
+            "temperature_K": np.array([3.0, 3.0]),
+            "n_real": np.array([n_value, n_value]),
+            "k_imag": np.array([0.0, 0.0]),
+            "uncertainty_n": np.array([n_sigma, n_sigma]),
+            "uncertainty_k": np.array([0.0, 0.0]),
             "source_ids": ["synthetic"],
             "sample_ids": ["synthetic"],
         }
