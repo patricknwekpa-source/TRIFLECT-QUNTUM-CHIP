@@ -56,6 +56,6 @@
     "mesh/PML convergence",
     "input checksums and run manifest"
   ],
-  "notes": "Input template only. A nonzero-k or dispersive material model, substrate, or bond layer requires extending this solver. The 3-D run must not be described as the actual device until the geometry and optical data match a reviewed drawing and sample.",
+  "notes": "Incomplete input template. Use background_stack_model='homogeneous_lossless' only when a reviewed homogeneous environment is appropriate, or 'explicit_regions' with reviewed geometry_um.background_regions for finite constant-index lossless substrate/oxide/contact blocks. Each region requires centre, size, n_real, k_imag=0 and sample/source ID, and review.background_stack_reviewed must be true. Dispersion, absorption, anisotropy, roughness and arbitrary etched-window profiles are not represented by this solver. The physical run must not be described as the actual device until taper positions, vertical gap, substrate/oxide/bond geometry, port planes and sample optical data match a reviewed drawing and sample.",
   "background_stack_model": null
 }
