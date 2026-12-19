@@ -83,7 +83,7 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
         if reports.get(status_field) != "PASS":
             raise FabricationReleaseError(f"{status_field} must be PASS.")
     drc_count = reports.get("drc_error_count")
-    if not isinstance(drc_count, int) or drc_count != 0:
+    if isinstance(drc_count, bool) or not isinstance(drc_count, int) or drc_count != 0:
         raise FabricationReleaseError("drc_error_count must be exactly zero in the official DRC report.")
     require_file_hash(
         reports.get("erc_or_reliability_report_path"),
