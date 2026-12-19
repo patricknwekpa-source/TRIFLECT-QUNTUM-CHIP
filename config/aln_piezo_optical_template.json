@@ -14,6 +14,7 @@
     "electrode_gap_um": null,
     "applied_voltage_V": null,
     "electric_field_axis_unit_vector": null,
+    "actuation_axis_unit_vector": null,
     "mechanical_clamped_strain_components": null,
     "maximum_field_V_per_m": null
   },
