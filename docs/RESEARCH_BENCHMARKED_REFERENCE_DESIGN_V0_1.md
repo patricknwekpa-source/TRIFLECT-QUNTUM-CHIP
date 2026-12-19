@@ -105,8 +105,8 @@ No cavity Q/Purcell factor, transfer S-parameter or device performance predictio
 ## 7. Next upgrade gates
 
 1. Retrieve source supplementary data for the chosen cavity and actuator references; resolve the 230 nm versus approximately 180 nm cavity thickness note and capture exact taper/cantilever geometry where available.
-2. Extend the 3-D cavity model to a single-sided mirror design with a radius-tapered output waveguide and measured/SEM-derived cross-section.
-3. Extend the diamond-to-SiN Meep model to the oxide-window and bond/transfer stack, then define correct port planes and power normalization.
+2. Compare the generated explicit 2N hole-centre profile and tapered-hole interpolation with the paper's supplementary CAD/SEM; resolve beam thickness, output taper and support/anchor geometry before any physical 3-D cavity run.
+3. Extend the diamond-to-SiN Meep model to the oxide-window and bond/transfer stack, populate the separately positioned taper sections from device CAD/SEM, then define correct port planes and power normalization.
 4. Build an AlN cantilever FEM input package with crystal-to-device coordinate transforms and compare its displacement/strain against the published style of calibration measurement.
 5. Add a dispersive complex-index DBR run using actual coating data; retain the 12-pair quarter-wave structure only as the starting hypothesis.
 6. Freeze the exact two-node spin/photon states, optical unitary, detector POVMs, accepted patterns and feed-forward before computing protocol performance.
