@@ -65,3 +65,16 @@ python tests/verify_remaining_upgrades.py
 The suite checks synthetic identity/amplitude-damping gate channels, leakage adjustment, uncertainty ensembles, independent Monte Carlo distributions, complex-index planar DBR Fresnel/quarter-wave/absorption limits, and the fail-closed fabrication release gate. It also verifies that the default gate, robustness, DBR and fabrication input templates remain blocked.
 
 All numeric test data are synthetic mathematical fixtures. They do not provide TRIFLECT gate fidelity, measured DBR material constants, process yield or foundry sign-off.
+
+
+## v8.7 gate realism, network scaling and fabrication yield
+
+Run:
+
+```bash
+python simulations/gate_realism_scaling.py --expect-blocked
+python tests/verify_gate_realism_scaling.py
+python tests/verify_remaining_upgrades.py
+```
+
+The synthetic suite checks T1/T2 channel composition, gate-time/coherence ratios, coherent control error, spectator crosstalk, leakage, Shapley error-budget closure, connected frequency graphs at 10/50/100 nodes and Monte Carlo propagation through synthetic fabrication sensitivities. The blank template must remain blocked. No synthetic fixture is a device measurement, foundry yield or scalability certification.
