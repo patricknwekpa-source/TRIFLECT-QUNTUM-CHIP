@@ -105,6 +105,16 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
     for key in ("project_owner_approval_record", "foundry_or_process_owner_acceptance_record",
                 "authorized_release_identifier"):
         require_text(authorization.get(key), f"release_authorization.{key}")
+    require_file_hash(
+        authorization.get("project_owner_approval_record_path"),
+        authorization.get("project_owner_approval_record_sha256"),
+        "release_authorization.project_owner_approval_record"
+    )
+    require_file_hash(
+        authorization.get("foundry_acceptance_record_path"),
+        authorization.get("foundry_acceptance_record_sha256"),
+        "release_authorization.foundry_acceptance_record"
+    )
 
     return {
         "status": "PASS_DOCUMENTED_FABRICATION_RELEASE_EVIDENCE",
