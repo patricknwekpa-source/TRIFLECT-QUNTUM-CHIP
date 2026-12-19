@@ -13,8 +13,7 @@ COMMON_REQUIRED = (
 )
 
 
-def validate() -> list[str]:
-    data = json.loads(INTAKE.read_text(encoding="utf-8"))
+def validate_data(data: dict) -> list[str]:
     errors: list[str] = []
     if data.get("schema_version") != "TRIFLECT_PHYSICAL_CHARACTERIZATION_INTAKE_V0_1":
         errors.append("unexpected physical-characterisation intake schema")
@@ -60,6 +59,10 @@ def validate() -> list[str]:
         if value is not None and value == "":
             errors.append(f"sample_identity.{key} must be null or a nonempty value")
     return errors
+
+
+def validate() -> list[str]:
+    return validate_data(json.loads(INTAKE.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":
