@@ -187,9 +187,11 @@ def transfer_matrix_rt(
         cosine = forward_cosine(index, n_incident, theta)
         admittance = layer_admittance(index, cosine, polarization)
         delta = 2.0 * math.pi * index * cosine * thickness_nm / wavelength_nm
+        # For the exp(-i omega t) convention and forward field exp(+i k z),
+        # positive Im(n) attenuates propagation into the layer.
         layer_matrix = np.array([
-            [np.cos(delta), 1j * np.sin(delta) / admittance],
-            [1j * admittance * np.sin(delta), np.cos(delta)],
+            [np.cos(delta), -1j * np.sin(delta) / admittance],
+            [-1j * admittance * np.sin(delta), np.cos(delta)],
         ], dtype=complex)
         matrix = matrix @ layer_matrix
     a = matrix[0, 0] + matrix[0, 1] * y_substrate
