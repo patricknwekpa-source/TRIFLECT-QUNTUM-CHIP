@@ -26,6 +26,27 @@ The architecture-specific synthetic CZ screen now connects Layer 2 logical motio
 
 ![TRIFLECT Layer 2 virtual CZ sensitivity](results/layer2_virtual_gate/sensitivity.svg)
 
+## Integrated virtual system snapshot
+
+The new integrated screen connects the available subsystem models into a candidate two-node spin-photon workflow. It imports the stored full-vector SiN mode result, re-runs the existing legacy DBR transfer-matrix point, evaluates the AlN constitutive/photoelastic kernels with a declared synthetic tensor set, derives a virtual SnV spin-photon source from the cavity-reflection model, and runs the bosonic two-photon conditional spin-state calculation.
+
+| Metric | Integrated virtual result |
+|---|---:|
+| Layer 2 controlled-reflection success-weighted average gate fidelity | **99.5987%** |
+| Conditional two-node Bell-state fidelity | **97.3480%** |
+| Two-node accepted PNR probability before path/detector losses | 49.9949% |
+| End-to-end pair herald probability per attempt | **0.26915%** |
+| Illustrative entanglement generation rate at 100 kHz attempts | **269.15 pairs/s** |
+| AlN virtual phase-matched actuator drive | 8.1017 V |
+| Imported SiN fundamental effective index | 1.562735 |
+| Recomputed legacy 12-pair DBR reflectance | 99.9702% |
+
+<sub>These are integrated virtual-screen outputs, not device predictions. The AlN tensors, SnV rates, spin memory, polarization mismatch, detector/link efficiencies and repetition rate are explicit analyst-selected scenarios. The 70% diamond-to-SiN transfer is an inherited link-budget assumption, not an S-parameter result. The result is not an experimentally validated gate or Bell experiment.</sub>
+
+[End-to-end methodology](docs/END_TO_END_VIRTUAL_SYSTEM_MODEL.md) · [Integrated result summary](results/integrated_virtual_system/summary.json) · [Sensitivity data](results/integrated_virtual_system/sensitivity.csv)
+
+![Integrated TRIFLECT virtual-system sensitivity](results/integrated_virtual_system/sensitivity.svg)
+
 ## Architecture at a glance
 
 ```mermaid
@@ -42,7 +63,7 @@ flowchart LR
 
 ## Implementation and validation roadmap
 
-The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes implemented software from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. The new [Layer 2 virtual CZ benchmark](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) provides a reproducible architecture-specific virtual fidelity screen.
+The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes implemented software from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. The [Layer 2 virtual CZ benchmark](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) and [integrated virtual system screen](docs/END_TO_END_VIRTUAL_SYSTEM_MODEL.md) provide reproducible gate and two-node scenario results.
 
 ## Current evidence and simulation status
 
