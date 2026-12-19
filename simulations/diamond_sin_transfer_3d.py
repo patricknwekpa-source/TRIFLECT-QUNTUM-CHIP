@@ -28,6 +28,63 @@ class TransferInputError(ValueError):
     """Raised when transfer geometry/material inputs are incomplete."""
 
 
+def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
+    """Describe the published taper geometry without creating fields or running FDTD."""
+    if cfg.get("status") != "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED":
+        raise TransferInputError("Geometry-only mode requires a reference-only diamond/SiN preset.")
+    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False or cfg.get("fabrication_authorized") is not False:
+        raise TransferInputError("Reference transfer presets must remain unauthorized.")
+    reference = cfg.get("reference_geometry") or {}
+    dimensions = reference.get("measured_reference_dimensions") or {}
+    sections = reference.get("taper_sections_for_solver")
+    if not isinstance(sections, list) or len(sections) != 2:
+        raise TransferInputError("Reference transfer preset must contain diamond and SiN taper sections.")
+    if {item.get("material") for item in sections} != {"diamond", "sin"}:
+        raise TransferInputError("Reference taper sections must cover diamond and SiN.")
+    section_reports = []
+    for section in sections:
+        if float(section["width_start_um"]) <= 0 or float(section["width_end_um"]) < 0:
+            raise TransferInputError("Reference taper widths must be nonnegative with a positive input width.")
+        if float(section["height_um"]) <= 0:
+            raise TransferInputError("Reference taper heights must be positive.")
+        section_reports.append({
+            "material": section["material"],
+            "x_start_um": section.get("x_start_um"),
+            "x_end_um": section.get("x_end_um"),
+            "width_start_um": section["width_start_um"],
+            "width_end_um": section["width_end_um"],
+            "height_um": section["height_um"],
+            "placement_reviewed": section.get("x_start_um") is not None and section.get("x_end_um") is not None,
+        })
+    return {
+        "status": "DIAMOND_SIN_REFERENCE_GEOMETRY_PREVIEW_ONLY",
+        "simulation_executed": False,
+        "solver_authorized": False,
+        "fabrication_authorized": False,
+        "source_id": cfg.get("source_id"),
+        "wavelength_nm": cfg.get("wavelength_nm"),
+        "model_scope": cfg.get("model_scope"),
+        "reference_dimensions": dimensions,
+        "reported_transfer": reference.get("reported_fdt_reference"),
+        "overlap_length_um_approx": dimensions.get("diamond_sin_overlap_length_um_approx"),
+        "taper_sections": section_reports,
+        "unresolved_stack_and_port_inputs": {
+            "coupler_length_um": reference.get("coupler_length_um"),
+            "access_length_um": reference.get("access_length_um"),
+            "vertical_surface_gap_nm": reference.get("vertical_surface_gap_nm"),
+            "lateral_offset_nm": reference.get("lateral_offset_nm"),
+            "substrate_layers": reference.get("substrate_layers"),
+            "oxide_window_geometry": reference.get("oxide_window_geometry"),
+            "bonding_or_contact_layer": reference.get("bonding_or_contact_layer"),
+            "input_output_port_planes": reference.get("input_output_port_planes"),
+            "mode_span_y_um": reference.get("mode_span_y_um"),
+            "mode_span_z_um": reference.get("mode_span_z_um"),
+        },
+        "required_device_inputs": cfg.get("required_device_inputs", []),
+        "notes": cfg.get("notes", []),
+    }
+
+
 def validate_inputs(cfg: dict[str, Any]) -> None:
     if cfg.get("status") != "REVIEWED_TRANSFER_FDTD_INPUT":
         raise TransferInputError("status must be REVIEWED_TRANSFER_FDTD_INPUT.")
@@ -40,6 +97,11 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
     for key in ("reviewer_role", "review_date", "review_record"):
         if not review.get(key):
             raise TransferInputError(f"review.{key} is required.")
+    if review.get("background_stack_reviewed") is not True:
+        raise TransferInputError("review.background_stack_reviewed must be true.")
+    stack_model = cfg.get("background_stack_model")
+    if stack_model not in {"homogeneous_lossless", "explicit_regions"}:
+        raise TransferInputError("background_stack_model must be homogeneous_lossless or explicit_regions.")
     g = cfg.get("geometry_um") or {}
     required_geometry = (
         "coupler_length_um", "access_length_um", "diamond_width_start_um",
@@ -58,6 +120,53 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
     for case in g["alignment_cases"]:
         if not isinstance(case, dict) or "lateral_offset_nm" not in case or "vertical_gap_offset_nm" not in case:
             raise TransferInputError("Each alignment case needs lateral_offset_nm and vertical_gap_offset_nm.")
+    sections = g.get("taper_sections")
+    if sections is not None:
+        if not isinstance(sections, list) or len(sections) < 2:
+            raise TransferInputError("taper_sections must contain at least one diamond and one SiN segment.")
+        seen_materials = set()
+        for section in sections:
+            if not isinstance(section, dict) or section.get("material") not in {"diamond", "sin"}:
+                raise TransferInputError("Each taper section must identify material as diamond or sin.")
+            seen_materials.add(section["material"])
+            for key in ("x_start_um", "x_end_um", "width_start_um", "width_end_um"):
+                if section.get(key) in (None, ""):
+                    raise TransferInputError(f"taper_sections.{key} is required for a physical run.")
+                if not math.isfinite(float(section[key])):
+                    raise TransferInputError(f"taper_sections.{key} must be finite.")
+            if float(section["x_end_um"]) <= float(section["x_start_um"]):
+                raise TransferInputError("Each taper section must have x_end_um greater than x_start_um.")
+            if float(section["width_start_um"]) <= 0 or float(section["width_end_um"]) <= 0:
+                raise TransferInputError("Physical taper widths must be positive; nominal zero-width tips are preview-only.")
+            if section.get("height_um") is not None and float(section["height_um"]) <= 0:
+                raise TransferInputError("Taper section height_um must be positive.")
+            if float(section["x_start_um"]) < -float(g["coupler_length_um"])/2 or float(section["x_end_um"]) > float(g["coupler_length_um"])/2:
+                raise TransferInputError("Taper sections must lie inside the declared coupler_length_um interval.")
+        if seen_materials != {"diamond", "sin"}:
+            raise TransferInputError("Explicit taper_sections must include both diamond and SiN.")
+        # Each material's sections must form a continuous guide across the declared
+        # coupler interval and join the straight access sections without a width step.
+        for material_name, start_key, end_key in (
+            ("diamond", "diamond_width_start_um", "diamond_width_end_um"),
+            ("sin", "sin_width_start_um", "sin_width_end_um"),
+        ):
+            material_sections = sorted(
+                (section for section in sections if section["material"] == material_name),
+                key=lambda item: float(item["x_start_um"]),
+            )
+            if abs(float(material_sections[0]["x_start_um"]) + float(g["coupler_length_um"]) / 2) > 1e-9:
+                raise TransferInputError(f"{material_name} taper sections must begin at the left coupler plane.")
+            if abs(float(material_sections[-1]["x_end_um"]) - float(g["coupler_length_um"]) / 2) > 1e-9:
+                raise TransferInputError(f"{material_name} taper sections must end at the right coupler plane.")
+            if not math.isclose(float(material_sections[0]["width_start_um"]), float(g[start_key]), rel_tol=0, abs_tol=1e-9):
+                raise TransferInputError(f"{material_name} first taper width must match geometry_um.{start_key}.")
+            if not math.isclose(float(material_sections[-1]["width_end_um"]), float(g[end_key]), rel_tol=0, abs_tol=1e-9):
+                raise TransferInputError(f"{material_name} last taper width must match geometry_um.{end_key}.")
+            for previous, current in zip(material_sections, material_sections[1:]):
+                if abs(float(previous["x_end_um"]) - float(current["x_start_um"])) > 1e-9:
+                    raise TransferInputError(f"{material_name} taper sections must be contiguous with no x-gap or overlap.")
+                if not math.isclose(float(previous["width_end_um"]), float(current["width_start_um"]), rel_tol=0, abs_tol=1e-9):
+                    raise TransferInputError(f"{material_name} adjacent taper sections must join continuously in width.")
     materials = cfg.get("materials") or {}
     for key in ("diamond_n_real", "diamond_k_imag", "sin_n_real", "sin_k_imag",
                 "background_n_real", "background_k_imag", "diamond_source_or_sample_id",
@@ -69,6 +178,24 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
             raise TransferInputError("This initial transfer model is lossless/nondispersive; nonzero k requires another solver setup.")
     if not (float(materials["diamond_n_real"]) > float(materials["sin_n_real"]) > float(materials["background_n_real"]) > 1):
         raise TransferInputError("Expected real-index ordering: diamond > SiN > background > 1 for this modal-port implementation.")
+    background_regions = g.get("background_regions")
+    if cfg["background_stack_model"] == "explicit_regions":
+        if not isinstance(background_regions, list) or not background_regions:
+            raise TransferInputError("explicit_regions requires at least one geometry_um.background_regions entry.")
+        for region in background_regions:
+            if not isinstance(region, dict):
+                raise TransferInputError("Each background region must be a JSON object.")
+            for key in ("center_xyz_um", "size_xyz_um", "n_real", "k_imag", "source_or_sample_id"):
+                if region.get(key) in (None, "", [], {}):
+                    raise TransferInputError(f"background_regions.{key} is required.")
+            centre = np.asarray(region["center_xyz_um"], dtype=float)
+            size = np.asarray(region["size_xyz_um"], dtype=float)
+            if centre.shape != (3,) or size.shape != (3,) or not np.all(np.isfinite(centre)) or not np.all(np.isfinite(size)):
+                raise TransferInputError("Each background region requires finite 3-vector centre and size.")
+            if np.any(size <= 0) or float(region["n_real"]) <= 1 or abs(float(region["k_imag"])) > 1e-12:
+                raise TransferInputError("Background regions require positive dimensions, n_real > 1 and k=0 for this Meep model.")
+    elif background_regions not in (None, []):
+        raise TransferInputError("background_regions may only be supplied with background_stack_model=explicit_regions.")
     sim = cfg.get("simulation") or {}
     for key in ("resolution_cases", "fractional_source_bandwidth", "run_time_after_sources", "power_balance_tolerance"):
         if sim.get(key) in (None, "", [], {}):
@@ -124,22 +251,44 @@ def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float
     dy = float(alignment["lateral_offset_nm"]) * 1e-3
     diamond_z = gap / 2 + dh / 2
     sin_z = -gap / 2 - sh / 2
-    geometry: list[Any] = [
+    geometry: list[Any] = []
+    for region in g.get("background_regions") or []:
+        region_material = mp.Medium(index=float(region["n_real"]))
+        geometry.append(mp.Block(
+            size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
+            center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
+            material=region_material,
+        ))
+    geometry.extend([
         mp.Block(
             size=mp.Vector3(access, float(g["diamond_width_start_um"]), dh),
             center=mp.Vector3(left - access / 2, 0, diamond_z),
             material=diamond,
         ),
-        prism_taper(left, right, float(g["diamond_width_start_um"]),
-                    float(g["diamond_width_end_um"]), dh, 0, diamond_z, diamond),
-        prism_taper(left, right, float(g["sin_width_start_um"]),
-                    float(g["sin_width_end_um"]), sh, dy, sin_z, sin),
         mp.Block(
             size=mp.Vector3(access, float(g["sin_width_end_um"]), sh),
             center=mp.Vector3(right + access / 2, dy, sin_z),
             material=sin,
         ),
-    ]
+    ])
+    if g.get("taper_sections") is not None:
+        for section in g["taper_sections"]:
+            if section["material"] == "diamond":
+                material, y_center, z_center, height = diamond, 0.0, diamond_z, float(section.get("height_um", dh))
+            else:
+                material, y_center, z_center, height = sin, dy, sin_z, float(section.get("height_um", sh))
+            geometry.append(prism_taper(
+                float(section["x_start_um"]), float(section["x_end_um"]),
+                float(section["width_start_um"]), float(section["width_end_um"]),
+                height, y_center, z_center, material,
+            ))
+    else:
+        geometry.extend([
+            prism_taper(left, right, float(g["diamond_width_start_um"]),
+                        float(g["diamond_width_end_um"]), dh, 0, diamond_z, diamond),
+            prism_taper(left, right, float(g["sin_width_start_um"]),
+                        float(g["sin_width_end_um"]), sh, dy, sin_z, sin),
+        ])
     source_x = left - 0.70 * access
     input_monitor_x = left - 0.25 * access
     output_monitor_x = right + 0.50 * access
@@ -176,15 +325,25 @@ def run_one(
     padding = [float(v) for v in case["padding_um"]]
     coupler = float(g["coupler_length_um"])
     access = float(g["access_length_um"])
-    max_width = max(float(g["diamond_width_start_um"]), float(g["diamond_width_end_um"]),
-                    float(g["sin_width_start_um"]), float(g["sin_width_end_um"]))
+    base_widths = [float(g["diamond_width_start_um"]), float(g["diamond_width_end_um"]),
+                    float(g["sin_width_start_um"]), float(g["sin_width_end_um"])]
+    if g.get("taper_sections") is not None:
+        base_widths.extend(float(value) for section in g["taper_sections"]
+                           for value in (section["width_start_um"], section["width_end_um"]))
+    max_width = max(base_widths)
     gap = (float(g["vertical_surface_gap_nm"]) + float(alignment["vertical_gap_offset_nm"])) * 1e-3
     z_span = float(g["diamond_height_um"]) + float(g["sin_height_um"]) + gap
-    cell = [
-        coupler + 2 * access + 2 * (pml + padding[0]),
-        max_width + abs(float(alignment["lateral_offset_nm"])) * 1e-3 + 2 * (pml + padding[1]),
-        z_span + 2 * (pml + padding[2]),
+    base_spans = [
+        coupler + 2 * access,
+        max_width + abs(float(alignment["lateral_offset_nm"])) * 1e-3,
+        z_span,
     ]
+    for region in g.get("background_regions") or []:
+        centre = [float(value) for value in region["center_xyz_um"]]
+        size = [float(value) for value in region["size_xyz_um"]]
+        for axis in range(3):
+            base_spans[axis] = max(base_spans[axis], 2 * abs(centre[axis]) + size[axis])
+    cell = [base_spans[i] + 2 * (pml + padding[i]) for i in range(3)]
     frequency = 1000.0 / wavelength_nm
     bandwidth = frequency * float(s["fractional_source_bandwidth"])
     span_y = float(g["mode_span_y_um"])
@@ -206,12 +365,20 @@ def run_one(
     # Reference run: a straight diamond guide with the same source and input plane.
     diamond = mp.Medium(index=float(cfg["materials"]["diamond_n_real"]))
     background = mp.Medium(index=float(cfg["materials"]["background_n_real"]))
-    ref_geometry = [mp.Block(
+    ref_geometry = []
+    for region in g.get("background_regions") or []:
+        region_material = mp.Medium(index=float(region["n_real"]))
+        ref_geometry.append(mp.Block(
+            size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
+            center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
+            material=region_material,
+        ))
+    ref_geometry.append(mp.Block(
         size=mp.Vector3(cell[0] - 2 * pml, float(g["diamond_width_start_um"]),
                         float(g["diamond_height_um"])),
         center=mp.Vector3(0, 0, diamond_z),
         material=diamond,
-    )]
+    ))
     ref_source = mode_source(frequency, bandwidth, source_center, span_y, span_z, resolution)
     ref_sim = mp.Simulation(
         cell_size=mp.Vector3(*cell),
@@ -279,10 +446,22 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--expect-blocked", action="store_true")
+    parser.add_argument("--geometry-only", action="store_true",
+                        help="Validate and print a literature reference geometry preview without running Meep.")
     args = parser.parse_args()
     raw = args.config.read_bytes()
-    shared_raw = args.shared_config.read_bytes()
     cfg = json.loads(raw.decode("utf-8"))
+    if args.geometry_only:
+        report = reference_geometry_preview(cfg)
+        text = json.dumps(report, indent=2)
+        preview_output = args.output
+        if preview_output == DEFAULT_OUTPUT:
+            preview_output = ROOT / "results" / "reference_geometry" / "diamond_sin_preview.json"
+        preview_output.parent.mkdir(parents=True, exist_ok=True)
+        preview_output.write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
+    shared_raw = args.shared_config.read_bytes()
     shared = json.loads(shared_raw.decode("utf-8"))
     digest = hashlib.sha256(raw).hexdigest()
     shared_digest = hashlib.sha256(shared_raw).hexdigest()
@@ -332,13 +511,16 @@ def main() -> int:
     report = {
         "status": "DIAMOND_SIN_TRANSFER_FDTD_COMPLETED",
         "model_scope": cfg["model_scope"],
+        "background_stack_model": cfg["background_stack_model"],
+        "background_regions": cfg.get("geometry_um", {}).get("background_regions") or [],
         "configuration_sha256": digest,
         "shared_configuration_sha256": shared_digest,
         "wavelengths_nm": wavelengths,
         "results": results,
         "mesh_convergence_comparisons": convergence,
         "caveats": [
-            "The waveguides are modeled as vertically stacked counter-tapers in a homogeneous background; no substrate or bond-layer dispersion is included.",
+            "Background regions, when supplied, are finite isotropic lossless blocks with constant real indices; no dispersion, absorption, anisotropy or roughness is included.",
+            "The complete oxide-window/socket/contact geometry must be represented by reviewed background regions and compared against device CAD/SEM; otherwise the model is only a homogeneous-background approximation.",
             "Material indices are constant and real; this model omits absorption and material dispersion.",
             "S parameters are for the first propagating eigenmode at the specified port planes; uncollected power includes radiation and other modes.",
             "The input geometry and optical constants must match a reviewed physical stack before these outputs are interpreted as device predictions.",

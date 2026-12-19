@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2760" height="650" viewBox="0 0 2760 650" role="img" aria-labelledby="title desc">
+<title id="title">Single-sided SnV photonic-crystal cavity — literature reference redraw</title>
+<desc id="desc">Original schematic redraw of the 2026 PRX single-sided SnV cavity. It shows a strong mirror, symmetric chirped defect with the SnV in the central diamond bridge between the nearest holes, weak mirror, seven tapered-mirror cells and output waveguide. Not to scale or a fabrication layout.</desc>
+<defs><style>
+.title{font:700 30px Arial,sans-serif;fill:#132238}.sub{font:16px Arial,sans-serif;fill:#4b5b70}
+.section{font:700 19px Arial,sans-serif;fill:#132238}.label{font:15px Arial,sans-serif;fill:#172b45}
+.small{font:13px Arial,sans-serif;fill:#42546a}.tiny{font:11px Arial,sans-serif;fill:#42546a}
+.dim{stroke:#34495e;stroke-width:1.6;fill:none}.beam{fill:#c7d0dc;stroke:#26384d;stroke-width:2}
+.hole{fill:#fff;stroke:#172b45;stroke-width:2}.callout{fill:#fff;stroke:#b5c1cf;stroke-width:1.3}
+.note{fill:#fff8e9;stroke:#b98526;stroke-width:1.4}
+</style></defs>
+<rect width="2760" height="650" fill="#fff"/>
+<text x="42" y="48" class="title">Single-sided SnV photonic-crystal cavity — literature reference redraw</text>
+<text x="42" y="76" class="sub">Codreanu et al., Physical Review X 16, 021060 (2026), DOI 10.1103/z514-v4n6</text>
+<text x="58" y="125" class="section">Strong mirror (13 cells)</text>
+<text x="1120" y="125" class="section">Defect region (2N cells; N=7)</text>
+<text x="1970" y="125" class="section">Weak mirror (Mᵥ=1–6)</text>
+<text x="2315" y="125" class="section">Taper to output</text>
+<rect x="55" y="235" width="2650" height="125" rx="12" class="beam"/>
+<text x="85" y="215" class="label">Diamond nanobeam / cavity width w = 275 nm (reported design value)</text>
+<circle cx="1058.1" cy="297" r="22" class="hole"/><circle cx="996.3" cy="297" r="22" class="hole"/><circle cx="934.5" cy="297" r="22" class="hole"/><circle cx="872.7" cy="297" r="22" class="hole"/><circle cx="810.9" cy="297" r="22" class="hole"/><circle cx="749.1" cy="297" r="22" class="hole"/><circle cx="687.3" cy="297" r="22" class="hole"/><circle cx="625.5" cy="297" r="22" class="hole"/><circle cx="563.7" cy="297" r="22" class="hole"/><circle cx="501.9" cy="297" r="22" class="hole"/><circle cx="440.1" cy="297" r="22" class="hole"/><circle cx="378.3" cy="297" r="22" class="hole"/><circle cx="316.5" cy="297" r="22" class="hole"/>
+<circle cx="1472.2" cy="297" r="22" class="hole"/><circle cx="1527.8" cy="297" r="22" class="hole"/><circle cx="1416.3" cy="297" r="22" class="hole"/><circle cx="1583.7" cy="297" r="22" class="hole"/><circle cx="1359.5" cy="297" r="22" class="hole"/><circle cx="1640.5" cy="297" r="22" class="hole"/><circle cx="1301.5" cy="297" r="22" class="hole"/><circle cx="1698.5" cy="297" r="22" class="hole"/><circle cx="1242.1" cy="297" r="22" class="hole"/><circle cx="1757.9" cy="297" r="22" class="hole"/><circle cx="1181.4" cy="297" r="22" class="hole"/><circle cx="1818.6" cy="297" r="22" class="hole"/><circle cx="1119.9" cy="297" r="22" class="hole"/><circle cx="1880.1" cy="297" r="22" class="hole"/>
+<circle cx="1941.9" cy="297" r="22" class="hole"/><circle cx="2003.7" cy="297" r="22" class="hole"/><circle cx="2065.5" cy="297" r="22" class="hole"/>
+<circle cx="2127.3" cy="297" r="19.5" class="hole"/><circle cx="2189.1" cy="297" r="17.1" class="hole"/><circle cx="2250.9" cy="297" r="14.6" class="hole"/><circle cx="2312.7" cy="297" r="12.1" class="hole"/><circle cx="2374.5" cy="297" r="9.6" class="hole"/><circle cx="2436.3" cy="297" r="7.1" class="hole"/><circle cx="2498.1" cy="297" r="4.7" class="hole"/>
+<circle cx="1500" cy="297" r="7" fill="#c23b42" stroke="#fff" stroke-width="2"/>
+<line x1="1506" y1="292" x2="1605" y2="185" class="dim"/>
+<text x="1612" y="180" class="label">SnV target: central diamond bridge / field antinode</text>
+<line x1="1472.19" y1="404" x2="1527.81" y2="404" class="dim"/>
+<line x1="1467.19" y1="409" x2="1477.19" y2="399" class="dim"/>
+<line x1="1522.81" y1="409" x2="1532.81" y2="399" class="dim"/>
+<text x="1415" y="435" class="label">a₀ = 0.90 aₙ</text>
+<text x="1650" y="390" class="label">r = 71 nm (main mirror holes)</text>
+<rect x="55" y="468" width="800" height="118" rx="12" class="callout"/>
+<text x="78" y="500" class="label">Cavity reference geometry</text>
+<text x="78" y="527" class="small">aₙ 206 nm · r 71 nm · w 275 nm · defect N=7 · strong mirror Mₛ=13</text>
+<text x="78" y="552" class="small">The defect-pitch profile is reconstructed from the paper's published equation.</text>
+<rect x="890" y="468" width="820" height="118" rx="12" class="note"/>
+<text x="914" y="500" class="label">Thickness needs reconciliation</text>
+<text x="914" y="527" class="small">Design table: 230 nm; fabrication narrative: approximately 180 nm after upward etch.</text>
+<text x="914" y="552" class="small">Confirm the actual beam cross-section from SEM/AFM before any device run.</text>
+<rect x="1745" y="468" width="960" height="118" rx="12" class="callout"/>
+<text x="1768" y="500" class="label">Published output design (Table II)</text>
+<text x="1768" y="527" class="small">Mᵥ=1–6 · 7 tapered-mirror cells · rmin≈25 nm · optional holding bar 200 nm.</text>
+<text x="1768" y="552" class="small">50 nm tip · 8–15 µm coupling taper · 60 µm end-to-substrate clearance.</text>
+<text x="58" y="625" class="tiny">Source geometry is from the cited research paper. This is an original schematic redraw, not a literal hole-by-hole SEM trace or fabrication mask. Dimensions are selectively labelled and not all drawn to scale.</text>
+</svg>

@@ -47,6 +47,44 @@ The new integrated screen connects the available subsystem models into a candida
 
 ![Integrated TRIFLECT virtual-system sensitivity](results/integrated_virtual_system/sensitivity.svg)
 
+## Research-benchmarked reference design v0.1
+
+A new literature-backed 619 nm reference concept records a single-sided SnV photonic-crystal cavity, diamond-to-SiN inverse-taper interface, AlN strain-actuator architecture and a 12-pair DBR starting stack. The component benchmarks come from separate research devices; their combination is a new integration hypothesis, not an already demonstrated device.
+
+The reference package keeps the 230 nm cavity design-table thickness versus approximately 180 nm post-etch thickness discrepancy visible, records the 7-cell/50 nm/8–15 µm/60 µm taper geometry from the cavity paper's Table II, leaves unreported AlN cantilever dimensions unassigned, and does not authorize the physical solvers or fabrication. All numbers have source IDs and data classifications.
+
+[Reference design report](docs/RESEARCH_BENCHMARKED_REFERENCE_DESIGN_V0_1.md) · [Machine-readable reference data](design/reference_design_v0_1.json) · [Reference validation script](tools/validate_reference_design.py)
+
+**Original dimensioned reference redraws:**
+
+![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)
+
+![Diamond-to-SiN taper coupler](docs/drawings/diamond_sin_taper_reference.svg)
+
+![Hybrid diamond-SiN-AlN integration concept](docs/drawings/triflect_hybrid_cross_section_reference.svg)
+
+![12-pair DBR reference stack](docs/drawings/dbr_quarter_wave_reference.svg)
+
+![AlN cantilever strain-control reference](docs/drawings/aln_cantilever_strain_control_reference.svg)
+
+<sub>Drawings are original schematic redraws based on cited publications, not reproduced paper figures, measured TRIFLECT cross-sections, or fabrication masks. See the report for exact source context and unassigned dimensions.</sub>
+
+## 3-D reference geometry ingestion (preview only)
+
+The 3-D Meep solvers can now import the literature reference shapes separately from physical solver authorization. The SnV cavity preset preserves the six published weak-mirror variants and explicit hole-centre/radius arrays; the transfer preset preserves the reported diamond and SiN taper sections, while leaving their x-placement and the actual vertical stack unresolved.
+
+Run geometry previews (these do **not** run FDTD):
+
+```bash
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reference_geometry.json --geometry-only
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_reference_geometry.json --geometry-only
+python tests/verify_reference_solver_geometry.py
+```
+
+For a later reviewed cavity input, copy the selected explicit arrays into `geometry_um.hole_centres_x_um` and `geometry_um.hole_radii_um`; the solver retains each centre and radius. For a later reviewed transfer input, add a `geometry_um.taper_sections` list with explicit positive x coordinates and finite nonzero tip widths. These fields do not bypass any status, material, review, PML, port or convergence gate.
+
+**Model boundary:** the 2024 diamond/SiN paper uses an oxide-window/socket stack; the current transfer solver still supports a homogeneous lossless background approximation. The new segment builder accepts separately placed tapers, and the solver accepts reviewed finite dielectric background regions for substrate/oxide/contact blocks. It still requires the user to enter the actual window geometry and indices; it does not infer these from the paper, and it does not support dispersion, absorption or anisotropy. The reference preview intentionally leaves the vertical gap, taper x-placement, substrate, bond/contact layer and port planes null. A 0 nm ideal SiN tip is reported by the paper but is rejected for a physical Meep run; a finite fabricated tip measurement is required.
+
 ## Architecture at a glance
 
 ```mermaid

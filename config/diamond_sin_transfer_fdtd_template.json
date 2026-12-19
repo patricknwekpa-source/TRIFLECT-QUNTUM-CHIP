@@ -2,7 +2,7 @@
   "schema_version": "TRIFLECT_DIAMOND_SIN_TRANSFER_FDTD_V1",
   "status": "INCOMPLETE_TRANSFER_FDTD_INPUTS",
   "model_authorized": false,
-  "model_scope": "Vertically stacked, counter-tapered diamond and SiN waveguides in a homogeneous lossless background. This solver does not include a substrate or bonding-layer dispersion.",
+  "model_scope": "Vertically stacked diamond/SiN taper coupler with an explicit homogeneous-lossless or finite lossless background-region model. Background regions can represent substrate/oxide/contact blocks, but remain constant-index and isotropic; dispersion, absorption, anisotropy, roughness and arbitrary window etch geometry still require additional solver physics.",
   "operating_point": {
     "wavelengths_nm_source": "config/design_assumptions.json",
     "wavelength_sweep_nm": null
@@ -19,7 +19,8 @@
     "vertical_surface_gap_nm": null,
     "mode_span_y_um": null,
     "mode_span_z_um": null,
-    "alignment_cases": null
+    "alignment_cases": null,
+    "background_regions": null
   },
   "materials": {
     "diamond_n_real": null,
@@ -45,7 +46,8 @@
     "numerical_setup_reviewed": false,
     "reviewer_role": null,
     "review_date": null,
-    "review_record": null
+    "review_record": null,
+    "background_stack_reviewed": false
   },
   "required_outputs": [
     "complex S11/S21 from eigenmode decomposition with defined port planes",
@@ -54,5 +56,6 @@
     "mesh/PML convergence",
     "input checksums and run manifest"
   ],
-  "notes": "Input template only. A nonzero-k or dispersive material model, substrate, or bond layer requires extending this solver. The 3-D run must not be described as the actual device until the geometry and optical data match a reviewed drawing and sample."
+  "notes": "Incomplete input template. Use background_stack_model='homogeneous_lossless' only when a reviewed homogeneous environment is appropriate, or 'explicit_regions' with reviewed geometry_um.background_regions for finite constant-index lossless substrate/oxide/contact blocks. Each region requires centre, size, n_real, k_imag=0 and sample/source ID, and review.background_stack_reviewed must be true. Dispersion, absorption, anisotropy, roughness and arbitrary etched-window profiles are not represented by this solver. The physical run must not be described as the actual device until taper positions, vertical gap, substrate/oxide/bond geometry, port planes and sample optical data match a reviewed drawing and sample.",
+  "background_stack_model": null
 }
