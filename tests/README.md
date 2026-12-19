@@ -52,3 +52,16 @@ python tests/verify_next_stage_input_gates.py
 ```
 
 The tests use synthetic density matrices, elastic/piezoelectric coefficients and cavity-QED rates solely to check mathematical implementation. They are not TRIFLECT material measurements or predicted chip performance. The 3-D cavity and transfer solvers are compiled and their incomplete templates are checked in CI; no physical 3-D run is claimed until separate reviewed inputs are supplied.
+
+
+## v8.6 gate fidelity, DBR and robustness checks
+
+Run:
+
+```bash
+python tests/verify_remaining_upgrades.py
+```
+
+The suite checks synthetic identity/amplitude-damping gate channels, leakage adjustment, uncertainty ensembles, independent Monte Carlo distributions, complex-index planar DBR Fresnel/quarter-wave/absorption limits, and the fail-closed fabrication release gate. It also verifies that the default gate, robustness, DBR and fabrication input templates remain blocked.
+
+All numeric test data are synthetic mathematical fixtures. They do not provide TRIFLECT gate fidelity, measured DBR material constants, process yield or foundry sign-off.
