@@ -44,6 +44,13 @@ An uncertainty ensemble can contain multiple reviewed Kraus-channel realisations
 
 The Bell-state fidelity emitted by `simulations/spin_photon_heralding.py` is a **state fidelity** for a postselected two-spin state. It is not automatically a gate fidelity. Gate fidelity requires a channel/process characterization over a set of inputs, represented here by Kraus operators or a reconstructed process matrix. Do not relabel one Bell-state overlap as a universal two-qubit gate fidelity.
 
+
+## Heralded logical gates are a separate case
+
+The engine above requires a complete computational-space CPTP channel. It is not the right calculation for a trace-decreasing heralded operation whose success probability can depend on the logical input. For a specifically defined TRIFLECT two-qubit gate, use [TRIFLECT_HERALDED_GATE_FIDELITY.md](TRIFLECT_HERALDED_GATE_FIDELITY.md) and `simulations/triflect_heralded_gate_fidelity.py`. That module accepts outcome-resolved computational Kraus operators and leakage effects, checks the aggregate accepted-event effect against identity, reports heralding probability and conditional leakage, and distinguishes a standard CPTP average gate fidelity from a success-weighted conditional fidelity. It still requires a reviewed logical target unitary and process inputs.
+
+A remote Bell-pair generation protocol with no defined logical gate continues to be evaluated using conditional Bell-state fidelity, heralding probability and entanglement measures, not gate fidelity.
+
 ## Run
 
 ```bash
