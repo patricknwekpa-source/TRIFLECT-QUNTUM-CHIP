@@ -1,0 +1,47 @@
+{
+  "schema_version": "TRIFLECT_ALN_PIEZO_OPTICAL_V1",
+  "status": "INCOMPLETE_ALN_TENSOR_AND_GEOMETRY_INPUTS",
+  "model_authorized": false,
+  "coordinate_convention": "All tensors must be transformed into the device coordinate system before entry. Voigt order is xx, yy, zz, yz, xz, xy; engineering shear strains are 2*epsilon_yz, 2*epsilon_xz, 2*epsilon_xy.",
+  "operating_point": {
+    "wavelength_nm_source": "config/design_assumptions.json",
+    "temperature_K_source": "config/design_assumptions.json"
+  },
+  "actuator": {
+    "crystal_orientation_and_cut": null,
+    "film_thickness_um": null,
+    "active_length_um": null,
+    "electrode_gap_um": null,
+    "applied_voltage_V": null,
+    "electric_field_axis_unit_vector": null,
+    "mechanical_clamped_strain_components": null,
+    "maximum_field_V_per_m": null
+  },
+  "material_tensors": {
+    "piezoelectric_stress_tensor_C_per_m2_3x6": null,
+    "elastic_stiffness_C_E_Pa_6x6": null,
+    "relative_permittivity_at_constant_strain_3x3": null,
+    "photoelastic_tensor_6x6": null,
+    "optical_principal_indices_xyz": null,
+    "piezoelectric_source": null,
+    "elastic_source": null,
+    "dielectric_source": null,
+    "photoelastic_source": null,
+    "optical_index_source": null,
+    "temperature_K": null
+  },
+  "optical_mode": {
+    "polarization_unit_vector_xyz": null,
+    "actuator_mode_overlap_fraction": null,
+    "overlap_source_or_calculation": null
+  },
+  "review": {
+    "tensor_orientation_reviewed": false,
+    "geometry_reviewed": false,
+    "material_data_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "The model computes a quasi-static uniform-field piezoelectric strain, a constrained linear-elastic response and a first-order photoelastic index perturbation. It is not a finite-element model of the actual patterned actuator. Unknown tensor entries and process data must remain null."
+}
