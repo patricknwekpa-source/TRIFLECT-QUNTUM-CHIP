@@ -90,7 +90,9 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
         reports.get("erc_or_reliability_report_sha256"),
         "erc_or_reliability_report"
     )
-    require_text(reports.get("erc_or_reliability_source_url"), "erc_or_reliability_report.source_url")
+    erc_url = require_text(reports.get("erc_or_reliability_source_url"), "erc_or_reliability_report.source_url")
+    if not erc_url.startswith("https://"):
+        raise FabricationReleaseError("erc_or_reliability_report.source_url must be HTTPS.")
 
     review = config.get("review") or {}
     for key in ("layout_reviewed", "process_compatibility_reviewed", "packaging_reviewed",
