@@ -7,6 +7,7 @@
 - Added a full-vector MPB SiN eigenmode study of the two lowest branches using the official PyMeep 1.36.0 package.
 - Added mesh-resolution and transverse-supercell sweeps, vector electric-field output, effective/group-index estimates and core-energy confinement reporting.
 - Added a separate GitHub Actions job for full-vector execution and artifact upload.
+- Completed the first six-case mesh/supercell MPB baseline, committed its summary/mode table, and recorded the convergence metrics.
 - Kept the current 300 nm x 120 nm waveguide cross-section explicitly labelled as a legacy assumption, not confirmed device geometry.
 - Added automated checks for shared configuration provenance and MPB result bounds.
 

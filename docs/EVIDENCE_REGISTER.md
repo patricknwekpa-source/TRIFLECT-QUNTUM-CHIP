@@ -7,10 +7,10 @@
 | DBR angular/polarisation sweep | TE/TM calculation at 0–30 degrees internal incidence | Ideal isotropic planar TMM | Actual ray-angle distribution, material dispersion and measured coating |
 | DBR thickness Monte Carlo | 2,000 samples per analyst-selected sigma of 0.5, 1.0 and 2.0 nm | Hypothetical independent-error sensitivity study | Replace sigma values with process data; include correlated/index errors |
 | SiN EIM waveguide | n_eff about 1.6109 at nominal cross-section | Scalar 1-D effective-index estimate | Full-vector comparison and confirmed process cross-section |
-| SiN MPB full-vector eigenmode screen | Implemented; two lowest-band baseline is undergoing CI debugging | Fully-vectorial Maxwell eigensolver on the provisional legacy 300 x 120 nm rectangular cross-section with constant real indices | Complete passing run; then repeat with confirmed dimensioned cross-section, sourced dispersive/complex material data, actual substrate/claddings and independent comparison |
 | SiN scalar 2-D waveguide | n_eff about 1.5964 at 10 nm grid; one bound scalar mode at 300 nm width | Scalar 2-D transverse Helmholtz screening | Compare against MPB; retain scalar result as a separate approximate model |
-| Waveguide width sweep | Scalar model shows a second bound mode at 460 and 500 nm width | Design-screening result only | Full-vector TE/TM mode count and process geometry |
-| Option A link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
+| SiN MPB full-vector eigenmode screen | Two guided vectorial branches at 619 nm; n_eff = 1.562735 (Ey-dominant) and 1.506490 (Ez-dominant) at the highest-resolution/largest-domain run; group-index estimates 1.919025 and 1.736350 | MPB full-vector Maxwell solve on provisional legacy 300 x 120 nm rectangular core with constant real indices; six mesh/supercell cases pass the configured 0.5% numerical tolerance | Repeat with confirmed dimensioned physical cross-section, actual substrate/claddings, sidewall profile and sourced dispersive/complex material data; compare against an independent solver |
+| MPB numerical convergence | Last-two-mesh relative n_eff change 0.01057%; largest-resolution domain-size change 0.000446% | Numerical convergence for the assumed symmetric SiO2 model | Re-run after replacing provisional model inputs; independently validate solver setup |
+| Link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
 | Option B link budget | about 0.80% using v6 factors and idealised 50% projection | Product-only arithmetic | Re-derive per-node chain and include indistinguishability/heralding |
 | Hierarchical GDS integration map | Source node, cavity/DBR, transfer, SiN routing, AlN concept, partner node and detector block | Schematic annotation-only GDS | Replace schematic boxes only after physical geometry, stack and process are fixed |
 | Parameterized SiN test geometry | Gated straight/S-bend/MMI generator | Geometry generator; no optical simulation | Sourced geometry, solver verification and process review |
@@ -20,6 +20,8 @@
 | AlN tuning | design hypothesis | Not simulated | Piezoelectric/structural/optical model and cryogenic measurement |
 | Spin-spin entanglement | intended research outcome | Not demonstrated | Protocol derivation, conditional-state model, tomography/witness and independent review |
 | Fabrication | no process-specific layout or DRC/LVS sign-off | Not fabrication ready | Select process and complete design-rule and packaging reviews |
+
+**MPB run provenance:** [GitHub Actions run 50496544482](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482); [committed MPB outputs](../results/mpb_full_vector_waveguide/).
 
 ## Status rules
 

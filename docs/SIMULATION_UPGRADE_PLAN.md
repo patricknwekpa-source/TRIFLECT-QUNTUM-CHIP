@@ -25,7 +25,7 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 | Priority | Work package | Tool class | Required output | Current status |
 |---|---|---|---|---|
 | P0 | Freeze architecture and inputs | Geometry/material register | A single signed-off stack and parameter set | **Required before more detailed runs** |
-| P1 | Full-vector SiN mode solver | MPB via PyMeep | Vector E/H fields, n_eff, n_g estimate, core-energy fraction for the two lowest branches, mesh/supercell convergence | Implemented; baseline CI root-bracketing adjustment in progress |
+| P1 | Full-vector SiN mode solver | MPB via PyMeep | Vector E/H fields, n_eff, n_g estimate, core-energy fraction for the two lowest branches, mesh/supercell convergence | Completed in CI for provisional legacy geometry; actual geometry still required |
 | P2 | Dispersive DBR | Transfer matrix with complex n + measured witness | R/T vs wavelength, angle, TE/TM, thickness tolerance | First-order model only |
 | P3 | SnV nanobeam cavity | 3-D FDTD/FEM eigenmode | Resonance, Q, V_eff, local field, dipole overlap, Purcell estimate | Not run |
 | P4 | Diamond-to-SiN transfer | 3-D FDTD/EME | Coupling efficiency and reflection vs gap/alignment/taper geometry | Not run |
@@ -42,6 +42,8 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 The repository now includes `simulations/mpb_sin_waveguide.py`, driven by the central `config/design_assumptions.json`. It runs MPB through the official PyMeep Python interface and performs a full-vector Maxwell eigenmode solve for the configured straight-waveguide cross-section at the shared design wavelength. It solves the two lowest vectorial band branches (the fundamental polarisation-family candidates in this baseline) and records their effective-index and group-index estimates, electric-energy confinement, vector-field components, and resolution/supercell sensitivity. This limited two-band run does not certify the full higher-order mode count. The output bundle is uploaded by the `full-vector-waveguide` GitHub Actions job.
 
 **Important geometry boundary:** the current values (300 nm width, 120 nm height, assumed Si3N4/SiO2 indices) are tagged `LEGACY_V6_ASSUMED_NOT_MEASURED`. The solver therefore runs a provisional assumed cross-section, not the user's confirmed physical device cross-section. It uses a rectangular core surrounded by homogeneous symmetric SiO2; it does not represent a substrate, top-air cladding, sloped sidewalls or process-specific stack. Replace this only after a dimensioned cross-section is supplied and reviewed.
+
+At the highest resolution (80 pixels/µm) and largest transverse supercell (3.2 × 2.4 µm), the two branch effective indices are 1.562735 (Ey-dominant) and 1.506490 (Ez-dominant); the corresponding group-index estimates are 1.919025 and 1.736350. The last-two-mesh relative change of the first branch was 0.01057%, and the largest-domain-size relative change was 0.000446%, both below the configured 0.5% tolerance.
 
 MPB is fully vectorial, but its frequency-domain material model is real and wavelength-independent. This baseline does not include dispersion, absorption or lossy materials. See [MPB's documented scope](https://mpb.readthedocs.io/en/stable/) and [PyMeep installation details](https://meep.readthedocs.io/en/stable/Installation/).
 

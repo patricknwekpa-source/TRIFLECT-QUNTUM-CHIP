@@ -18,7 +18,7 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | DBR angular response | TE/TM sweep from 0–30 degrees internal incidence | Fixed wavelength; ideal isotropic and lossless model |
 | DBR layer errors | 2,000 Monte Carlo samples per assumed sigma of 0.5/1/2 nm | Analyst-selected scenarios, not measured coating tolerances |
 | SiN scalar models | EIM and scalar 2-D Helmholtz screening | Approximate scalar models |
-| SiN full-vector mode screen | MPB solver with mesh/supercell sweep and vector-field export | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
+| SiN full-vector mode screen | Two guided vectorial branches; n_eff 1.562735 (Ey-dominant) and 1.506490 (Ez-dominant) in the highest-resolution/largest-domain run | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
 | SnV cavity/Purcell | Not simulated | Requires complete 3-D geometry and sourced optical constants |
 | Diamond-to-SiN transfer | Not simulated | Requires taper/gap geometry and electromagnetic coupling analysis |
@@ -52,7 +52,7 @@ python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
 ```
 
-The solver outputs the two lowest vectorial band branches, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. GitHub Actions uploads this folder as a workflow artifact.
+The solver outputs the two lowest vectorial band branches, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. The committed [MPB results report](results/mpb_full_vector_waveguide/README.md) records n_eff values of 1.562735 (Ey-dominant) and 1.506490 (Ez-dominant) at the finest mesh/largest domain. GitHub Actions uploads the raw field arrays and plots as a workflow artifact.
 
 **Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
 
