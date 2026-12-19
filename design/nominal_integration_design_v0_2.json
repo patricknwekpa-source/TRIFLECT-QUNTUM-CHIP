@@ -152,7 +152,34 @@
       ],
       "nominal_anchor_pad_thickness_um": 0.188,
       "pad_and_neck_status": "Proposed layout assumptions, not reported dimensions; require mechanical FEA and mask-rule review.",
-      "support_simulation_status": "Current cavity Meep solver does not yet include the bulk substrate, anchor, holding bar or longitudinal output taper. Do not interpret its suspended uniform-background result as a full supported-device simulation."
+      "support_simulation_status": "The v0.3 cavity Meep builder accepts explicit beam_segments and additional_blocks. The nominal preset represents the output taper, anchor neck, pad and a finite diamond support-pedestal surrogate. It does not reproduce a complete wafer/substrate stack or measured as-built supports. The cavity solver remains constant-index/lossless; its mode-volume/Purcell energy expression is not valid for dispersive material fits. No physical simulation is authorised by this reference.",
+      "nominal_solver_regions": [
+        {
+          "name": "nanobeam_main_segment",
+          "modelled": true,
+          "dimensions_source": "nominal v0.2 design"
+        },
+        {
+          "name": "single_sided_output_taper",
+          "modelled": true,
+          "dimensions_source": "literature length range plus nominal linear width profile"
+        },
+        {
+          "name": "anchor_neck",
+          "modelled": true,
+          "dimensions_source": "engineering assumption"
+        },
+        {
+          "name": "anchor_pad",
+          "modelled": true,
+          "dimensions_source": "engineering assumption"
+        },
+        {
+          "name": "finite_diamond_support_pedestal_surrogate",
+          "modelled": true,
+          "dimensions_source": "engineering assumption"
+        }
+      ]
     },
     "source_measured_context": {
       "thickness_nm": 188,
