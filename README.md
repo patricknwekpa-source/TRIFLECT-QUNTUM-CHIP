@@ -16,6 +16,7 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 |---|---|---|
 | 12-pair SiO2/Ta2O5 DBR | 99.9702% at 619 nm | Ideal planar, normal-incidence TMM with constant real indices |
 | DBR angular response | TE/TM sweep from 0–30 degrees internal incidence | Fixed wavelength; ideal isotropic and lossless model |
+| Dispersive DBR model | Complex-index TE/TM planar TMM implemented; physical run blocked | Requires reviewed layer thicknesses and actual sample/process n,k CSV at target temperature |
 | DBR layer errors | 2,000 Monte Carlo samples per assumed sigma of 0.5/1/2 nm | Analyst-selected scenarios, not measured coating tolerances |
 | SiN scalar models | EIM and scalar 2-D Helmholtz screening | Approximate scalar models |
 | SiN full-vector mode screen | Two guided vectorial branches; n_eff 1.562735 and 1.506490 in the highest-resolution/largest-domain run | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
@@ -27,7 +28,9 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
 | AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
 | Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
-| Fabrication layout | Not available | No selected process/PDK, mask layer map or DRC/LVS deck |
+| Quantum gate fidelity | Kraus/Choi process and average gate-fidelity analysis implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is not gate fidelity |
+| System robustness | Monte Carlo stage-success and gate-fidelity uncertainty engine implemented | Physical output requires sourced distributions; current tests use synthetic distributions |
+| Fabrication release | Evidence validator implemented; release blocked | No selected process/PDK, physical mask GDS, official DRC/LVS/reliability reports or signed release approval |
 
 The shared parameters are loaded from [config/design_assumptions.json](config/design_assumptions.json). The configured 300 nm x 120 nm cross-section and refractive indices are legacy assumptions, not measurements or confirmed drawings.
 
@@ -104,6 +107,24 @@ python tests/check_design_gates.py
 ```
 
 The integrated GDS is a **schematic hierarchy**, not physical layout geometry. Parameterised SiN test-layout and nanobeam pattern generators remain blocked until dimensioned inputs and process information exist. No current GDS is for fabrication.
+
+## Gate fidelity, DBR and system robustness
+
+The new [gate-fidelity analysis guide](docs/QUANTUM_GATE_FIDELITY.md) covers normalized-Choi process fidelity, average gate fidelity, sampled state fidelity and leakage adjustment. Run it only with a reviewed target unitary and process-channel Kraus operators:
+
+```bash
+python simulations/quantum_gate_fidelity.py --config config/gate_characterization_reviewed.json
+```
+
+The [complex-index DBR TMM](simulations/dbr_dispersive_tmm.py) requires a reviewed layer stack and the blank [n,k intake CSV](config/dbr_material_optical_constants_template.csv). The [system robustness model](docs/SYSTEM_ROBUSTNESS.md) propagates supplied stage-success and gate-fidelity distributions without conflating event success with gate fidelity.
+
+```bash
+python simulations/dbr_dispersive_tmm.py --config config/dbr_dispersive_reviewed.json
+python simulations/system_robustness.py --config config/system_robustness_reviewed.json
+python tests/verify_remaining_upgrades.py
+```
+
+The process-specific [fabrication release validator](tools/validate_fabrication_release.py) checks evidence-file hashes and declared sign-off fields; it does not run foundry DRC/LVS or authenticate a foundry report. See [the fabrication release input guide](docs/FABRICATION_RELEASE_INPUT_GUIDE.md).
 
 ## Advanced simulation methods
 
