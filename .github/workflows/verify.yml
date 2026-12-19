@@ -176,8 +176,9 @@ jobs:
           python tests/verify_device_cross_section_gate.py
       - name: Compile 3-D cavity and diamond-to-SiN FDTD solvers; verify input gates
         run: |
-          python -m py_compile simulations/diamond_nanobeam_cavity_3d.py simulations/diamond_sin_transfer_3d.py
+          python -m py_compile simulations/diamond_nanobeam_cavity_3d.py simulations/diamond_sin_transfer_3d.py tests/verify_reference_solver_geometry.py
           python tests/verify_3d_em_input_gates.py
+          python tests/verify_reference_solver_geometry.py
       - name: Upload full-vector mode fields and reports
         uses: actions/upload-artifact@v4
         with:
