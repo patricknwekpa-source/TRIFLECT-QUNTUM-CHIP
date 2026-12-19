@@ -18,3 +18,10 @@ Main outputs:
 
 Interpretation:
 These are simplified numerical screening outputs based on v6/v7 assumed indices and geometry. The thickness sigmas are not foundry process statistics. The waveguide model is scalar and isotropic, not full-vector Maxwell. These outputs do not establish physical device performance.
+
+Remote CI verification:
+- Workflow run: https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50490118417
+- Python: 3.12 (GitHub Actions setup-python)
+- Dependency installation: PASS
+- v7 and v8 reproducibility checks: PASS
+- Interpretation: software execution and numerical invariants only; no physical validation implied.
