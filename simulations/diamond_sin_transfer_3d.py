@@ -66,7 +66,7 @@ def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
         "model_scope": cfg.get("model_scope"),
         "reference_dimensions": dimensions,
         "reported_transfer": reference.get("reported_fdt_reference"),
-        "overlap_length_um_approx": reference.get("diamond_sin_overlap_length_um_approx"),
+        "overlap_length_um_approx": dimensions.get("diamond_sin_overlap_length_um_approx"),
         "taper_sections": section_reports,
         "unresolved_stack_and_port_inputs": {
             "coupler_length_um": reference.get("coupler_length_um"),
