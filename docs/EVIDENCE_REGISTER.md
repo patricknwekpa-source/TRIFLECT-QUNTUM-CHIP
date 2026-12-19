@@ -59,3 +59,6 @@ The repository contains new source implementations for the SnV cavity FDTD scree
 
 
 **v8.8 virtual gate benchmark:** a deterministic synthetic CNOT benchmark now executes in CI and generates a SHA-256-tagged report. Nominal illustrative outputs: 99.7982% process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. These values are generated from analyst-selected T1/T2, gate duration, coherent control, crosstalk and leakage assumptions. They are software/model demonstration outputs, not sample measurements or device-validated TRIFLECT performance.
+
+
+**v8.9 final CI completion note (19 December 2026):** the latest supplied Actions screenshot shows overall Success for all three workflow jobs: scientific-models, conceptual-gds and full-vector-waveguide. The run displayed 8m 10s and two artifacts. This confirms the software checks completed for that run, including the higher-order waveguide survey. It does not alter the evidence classifications above: virtual gate fidelity is assumption-driven; physical device performance, measured yield and foundry approval remain unestablished.
