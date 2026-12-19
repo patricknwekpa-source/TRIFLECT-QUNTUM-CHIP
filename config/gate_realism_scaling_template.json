@@ -1,0 +1,85 @@
+{
+  "schema_version": "TRIFLECT_GATE_REALISM_SCALING_V1",
+  "status": "INCOMPLETE_GATE_REALISM_INPUTS",
+  "model_authorized": false,
+  "gate_name": null,
+  "gate": {
+    "computational_dimension": 4,
+    "target_unitary": null,
+    "gate_duration_s": null,
+    "T1_s": null,
+    "T2_s": null,
+    "control_overrotation_rad": null,
+    "control_detuning_hz": null,
+    "control_error_axis": null,
+    "active_spectators_per_qubit": null,
+    "crosstalk_phase_flip_probability_per_spectator": null,
+    "leakage_probability": null
+  },
+  "minimum_frequency_separation_hz": null,
+  "network_scenarios": [
+    {
+      "qubit_count": 10,
+      "qubit_frequencies_hz": null,
+      "coupling_edges": null,
+      "control_channels_required": null,
+      "control_channels_available": null,
+      "max_coupler_degree_allowed": null
+    },
+    {
+      "qubit_count": 50,
+      "qubit_frequencies_hz": null,
+      "coupling_edges": null,
+      "control_channels_required": null,
+      "control_channels_available": null,
+      "max_coupler_degree_allowed": null
+    },
+    {
+      "qubit_count": 100,
+      "qubit_frequencies_hz": null,
+      "coupling_edges": null,
+      "control_channels_required": null,
+      "control_channels_available": null,
+      "max_coupler_degree_allowed": null
+    }
+  ],
+  "fabrication_yield": {
+    "sample_count": 10000,
+    "random_seed": 619,
+    "minimum_average_gate_fidelity": 0.99,
+    "parameters": []
+  },
+  "provenance": {
+    "device_or_sample_id": null,
+    "gate_model_source": null,
+    "calibration_record": null,
+    "geometry_or_process_source": null,
+    "operating_point": null
+  },
+  "review": {
+    "noise_model_reviewed": false,
+    "network_topology_reviewed": false,
+    "fabrication_sensitivity_reviewed": false,
+    "provenance_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "Gate-time/T1 and gate-time/T2 ratios for each gate participant",
+    "Combined Kraus-channel fidelity with T1/T2, coherent control distortion and spectator crosstalk",
+    "External leakage-adjusted average gate fidelity",
+    "Four-factor Shapley error budget with contributions summing to total gate infidelity",
+    "10-, 50- and 100-qubit connectivity, frequency-crowding and control-channel screens",
+    "Fabrication Monte Carlo gate-fidelity distributions and threshold yield",
+    "Input provenance, model assumptions and configuration SHA-256"
+  ],
+  "notes": [
+    "Template only. It must remain blocked until actual gate, coherence, calibration, topology, frequency, capacity and process-sensitivity inputs are reviewed.",
+    "T1_s, T2_s, control_overrotation_rad, control_detuning_hz and control_error_axis contain one value per qubit participating in the represented one- or two-qubit gate.",
+    "Frequency-crowding checks use the supplied connected-pair frequency separation threshold. This is not a full coupled-spectrum or simultaneous-pulse calculation.",
+    "Fabrication sensitivities map native parameter deviations to gate_time_fraction, control rotation, detuning, leakage, crosstalk probability and T1/T2. Each sensitivity must cite a reviewed model or calibration source.",
+    "A +/-5% junction-resistance distribution is applicable only if the frozen device architecture actually contains that element. Lithographic drift bounds must come from the selected process capability, not a generic assumption.",
+    "The default gate, network and fabrication inputs are intentionally null; no TRIFLECT fidelity, 80-90% yield, foundry capability or scalability claim is encoded."
+  ]
+}
