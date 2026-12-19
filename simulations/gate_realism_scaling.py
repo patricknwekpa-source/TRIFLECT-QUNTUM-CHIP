@@ -247,6 +247,14 @@ def _subset_error(
     return 1.0 - average
 
 
+def _combined_fidelity(gate: dict[str, Any], spectators: int) -> float:
+    """Fast path for Monte Carlo: evaluate the full channel without Shapley subsets."""
+    target, local_qubits = _validate_gate(gate)
+    kraus = _channel_kraus(gate, target, local_qubits, set(ERROR_SOURCES), spectators)
+    average, _ = _average_gate_fidelity(target, kraus)
+    return float(average * (1.0 - float(gate["leakage_probability"])))
+
+
 def _shapley_error_budget(
     gate: dict[str, Any], target: np.ndarray, local_qubits: int, spectators: int
 ) -> dict[str, Any]:
@@ -274,6 +282,10 @@ def _shapley_error_budget(
         "method": "four-factor Shapley attribution over all 16 source subsets",
         "contributions_fraction": contributions,
         "contributions_percent_points": {key: 100.0 * value for key, value in contributions.items()},
+        "contributions_of_total_error_percent": {
+            key: (100.0 * value / total if abs(total) > 1e-15 else 0.0)
+            for key, value in contributions.items()
+        },
         "total_combined_error_fraction": total,
         "total_combined_error_percent": 100.0 * total,
         "sum_check_absolute_error": abs(sum(contributions.values()) - total),
@@ -521,8 +533,7 @@ def _yield_for_scenario(
         deltas = [_sample_parameter(spec, rng) for spec in specs]
         varied = _perturb_gate(gate, specs, deltas)
         try:
-            metrics = analyse_gate(varied, spectators_override=spectators)
-            fidelity = float(metrics["leakage_adjusted_average_gate_fidelity"])
+            fidelity = _combined_fidelity(varied, spectators)
             if not math.isfinite(fidelity) or not 0.0 <= fidelity <= 1.0:
                 raise GateRealismInputError("Sampled fidelity is outside [0,1].")
             fidelities.append(fidelity)
