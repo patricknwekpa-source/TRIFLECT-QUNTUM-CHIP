@@ -32,6 +32,9 @@ The following can be checked from this branch and its CI history:
 - The higher-order survey is a finite sampled-k screen, not a complete mode-count proof.
 - Conceptual GDS validation is automated, but explicitly does not claim foundry DRC/LVS approval.
 - The proposed stack and fabrication-review assumptions are documented separately from the legacy baseline.
+- Generic, parameter-gated 3-D Meep implementations now exist for a suspended SnV nanobeam cavity and a stacked diamond-to-SiN counter-taper transfer model; their default templates are intentionally blocked and no actual-device run has been claimed.
+- A reduced-order AlN tensor/photoelastic model and a generic two-node density-matrix/POVM engine are implemented; synthetic mathematical tests are not TRIFLECT material/protocol data.
+- CI now compiles the new solvers, checks the physical-input gates, and runs the synthetic algebraic tests. These checks are software/model-implementation evidence only.
 
 These results establish software/model reproducibility within the stated scope only. They do not validate an actual wafer or a fabricated device.
 
@@ -42,7 +45,7 @@ These results establish software/model reproducibility within the stated scope o
 | A. Actual geometry | Dimensioned cross-section, core width/height, sidewall profile, cladding and substrate thicknesses, tolerances | Approved device drawing, metrology, or process traveler | BLOCKED — not supplied |
 | B. Material identity | SiN deposition method, composition/stoichiometry, density, hydrogen content; substrate and oxide grade | Process traveler, supplier certificate, or sample characterization | BLOCKED — not supplied |
 | C. Optical constants | Traceable n and k with uncertainty at 619 nm and 2–4 K for each actual material | Sample-specific cryogenic ellipsometry/measurement or validated supplier data | BLOCKED — not supplied |
-| D. Device-specific simulation | Asymmetric finite stack; suitable substrate/open-boundary and loss treatment; mesh/domain convergence for every relevant guided branch | Reproducible solver run using reviewed A–C inputs | BLOCKED — cannot be honestly finalized without A–C |
+| D. Device-specific simulation | Reviewed SiN stack, SnV cavity geometry, diamond-to-SiN interface, AlN actuator and frozen spin-photon protocol; appropriate material/loss/boundary treatment and per-model convergence | Reproducible solver outputs using reviewed geometry/material/protocol inputs | BLOCKED — engines exist, but the physical inputs and device-specific runs are not supplied |
 | E. Layout sign-off | Foundry layer map, grid, minimum feature/spacing, density/fill, keep-outs, process-specific DRC and LVS where applicable | Target foundry's PDK/rules and official sign-off report | BLOCKED — no foundry PDK or sign-off report |
 | F. Process approval | Etch/deposition compatibility, stress, roughness, bend/spacing constraints, thermal budget, cryogenic reliability | Process owner/foundry engineering review | BLOCKED — no authorized process review |
 | G. Release authorization | Signed design review and explicit release approval | Project owner and responsible engineering reviewers | BLOCKED — no signed approval record |
@@ -71,3 +74,15 @@ No values, certificates, measurements, reviewer identities, or foundry approvals
 **Fabrication release: NOT AUTHORIZED.**
 
 This document does not alter the legacy baseline, does not claim experimental validation, and does not authorize fabrication. Keep this work on the review branch until the evidence gates above are closed.
+
+
+## 7. Additional v8.5 software implementation status
+
+The branch now includes:
+- a 3-D Meep suspended-nanobeam cavity solver with resonance/Q, emitter-position/dipole mode volume and ideal Purcell estimates;
+- a 3-D Meep stacked counter-taper transfer solver with eigenmode-decomposed S-parameters and residual power accounting;
+- a reduced-order tensor AlN piezoelectric/elastic and photoelastic screen;
+- a generic spin-photon density-matrix and detector-POVM engine;
+- automated template gates and synthetic mathematical tests, wired into CI.
+
+These additions improve the computational workflow but do not close any external evidence gate by themselves. No measured sample-specific n/k, dimensioned device drawings, AlN device-frame tensor package, reviewed spin-photon protocol, physical prototype measurements or foundry process records were supplied. The existing GDS remains conceptual and must not be submitted for fabrication.
