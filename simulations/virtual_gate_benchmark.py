@@ -29,7 +29,7 @@ CNOT = np.array([
 
 def apply_multipliers(base: dict[str, Any], factors: dict[str, float]) -> dict[str, Any]:
     gate = copy.deepcopy(base)
-    gate["target_unitary"] = CNOT.tolist()
+    gate["target_unitary"] = CNOT.real.tolist()
     gate["gate_duration_s"] *= float(factors["gate_duration"])
     gate["T1_s"] = [value * float(factors["T1"]) for value in gate["T1_s"]]
     gate["T2_s"] = [value * float(factors["T2"]) for value in gate["T2_s"]]
