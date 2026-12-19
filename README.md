@@ -154,6 +154,7 @@ The next-stage solver implementations and their model boundaries are documented 
 - **Bosonic interference:** `simulations/bosonic_spin_photon_interference.py` models a four-mode single-photon optical network and the corresponding ten-dimensional two-photon Fock basis, including bosonic exchange amplitudes, exact output occupation patterns, conditional spin states and herald probability. Its assumptions and input contract are documented in [BOSONIC_SPIN_PHOTON_INTERFERENCE.md](docs/BOSONIC_SPIN_PHOTON_INTERFERENCE.md).
 - **System-level two-node model:** `simulations/triflect_system_performance.py` extends the bosonic model with partial distinguishability, path polarization Jones matrices, stage-resolved cavity/diamond-to-SiN/link losses, output path/detector efficiencies, and temperature/T1/T2-dependent spin noise. The model and evidence requirements are documented in [TRIFLECT_SYSTEM_LEVEL_QUANTUM_MODEL.md](docs/TRIFLECT_SYSTEM_LEVEL_QUANTUM_MODEL.md).
 - **Heralded logical-gate fidelity:** `simulations/triflect_heralded_gate_fidelity.py` analyses accepted detector outcomes, per-outcome computational Kraus maps, leakage effects, feed-forward into a common logical frame, input-dependent success probability and success-weighted conditional gate fidelity. It intentionally does not infer a logical gate from Bell-pair generation. See [TRIFLECT_HERALDED_GATE_FIDELITY.md](docs/TRIFLECT_HERALDED_GATE_FIDELITY.md).
+- **Architecture benchmark:** `simulations/interconnect_architecture_comparison.py` compares TRIFLECT and a conventional spin-photon baseline using paired scenario IDs and matched source, detector, wavelength, temperature and node-separation conditions. It keeps herald probability, conditional Bell fidelity and entanglement generation rate separate. See [INTERCONNECT_ARCHITECTURE_COMPARISON.md](docs/INTERCONNECT_ARCHITECTURE_COMPARISON.md).
 - **Device-specific SiN:** `simulations/mpb_sin_device_waveguide.py` remains the reviewed-cross-section MPB path and requires actual dimensioned geometry and traceable n/k data.
 
 The default geometry/material/protocol templates intentionally remain unfilled. Therefore, the new physical device solvers are implemented but have not been run as a TRIFLECT device prediction. The numeric CI tests use synthetic mathematical inputs only.
@@ -182,6 +183,8 @@ python simulations/triflect_system_performance.py --expect-blocked
 python tests/verify_triflect_system_performance.py
 python simulations/triflect_heralded_gate_fidelity.py --expect-blocked
 python tests/verify_triflect_heralded_gate_fidelity.py
+python simulations/interconnect_architecture_comparison.py --expect-blocked
+python tests/verify_interconnect_architecture_comparison.py
 python tests/verify_3d_em_input_gates.py
 python tests/verify_next_stage_input_gates.py
 ```
