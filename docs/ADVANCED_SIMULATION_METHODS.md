@@ -27,7 +27,15 @@ The implementation uses a finite diamond nanobeam with either the legacy symmetr
 
 The input schema deliberately limits this first version to a suspended nanobeam in a homogeneous, lossless, nondispersive background. It does not include a substrate, bonding layer, absorption, dispersion, anisotropy, strain disorder or spectral diffusion. The reported Purcell value is an idealized cavity-emitter estimate, not measured emission enhancement. The user-supplied cavity and emitter geometry must be dimensioned and reviewed before a physical interpretation is possible.
 
-Run a reference-only geometry preview (no FDTD and no Q/Purcell calculation) with:\n\n```bash\npython simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reference_geometry.json --geometry-only\n```\n\nThe preset emits six weak-mirror variants, with explicit hole centres and radii. The 2N defect positions are reconstructed from the published pitch law; the tapered-mirror radius interpolation from the 71 nm mirror radius to the 25 nm minimum is an explicitly labelled engineering approximation. Beam length, support/anchor geometry, actual thickness, SnV coordinate/orientation and sample optical constants remain unassigned.\n\nRun a physical model only with a separate reviewed input file:
+Run a reference-only geometry preview (no FDTD and no Q/Purcell calculation) with:
+
+```bash
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reference_geometry.json --geometry-only
+```
+
+The preset emits six weak-mirror variants, with explicit hole centres and radii. The 2N defect positions are reconstructed from the published pitch law; the tapered-mirror radius interpolation from the 71 nm mirror radius to the 25 nm minimum is an explicitly labelled engineering approximation. Beam length, support/anchor geometry, actual thickness, SnV coordinate/orientation and sample optical constants remain unassigned.
+
+Run a physical model only with a separate reviewed input file:
 
 ```bash
 python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
@@ -45,7 +53,15 @@ The legacy transfer geometry is a vertically stacked, counter-tapered diamond/Si
 
 This version is intentionally not a general substrate/bond-stack solver. It assumes real, constant, lossless indices and omits substrate and bonding-layer dispersion. The chosen geometry must match an approved physical layout before S parameters are treated as predictions for TRIFLECT. Complex S parameters also depend on the documented port reference planes.
 
-Run a literature-reference geometry preview (no FDTD and no S-parameters) with:\n\n```bash\npython simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_reference_geometry.json --geometry-only\n```\n\nThe preview imports the published 260-to-50 nm diamond taper over 9 µm, 1 µm-to-nominal-zero SiN taper over 4 µm, 100 nm SiN thickness, 201 nm diamond reference thickness and approximately 21 µm overlap. The x placement of the tapers, vertical surface gap, substrate/oxide window/bond stack and port planes remain null. A physical run rejects zero-width taper tips and requires finite, reviewed taper positions.\n\nRun a physical model only with a separate reviewed input file:
+Run a literature-reference geometry preview (no FDTD and no S-parameters) with:
+
+```bash
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_reference_geometry.json --geometry-only
+```
+
+The preview imports the published 260-to-50 nm diamond taper over 9 µm, 1 µm-to-nominal-zero SiN taper over 4 µm, 100 nm SiN thickness, 201 nm diamond reference thickness and approximately 21 µm overlap. The x placement of the tapers, vertical surface gap, substrate/oxide window/bond stack and port planes remain null. A physical run rejects zero-width taper tips and requires finite, reviewed taper positions.
+
+Run a physical model only with a separate reviewed input file:
 
 ```bash
 python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
