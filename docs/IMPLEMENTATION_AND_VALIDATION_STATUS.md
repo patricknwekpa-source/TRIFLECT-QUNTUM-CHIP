@@ -1,4 +1,4 @@
-# TRIFLECT v8.4 — Implementation and Validation Status
+# TRIFLECT v8.4.3 — Implementation and Validation Status
 
 **Status date:** 2026-12-19  
 **Branch:** `main`
@@ -7,7 +7,7 @@ This register separates software capability from device-level validation. A mode
 
 ## Executive status
 
-TRIFLECT has a connected reduced-order simulation foundation for photonic modes, DBR optics, diamond cavities, interconnect transfer, AlN tuning, spin-photon heralding and controlled-reflection gate characterization. Several solvers are implemented but deliberately fail closed until reviewed device inputs are supplied. The complete physical two-node protocol and a calibrated end-to-end performance result remain open.
+TRIFLECT now includes an integrated virtual screen joining available SiN, DBR, AlN, SnV cavity, bosonic interference and two-node conditional spin-state model components. The integrated screen uses existing MPB/DBR outputs where available and openly labelled synthetic scenarios where physical geometry or measurements are missing. The complete calibrated physical two-node protocol and device-specific performance result remain open.
 
 | Workstream | Software status on main | What remains before a physical claim |
 |---|---|---|
@@ -15,10 +15,10 @@ TRIFLECT has a connected reduced-order simulation foundation for photonic modes,
 | 2. Dispersive DBR with complex refractive indices | Complex-index TE/TM transfer-matrix model and input templates are present. | Actual layer thicknesses and sample/process-specific complex n,k data at the operating wavelength and temperature; validate against measured spectrum and angle/polarization response. |
 | 3. 3-D SnV nanobeam cavity and Purcell analysis | Meep 3-D FDTD/Harminv and field-analysis infrastructure is present. | Reviewed nanobeam geometry, SnV position/orientation, optical constants, boundary/mesh convergence, and independently checked Q/Purcell extraction. No device-specific TRIFLECT Purcell result is established. |
 | 4. Diamond-to-SiN transfer efficiency | 3-D modal S-parameter transfer solver is present. | Actual interface geometry, material stack, mode definitions, port normalization and convergence; validate insertion loss and reflection. Existing homogeneous-background counter-taper assumptions may need extension for the real stack. |
-| 5. AlN actuator modelling | Reduced-order tensor-based piezoelectric/photoelastic model and templates are present. | Device-frame piezoelectric, elastic, dielectric and photoelastic tensors; actuator/mode geometry; boundary conditions; calibration against displacement and optical tuning measurements. |
+| 5. AlN actuator modelling | Existing constitutive/photoelastic kernels are executed in an integrated virtual scenario with synthetic tensor/geometry inputs. | Device-frame piezoelectric, elastic, dielectric and photoelastic tensors; actuator/mode geometry; boundary conditions; calibration against displacement and optical tuning measurements. |
 | 6. Spin-photon interface | SnV cavity-QED reflection and bosonic two-photon interference components are present. | Device-specific SnV transition/selection rules, spectral diffusion, wavepacket and temporal mode overlap, polarization, collection/detection response and independently validated parameters. |
-| 7. Two-node conditional spin-state simulation | Generic density-matrix heralding engine and outcome-resolved gate-characterization framework are present. | Freeze the actual TRIFLECT protocol: initial states, optical unitary, temporal modes, detector POVMs/click patterns, feed-forward, loss and noise channels. Then validate each conditional branch. |
-| 8. End-to-end fidelity and entanglement-rate sensitivity | Gate-fidelity, heralded-gate and architecture-comparison analysis frameworks are present. | Feed in validated component data and a complete process map. Report conditional gate fidelity, success probability, leakage, Bell-state fidelity and entanglement rate as distinct metrics, with uncertainty propagation. Compare against experiment. |
+| 7. Two-node conditional spin-state simulation | An integrated candidate virtual bosonic PNR screen now produces a conditional Bell state using synthetic source, memory, indistinguishability and feed-forward assumptions. | Freeze the actual TRIFLECT protocol: initial states, optical unitary, temporal modes, detector POVMs/click patterns, feed-forward, loss and noise channels. Then validate each conditional branch. |
+| 8. End-to-end fidelity and entanglement-rate sensitivity | A runnable integrated virtual screen now reports 99.5987% local success-weighted gate fidelity, 97.3480% conditional Bell-state fidelity and 0.26915% pair herald probability per attempt for its synthetic baseline. | Replace synthetic actuator/cavity/transfer/memory/detector assumptions with calibrated data; freeze protocol and propagate correlated uncertainties. These virtual metrics are not device performance. |
 
 ## Gate-fidelity reporting rule
 
@@ -34,6 +34,16 @@ A gate-fidelity result requires:
 - clear reporting of success probability alongside conditional fidelity.
 
 A conditional heralded fidelity must not be presented as an unconditional deterministic gate fidelity. Bell-state fidelity, mirror reflectance, ideal virtual-gate benchmarks and a conditional CZ proxy are not interchangeable with measured two-qubit gate fidelity.
+
+## Integrated virtual-system screen (v8.4.3)
+
+The [integrated virtual-system report](END_TO_END_VIRTUAL_SYSTEM_MODEL.md) now connects the available model kernels into one scenario. Its baseline reports:
+- 99.5987% Layer 2 controlled-reflection success-weighted average gate fidelity;
+- 97.3480% conditional two-node Bell-state fidelity;
+- 0.26915% end-to-end pair herald probability per attempt;
+- 269.15 pairs/s at an assumed 100 kHz attempt rate.
+
+The screen imports the converged MPB result for the legacy assumed geometry and re-runs the legacy real-index planar DBR TMM. It runs the existing AlN constitutive/photoelastic and SnV cavity-reflection kernels with clearly synthetic inputs, then uses the bosonic two-photon and thermal spin-channel components for the candidate two-node protocol. The 70% diamond-to-SiN transfer remains a link-budget scenario, not a 3-D solver output. The full 3-D Purcell result, complex dispersive DBR and actual 3-D transfer remain blocked.
 
 ## Validation sequence
 
