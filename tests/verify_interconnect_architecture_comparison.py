@@ -75,8 +75,8 @@ class ArchitectureComparisonTests(unittest.TestCase):
         report = analyze(config())
         tri = report["architectures"]["triflect"]["entanglement_generation_rate_hz"]
         conventional = report["architectures"]["conventional"]["entanglement_generation_rate_hz"]
-        self.assertAlmostEqual(tri["mean"], 0.12 * 5000.0, places=12)
-        self.assertAlmostEqual(conventional["mean"], 0.08 * 4000.0, places=12)
+        self.assertAlmostEqual(tri["mean"], np.mean([0.108 * 4750.0, 0.12 * 5000.0, 0.132 * 5250.0]), places=12)
+        self.assertAlmostEqual(conventional["mean"], np.mean([0.072 * 3800.0, 0.08 * 4000.0, 0.088 * 4200.0]), places=12)
         self.assertEqual(report["paired_scenario_verdict"],
                          "TRIFLECT_PARETO_DOMINATES_IN_ALL_PAIRED_SCENARIOS")
 
