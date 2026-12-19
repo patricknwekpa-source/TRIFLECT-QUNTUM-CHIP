@@ -1,0 +1,86 @@
+{
+  "schema_version": "TRIFLECT_PREFAB_DEVICE_V1",
+  "status": "TEMPLATE_ONLY",
+  "data_classification": "UNKNOWN_UNTIL_REVIEWED",
+  "device": {
+    "device_id": null,
+    "revision": null,
+    "design_owner": null,
+    "target_wavelength_nm": null,
+    "target_temperature_K": null,
+    "coordinate_convention": "x=optical propagation, y=lateral, z=vertical; explicitly document all frame transforms"
+  },
+  "geometry": {
+    "source_drawing_path": null,
+    "source_drawing_sha256": null,
+    "nanobeam": {
+      "period_nm": null,
+      "hole_radius_nm": null,
+      "beam_width_nm": null,
+      "beam_height_nm": null,
+      "mirror_period_count": null,
+      "taper_period_count": null,
+      "emitter_position_xyz_nm": null,
+      "emitter_orientation_xyz": null
+    },
+    "transfer": {
+      "diamond_sin_gap_nm": null,
+      "diamond_taper_length_um": null,
+      "sin_taper_length_um": null,
+      "bond_layer_material": null,
+      "bond_layer_thickness_nm": null
+    },
+    "aln_actuator": {
+      "film_thickness_um": null,
+      "active_length_um": null,
+      "electrode_gap_um": null,
+      "crystal_to_device_rotation_matrix": null
+    }
+  },
+  "snv": {
+    "protocol_config_path": null,
+    "characterization_record_path": null,
+    "T1_s": null,
+    "T2_s": null,
+    "gate_duration_s": null,
+    "optical_linewidth_hz": null,
+    "selection_rule_source": null
+  },
+  "materials": {
+    "catalog_path": "config/material_reference_sources.csv",
+    "device_specific_measurements_path": null,
+    "all_device_material_inputs_reviewed": false
+  },
+  "aln": {
+    "tensor_config_path": null,
+    "tensor_temperature_K": null,
+    "tensor_sources_reviewed": false
+  },
+  "foundry": {
+    "process_name": null,
+    "pdk_version": null,
+    "layer_map_path": null,
+    "drc_deck_reference": null,
+    "lvs_deck_reference": null,
+    "authorization_record": null
+  },
+  "model_links": {
+    "spin_photon": "config/spin_photon_density_matrix_template.json",
+    "gate_fidelity": "config/quantum_gate_fidelity_template.json",
+    "diamond_cavity": "config/diamond_cavity_fdtd_template.json",
+    "diamond_sin_transfer": "config/diamond_sin_transfer_fdtd_template.json",
+    "aln_actuator": "config/aln_piezo_optical_template.json",
+    "device_cross_section": "config/device_cross_section_template.json",
+    "fabrication_release": "config/fabrication_release_template.json"
+  },
+  "review": {
+    "geometry_reviewed": false,
+    "protocol_reviewed": false,
+    "materials_reviewed": false,
+    "aln_tensors_reviewed": false,
+    "integration_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  }
+}
