@@ -1,6 +1,6 @@
 # TRIFLECT simulation upgrade programme
 
-**Version:** v8.3 programme, 19 December 2026  
+**Version:** v8.5 programme, 19 December 2026  
 **Purpose:** move the proposal from first-order component estimates toward defensible, reproducible component and system models.
 
 ## Current v8 work completed
@@ -27,11 +27,11 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 | P0 | Freeze architecture and inputs | Geometry/material register | A single signed-off stack and parameter set | **Required before more detailed runs** |
 | P1 | Full-vector SiN mode solver | MPB via PyMeep | Vector E/H fields, n_eff, n_g estimate, core-energy fraction for the two lowest branches, mesh/supercell convergence | Completed in CI for provisional legacy geometry; actual geometry still required |
 | P2 | Dispersive DBR | Transfer matrix with complex n + measured witness | R/T vs wavelength, angle, TE/TM, thickness tolerance | First-order model only |
-| P3 | SnV nanobeam cavity | 3-D FDTD/FEM eigenmode | Resonance, Q, V_eff, local field, dipole overlap, Purcell estimate | Not run |
-| P4 | Diamond-to-SiN transfer | 3-D FDTD/EME | Coupling efficiency and reflection vs gap/alignment/taper geometry | Not run |
-| P5 | AlN actuator | Piezoelectric + structural + optical perturbation model | Displacement/strain vs voltage, resonance tuning, hysteresis and optical loss | Not run |
+| P3 | SnV nanobeam cavity | Meep 3-D FDTD + Harminv + DFT fields | Resonance, Q, emitter-position/dipole-specific V_eff, ideal Purcell estimate and mesh/PML convergence | Solver implemented; physical run blocked by missing reviewed geometry/material inputs |
+| P4 | Diamond-to-SiN transfer | Meep 3-D FDTD eigenmode decomposition | Complex S11/S21, modal power balance, wavelength/alignment sweeps and mesh/PML comparisons | Solver implemented for stacked counter-tapers in homogeneous lossless background; physical inputs missing |
+| P5 | AlN actuator | Tensor quasi-static elasticity + photoelastic perturbation | Strain/displacement, first-order index and resonance shift under supplied tensors/overlap | Reduced-order model implemented; actual device tensors/geometry/review are missing |
 | P6 | Spin-photon interface | Input-output/cavity-QED model | Spin-dependent scattering, cooperativity, branching, photon wavepacket | Not run |
-| P7 | Two-node protocol | Density-matrix / quantum trajectory model | Conditional spin state, heralding probability, Bell-state fidelity and error budget | Not run; protocol must be specified first |
+| P7 | Two-node protocol | Generic density-matrix + detector-POVM engine | Conditional spin states, herald probability, Bell fidelity, concurrence, negativity and noise sensitivity | Engine implemented; TRIFLECT protocol and detector POVM are not yet derived/reviewed |
 | P8 | System robustness | Monte Carlo / uncertainty propagation | Sensitivity of fidelity/rate to fabrication, spectral and detector errors | Not run |
 | P9 | Layout and fabrication review | Process-specific CAD + DRC/LVS | Foundry-compatible layout and sign-off report | Not started |
 
@@ -151,3 +151,33 @@ The device-specific solver remains intentionally blocked until the real dimensio
 This pass adds `config/diamond_sin_transfer_template.json` and `config/spin_photon_protocol_template.json`, plus `tools/validate_next_stage_inputs.py` and `tests/verify_next_stage_input_gates.py`. The transfer contract records the geometry, material, alignment, port and convergence inputs needed before an electromagnetic coupling study. The protocol contract records the spin basis, optical transitions, photon states, pulse sequence, interferometer, detection/heralding rules, local corrections and noise model needed before deriving a conditional two-spin state.
 
 Both source templates intentionally remain incomplete, with unknown inputs null and model/review authorisation false. The new CI step verifies that state. It does not execute a transfer solver, select a spin-photon protocol, or generate coupling, heralding, fidelity or entanglement metrics. A future modelling pass must use separate reviewed input copies with traceable provenance.
+
+
+## v8.5 — advanced component and quantum simulation engines
+
+This pass adds runnable solver implementations and CI checks for the previously identified next-stage physics. It does not claim a completed physical-device result because the repository still lacks the reviewed component geometry, actual sample-specific cryogenic material data, actuator tensors and frozen quantum protocol.
+
+### Implemented in source
+
+- **SnV cavity:** `simulations/diamond_nanobeam_cavity_3d.py` implements a 3-D Meep FDTD run with Harminv resonance/Q extraction and an on-resonance DFT field run for emitter-position/dipole-specific mode-volume and ideal Purcell estimates. It requires a reviewed finite nanobeam input and at least two mesh/PML cases. The present model is limited to a suspended circular-hole beam in a uniform lossless nondispersive background.
+- **Diamond-to-SiN transfer:** `simulations/diamond_sin_transfer_3d.py` implements a vertically stacked counter-taper geometry, a straight-diamond reference run, eigenmode-decomposed complex S11/S21, residual uncollected power, alignment/wavelength cases and resolution/PML comparisons. The initial implementation does not include a substrate or bond-layer material model.
+- **AlN actuator:** `simulations/aln_piezo_optical_model.py` implements a reduced-order, uniform-field tensor constitutive solve with prescribed zero-strain constraints and an optional first-order photoelastic resonance perturbation. It is not a 3-D finite-element or dynamic actuator solver.
+- **Two-node protocol:** `simulations/spin_photon_heralding.py` implements a generic density-matrix engine accepting two spin-photon input states, a photon unitary, a complete detector POVM and outcome corrections. It calculates conditional spin states and herald/fidelity/entanglement metrics but does not infer TRIFLECT's spin selection rules, click patterns or a physically valid BSM.
+- **Input protection:** blank templates remain unfilled and unauthorized. The 3-D Meep scripts are compiled and checked to refuse their default templates. Synthetic density-matrix and AlN constitutive tests are algebraic tests only.
+
+### Automated checks
+
+Run:
+```bash
+python tests/verify_advanced_numeric_models.py
+python tests/verify_3d_em_input_gates.py
+python tests/verify_next_stage_input_gates.py
+```
+
+CI runs these alongside the existing scientific-model, conceptual-GDS and full-vector MPB jobs.
+
+### Still not completed as physical-device science
+
+The cavity solver has not been run against a reviewed SnV geometry or verified material dataset. The diamond-to-SiN transfer solver has not been run against the real stack or bonding interface. No actual AlN crystal orientation/tensor set, electrode geometry or mechanical boundary condition has been supplied. The generic quantum engine has not been populated with a derived TRIFLECT spin-photon state, physical optical unitary, detector POVM or accepted outcomes. The existing MPB actual-device path remains blocked until a reviewed cross-section and matching material properties are supplied. A process-specific mask layout, PDK, DRC/LVS and fabrication approval remain unavailable.
+
+Accordingly, **the software engines and their numerical test scaffolding are implemented; the end-to-end physical TRIFLECT simulations and fabrication release remain open engineering gates.**
