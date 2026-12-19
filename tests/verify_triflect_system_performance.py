@@ -72,6 +72,9 @@ def synthetic_config() -> dict:
         "target_bell_state_vector": encode_complex_array(target),
         "system_effects": {
             "photon_indistinguishability": 1.0,
+            "photon_indistinguishability_evidence_record": "synthetic-test-only",
+            "path_polarization_evidence_record": "synthetic-test-only",
+            "spin_coherence_evidence_record": "synthetic-test-only",
             "path_polarization_unitaries_2x2": encode_complex_array(identity_jones),
             "upstream_efficiencies": {
                 "node_a": {
