@@ -111,6 +111,8 @@ def main() -> int:
     assert metrics["coherence_time_ratios"]["worst_gate_time_over_T1"] > 0.0
     assert metrics["coherence_time_ratios"]["worst_gate_time_over_T2"] > 0.0
     assert metrics["noise_model"]["crosstalk_active_spectators_per_qubit"] == 2
+    expected_xt = 0.5 * (1.0 - (1.0 - 2.0 * 3e-4) ** 2)
+    assert abs(metrics["noise_model"]["crosstalk_effective_phase_flip_probability"] - expected_xt) < 1e-15
     assert metrics["error_budget"]["sum_check_absolute_error"] < 1e-12
     assert abs(
         sum(metrics["error_budget"]["contributions_fraction"].values())
