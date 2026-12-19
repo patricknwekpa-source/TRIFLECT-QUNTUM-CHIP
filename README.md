@@ -10,6 +10,10 @@
 
 The three "layers" currently describe functional subsystems, not a signed-off vertical fabrication stack. The mirror is an architectural metaphor; entanglement is not cloning an arbitrary unknown quantum state.
 
+## Implementation and validation roadmap
+
+The consolidated [v8.4 implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes software already present from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. It also defines the evidence required before reporting a TRIFLECT gate-fidelity number.
+
 ## Current evidence and simulation status
 
 **Latest main-branch verification (2026-12-19):** the post-merge [GitHub Actions run](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50532581368) completed successfully across `full-vector-waveguide`, `scientific-models` and `conceptual-gds`. This confirms the repository's automated checks passed; it is not experimental validation of a physical device.
