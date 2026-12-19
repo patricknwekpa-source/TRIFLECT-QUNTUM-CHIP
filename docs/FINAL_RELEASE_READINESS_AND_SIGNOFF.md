@@ -117,3 +117,10 @@ The implementation is software-complete enough for synthetic CI checks, but its 
 A reproducible illustrative CNOT benchmark is now generated in CI. Under the explicit assumptions recorded in `config/virtual_gate_benchmark_assumptions.json`, it reports 99.7982% normalized-Choi process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. The report includes a Shapley error budget, sensitivity cases and synthetic 10/50/100-node network screens.
 
 This closes the gap of having no executable example result from the gate-realism model, but it does **not** close the physical-characterization gap. The CNOT and all rates/noise/frequency values are illustrative only. Do not label these values as measured TRIFLECT gate fidelity or use them as proof of hardware performance, wafer yield, or fabrication readiness. Replace the demo assumptions with reviewed device characterization before making device-specific claims.
+
+
+## 9. Final software-verification update — 19 December 2026
+
+The latest supplied GitHub Actions run screenshot reports overall **Success** and green completion for `scientific-models`, `conceptual-gds`, and `full-vector-waveguide` (8m 10s; two artifacts). The full-vector job, including the previously pending higher-order MPB survey, is complete for that run. The workflow page remains the authoritative source for the run identifier, commit association and artifact downloads.
+
+This is a completed software/CI verification record, not an independent scientific review or physical validation. The virtual gate benchmark remains based on the illustrative assumptions documented in `docs/VIRTUAL_GATE_BENCHMARK.md`. Physical device validation, foundry sign-off and fabrication release remain **NOT COMPLETE / NOT AUTHORIZED** until the evidence in Sections 3–5 is supplied and reviewed.
