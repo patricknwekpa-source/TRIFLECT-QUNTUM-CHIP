@@ -2,9 +2,11 @@
 
 ## Why a separate gate model is needed
 
-The three-functional-layer architecture is currently specified as a remote spin–photon interconnect. A heralded Bell-pair generation event is a state-preparation primitive; it is not automatically a logical CZ, CNOT or other two-qubit gate. The existing two-node model reports conditional Bell-state fidelity and entanglement metrics. Those must not be relabelled as gate fidelity.
+TRIFLECT's gate-control concept is now represented as Layer 2 structural/motional control mapped through a calibrated interlayer path to a spin-conditioned reflected response at Layer 1. The architecture-specific reduced-order chain is implemented in [LAYER_COUPLED_GATE_MODEL.md](LAYER_COUPLED_GATE_MODEL.md) and simulations/layer_coupled_gate.py. It derives a composite logical operation from the ordered Layer 2 movement sequence and the calibrated Layer 1 reflection operators.
 
-This module establishes the process-level calculation needed if a concrete heralded two-qubit gate is defined. Until a target unitary and outcome-resolved process data are available, TRIFLECT has no defensible gate-fidelity percentage.
+A heralded Bell-pair generation event is a state-preparation primitive; it is not automatically a logical CZ, CNOT or other two-qubit gate. The existing two-node model reports conditional Bell-state fidelity and entanglement metrics. Those must not be relabelled as gate fidelity.
+
+This module establishes the more general process-level characterization for reviewed detector-conditioned gate outcomes and leakage. The layer-coupled first version supports one accepted reflection branch; use this outcome-resolved model when several accepted detector outcomes, distinct feed-forward maps or leakage effects must be represented. Until the transfer response, target unitary and complete process data are physically reviewed, TRIFLECT has no defensible device gate-fidelity percentage.
 
 ## Input contract
 
