@@ -1,5 +1,13 @@
 # Change log
 
+## v8.4.3 — 2026-12-19
+
+- Added an integrated virtual system screen connecting imported full-vector SiN mode data, a rerun legacy DBR TMM point, the AlN constitutive/photoelastic kernels, SnV cavity reflection, and two-node bosonic conditional spin-state simulation.
+- Added virtual AlN-to-cavity phase matching for the Layer 2 controlled-reflection CZ scenario, plus explicit gate fidelity, conditional Bell-state fidelity, pair herald probability and rate accounting.
+- Added sensitivity sweeps for photon indistinguishability, diamond-to-SiN transfer, spin storage time and actuator voltage calibration.
+- Published a full model report, machine-readable baseline, sensitivity CSV/chart, and regression tests; added CI execution and artifact upload.
+- Kept unavailable physical inputs visibly gated: sample-specific DBR complex n,k, 3-D Purcell geometry, 3-D diamond-to-SiN S-parameters, calibrated AlN tensors/geometry and a frozen experimental two-node protocol.
+
 ## v8.4.2 — 2026-12-19
 
 - Added an architecture-specific Layer 2 motion-to-Layer 1 SnV cavity-reflection virtual CZ benchmark, reusing the repository cavity input-output equation and phase-damping model.

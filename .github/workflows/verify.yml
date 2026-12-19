@@ -79,6 +79,18 @@ jobs:
           path: results/layer2_virtual_gate/
           if-no-files-found: error
           retention-days: 30
+      - name: Run integrated virtual system and two-node conditional spin screen
+        run: |
+          python -m py_compile simulations/integrated_virtual_system_model.py tests/verify_integrated_virtual_system_model.py
+          python simulations/integrated_virtual_system_model.py
+          python tests/verify_integrated_virtual_system_model.py
+      - name: Upload integrated virtual system report
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-integrated-virtual-system-${{ github.sha }}
+          path: results/integrated_virtual_system/
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify physical cross-section input remains fail-closed
         run: python tests/verify_device_cross_section_gate.py
       - name: Compile device-specific solver and validator entry points

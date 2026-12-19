@@ -1,0 +1,142 @@
+{
+  "schema_version": "TRIFLECT_INTEGRATED_VIRTUAL_SYSTEM_REPORT_V1",
+  "status": "INTEGRATED_VIRTUAL_SYSTEM_SCREEN_COMPLETED_NOT_DEVICE_PERFORMANCE",
+  "benchmark_name": "TRIFLECT integrated virtual actuator-to-gate-to-two-node heralding screen",
+  "not_measured_device_data": true,
+  "not_calibrated_device_data": true,
+  "not_foundry_process_data": true,
+  "operating_point": {
+    "wavelength_nm": 619,
+    "temperature_K": 3
+  },
+  "component_models": {
+    "sin_photonic_mode": {
+      "source": "results/mpb_full_vector_waveguide/mpb_waveguide_summary.json",
+      "source_run_id": 50496544482,
+      "source_commit": "a28c457a576671a5dbd4071843c760d41bbf7772",
+      "geometry_status": "LEGACY_V6_ASSUMED_NOT_MEASURED",
+      "effective_index": 1.5627350200461567,
+      "group_index": 1.919024783336978,
+      "core_energy_fraction": 0.5289443129040005,
+      "mesh_domain_converged_for_assumed_geometry": true,
+      "group_delay_ps_for_assumed_1mm_path": 6.401177655166289
+    },
+    "dbr_mirror": {
+      "model": "Existing planar transfer_matrix_rt() with legacy constant-real-index quarter-wave stack",
+      "pair_count": 12,
+      "reflectance_percent": 99.97018695502378,
+      "transmittance_percent": 0.029813044976247,
+      "absorptance_percent": 0,
+      "complex_dispersion_data_available": false,
+      "caveat": "No measured or source-qualified complex n,k at the target temperature."
+    },
+    "aln_actuator": {
+      "input_classification": "SYNTHETIC_TENSOR_AND_GEOMETRY_SCENARIO",
+      "reference_voltage_V": 1,
+      "reference_displacement_nm": -0.007073170731707318,
+      "reference_resonance_shift_GHz": -0.04909827645411036,
+      "virtual_phase_matched_drive_voltage_magnitude_V": 8.101692540569124,
+      "virtual_displacement_nm": -0.05730465455524503,
+      "virtual_resonance_shift_GHz": -0.39777914010306653,
+      "target_cavity_detuning_rad_per_s": 2499320048.598118,
+      "solver": "Repository AlN quasi-static piezoelectric and first-order photoelastic kernels",
+      "physical_fem_status": "NOT_PERFORMED"
+    },
+    "diamond_to_sin_transfer": {
+      "status": "VIRTUAL_LINK_BUDGET_SCENARIO_ONLY",
+      "efficiency_assumed": 0.7,
+      "physical_3d_meep_solver_status": "BLOCKED_MISSING_REVIEWED_GEOMETRY_MATERIALS_AND_PORTS"
+    },
+    "snv_cavity_interface": {
+      "model": "Single-sided weak-excitation one-port cavity input-output reflection",
+      "parameters_rad_per_s": {
+        "kappa_external": 5000000000,
+        "kappa_internal": 100000000,
+        "g": 5000000000,
+        "gamma_population": 100000000,
+        "gamma_pure_dephasing": 10000000
+      },
+      "cooperativity_using_population_decay_only": 196.07843137254903,
+      "structural_branch_coherence_visibility": 0.99,
+      "three_dimensional_nanobeam_purcell_result": null,
+      "physical_3d_status": "BLOCKED_MISSING_REVIEWED_NANOBEAM_GEOMETRY_AND_SNV_POSITION"
+    },
+    "two_node_protocol": {
+      "protocol_classification": "CANDIDATE_VIRTUAL_BOSONIC_PNR_PROTOCOL_NOT_FROZEN",
+      "indistinguishability": 0.98,
+      "receiver_path_polarization_rotation_deg": 0.5,
+      "spin_T1_s": 0.0015,
+      "spin_T2_s": 0.00015,
+      "spin_splitting_hz": 100000000000,
+      "temperature_K": 3,
+      "storage_time_s": 0.000001,
+      "accepted_patterns": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "dark_count_false_herald_probability_assumed": 0
+    }
+  },
+  "layer2_controlled_reflection_gate": {
+    "target_operation": "CZ",
+    "nonlocal_controlled_phase_deg": 180,
+    "conditional_choi_process_fidelity_percent": 99.49840571965464,
+    "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
+    "accepted_reflection_probability_per_attempt_percent": 96.85353151833733,
+    "conventional_cptp_average_gate_fidelity": null,
+    "ideal_local_Z_feedforward": true,
+    "note": "Accepted reflection probability is input dependent, so the conventional deterministic CPTP average gate-fidelity value is not reported."
+  },
+  "two_node_conditional_spin_simulation": {
+    "accepted_PNR_herald_probability_before_path_and_detector_losses": 0.4999493034100892,
+    "aggregate": {
+      "bell_state_fidelity": 0.9734801702949205,
+      "bell_state_fidelity_percent": 97.34801702949206,
+      "concurrence": 0.9477213139552855,
+      "negativity": 0.4734987378258948
+    },
+    "target_bell_state": "(|01> + |10>)/sqrt(2)",
+    "complete_PNR_output_probability": 1
+  },
+  "end_to_end_virtual_link_budget": {
+    "per_node_stage_efficiencies": {
+      "snv_cavity_reflection_probability": 0.9685353151833735,
+      "source_collection": 0.5,
+      "diamond_to_sin_transfer_virtual_scenario": 0.7,
+      "waveguide_path_transmission_from_3dB_loss": 0.5011872336272722,
+      "dbr_reflectance_legacy_tmm": 0.9997018695502378,
+      "receiver_return_coupling": 0.6,
+      "routing_to_detector": 0.9,
+      "detector_efficiency": 0.8
+    },
+    "per_node_total_detection_probability": 0.07337325001189007,
+    "end_to_end_pair_herald_probability_per_attempt": 0.0026915439767777973,
+    "end_to_end_pair_herald_probability_percent": 0.2691543976777797,
+    "assumed_repetition_rate_hz": 100000,
+    "virtual_entanglement_generation_rate_per_s": 269.15439767777974,
+    "conditioning": "Accepted PNR patterns and both photons detected; polarization-independent path losses."
+  },
+  "interpretation_limits": [
+    "This is a reproducible integrated virtual scenario, not measured or calibrated TRIFLECT device performance.",
+    "SiN MPB output applies to a legacy assumed rectangular geometry, not a confirmed physical cross-section.",
+    "DBR reflectance uses a lossless, constant-real-index planar stack, not the blocked dispersive complex-index model.",
+    "AlN tensor values and actuator geometry are synthetic, and the optical shift uses first-order perturbation rather than a full FEM-to-optical eigenmode rerun.",
+    "Diamond-to-SiN transfer efficiency is a 0.70 link-budget assumption, not a 3-D S-parameter result.",
+    "SnV cavity rates are synthetic; the 3-D nanobeam Purcell calculation remains blocked.",
+    "The two-node optical encoding, PNR acceptance, feed-forward and memory inputs are a candidate virtual protocol, not a frozen experiment."
+  ]
+}

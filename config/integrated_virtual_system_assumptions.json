@@ -1,0 +1,98 @@
+{
+  "schema_version": "TRIFLECT_INTEGRATED_VIRTUAL_SYSTEM_V1",
+  "status": "ILLUSTRATIVE_VIRTUAL_END_TO_END_ONLY",
+  "not_measured_device_data": true,
+  "not_calibrated_device_data": true,
+  "not_foundry_process_data": true,
+  "assumption_basis": "A reproducible virtual integration screen built from the repository's existing MPB full-vector mode output, legacy DBR transfer-matrix design assumptions, AlN constitutive solver, SnV cavity input-output model, bosonic two-photon isometry, partial-distinguishability model and cryogenic spin channels. Where actual physical input files are missing, this configuration uses explicit analyst-selected scenario values and keeps the corresponding physical solver status blocked.",
+  "aln_virtual_actuator": {
+    "reference_voltage_V": 1.0,
+    "electrode_gap_um": 2.0,
+    "active_length_um": 10.0,
+    "maximum_electric_field_V_per_m": 6000000.0,
+    "electric_field_axis_xyz": [0.0, 0.0, 1.0],
+    "actuation_axis_xyz": [1.0, 0.0, 0.0],
+    "mechanical_clamped_strain_components": [],
+    "piezoelectric_stress_tensor_C_per_m2": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [-0.58, -0.58, 1.55, 0.0, 0.0, 0.0]
+    ],
+    "elastic_stiffness_C_E_Pa": [
+      [410000000000.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 410000000000.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 390000000000.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 125000000000.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 125000000000.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 125000000000.0]
+    ],
+    "relative_permittivity": [
+      [9.0, 0.0, 0.0],
+      [0.0, 9.0, 0.0],
+      [0.0, 0.0, 10.0]
+    ],
+    "photoelastic_tensor_6x6": [
+      [0.10, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.10, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.08, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.02, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.02, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.02]
+    ],
+    "optical_principal_indices_xyz": [2.1, 2.1, 2.1],
+    "optical_polarization_xyz": [1.0, 0.0, 0.0],
+    "optical_mode_overlap_fraction": 0.65
+  },
+  "snv_cavity_virtual": {
+    "kappa_external_rad_per_s": 5000000000.0,
+    "kappa_internal_rad_per_s": 100000000.0,
+    "emitter_cavity_coupling_g_rad_per_s": 5000000000.0,
+    "emitter_population_decay_gamma_rad_per_s": 100000000.0,
+    "emitter_pure_dephasing_gamma_phi_rad_per_s": 10000000.0,
+    "emitter_detuning_rad_per_s": 0.0,
+    "spin_0_transition_coupled": true,
+    "spin_1_transition_coupled": false,
+    "structural_branch_coherence_visibility": 0.99
+  },
+  "two_node_virtual_protocol": {
+    "source_photon_indistinguishability": 0.98,
+    "receiver_path_polarization_rotation_deg": 0.5,
+    "spin_T1_s": 0.0015,
+    "spin_T2_s": 0.00015,
+    "spin_splitting_hz": 100000000000.0,
+    "storage_time_s": 0.000001,
+    "temperature_K": 3.0,
+    "target_bell_state": "PSI_PLUS",
+    "accepted_two_photon_patterns": [[0, 1], [0, 3], [1, 2], [2, 3]],
+    "spin_A_Z_correction_patterns": [[0, 3], [1, 2]],
+    "repetition_rate_hz": 100000.0,
+    "dark_count_false_herald_probability": 0.0,
+    "note": "Synthetic Bell-pair preparation fixture. The 50:50 beamsplitter, polarization encoding, source state, memory parameters, detector acceptance and feed-forward are a candidate virtual protocol, not a frozen or reviewed TRIFLECT experiment."
+  },
+  "link_assumptions": {
+    "waveguide_length_mm": 1.0,
+    "diamond_to_sin_transfer_efficiency": 0.70,
+    "diamond_to_sin_transfer_basis": "Legacy link-budget source-to-waveguide transfer fraction; not an S-parameter or a Meep simulation result.",
+    "path_loss_db": 3.0,
+    "receiver_return_coupling": 0.60,
+    "routing_to_detector": 0.90,
+    "detector_efficiency": 0.80,
+    "source_collection_fraction": 0.50
+  },
+  "sensitivity": {
+    "photon_indistinguishability": [0.90, 0.95, 0.98, 0.99, 1.0],
+    "transfer_efficiency": [0.40, 0.55, 0.70, 0.85],
+    "storage_time_us": [0.1, 1.0, 5.0],
+    "actuator_voltage_error_fraction": [-0.05, -0.02, 0.0, 0.02, 0.05]
+  },
+  "interpretation_limits": [
+    "SiN effective/group indices are imported from the existing converged MPB run on a legacy 300 nm by 120 nm rectangular cross-section in homogeneous SiO2; this is not the confirmed device geometry.",
+    "The DBR is re-evaluated with the existing transfer-matrix solver using the legacy constant-real-index quarter-wave stack. No sample-specific dispersive complex n,k data are supplied.",
+    "The AlN tensors and actuator geometry in this profile are synthetic numerical inputs. The tensor solver is exercised, but the values are not vendor, literature-qualified or measured device data.",
+    "The diamond-to-SiN 3-D Meep transfer solver remains blocked pending reviewed geometry, stack materials and port definitions. The system screen uses the explicitly identified 0.70 link-budget scenario.",
+    "The 3-D SnV nanobeam/Purcell solver remains blocked pending device geometry and emitter placement. The spin-photon screen uses the one-port weak-excitation cavity input-output equation with synthetic rates.",
+    "The two-node state is a candidate idealized bosonic interference protocol with synthetic source state, detector acceptance, memory parameters and feed-forward; it is not a reviewed TRIFLECT protocol or measured Bell experiment.",
+    "Losses are assumed polarization independent and are folded into the event probability; dark counts, spectral diffusion, temporal wavepacket distortion, nonlinear response, multiple optical ports and detailed detector POVMs are omitted.",
+    "The virtual gate fidelity, remote Bell-state fidelity, pair herald probability and repetition-rate estimate are separate metrics and must not be substituted for one another."
+  ]
+}

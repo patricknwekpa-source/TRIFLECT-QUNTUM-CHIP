@@ -47,3 +47,14 @@ python tests/verify_layer2_virtual_gate_benchmark.py
 ```
 
 See [the full benchmark methodology](../docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) and the tracked [summary](../results/layer2_virtual_gate/summary.json). All inputs are synthetic; the result is not device performance. The physical controlled-reflection input template remains fail-closed.
+
+## Integrated virtual system screen
+
+Run the full virtual coupling from MPB/DBR baselines through AlN tuning, SnV reflection, bosonic two-photon interference and conditional two-node spin analysis:
+
+```bash
+python simulations/integrated_virtual_system_model.py
+python tests/verify_integrated_virtual_system_model.py
+```
+
+The runner writes `results/integrated_virtual_system/summary.json`, `sensitivity.csv` and `sensitivity.svg`. See [the methodology and evidence boundaries](../docs/END_TO_END_VIRTUAL_SYSTEM_MODEL.md). The physical transfer, dispersive DBR, 3-D Purcell and calibrated device inputs remain explicitly gated.
