@@ -61,7 +61,7 @@ def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
     """Describe published geometry variants without creating Meep fields or running FDTD."""
     if cfg.get("status") != "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED":
         raise CavityInputError("Geometry-only mode requires a reference-only cavity preset.")
-    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False:
+    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False or cfg.get("fabrication_authorized") is not False:
         raise CavityInputError("Reference geometry presets must remain unauthorized.")
     reference = cfg.get("reference_geometry") or {}
     variants = reference.get("variants")
