@@ -58,6 +58,9 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
     if not math.isfinite(q0) or not math.isfinite(q1) or math.isclose(q0, q1, abs_tol=1e-12):
         raise ValueError("Layer 2 logical trajectories must be distinct finite coordinates.")
     transfer = _finite_positive(control.get("interlayer_transfer_gain"), "interlayer_transfer_gain")
+    detuning_reference = float(control.get("cavity_detuning_reference_rad_per_s", 0.0))
+    if not math.isfinite(detuning_reference) or abs(detuning_reference) > 1e-12:
+        raise ValueError("This symmetric virtual CZ screen assumes zero reference cavity detuning.")
     offset = float(control.get("interlayer_transfer_offset_nm"))
     if not math.isfinite(offset):
         raise ValueError("interlayer_transfer_offset_nm must be finite.")
