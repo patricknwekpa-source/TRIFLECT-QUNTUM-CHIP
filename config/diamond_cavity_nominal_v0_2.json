@@ -7,7 +7,7 @@
   "source_id": "CODREANU_PRX_2026",
   "wavelength_nm": 619,
   "design_reference": "design/nominal_integration_design_v0_2.json#/cavity",
-  "model_scope": "Explicit perforated nanobeam, single-sided finite-width output taper, diamond anchor neck/pad and finite diamond support-pedestal surrogate. Constant-index lossless model only; actual substrate/wafer stack, anisotropy, absorption and dispersion remain outside this solver.",
+  "model_scope": "Explicit perforated nanobeam, single-sided finite-width output taper, diamond anchor neck/pad and finite diamond support-pedestal surrogate. Constant-index lossless cavity model only; the complete wafer/substrate stack and dispersive mode-volume energy correction remain outside this solver.",
   "geometry_um": {
     "beam_width_um": 0.26125,
     "beam_thickness_um": 0.188,
@@ -251,7 +251,7 @@
     "The beam main section and output taper are split into contiguous prism sections so the taper is represented by an actual finite-width profile rather than overlapped with a full-width beam block.",
     "The anchor neck, pad and finite diamond support pedestal are engineering geometry assumptions; they are not taken as exact dimensions from the reference paper or a fabricated chip.",
     "The finite pedestal is a local support surrogate, not a complete wafer/substrate stack. Replace it with as-built cross-section metrology before quantitative device prediction.",
-    "The current Purcell/mode-volume expression assumes nondispersive lossless materials. This cavity solver must not be used with dispersive material fits until a dispersive energy-density treatment is implemented.",
+    "The cavity solver remains constant-index/lossless. Its current mode-volume/Purcell energy-density expression does not include dispersive material-energy correction; do not use dispersive fits in this cavity solver.",
     "Nominal emitter depth/orientation remain candidate values; actual emitter class/location is sample-specific.",
     "The configuration remains unauthorized pending geometry, material, support and boundary-condition review."
   ]
