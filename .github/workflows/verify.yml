@@ -166,7 +166,6 @@ jobs:
           python -m py_compile simulations/diamond_nanobeam_cavity_3d.py simulations/diamond_sin_transfer_3d.py tests/verify_reference_solver_geometry.py
           python tests/verify_3d_em_input_gates.py
           python tests/verify_reference_solver_geometry.py
-          python tests/verify_nominal_integration_design.py
           python -m py_compile tools/validate_nominal_integration_design.py tests/verify_nominal_integration_design.py
           python tests/verify_nominal_integration_design.py
       - name: Run full-vector SiN eigenmode and convergence study
