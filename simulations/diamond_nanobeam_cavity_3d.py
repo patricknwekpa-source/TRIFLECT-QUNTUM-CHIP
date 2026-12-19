@@ -58,7 +58,7 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
             raise CavityInputError(f"materials.{key} is required.")
     if float(materials["diamond_k_imag"]) != 0 or float(materials["background_k_imag"]) != 0:
         raise CavityInputError("This initial Meep setup accepts lossless real indices only; use a dispersive/loss-aware model for nonzero k.")
-    if float(materials["diamond_n_real"]) <= float(materials["background_n_real"]) > 0:
+    if float(materials["background_n_real"]) <= 0 or float(materials["diamond_n_real"]) <= float(materials["background_n_real"]):
         raise CavityInputError("Diamond index must be positive and exceed the background index.")
     values = [float(geometry[key]) for key in (
         "beam_width_um", "beam_thickness_um", "beam_length_um",
