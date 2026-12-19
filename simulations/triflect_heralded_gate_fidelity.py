@@ -98,6 +98,13 @@ def process_overlap_numerator(kraus: list[np.ndarray], target: np.ndarray) -> fl
     return float(sum(abs(np.trace(target.conj().T @ operator)) ** 2 for operator in kraus))
 
 
+def state_independent_effect(effect: np.ndarray, tolerance: float = 1e-8) -> tuple[bool, float]:
+    dimension = effect.shape[0]
+    average = float(np.trace(effect).real / dimension)
+    deviation = float(np.linalg.norm(effect - average * np.eye(dimension), ord=2))
+    return deviation <= tolerance * max(1.0, abs(average)), deviation
+
+
 def haar_statistics(
     target: np.ndarray,
     kraus: list[np.ndarray],
@@ -236,9 +243,14 @@ def analyze(config: dict[str, Any]) -> dict[str, Any]:
             raise HeraldedGateInputError(f"{name} has zero accepted-event probability.")
         overlap = process_overlap_numerator(kraus, target)
         conditional_process = overlap / (dimension * tr_comp) if tr_comp > 1e-14 else None
-        f_avg_comp = (
+        f_avg_comp_weighted = (
             (tr_comp + overlap) / ((dimension + 1.0) * tr_comp)
             if tr_comp > 1e-14 else None
+        )
+        comp_state_independent, comp_effect_deviation = state_independent_effect(computational)
+        standard_f_avg_comp = (
+            (dimension * conditional_process + 1.0) / (dimension + 1.0)
+            if comp_state_independent and conditional_process is not None else None
         )
         f_avg_event = (tr_comp + overlap) / ((dimension + 1.0) * tr_event)
         per_outcome[name] = {
@@ -247,8 +259,11 @@ def analyze(config: dict[str, Any]) -> dict[str, Any]:
             "leakage_probability_per_attempt_maximally_mixed_input": tr_leak / dimension,
             "computational_fraction_given_herald": tr_comp / tr_event,
             "leakage_fraction_given_herald": tr_leak / tr_event,
-            "conditional_process_fidelity_computational_output": conditional_process,
-            "average_gate_fidelity_given_computational_output": f_avg_comp,
+            "conditional_choi_overlap_given_computational_output": conditional_process,
+            "computational_success_is_state_independent": comp_state_independent,
+            "computational_success_effect_scalar_identity_deviation": comp_effect_deviation,
+            "average_gate_fidelity_CPTP_if_success_is_state_independent": standard_f_avg_comp,
+            "success_weighted_average_gate_fidelity_given_computational_output": f_avg_comp_weighted,
             "success_weighted_average_gate_fidelity_given_herald_including_leakage": f_avg_event,
             "success_effect_minimum_eigenvalue": float(event_eigenvalues.min()),
             "success_effect_maximum_eigenvalue": float(event_eigenvalues.max()),
@@ -274,8 +289,13 @@ def analyze(config: dict[str, Any]) -> dict[str, Any]:
 
     overlap = process_overlap_numerator(aggregate_kraus, target)
     conditional_process = overlap / (dimension * tr_comp)
-    average_gate_comp = (tr_comp + overlap) / ((dimension + 1.0) * tr_comp)
+    average_gate_comp_weighted = (tr_comp + overlap) / ((dimension + 1.0) * tr_comp)
     average_gate_herald = (tr_comp + overlap) / ((dimension + 1.0) * tr_herald)
+    comp_state_independent, comp_effect_deviation = state_independent_effect(computational_effect)
+    standard_average_gate_fidelity = (
+        (dimension * conditional_process + 1.0) / (dimension + 1.0)
+        if comp_state_independent else None
+    )
 
     choi = choi_subchannel(aggregate_kraus, dimension) / (tr_comp / dimension)
     choi_eigenvalues = np.linalg.eigvalsh(choi)
@@ -307,8 +327,11 @@ def analyze(config: dict[str, Any]) -> dict[str, Any]:
             "leakage_probability_per_attempt_maximally_mixed_input": tr_leak / dimension,
             "computational_fraction_given_herald": comp_given_herald,
             "leakage_fraction_given_herald": leakage_given_herald,
-            "conditional_process_fidelity_given_computational_output": conditional_process,
-            "average_gate_fidelity_given_computational_output": average_gate_comp,
+            "conditional_choi_overlap_given_computational_output": conditional_process,
+            "computational_success_is_state_independent": comp_state_independent,
+            "computational_success_effect_scalar_identity_deviation": comp_effect_deviation,
+            "average_gate_fidelity_CPTP_if_success_is_state_independent": standard_average_gate_fidelity,
+            "success_weighted_average_gate_fidelity_given_computational_output": average_gate_comp_weighted,
             "success_weighted_average_gate_fidelity_given_herald_including_leakage": average_gate_herald,
             "conditional_normalized_choi_trace": choi_trace,
             "conditional_normalized_choi_minimum_eigenvalue": float(choi_eigenvalues.min()),
