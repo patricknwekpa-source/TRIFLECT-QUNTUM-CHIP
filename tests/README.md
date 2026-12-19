@@ -78,3 +78,15 @@ python tests/verify_remaining_upgrades.py
 ```
 
 The synthetic suite checks T1/T2 channel composition, gate-time/coherence ratios, coherent control error, spectator crosstalk, leakage, Shapley error-budget closure, connected frequency graphs at 10/50/100 nodes and Monte Carlo propagation through synthetic fabrication sensitivities. The blank template must remain blocked. No synthetic fixture is a device measurement, foundry yield or scalability certification.
+
+
+## v8.8 reproducible virtual gate-fidelity benchmark
+
+Run:
+
+```bash
+python simulations/virtual_gate_benchmark.py
+python tests/verify_virtual_gate_benchmark.py
+```
+
+The runner creates `results/virtual_gate_benchmark/summary.json`, including normalized-Choi process fidelity, average gate fidelity, leakage-adjusted fidelity, Shapley error budget, favourable/nominal/stress sensitivity and synthetic 10/50/100-node network screens. CI executes the runner and uploads this JSON report. All input values are explicitly illustrative, not device characterization.
