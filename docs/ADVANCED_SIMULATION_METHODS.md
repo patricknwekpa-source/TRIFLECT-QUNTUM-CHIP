@@ -129,7 +129,7 @@ The remote spin-photon engine's Bell-state fidelity is a state-overlap metric; i
 
 ## 9. Complex-index DBR transfer matrix
 
-`simulations/dbr_dispersive_tmm.py` accepts a reviewed physical layer sequence and a CSV of wavelength- and temperature-specific complex refractive indices. It computes planar TE/TM reflectance, transmittance and absorptance. The data CSV is blank by default, and CI checks only synthetic Fresnel, quarter-wave and lossy-layer limits. The planar model does not include roughness, scattering, patterning or finite-size effects.
+`simulations/dbr_dispersive_tmm.py` accepts a reviewed physical layer sequence and a CSV of wavelength- and temperature-specific complex refractive indices. It computes planar TE/TM reflectance, transmittance and absorptance over a user-supplied incidence-angle and wavelength sweep. A Monte Carlo layer propagates independent Gaussian layer-thickness errors and common-mode Gaussian n/k offsets per material, using the maximum uncertainties entered for each material. The CSV and layer stack are blank by default, and CI checks synthetic Fresnel, quarter-wave, lossy-layer and uncertainty-sweep limits. The planar model does not include roughness, scattering, patterning, finite-size effects, or correlated wavelength-dependent material uncertainty.
 
 ## 10. System-level robustness
 
