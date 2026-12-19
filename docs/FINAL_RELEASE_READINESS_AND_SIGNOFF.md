@@ -83,6 +83,7 @@ The branch now includes:
 - a 3-D Meep stacked counter-taper transfer solver with eigenmode-decomposed S-parameters and residual power accounting;
 - a reduced-order tensor AlN piezoelectric/elastic and photoelastic screen;
 - a generic spin-photon density-matrix and detector-POVM engine;
+- a single-sided SnV cavity-QED input-output reflection model with an explicit weak-excitation/one-port scope;
 - automated template gates and synthetic mathematical tests, wired into CI.
 
-These additions improve the computational workflow but do not close any external evidence gate by themselves. No measured sample-specific n/k, dimensioned device drawings, AlN device-frame tensor package, reviewed spin-photon protocol, physical prototype measurements or foundry process records were supplied. The existing GDS remains conceptual and must not be submitted for fabrication.
+These additions improve the computational workflow but do not close any external evidence gate by themselves. No measured sample-specific n/k, dimensioned device drawings, AlN device-frame tensor package, reviewed SnV selection rules/cavity rates, frozen spin-photon protocol, physical prototype measurements or foundry process records were supplied. The existing GDS remains conceptual and must not be submitted for fabrication.
