@@ -13,3 +13,18 @@ A second proposed SnV diamond interface with local optical and spin readout. The
 The v7 baseline research objective is heralded remote spin-spin entanglement using two-photon interference. The two stationary spins each generate a spin-correlated photon; the optical fields interfere and selected detection patterns may herald non-classical spin correlations. The exact photonic encoding, conditional state and accepted detection patterns remain to be derived.
 
 Single-photon spin-dependent cavity reflection is retained as a stretch route and requires a complete input-output and cavity-QED model. The word mirror describes the architecture metaphor only. Entanglement is not exact copying of an arbitrary unknown quantum state.
+
+## Layer-coupled logical-gate control interpretation
+
+The gate-control hypothesis is now represented as a **Layer 2 -> Layer 1 mediated response**, with Layer 3 or another documented control path providing the transfer between the functional subsystems:
+
+1. A selected structural/motional coordinate in Layer 2 is driven through an ordered control trajectory.
+2. A measured or independently validated interlayer transfer relation maps that trajectory to the corresponding deformation/response coordinate of Layer 1.
+3. The Layer 1 SnV/cavity/DBR interface produces a spin-conditioned reflected optical response for each mapped structural state.
+4. The accepted reflected branches, including the specified optical-mode selection and feed-forward frame, compose into the effective logical operation.
+
+The implemented reduced-order mapping is q1 = gain_21 * q2 + offset_1, followed by interpolation of a calibrated 4x4 spin-conditioned accepted-reflection Kraus operator and time-ordered matrix composition. Because the operators may not commute, the order of Layer 2 structural states is part of the logical gate definition.
+
+This control interpretation does **not** silently change the physical meaning of the three functional subsystems above. It also does not assume a direct mechanical connection between remote diamond nodes: the actual mechanism carrying the influence from Layer 2 to Layer 1 must be specified and calibrated, including any Layer 3 photonic, actuator or electrical path.
+
+A bare Layer 1 DBR reflectance is not the required quantum response. The gate model needs a logical-spin operator that captures spin-conditioned scattering and the accepted optical output/detection branch with feed-forward. Until the displacement transfer and Layer 1 operator data are supplied, the gate model remains blocked and no physical gate-fidelity percentage is available. See [the Layer-coupled gate model](LAYER_COUPLED_GATE_MODEL.md).
