@@ -129,8 +129,6 @@ def validate_config(config: dict[str, Any], table: dict[str, dict[str, np.ndarra
     layers = config.get("layers_from_incident_side")
     if not incident or not substrate or not isinstance(layers, list) or not layers:
         raise DBRInputError("Incident/substrate materials and the ordered layer list are required.")
-    if float(np.max(np.abs(table[incident]["k_imag"]))) > 1e-10:
-        raise DBRInputError("The incident half-space must be lossless for the current incident-flux normalization.")
     used = {incident, substrate}
     for index, layer in enumerate(layers):
         if not isinstance(layer, dict) or not layer.get("material"):
@@ -151,6 +149,8 @@ def validate_config(config: dict[str, Any], table: dict[str, dict[str, np.ndarra
         if material not in table:
             raise DBRInputError(f"No optical-constant data supplied for required material {material}.")
         data = table[material]
+        if material == incident and float(np.max(np.abs(data["k_imag"]))) > 1e-10:
+            raise DBRInputError("The incident half-space must be lossless for the current incident-flux normalization.")
         if abs(float(data["temperature_K"][0]) - temperature) > tolerance:
             raise DBRInputError(
                 f"Optical data for {material} are at {data['temperature_K'][0]} K, "
