@@ -22,10 +22,10 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Higher-order band screen | 8 bands scanned; 4 target roots, 2 core-guided candidates on the legacy assumed geometry | Bands 3–4 below assumed SiO2 light line; 5–8 not bracketed in sampled range; single mesh/domain only |
 | Material-source audit | Five material rows remain UNKNOWN; six literature references audited | No actual-device n/k data at 619 nm and 2–4 K; references remain literature-only |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
-| SnV cavity/Purcell | Not simulated | Requires complete 3-D geometry and sourced optical constants |
-| Diamond-to-SiN transfer | Input contract added; solver not run | Reviewed taper/gap geometry, materials and alignment data are still required |
-| AlN tuning | Not simulated | Requires orientation-specific tensors and actuator geometry |
-| Two-node spin protocol | Input contract added; protocol not frozen | Spin/photon states, pulse sequence, detector outcomes and conditional-state derivation remain outstanding |
+| SnV cavity/Purcell | 3-D Meep FDTD solver implemented; physical run blocked | Requires reviewed nanobeam geometry, emitter position/orientation and sourced optical indices; no TRIFLECT Q/Purcell result yet |
+| Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
+| AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
+| Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
 | Fabrication layout | Not available | No selected process/PDK, mask layer map or DRC/LVS deck |
 
 The shared parameters are loaded from [config/design_assumptions.json](config/design_assumptions.json). The configured 300 nm x 120 nm cross-section and refractive indices are legacy assumptions, not measurements or confirmed drawings.
@@ -104,14 +104,36 @@ python tests/check_design_gates.py
 
 The integrated GDS is a **schematic hierarchy**, not physical layout geometry. Parameterised SiN test-layout and nanobeam pattern generators remain blocked until dimensioned inputs and process information exist. No current GDS is for fabrication.
 
-## Next-stage input contracts
+## Advanced simulation methods
 
-The repository now includes blocked, machine-readable input specifications for [diamond-to-SiN transfer](config/diamond_sin_transfer_template.json) and the [two-node spin-photon protocol](config/spin_photon_protocol_template.json). Their purpose is to identify required inputs without inventing geometry, optical constants or quantum-protocol settings. CI checks that unknown values and review flags remain fail-closed; these checks do not run an optical coupler or quantum-entanglement simulation. See [the input-contract guide](docs/NEXT_STAGE_INPUT_CONTRACTS.md).
+The next-stage solver implementations and their model boundaries are documented in [ADVANCED_SIMULATION_METHODS.md](docs/ADVANCED_SIMULATION_METHODS.md).
 
-Run the template checks with:
+- **3-D SnV cavity:** `simulations/diamond_nanobeam_cavity_3d.py` uses Meep FDTD/Harminv for resonance and Q, then DFT fields for an emitter-position/orientation-dependent mode-volume and ideal Purcell estimate. The default template remains blocked.
+- **3-D diamond-to-SiN transfer:** `simulations/diamond_sin_transfer_3d.py` uses eigenmode-source and eigenmode-monitor decomposition for complex S11/S21, modal power balance, wavelength/alignment sweeps and resolution/PML comparisons. Its first geometry is a vertically stacked counter-taper pair in a homogeneous background, not a general substrate/bonding-stack model.
+- **AlN actuator:** `simulations/aln_piezo_optical_model.py` implements a uniform-field, linear tensor constitutive solve and optional first-order photoelastic resonance perturbation. It is not a finite-element actuator model.
+- **Two-node protocol:** `simulations/spin_photon_heralding.py` computes conditional spin density matrices, accepted-outcome herald probability, Bell fidelity, concurrence and negativity from explicit reviewed states, a photon unitary, a detector POVM and corrections. It does not invent the TRIFLECT protocol.
+- **Device-specific SiN:** `simulations/mpb_sin_device_waveguide.py` remains the reviewed-cross-section MPB path and requires actual dimensioned geometry and traceable n/k data.
+
+The default geometry/material/protocol templates intentionally remain unfilled. Therefore, the new physical device solvers are implemented but have not been run as a TRIFLECT device prediction. The numeric CI tests use synthetic mathematical inputs only.
+
+Typical commands after the corresponding reviewed input copies exist:
 
 ```bash
-python tools/validate_next_stage_inputs.py --expect-template
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
+python simulations/aln_piezo_optical_model.py --config config/aln_piezo_optical_reviewed.json
+python simulations/spin_photon_heralding.py --config config/spin_photon_protocol_reviewed.json
+```
+
+## Next-stage input contracts
+
+The repository includes blocked machine-readable specifications for [cavity FDTD](config/diamond_cavity_fdtd_template.json), [diamond-to-SiN transfer FDTD](config/diamond_sin_transfer_fdtd_template.json), [AlN tensor modelling](config/aln_piezo_optical_template.json), and [spin-photon density-matrix modelling](config/spin_photon_density_matrix_template.json), in addition to the earlier [transfer](config/diamond_sin_transfer_template.json) and [protocol](config/spin_photon_protocol_template.json) input contracts. CI checks the incomplete templates remain blocked; it does not substitute guessed values for physical measurements or run an unreviewed device model.
+
+The numeric checks and fail-closed tests are:
+
+```bash
+python tests/verify_advanced_numeric_models.py
+python tests/verify_3d_em_input_gates.py
 python tests/verify_next_stage_input_gates.py
 ```
 
