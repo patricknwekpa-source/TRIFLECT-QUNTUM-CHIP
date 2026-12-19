@@ -73,8 +73,7 @@ def check(config: dict[str, Any], root: Path) -> dict[str, Any]:
         ("virtual_device_design", geometry_values_ok and drawing_ok and review.get("geometry_reviewed") is True,
          [drawing_msg, "Nanobeam geometry fields complete." if geometry_values_ok else "Nanobeam geometry incomplete.",
           "Geometry review flag is not approved." if review.get("geometry_reviewed") is not True else "Geometry review flag set."]),
-        ("snv_theoretical_protocol_and_characterization", protocol_ok and protocol_ok and
-         protocol_ok and review.get("protocol_reviewed") is True and (snv_values_ok or char_ok),
+        ("snv_theoretical_protocol_and_characterization", protocol_ok and review.get("protocol_reviewed") is True and (snv_values_ok or char_ok),
          [protocol_msg, char_msg, "Measured SnV parameters are incomplete." if not snv_values_ok else "SnV parameter fields complete."]),
         ("optical_materials_database", material_ok and review.get("materials_reviewed") is True,
          [material_msg, "Device material evidence/review is incomplete." if not material_ok else "Device material evidence flag set."]),
