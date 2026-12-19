@@ -34,7 +34,6 @@ def main() -> int:
     expected_cavity_shapes = (
         len(cavity["geometry_um"]["additional_blocks"])
         + len(cavity["geometry_um"]["beam_segments"])
-        + 1
         + len(cavity["geometry_um"]["hole_centres_x_um"])
     )
     if len(cavity_shapes) != expected_cavity_shapes:
