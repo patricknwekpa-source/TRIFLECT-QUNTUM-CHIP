@@ -1,0 +1,19 @@
+{
+  "schema_version": "TRIFLECT_BOSONIC_SPIN_PHOTON_INTERFERENCE_V1",
+  "status": "INCOMPLETE_NOT_AN_AUTHORIZED_BOSONIC_PROTOCOL_SIMULATION",
+  "model_authorized": false,
+  "basis_convention": "Each node density matrix uses |spin,polarization> basis ordered |0H>,|0V>,|1H>,|1V>. Input optical modes are [A_H,A_V,B_H,B_V]; output modes are [L_H,L_V,R_H,R_V]. Detector patterns are exact four-mode photon-number occupations summing to two.",
+  "node_a_spin_photon_density_matrix": null,
+  "node_b_spin_photon_density_matrix": null,
+  "single_photon_mode_unitary_4x4": null,
+  "detector_patterns": null,
+  "target_bell_state_vector": null,
+  "review": {
+    "protocol_reviewed": false,
+    "physics_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Ideal bosonic model only: two perfectly indistinguishable photons, lossless passive linear optics and ideal photon-number-resolving detection. It does not define SnV selection rules or infer any device parameters. Complex arrays are encoded as [real, imaginary] pairs."
+}
