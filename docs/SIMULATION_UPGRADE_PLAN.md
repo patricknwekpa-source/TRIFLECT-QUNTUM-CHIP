@@ -1,6 +1,6 @@
 # TRIFLECT simulation upgrade programme
 
-**Version:** v8.5 programme, 19 December 2026  
+**Version:** v8.7 programme, 19 December 2026  
 **Purpose:** move the proposal from first-order component estimates toward defensible, reproducible component and system models.
 
 ## Current v8 work completed
@@ -31,8 +31,8 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 | P4 | Diamond-to-SiN transfer | Meep 3-D FDTD eigenmode decomposition | Complex S11/S21, modal power balance, wavelength/alignment sweeps and mesh/PML comparisons | Solver implemented for stacked counter-tapers in homogeneous lossless background; physical inputs missing |
 | P5 | AlN actuator | Tensor quasi-static elasticity + photoelastic perturbation | Strain/displacement, first-order index and resonance shift under supplied tensors/overlap | Reduced-order model implemented; actual device tensors/geometry/review are missing |
 | P6 | Spin-photon interface | Single-sided cavity-QED input-output model | Spin-branch reflection amplitude/phase, cooperativity and detuning response | Generic model implemented; actual SnV parameters and selection rules not supplied |
-| P7 | Two-node protocol and gate fidelity | Density-matrix/POVM heralding engine plus normalized-Choi/Kraus gate analysis | Conditional state, herald probability, Bell-state fidelity, process fidelity, average gate fidelity and leakage-adjusted gate metrics | Generic engines and synthetic tests implemented; physical protocol and gate-channel characterization missing |
-| P8 | System robustness | Monte Carlo uncertainty propagation for stage efficiencies and separate gate-fidelity factors | End-to-end success distribution, percentiles and factor sensitivity | Generic engine implemented; measured/sourced physical uncertainty distributions missing |
+| P7 | Two-node protocol, gate fidelity and gate realism | Density-matrix/POVM heralding; normalized-Choi/Kraus; T1/T2/control/crosstalk/leakage channel construction | Conditional state, process/average gate fidelity, gate-time/coherence ratios and a non-double-counted error budget | Engines and synthetic tests implemented; real gate characterization, calibrated noise and control response missing |
+| P8 | System and fabrication robustness | Monte Carlo stage uncertainty, gate-fidelity distributions and process-parameter sensitivity propagation | End-to-end success distribution, 10/50/100-qubit scaling screens, gate-fidelity yield and percentiles | Generic engines implemented; measured process distributions, sensitivity coefficients and device/network evidence missing |
 | P9 | Layout and fabrication review | PDK/GDS/layer-map/DRC/LVS evidence hash validator and fail-closed release gate | Process-specific layout evidence and sign-off consistency checks | Validator implemented; no selected foundry PDK, actual physical GDS or official reports supplied |
 
 ## P1 — Full-vector waveguide model
@@ -211,3 +211,14 @@ Added `config/fabrication_release_template.json`, `tools/validate_fabrication_re
 ### CI and evidence boundaries
 
 The v8.6 checks use synthetic channels, distributions and optical constants only to test equations and code paths. The templates remain blank and unauthorized in CI. A passing synthetic test is not a physical performance value, foundry sign-off or measured gate fidelity.
+
+
+## v8.7 — realistic gate noise, scale and fabrication tolerance
+
+- Added a reduced-order Kraus-channel model combining T1/T2 amplitude damping and pure dephasing, gate-time exposure, coherent control overrotation/detuning, spectator-induced Z-phase crosstalk and external leakage.
+- Added a four-factor Shapley error budget. Its contributions sum to the combined leakage-adjusted gate infidelity and allocate interaction terms rather than double-counting independent one-at-a-time error deltas.
+- Added 10-, 50- and 100-qubit network screens using reviewed frequency assignments, coupling graphs, connected-pair frequency-separation thresholds, declared control-channel counts and coupler-degree capacity.
+- Added fabrication Monte Carlo propagation through reviewed parameter-to-gate sensitivities, with gate-fidelity distributions, threshold yield, invalid-sample counts and an explicit independent-parameter assumption.
+- Added a fail-closed input template, synthetic benchmarks, CI integration and a technical guide.
+
+**Evidence boundary:** the new engine is not pulse-level many-body simulation or foundry process modelling. Its output is conditional on supplied calibrated coherence/control/noise data, the actual network topology/frequency plan, process distributions and validated sensitivity coefficients. The default template remains incomplete. No TRIFLECT gate-fidelity result, 80–90% yield, 10/50/100-qubit feasibility or foundry approval is claimed.
