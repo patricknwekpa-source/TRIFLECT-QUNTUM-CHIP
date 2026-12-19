@@ -6,8 +6,11 @@
   "target_temperature_K": null,
   "temperature_tolerance_K": null,
   "wavelength_sweep_nm": null,
-  "incidence_angle_deg": null,
-  "polarizations": ["TE", "TM"],
+  "incidence_angles_deg": null,
+  "polarizations": [
+    "TE",
+    "TM"
+  ],
   "incident_material": null,
   "substrate_material": null,
   "layers_from_incident_side": null,
@@ -26,5 +29,10 @@
     "material-table coverage, source/sample provenance and uncertainty metadata",
     "input hashes and run manifest"
   ],
-  "notes": "No material constants or layer thicknesses are populated. The CSV template contains headers only. Every material must have measured or traceable n,k values spanning the requested wavelength interval at the target temperature; each layer thickness and the stack sequence must come from a reviewed drawing/process specification. This one-dimensional planar TMM does not model roughness, lateral patterning, finite aperture, scattering, or a spatially varying coating."
+  "notes": "No material constants or layer thicknesses are populated. The CSV template contains headers only. Every material must have measured or traceable n,k values spanning the requested wavelength interval at the target temperature; each layer thickness and the stack sequence must come from a reviewed drawing/process specification. This one-dimensional planar TMM does not model roughness, lateral patterning, finite aperture, scattering, or a spatially varying coating.",
+  "uncertainty_analysis": {
+    "sample_count": 500,
+    "random_seed": 619,
+    "assumption": "Independent common-mode Gaussian material n/k offsets per material and independent Gaussian layer-thickness errors."
+  }
 }
