@@ -28,6 +28,7 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
 | AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
 | Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
+| Bosonic two-photon interference | Four-mode linear-optics map lifted into the two-boson Fock space; synthetic HOM and heralding tests | Assumes indistinguishable photons, lossless optics and ideal number-resolving detectors; physical SnV inputs remain unprovided |
 | Quantum gate fidelity | Kraus/Choi process and average gate-fidelity analysis implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is not gate fidelity |
 | System robustness | Monte Carlo stage-success and gate-fidelity uncertainty engine implemented | Physical output requires sourced distributions; current tests use synthetic distributions |
 | Fabrication release | Evidence validator implemented; release blocked | No selected process/PDK, physical mask GDS, official DRC/LVS/reliability reports or signed release approval |
@@ -148,6 +149,7 @@ The next-stage solver implementations and their model boundaries are documented 
 - **3-D diamond-to-SiN transfer:** `simulations/diamond_sin_transfer_3d.py` uses eigenmode-source and eigenmode-monitor decomposition for complex S11/S21, modal power balance, wavelength/alignment sweeps and resolution/PML comparisons. Its first geometry is a vertically stacked counter-taper pair in a homogeneous background, not a general substrate/bonding-stack model.
 - **AlN actuator:** `simulations/aln_piezo_optical_model.py` implements a uniform-field, linear tensor constitutive solve and optional first-order photoelastic resonance perturbation. It is not a finite-element actuator model.
 - **Two-node protocol:** `simulations/spin_photon_heralding.py` computes conditional spin density matrices, accepted-outcome herald probability, Bell fidelity, concurrence and negativity from explicit reviewed states, a photon unitary, a detector POVM and corrections. It does not invent the TRIFLECT protocol.
+- **Bosonic interference:** `simulations/bosonic_spin_photon_interference.py` models a four-mode single-photon optical network and the corresponding ten-dimensional two-photon Fock basis, including bosonic exchange amplitudes, exact output occupation patterns, conditional spin states and herald probability. Its assumptions and input contract are documented in [BOSONIC_SPIN_PHOTON_INTERFERENCE.md](docs/BOSONIC_SPIN_PHOTON_INTERFERENCE.md).
 - **Device-specific SiN:** `simulations/mpb_sin_device_waveguide.py` remains the reviewed-cross-section MPB path and requires actual dimensioned geometry and traceable n/k data.
 
 The default geometry/material/protocol templates intentionally remain unfilled. Therefore, the new physical device solvers are implemented but have not been run as a TRIFLECT device prediction. The numeric CI tests use synthetic mathematical inputs only.
@@ -170,6 +172,8 @@ The numeric checks and fail-closed tests are:
 
 ```bash
 python tests/verify_advanced_numeric_models.py
+python simulations/bosonic_spin_photon_interference.py --expect-blocked
+python tests/verify_bosonic_spin_photon_interference.py
 python tests/verify_3d_em_input_gates.py
 python tests/verify_next_stage_input_gates.py
 ```
