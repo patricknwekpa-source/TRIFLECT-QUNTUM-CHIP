@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest run for each branch/event stream; intermediate commits are superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   scientific-models:
     runs-on: ubuntu-latest
