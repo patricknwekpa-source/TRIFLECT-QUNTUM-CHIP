@@ -28,6 +28,81 @@ class TransferInputError(ValueError):
     """Raised when transfer geometry/material inputs are incomplete."""
 
 
+def validate_lorentzian_material_model(
+    model: dict[str, Any], wavelengths_nm: list[float], material_name: str
+) -> None:
+    """Validate a provenance-linked Meep Lorentz susceptibility fit.
+
+    Frequencies and damping rates use Meep's 1/um unit convention. A fitted
+    model is deliberately opt-in; literature proxy indices remain the default.
+    """
+    if model.get("model") != "meep_lorentzian":
+        raise TransferInputError(f"{material_name} dispersion model must use model='meep_lorentzian'.")
+    for key in ("epsilon_inf", "valid_wavelength_range_nm", "temperature_K",
+                "source_dataset_id", "fit_method", "poles"):
+        if model.get(key) in (None, "", [], {}):
+            raise TransferInputError(f"{material_name} dispersion model requires {key}.")
+    epsilon_inf = float(model["epsilon_inf"])
+    temperature = float(model["temperature_K"])
+    wavelength_range = [float(value) for value in model["valid_wavelength_range_nm"]]
+    if not math.isfinite(epsilon_inf) or epsilon_inf <= 0:
+        raise TransferInputError(f"{material_name}.epsilon_inf must be finite and positive.")
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise TransferInputError(f"{material_name}.temperature_K must be finite and positive.")
+    if len(wavelength_range) != 2 or not all(math.isfinite(v) for v in wavelength_range):
+        raise TransferInputError(f"{material_name}.valid_wavelength_range_nm must be [min,max].")
+    if wavelength_range[0] <= 0 or wavelength_range[1] <= wavelength_range[0]:
+        raise TransferInputError(f"{material_name} wavelength fit range is invalid.")
+    if not all(wavelength_range[0] <= float(w) <= wavelength_range[1] for w in wavelengths_nm):
+        raise TransferInputError(f"{material_name} dispersion fit does not cover every requested wavelength.")
+    poles = model["poles"]
+    if not isinstance(poles, list) or not poles:
+        raise TransferInputError(f"{material_name}.poles must be a nonempty list.")
+    for pole in poles:
+        if not isinstance(pole, dict):
+            raise TransferInputError(f"{material_name} Lorentz poles must be objects.")
+        for key in ("frequency_per_um", "gamma_per_um", "sigma"):
+            if key not in pole or not math.isfinite(float(pole[key])):
+                raise TransferInputError(f"{material_name} Lorentz pole requires finite {key}.")
+        if float(pole["frequency_per_um"]) <= 0 or float(pole["gamma_per_um"]) <= 0:
+            raise TransferInputError(f"{material_name} Lorentz pole frequency and damping must be positive.")
+        if float(pole["sigma"]) < 0:
+            raise TransferInputError(f"{material_name} Lorentz pole sigma must be nonnegative.")
+
+
+def make_meep_medium(index: float, dispersion_model: dict[str, Any] | None = None) -> Any:
+    """Create a constant-index medium or a Meep Lorentz-dispersive medium.
+
+    The Lorentz fit must come from a provenance-linked sample dataset. This
+    builder does not infer fit coefficients from a single n,k point.
+    """
+    if dispersion_model is None:
+        return mp.Medium(index=float(index))
+    wavelength_range = [float(value) for value in dispersion_model["valid_wavelength_range_nm"]]
+    susceptibilities = [
+        mp.LorentzianSusceptibility(
+            frequency=float(pole["frequency_per_um"]),
+            gamma=float(pole["gamma_per_um"]),
+            sigma=float(pole["sigma"]),
+        )
+        for pole in dispersion_model["poles"]
+    ]
+    return mp.Medium(
+        epsilon=float(dispersion_model["epsilon_inf"]),
+        E_susceptibilities=susceptibilities,
+        valid_freq_range=mp.FreqRange(
+            1000.0 / wavelength_range[1],
+            1000.0 / wavelength_range[0],
+        ),
+    )
+
+
+def material_medium(materials: dict[str, Any], material_name: str) -> Any:
+    index = float(materials[f"{material_name}_n_real"])
+    model = (materials.get("dispersion_models") or {}).get(material_name)
+    return make_meep_medium(index, model)
+
+
 def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
     """Describe the published taper geometry without creating fields or running FDTD."""
     if cfg.get("status") != "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED":
@@ -177,11 +252,27 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
                 "sin_film_process_and_sample_id", "background_source_or_sample_id"):
         if materials.get(key) in (None, "", [], {}):
             raise TransferInputError(f"materials.{key} is required.")
-    for key in ("diamond_k_imag", "sin_k_imag", "background_k_imag"):
-        if abs(float(materials[key])) > 1e-12:
-            raise TransferInputError("This initial transfer model is lossless/nondispersive; nonzero k requires another solver setup.")
+    dispersion_models = materials.get("dispersion_models") or {}
+    wavelengths_for_fit = [float(v) for v in (cfg.get("operating_point") or {}).get("wavelength_sweep_nm", [])]
+    for material_name, k_key in (
+        ("diamond", "diamond_k_imag"),
+        ("sin", "sin_k_imag"),
+        ("background", "background_k_imag"),
+    ):
+        if material_name in dispersion_models:
+            if abs(float(materials[k_key])) > 1e-12:
+                raise TransferInputError(
+                    f"{material_name} cannot specify both a Lorentz fit and a separate constant k_imag value."
+                )
+            validate_lorentzian_material_model(
+                dispersion_models[material_name], wavelengths_for_fit, material_name
+            )
+        elif abs(float(materials[k_key])) > 1e-12:
+            raise TransferInputError(
+                f"{material_name} nonzero k requires a provenance-linked dispersion_models.{material_name} fit."
+            )
     if not (float(materials["diamond_n_real"]) > float(materials["sin_n_real"]) > float(materials["background_n_real"]) >= 1):
-        raise TransferInputError("Expected real-index ordering: diamond > SiN > background >= 1 for this modal-port implementation.")
+        raise TransferInputError("Expected reference-index ordering: diamond > SiN > background >= 1 for this modal-port implementation.")
     background_regions = g.get("background_regions")
     if cfg["background_stack_model"] == "explicit_regions":
         if not isinstance(background_regions, list) or not background_regions:
@@ -196,8 +287,15 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
             size = np.asarray(region["size_xyz_um"], dtype=float)
             if centre.shape != (3,) or size.shape != (3,) or not np.all(np.isfinite(centre)) or not np.all(np.isfinite(size)):
                 raise TransferInputError("Each background region requires finite 3-vector centre and size.")
-            if np.any(size <= 0) or float(region["n_real"]) <= 1 or abs(float(region["k_imag"])) > 1e-12:
-                raise TransferInputError("Background regions require positive dimensions, n_real > 1 and k=0 for this Meep model.")
+            if np.any(size <= 0) or float(region["n_real"]) <= 1:
+                raise TransferInputError("Background regions require positive dimensions and n_real > 1.")
+            region_model = region.get("dispersion_model")
+            if region_model is not None:
+                validate_lorentzian_material_model(region_model, wavelengths_for_fit, str(region.get("label", "background region")))
+                if abs(float(region["k_imag"])) > 1e-12:
+                    raise TransferInputError("A background region cannot combine a Lorentz fit and constant k_imag.")
+            elif abs(float(region["k_imag"])) > 1e-12:
+                raise TransferInputError("Lossy background regions require a provenance-linked Lorentz dispersion_model.")
     elif background_regions not in (None, []):
         raise TransferInputError("background_regions may only be supplied with background_stack_model=explicit_regions.")
     sim = cfg.get("simulation") or {}
@@ -240,9 +338,9 @@ def prism_taper(
 def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float) -> tuple[list[Any], Any, Any, float, float]:
     g = cfg["geometry_um"]
     m = cfg["materials"]
-    diamond = mp.Medium(index=float(m["diamond_n_real"]))
-    sin = mp.Medium(index=float(m["sin_n_real"]))
-    background = mp.Medium(index=float(m["background_n_real"]))
+    diamond = material_medium(m, "diamond")
+    sin = material_medium(m, "sin")
+    background = material_medium(m, "background")
     length = float(g["coupler_length_um"])
     access = float(g["access_length_um"])
     left = -length / 2
@@ -257,7 +355,7 @@ def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float
     sin_z = -gap / 2 - sh / 2
     geometry: list[Any] = []
     for region in g.get("background_regions") or []:
-        region_material = mp.Medium(index=float(region["n_real"]))
+        region_material = make_meep_medium(float(region["n_real"]), region.get("dispersion_model"))
         geometry.append(mp.Block(
             size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
             center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
@@ -367,8 +465,8 @@ def run_one(
     mode_region_out = mp.ModeRegion(center=out_center, size=mp.Vector3(0, span_y, span_z))
 
     # Reference run: a straight diamond guide with the same source and input plane.
-    diamond = mp.Medium(index=float(cfg["materials"]["diamond_n_real"]))
-    background = mp.Medium(index=float(cfg["materials"]["background_n_real"]))
+    diamond = material_medium(cfg["materials"], "diamond")
+    background = material_medium(cfg["materials"], "background")
     ref_geometry = []
     for region in g.get("background_regions") or []:
         region_material = mp.Medium(index=float(region["n_real"]))
@@ -517,6 +615,7 @@ def main() -> int:
         "model_scope": cfg["model_scope"],
         "background_stack_model": cfg["background_stack_model"],
         "background_regions": cfg.get("geometry_um", {}).get("background_regions") or [],
+        "material_dispersion_models": cfg.get("materials", {}).get("dispersion_models") or {},
         "configuration_sha256": digest,
         "shared_configuration_sha256": shared_digest,
         "wavelengths_nm": wavelengths,
@@ -525,7 +624,9 @@ def main() -> int:
         "caveats": [
             "Background regions, when supplied, are finite isotropic lossless blocks with constant real indices; no dispersion, absorption, anisotropy or roughness is included.",
             "The complete oxide-window/socket/contact geometry must be represented by reviewed background regions and compared against device CAD/SEM; otherwise the model is only a homogeneous-background approximation.",
-            "Material indices are constant and real; this model omits absorption and material dispersion.",
+            "Materials without a supplied Lorentz fit remain constant-index and lossless. A fit is valid only over its declared wavelength and temperature range and must be sourced from the same-process sample.",
+            "Lorentz fits use Meep's LorentzianSusceptibility model; they do not represent arbitrary anisotropic or spatially graded optical constants.",
+            "A fitted material response is not a cryogenic correction unless the fit dataset itself was measured at the stated temperature.",
             "S parameters are for the first propagating eigenmode at the specified port planes; uncollected power includes radiation and other modes.",
             "The input geometry and optical constants must match a reviewed physical stack before these outputs are interpreted as device predictions.",
         ],
