@@ -33,11 +33,31 @@ The v7/v8 scripts read shared parameters from `config/design_assumptions.json`. 
 ```bash
 python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
+python simulations/mpb_higher_order_survey.py
+python tests/verify_mpb_higher_order.py
+python tests/verify_device_cross_section_gate.py
 ```
 
-The MPB script solves the two lowest fully-vectorial band branches at the configured design wavelength, repeats the solve across configured mesh resolutions and transverse supercell sizes, and writes mode CSV, summary JSON, run manifest, electric-field NPZ and vector-field plots. The initial two-band solve is not an exhaustive higher-order mode count to `results/mpb_full_vector_waveguide/`.
+The baseline MPB script solves the two lowest fully-vectorial branches and checks mesh/domain convergence. The separate higher-order survey scans bands 1–8 one at a time at the finest mesh/largest domain, records unbracketed roots and exports E/H fields under `results/mpb_higher_order_survey/`. It is a screening run, not a converged higher-order mode count. The survey operates on the provisional legacy geometry, not the actual device.
 
 The current configuration deliberately labels the 300 nm x 120 nm rectangular core and constant Si3N4/SiO2 indices as legacy assumptions. The solver uses a symmetric homogeneous SiO2 background and does not include a real substrate, top-air interface, sidewall angle, material dispersion or absorption. This is a full-vector solution of that assumed cross-section, not a verified result for the eventual device.
+
+## Run the reviewed-device cross-section model
+
+The blank template is supposed to fail normal validation. The test verifies this:
+
+```bash
+python tests/verify_device_cross_section_gate.py
+```
+
+Once a dimensioned drawing and material data at the actual operating point have been reviewed, copy `config/device_cross_section_template.json` to `config/device_cross_section_reviewed.json`, populate only sourced values, then run:
+
+```bash
+python tools/validate_device_cross_section.py --config config/device_cross_section_reviewed.json
+python simulations/mpb_sin_device_waveguide.py --device-config config/device_cross_section_reviewed.json
+```
+
+The device solver supports a trapezoidal core described by top/bottom widths, a distinct bottom-cladding layer, top cladding, substrate and numerical buffers. It rejects nonzero `k_imag` because this MPB workflow is lossless. Its substrate is a finite computational region and possible substrate radiation channels are flagged; the calculation is not an open-boundary substrate-loss solution. See [the input guide](DEVICE_CROSS_SECTION_INPUT_GUIDE.md).
 
 ## Generate and inspect conceptual GDS
 

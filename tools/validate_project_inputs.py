@@ -108,6 +108,27 @@ def main() -> int:
             "MPB must compute at least two bands to inspect mode families.")
     require(0 < float(mpb["relative_neff_convergence_tolerance"]) < 0.1,
             "MPB relative effective-index tolerance is unreasonable.")
+    survey = mpb["higher_order_band_survey"]
+    require(bool(survey["enabled"]), "Higher-order MPB band survey must remain enabled.")
+    require(survey["band_indices"] == sorted(set(survey["band_indices"]))
+            and len(survey["band_indices"]) >= 3
+            and all(int(x) >= 1 for x in survey["band_indices"]),
+            "Higher-order survey bands must be a sorted list of unique positive indices.")
+    require(int(survey["resolution_pixels_per_um"]) in [int(x) for x in mpb["resolution_pixels_per_um"]],
+            "Higher-order survey resolution must be one of the configured MPB mesh settings.")
+    require([float(x) for x in survey["transverse_supercell_um"]] in
+            [[float(y) for y in pair] for pair in mpb["transverse_supercells_um"]],
+            "Higher-order survey supercell must match a configured MPB transverse supercell.")
+
+    device_template_path = ROOT / "config" / "device_cross_section_template.json"
+    require(device_template_path.is_file(), "Missing device cross-section input template.")
+    device_template = json.loads(device_template_path.read_text(encoding="utf-8"))
+    require(device_template.get("status") == "TEMPLATE_ONLY",
+            "The device cross-section template must remain marked TEMPLATE_ONLY until reviewed inputs are supplied.")
+    require(device_template.get("operating_point", {}).get("wavelength_nm") is None,
+            "Do not seed the physical device template with an unverified wavelength.")
+    require(device_template.get("geometry", {}).get("core", {}).get("height_nm") is None,
+            "Do not seed the physical device template with unverified core dimensions.")
 
     expected_headers = {
         ROOT / "config" / "material_properties_template.csv": [

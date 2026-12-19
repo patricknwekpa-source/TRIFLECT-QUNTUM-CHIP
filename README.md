@@ -50,11 +50,28 @@ PyMeep 1.36.0 supplies the MPB Python API on Python 3.12 Linux. It is included i
 python -m pip install -r requirements-fullwave.txt
 python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
+python simulations/mpb_higher_order_survey.py
+python tests/verify_mpb_higher_order.py
 ```
 
-The solver outputs the two lowest vectorial band branches, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. The committed [MPB results report](results/mpb_full_vector_waveguide/README.md) records n_eff values of 1.562735 (Ey-dominant) and 1.506490 (Ez-dominant) at the finest mesh/largest domain. GitHub Actions uploads the raw field arrays and plots as a workflow artifact.
+The baseline solver outputs the two lowest vectorial branches and mesh/domain convergence under `results/mpb_full_vector_waveguide/`. The separate per-band higher-order survey examines bands 1–8 at the finest configured mesh/largest domain and records unbracketed roots individually under `results/mpb_higher_order_survey/`. It is a screening run, not a converged higher-order mode count. GitHub Actions uploads E/H fields and plots as workflow artifacts.
 
 **Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
+
+## Actual device cross-section: input gate and next solve
+
+The repository now contains [a device cross-section input guide](docs/DEVICE_CROSS_SECTION_INPUT_GUIDE.md), a blank [dimensioned cross-section template](config/device_cross_section_template.json), a strict provenance/material validator, and a device-specific full-vector MPB entry point.
+
+The current baseline geometry is **not** silently upgraded or replaced. The device solver requires a reviewed drawing checksum, top/bottom core widths, core height, substrate/cladding materials, numerical buffer distances, and optical constants sourced at the configured wavelength and temperature. It rejects nonzero `k_imag` because this MPB workflow is lossless.
+
+Once the dimensioned drawing and data are entered into a copy of the template, run:
+
+```bash
+python tools/validate_device_cross_section.py --config config/device_cross_section_reviewed.json
+python simulations/mpb_sin_device_waveguide.py --device-config config/device_cross_section_reviewed.json
+```
+
+The original blank template is expected to remain blocked. No fabricated geometry is created from guessed dimensions.
 
 ## GDS and component layout
 

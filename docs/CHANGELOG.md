@@ -1,5 +1,15 @@
 # Change log
 
+## v8.2 — 2026-12-19
+
+- Added a per-band MPB higher-order survey for bands 1–8; unbracketed roots are recorded individually.
+- Added E/H vector-field export for the higher-order survey and distinct D/H energy-component reporting.
+- Corrected the baseline result labels: MPB component energy fractions were computed from D = epsilon E, not raw E amplitudes.
+- Added a fail-closed physical-device cross-section template and provenance/material validator.
+- Added a device-specific MPB entry point with trapezoidal core, top/bottom cladding, substrate buffer and per-band search.
+- Kept the actual-device run blocked until a reviewed dimensioned drawing and sourced optical data at the operating point are supplied.
+- Added CI checks for higher-order survey output, device-input gating and static compilation.
+
 ## v8.1 — 2026-12-19
 
 - Made `config/design_assumptions.json` the shared input source for the v7 and v8 simulation scripts.

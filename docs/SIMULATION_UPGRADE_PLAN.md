@@ -106,3 +106,19 @@ If a value is unknown, leave it blank and mark it unknown. Do not invent data to
 A simulation is accepted into the repository only if it has: (a) source code and exact version/dependencies, (b) input file with provenance, (c) model equations and boundary conditions, (d) raw solver output or a reproducible export, (e) mesh/time/domain convergence, (f) validation against an analytic or published benchmark where possible, (g) uncertainty/sensitivity analysis, and (h) a feedback-log entry.
 
 A passing software test means the script runs. It does not mean the physics or device is experimentally validated.
+
+
+## v8.2 — higher-order survey and reviewed-device input gate
+
+The next engineering pass adds two separate paths and deliberately keeps them separate:
+
+1. **Legacy comparison path:** `simulations/mpb_higher_order_survey.py` scans bands 1–8 independently at the highest configured mesh and largest transverse supercell. A band whose root does not bracket the target frequency is logged as `NO_ROOT_BRACKETED_IN_SEARCH_INTERVAL`; it does not abort the complete survey. This is a screening snapshot, and any extra guided candidate must be repeated across mesh/domain settings before use.
+2. **Actual-device path:** `config/device_cross_section_template.json` and `docs/DEVICE_CROSS_SECTION_INPUT_GUIDE.md` define the required reviewed drawing, trapezoidal core dimensions, top/bottom claddings, substrate, numerical buffers, material source records and operating point. `tools/validate_device_cross_section.py` blocks incomplete or unreviewed input. `simulations/mpb_sin_device_waveguide.py` consumes only a validated copy of that file and records both the shared-config and device-input hashes.
+
+The device-specific geometry uses separate top and bottom core widths, allowing the sidewall angle to be calculated from the drawing instead of assumed. It models a finite computational substrate buffer and checks buffer-size sensitivity. Because the vertical MPB supercell is periodic, the substrate result is not an open-boundary radiation-loss calculation; a possible substrate light-line channel is explicitly flagged.
+
+**Material gate:** the MPB input requires sourced real indices at the shared wavelength and operating temperature and rejects nonzero `k_imag`. Do not strip absorption from sourced data without documenting a separate loss-aware simulation plan. An anisotropic or lossy real stack requires an appropriate solver/model beyond this MPB baseline.
+
+The field-fraction metadata has also been corrected: MPB `compute_field_energy()` was called after loading D = epsilon E, so the component fractions are now labelled as displacement-field energy fractions, not raw E-field amplitudes. A separate E/H field export is retained for vector inspection.
+
+No physical device dimensions have been inserted because no dimensioned device drawing or cryogenic material dataset was supplied. The template is intentionally blocked in CI until reviewed data are supplied.

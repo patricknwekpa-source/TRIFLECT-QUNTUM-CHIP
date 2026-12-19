@@ -138,7 +138,7 @@ def run_one_case(
             "group_velocity_over_c": group_velocity,
             "group_index_estimate": group_index,
             "core_electric_energy_fraction": core_energy_fraction,
-            "electric_energy_component_fractions": component_fractions,
+            "displacement_field_energy_component_fractions": component_fractions,
             "guided_by_light_line": bool(
                 math.isfinite(neff) and cladding_n < neff < core_n
             ),

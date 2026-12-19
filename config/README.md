@@ -15,9 +15,10 @@
 - `diamond_cavity_template.json`: SnV nanobeam geometry input; deliberately incomplete.
 - `aln_actuator_template.json`: orientation-specific AlN actuator input; deliberately incomplete.
 - `sin_photonic_layout_template.json`: SiN test-layout geometry and layer mapping.
+- `device_cross_section_template.json`: strict reviewed-device MPB input for top/bottom core widths, height, claddings, substrate, buffers, optical constants and provenance. It is intentionally blocked until a reviewed drawing and sourced values are supplied.
 
 Component-specific inputs must not silently override shared wavelength or material assumptions. Any intentional override must be explicit, recorded in the run manifest and justified.
 
-Run `python tools/validate_project_inputs.py` to check shared-config structure, sweep settings, arithmetic consistency and CSV template headers.
+Run `python tools/validate_project_inputs.py` to check shared-config structure, sweep settings, arithmetic consistency and CSV template headers. Run `python tools/validate_device_cross_section.py --expect-blocked` to confirm the blank device template remains fail-closed. See [the device input guide](../docs/DEVICE_CROSS_SECTION_INPUT_GUIDE.md).
 
 Unknown values should remain blank or null and be marked UNKNOWN. Do not invent values to make a simulation or geometry generator run.

@@ -13,6 +13,9 @@ If PyMeep/MPB is installed, run the full-vector solver and result checks:
 ```bash
 python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
+python simulations/mpb_higher_order_survey.py
+python tests/verify_mpb_higher_order.py
+python tests/verify_device_cross_section_gate.py
 ```
 
 GitHub Actions runs the scientific/configuration checks, original and hierarchical conceptual GDS tests, blocked-design-gate tests, and a separate full-vector MPB job on Python 3.12.
@@ -20,3 +23,9 @@ GitHub Actions runs the scientific/configuration checks, original and hierarchic
 The MPB test validates output schema, consistency with the shared configuration and physically bounded effective-index/confinement values for the two lowest band branches. It does not certify the complete higher-order mode count. The solver model still uses the legacy assumed 300 nm x 120 nm rectangular cross-section, constant real indices and symmetric SiO2 cladding.
 
 Passing software/solver tests does not validate a fabricated device, actual material dispersion/loss, process DRC/LVS, cavity-QED performance or quantum entanglement.
+
+The per-band MPB survey is a single-mesh/single-domain screen. A root that is not bracketed is recorded and skipped; only roots that pass the configured cladding light-line and core-overlap tests are marked as candidates. Extra candidates are not accepted without their own convergence study.
+
+The reviewed-device cross-section gate checks the input drawing checksum, review status, core top/bottom widths, height, top/bottom claddings, substrate, numerical buffers, n/k data provenance, wavelength and temperature. The template intentionally remains blank and is expected to be blocked. The device solver is syntax-checked in CI, but it is not run against a fabricated or guessed geometry.
+
+MPB component energy fractions obtained after loading D = epsilon E are documented as displacement-field energy fractions, not raw E-field amplitudes. E and H arrays are exported separately for field inspection.

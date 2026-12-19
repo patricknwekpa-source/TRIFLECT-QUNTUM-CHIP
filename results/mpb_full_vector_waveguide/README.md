@@ -11,7 +11,7 @@ A rectangular Si3N4 core, 300 nm wide by 120 nm high, with assumed n = 2.04, sur
 
 ## Highest-resolution, largest-supercell result
 
-| Branch | Dominant transverse field | Effective index | Group-index estimate | Core electric-energy fraction |
+| Branch | Dominant displacement-field energy component | Effective index | Group-index estimate | Core electric-energy fraction (MPB D-field energy integration) |
 |---|---|---:|---:|---:|
 | 1 | Ey (quasi-TE-like) | 1.562735 | 1.919025 | 52.89% |
 | 2 | Ez (quasi-TM-like) | 1.506490 | 1.736350 | 25.76% |
@@ -41,3 +41,5 @@ The field NPZ and vector-field plots are retained in the [workflow artifact](htt
 MPB is fully vectorial, but this run uses constant real isotropic indices. It does not model material dispersion/absorption, substrate asymmetry, top-air cladding, finite undercladding, sidewall angle, roughness, bends, tapers, coupling or propagation loss. It is not a fabricated-device model, a process sign-off or independent experimental validation.
 
 The next run must use the dimensioned physical cross-section and traceable n,k data supplied for the intended process/temperature.
+
+**Field-component convention correction:** the component energy fractions are computed by loading the electric displacement field D = epsilon E before calling MPB's `compute_field_energy()`. The labels in the summary and CSV have been updated accordingly. The D_y/D_z dominant component labels are useful quasi-polarisation proxies for this isotropic model; they are not claimed as pure TE/TM modes.

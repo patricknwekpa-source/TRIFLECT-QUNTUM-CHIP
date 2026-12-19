@@ -1,4 +1,4 @@
-run_id,resolution_pixels_per_um,supercell_y_um,supercell_z_um,band,wavelength_nm,effective_index,group_index_estimate,core_electric_energy_fraction,x_longitudinal_energy_fraction,y_transverse_energy_fraction,z_transverse_energy_fraction,guided_by_light_line
+run_id,resolution_pixels_per_um,supercell_y_um,supercell_z_um,band,wavelength_nm,effective_index,group_index_estimate,core_electric_energy_fraction,d_x_energy_fraction,d_y_energy_fraction,d_z_energy_fraction,guided_by_light_line
 res40_y2.4_z1.8,40,2.4,1.8,1,619,1.562020575227581,1.9172029451953603,0.5518677755099564,0.08386347821695472,0.911062598567922,0.005073923215125107,true
 res40_y2.4_z1.8,40,2.4,1.8,2,619,1.5066805210536611,1.7341666125189545,0.27955744112352815,0.0839538783955196,0.006571848196646747,0.9094742734078388,true
 res60_y2.4_z1.8,60,2.4,1.8,1,619,1.562907138066433,1.9201211013485517,0.5338033134323614,0.08411870567186151,0.9107238632344905,0.005157431093646367,true

@@ -1,5 +1,5 @@
 {
-  "document_version": "TRIFLECT v8.1 shared simulation inputs",
+  "document_version": "TRIFLECT v8.2 engineering upgrade",
   "data_status": "legacy design assumptions and sensitivity scenarios only; no project-device measurements",
   "wavelength_nm": 619,
   "temperature_K_range": [
@@ -165,7 +165,26 @@
       "relative_neff_convergence_tolerance": 0.005,
       "target_wavelength_from_shared_design_wavelength": true,
       "geometry_uses_shared_waveguide_cross_section": true,
-      "save_fields_for_largest_supercell_highest_resolution": true
+      "save_fields_for_largest_supercell_highest_resolution": true,
+      "higher_order_band_survey": {
+        "enabled": true,
+        "band_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "resolution_pixels_per_um": 80,
+        "transverse_supercell_um": [
+          3.2,
+          2.4
+        ],
+        "note": "Single-case higher-order screening only; every returned higher-order candidate requires mesh and domain convergence before design use."
+      }
     }
   }
 }

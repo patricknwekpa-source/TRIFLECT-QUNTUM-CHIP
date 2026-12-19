@@ -1,7 +1,7 @@
 {
   "status": "FULL_VECTOR_EIGENMODE_SCREENING_COMPLETED",
   "solver": "MPB via PyMeep 1.36.0",
-  "method": "Fully vectorial Maxwell eigenmodes; 2-D transverse supercell; propagation-invariant x direction",
+  "method": "Fully vectorial Maxwell eigenmodes; 2-D transverse supercell; propagation-invariant x direction; component energy fractions are computed from D=epsilon E and must not be read as raw E-field amplitude fractions",
   "workflow_run_id": 50496544482,
   "workflow_url": "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482",
   "commit": "a28c457a576671a5dbd4071843c760d41bbf7772",
@@ -43,22 +43,22 @@
   "representative_highest_resolution_largest_supercell": {
     "run_id": "res80_y3.2_z2.4",
     "band_1": {
-      "field_character": "quasi-TE-like; dominant Ey transverse electric-energy component",
+      "field_character": "quasi-TE-like proxy: dominant D_y displacement-field energy component",
       "effective_index": 1.5627350200461567,
       "group_index_estimate": 1.919024783336978,
       "core_electric_energy_fraction": 0.5289443129040005,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08400380610779791,
         "y_transverse": 0.9108300565498202,
         "z_transverse": 0.005166137342390553
       }
     },
     "band_2": {
-      "field_character": "quasi-TM-like; dominant Ez transverse electric-energy component",
+      "field_character": "quasi-TM-like proxy: dominant D_z displacement-field energy component",
       "effective_index": 1.5064899116200614,
       "group_index_estimate": 1.7363500328891384,
       "core_electric_energy_fraction": 0.25757026743084677,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.0847234439810757,
         "y_transverse": 0.006685749782755548,
         "z_transverse": 0.9085908062361568
@@ -84,7 +84,7 @@
       "effective_index": 1.562020575227581,
       "group_index_estimate": 1.9172029451953603,
       "core_electric_energy_fraction": 0.5518677755099564,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08386347821695472,
         "y_transverse": 0.911062598567922,
         "z_transverse": 0.005073923215125107
@@ -100,7 +100,7 @@
       "effective_index": 1.5066805210536611,
       "group_index_estimate": 1.7341666125189545,
       "core_electric_energy_fraction": 0.27955744112352815,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.0839538783955196,
         "y_transverse": 0.006571848196646747,
         "z_transverse": 0.9094742734078388
@@ -116,7 +116,7 @@
       "effective_index": 1.562907138066433,
       "group_index_estimate": 1.9201211013485517,
       "core_electric_energy_fraction": 0.5338033134323614,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08411870567186151,
         "y_transverse": 0.9107238632344905,
         "z_transverse": 0.005157431093646367
@@ -132,7 +132,7 @@
       "effective_index": 1.5068586822030963,
       "group_index_estimate": 1.735763336200944,
       "core_electric_energy_fraction": 0.2601619149693454,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08439196850389533,
         "y_transverse": 0.006694924816990315,
         "z_transverse": 0.9089131066791218
@@ -148,7 +148,7 @@
       "effective_index": 1.5627419939432725,
       "group_index_estimate": 1.9188526999678428,
       "core_electric_energy_fraction": 0.5182866353070077,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08398553831754639,
         "y_transverse": 0.9108497057580724,
         "z_transverse": 0.005164755924393575
@@ -164,7 +164,7 @@
       "effective_index": 1.5065998882055105,
       "group_index_estimate": 1.7343120995101986,
       "core_electric_energy_fraction": 0.25145624733378674,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08391383866488873,
         "y_transverse": 0.006649292031149837,
         "z_transverse": 0.9094368693039641
@@ -180,7 +180,7 @@
       "effective_index": 1.5620133734417558,
       "group_index_estimate": 1.917384653544395,
       "core_electric_energy_fraction": 0.5746705677814977,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08388336082706056,
         "y_transverse": 0.9110413815235234,
         "z_transverse": 0.005075257649414507
@@ -196,7 +196,7 @@
       "effective_index": 1.5065705753112424,
       "group_index_estimate": 1.7361867152073913,
       "core_electric_energy_fraction": 0.29204875658825613,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08475638360001383,
         "y_transverse": 0.006608173985717551,
         "z_transverse": 0.9086354424142753
@@ -212,7 +212,7 @@
       "effective_index": 1.5629002130048926,
       "group_index_estimate": 1.9202943160130561,
       "core_electric_energy_fraction": 0.5339146021437934,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08413735301888056,
         "y_transverse": 0.9107039481006958,
         "z_transverse": 0.005158698880418131
@@ -228,7 +228,7 @@
       "effective_index": 1.5067500861639338,
       "group_index_estimate": 1.737790970510479,
       "core_electric_energy_fraction": 0.261371921285388,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08519571307414886,
         "y_transverse": 0.0067321929621622,
         "z_transverse": 0.90807209396369
@@ -244,7 +244,7 @@
       "effective_index": 1.5627350200461567,
       "group_index_estimate": 1.919024783336978,
       "core_electric_energy_fraction": 0.5289443129040005,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.08400380610779791,
         "y_transverse": 0.9108300565498202,
         "z_transverse": 0.005166137342390553
@@ -260,7 +260,7 @@
       "effective_index": 1.5064899116200614,
       "group_index_estimate": 1.7363500328891384,
       "core_electric_energy_fraction": 0.25757026743084677,
-      "electric_energy_component_fractions": {
+      "displacement_field_energy_component_fractions": {
         "x_longitudinal": 0.0847234439810757,
         "y_transverse": 0.006685749782755548,
         "z_transverse": 0.9085908062361568
@@ -279,7 +279,8 @@
     "Constant real, isotropic indices; no material dispersion or absorption.",
     "Straight infinitely extended waveguide only; no bends, tapers, couplers, surface roughness or process variation.",
     "Only the two lowest band branches were requested; this is not an exhaustive higher-order mode-count certification.",
-    "No measured propagation loss, cavity coupling, AlN tuning or quantum-device performance is calculated."
+    "No measured propagation loss, cavity coupling, AlN tuning or quantum-device performance is calculated.",
+    "The reported transverse component fractions are displacement-field D energy fractions, not raw electric-field E amplitude fractions."
   ],
   "not_physical_validation": true
 }
