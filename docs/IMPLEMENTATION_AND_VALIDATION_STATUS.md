@@ -22,7 +22,9 @@ TRIFLECT has a connected reduced-order simulation foundation for photonic modes,
 
 ## Gate-fidelity reporting rule
 
-No single measured or physically validated TRIFLECT gate-fidelity percentage is currently established by the repository evidence.
+No measured or physically validated TRIFLECT gate-fidelity percentage is currently established by the repository evidence.
+
+An architecture-specific **virtual Layer 2 controlled-Z screen** is now published in [the virtual benchmark report](LAYER2_VIRTUAL_GATE_BENCHMARK.md). Its synthetic nominal case reports 99.5987% success-weighted average gate fidelity, 99.4984% conditional Choi process fidelity and 96.8535% mean accepted-reflection probability, assuming 99% structural branch visibility and ideal local phase feed-forward. These are reproducible virtual-model outputs, not calibrated device predictions.
 
 A gate-fidelity result requires:
 - a declared target two-qubit unitary and computational basis;
