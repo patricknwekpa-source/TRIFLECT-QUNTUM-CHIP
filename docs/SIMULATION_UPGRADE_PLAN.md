@@ -26,14 +26,14 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 |---|---|---|---|---|
 | P0 | Freeze architecture and inputs | Geometry/material register | A single signed-off stack and parameter set | **Required before more detailed runs** |
 | P1 | Full-vector SiN mode solver | MPB via PyMeep | Vector E/H fields, n_eff, n_g estimate, core-energy fraction for the two lowest branches, mesh/supercell convergence | Completed in CI for provisional legacy geometry; actual geometry still required |
-| P2 | Dispersive DBR | Transfer matrix with complex n + measured witness | R/T vs wavelength, angle, TE/TM, thickness tolerance | First-order model only |
+| P2 | Dispersive DBR | Complex-index dispersive planar TMM with source/temperature-gated n,k table | Spectral TE/TM reflectance/transmittance/absorptance and power conservation | Solver implemented; real layer thicknesses and optical-constant CSV still missing |
 | P3 | SnV nanobeam cavity | Meep 3-D FDTD + Harminv + DFT fields | Resonance, Q, emitter-position/dipole-specific V_eff, ideal Purcell estimate and mesh/PML convergence | Solver implemented; physical run blocked by missing reviewed geometry/material inputs |
 | P4 | Diamond-to-SiN transfer | Meep 3-D FDTD eigenmode decomposition | Complex S11/S21, modal power balance, wavelength/alignment sweeps and mesh/PML comparisons | Solver implemented for stacked counter-tapers in homogeneous lossless background; physical inputs missing |
 | P5 | AlN actuator | Tensor quasi-static elasticity + photoelastic perturbation | Strain/displacement, first-order index and resonance shift under supplied tensors/overlap | Reduced-order model implemented; actual device tensors/geometry/review are missing |
 | P6 | Spin-photon interface | Single-sided cavity-QED input-output model | Spin-branch reflection amplitude/phase, cooperativity and detuning response | Generic model implemented; actual SnV parameters and selection rules not supplied |
-| P7 | Two-node protocol | Generic density-matrix + detector-POVM engine | Conditional spin states, herald probability, Bell fidelity, concurrence, negativity and noise sensitivity | Engine implemented; TRIFLECT protocol and detector POVM are not yet derived/reviewed |
-| P8 | System robustness | Monte Carlo / uncertainty propagation | Sensitivity of fidelity/rate to fabrication, spectral and detector errors | Not run |
-| P9 | Layout and fabrication review | Process-specific CAD + DRC/LVS | Foundry-compatible layout and sign-off report | Not started |
+| P7 | Two-node protocol and gate fidelity | Density-matrix/POVM heralding engine plus normalized-Choi/Kraus gate analysis | Conditional state, herald probability, Bell-state fidelity, process fidelity, average gate fidelity and leakage-adjusted gate metrics | Generic engines and synthetic tests implemented; physical protocol and gate-channel characterization missing |
+| P8 | System robustness | Monte Carlo uncertainty propagation for stage efficiencies and separate gate-fidelity factors | End-to-end success distribution, percentiles and factor sensitivity | Generic engine implemented; measured/sourced physical uncertainty distributions missing |
+| P9 | Layout and fabrication review | PDK/GDS/layer-map/DRC/LVS evidence hash validator and fail-closed release gate | Process-specific layout evidence and sign-off consistency checks | Validator implemented; no selected foundry PDK, actual physical GDS or official reports supplied |
 
 ## P1 — Full-vector waveguide model
 
@@ -184,3 +184,30 @@ Accordingly, **the software engines and their numerical test scaffolding are imp
 
 
 The v8.5 cavity-QED addition is `simulations/sn_v_cavity_qed_input_output.py`, with a blank `config/sn_v_cavity_qed_template.json`. It calculates weak-excitation, single-sided cavity reflection for two spin branches when their transition-coupling flags and sample-specific rates are provided. Synthetic tests check the limiting one-port and cooperativity cases. It does not establish the actual SnV spin selection rules, cavity rates, optical linewidths or pulse response.
+
+
+## v8.6 — gate fidelity, robust performance and release evidence
+
+### Quantum gate fidelity
+
+Added `simulations/quantum_gate_fidelity.py` and `config/quantum_gate_fidelity_template.json`. The engine accepts a reviewed target unitary and a complete computational-subspace CPTP Kraus representation. It checks trace preservation and Choi positivity, reports normalized-Choi process fidelity, exact average gate fidelity, sampled Haar-state fidelity, gate infidelity, and a separately supplied leakage-adjusted metric. It supports an ensemble of channel realizations to propagate process/tomography uncertainty.
+
+A Bell-state fidelity from the remote-entanglement simulator is a **state fidelity**, not a universal gate fidelity. The process-fidelity engine requires a channel characterization over a complete input basis. No TRIFLECT gate fidelity is claimed until real process-tomography or independently reviewed model input is supplied.
+
+### Dispersive DBR model
+
+Added `simulations/dbr_dispersive_tmm.py`, a blank complex-index CSV intake table, a reviewed stack template and synthetic Fresnel/quarter-wave/absorption tests. The new planar TMM interpolates sourced (n(\lambda)+ik(\lambda)) at the requested temperature and computes TE/TM reflectance, transmittance and absorptance. Each optical-constant row carries source/sample IDs and uncertainty fields. The legacy assumed constant-index DBR remains unchanged; no actual material values or physical layer thicknesses were inferred.
+
+The model is planar, coherent and isotropic. Roughness, scattering, finite aperture and lateral patterning remain outside this TMM.
+
+### System robustness
+
+Added `simulations/system_robustness.py` and a blank uncertainty contract. It samples user-supplied stage-success distributions and calculates the end-to-end product distribution, percentiles and first-pass Pearson sensitivity screening. Gate-fidelity factors are propagated and reported separately, not multiplied into the success probability. Independent sampling is a stated simplifying assumption. Correlated process, spectral and detector errors still need a reviewed covariance/error model.
+
+### Fabrication release evidence
+
+Added `config/fabrication_release_template.json`, `tools/validate_fabrication_release.py` and a fail-closed CI test. This validates local SHA-256 matches for a PDK archive, physical GDS, layer map and report files, and checks declared DRC/LVS/reliability and review fields. It does not run or authenticate foundry tools/reports. The conceptual GDS remains non-fabrication and the release gate remains blocked until a real PDK, physical layout, official reports and signed approvals exist.
+
+### CI and evidence boundaries
+
+The v8.6 checks use synthetic channels, distributions and optical constants only to test equations and code paths. The templates remain blank and unauthorized in CI. A passing synthetic test is not a physical performance value, foundry sign-off or measured gate fidelity.
