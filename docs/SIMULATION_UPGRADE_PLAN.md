@@ -144,3 +144,10 @@ The latest full workflow run [50503668427](https://github.com/patricknwekpa-sour
 Raw field arrays and full simulation summaries are retained in the workflow artifact. Compact checked tables and reports are committed under `results/mpb_higher_order_survey/` and `results/mpb_scalar_benchmark/`.
 
 The device-specific solver remains intentionally blocked until the real dimensioned cross-section and sample-specific optical properties are supplied. The 2–4 K material-data gap is still unresolved.
+
+
+## v8.4 — transfer and quantum-protocol input contracts
+
+This pass adds `config/diamond_sin_transfer_template.json` and `config/spin_photon_protocol_template.json`, plus `tools/validate_next_stage_inputs.py` and `tests/verify_next_stage_input_gates.py`. The transfer contract records the geometry, material, alignment, port and convergence inputs needed before an electromagnetic coupling study. The protocol contract records the spin basis, optical transitions, photon states, pulse sequence, interferometer, detection/heralding rules, local corrections and noise model needed before deriving a conditional two-spin state.
+
+Both source templates intentionally remain incomplete, with unknown inputs null and model/review authorisation false. The new CI step verifies that state. It does not execute a transfer solver, select a spin-photon protocol, or generate coupling, heralding, fidelity or entanglement metrics. A future modelling pass must use separate reviewed input copies with traceable provenance.
