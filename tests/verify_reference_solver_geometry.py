@@ -104,11 +104,13 @@ def transfer_fixture() -> dict:
     return {
         "status": "REVIEWED_TRANSFER_FDTD_INPUT",
         "model_authorized": True,
+        "background_stack_model": "homogeneous_lossless",
         "review": {
             "geometry_reviewed": True,
             "materials_reviewed": True,
             "alignment_reviewed": True,
             "numerical_setup_reviewed": True,
+            "background_stack_reviewed": True,
             "reviewer_role": "software-test-fixture-only",
             "review_date": "2099-01-01",
             "review_record": "synthetic unit-test fixture; not a real review",
@@ -195,6 +197,38 @@ def transfer_checks() -> None:
     )
     if len(geometry) != 4:
         raise AssertionError("Explicit taper-section builder should create two access blocks and two taper prisms.")
+
+    # Explicit background-region stack blocks are passed to both the reference
+    # and coupler geometries, and expand the simulation domain to include them.
+    stacked = transfer_fixture()
+    stacked["background_stack_model"] = "explicit_regions"
+    stacked["geometry_um"]["background_regions"] = [
+        {
+            "label": "unit-test oxide substrate layer",
+            "center_xyz_um": [0.0, 0.0, -0.65],
+            "size_xyz_um": [10.0, 6.0, 1.0],
+            "n_real": 1.45,
+            "k_imag": 0.0,
+            "source_or_sample_id": "unit-test-only",
+        }
+    ]
+    validate_transfer(stacked)
+    stacked_geometry, _, _, _, _ = build_transfer_geometry(
+        stacked,
+        stacked["geometry_um"]["alignment_cases"][0],
+        20.0,
+    )
+    if len(stacked_geometry) != 5:
+        raise AssertionError("Explicit stack geometry should add one background block before the four waveguide shapes.")
+
+    missing_stack_review = transfer_fixture()
+    missing_stack_review["review"]["background_stack_reviewed"] = False
+    try:
+        validate_transfer(missing_stack_review)
+    except TransferInputError:
+        pass
+    else:
+        raise AssertionError("Transfer solver accepted an unreviewed background-stack model.")
 
     # A nominal mathematical zero-width tip is acceptable in a paper reference
     # preview, but it is not a finite physical waveguide and must fail FDTD input validation.
