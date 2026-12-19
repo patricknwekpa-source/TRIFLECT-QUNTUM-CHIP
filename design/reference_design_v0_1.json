@@ -1,0 +1,261 @@
+{
+  "schema_version": "TRIFLECT_RESEARCH_BENCHMARKED_REFERENCE_DESIGN_V0_1",
+  "design_revision": "0.1",
+  "status": "LITERATURE_BENCHMARKED_CONCEPT_NOT_DEVICE_DATA",
+  "is_triflect_measured_device_data": false,
+  "solver_authorized": false,
+  "fabrication_authorized": false,
+  "design_intent": "A coherent reference concept for a 619 nm SnV spin-photon interconnect, assembled from separately published SnV cavity, diamond-SiN transfer and AlN actuator demonstrations. The combined stack is a new integration hypothesis, not a device already demonstrated in the cited papers.",
+  "project_target": {
+    "snv_zero_phonon_line_nm": 619,
+    "intended_operating_temperature_K": [2, 4],
+    "temperature_note": "Project target only. Individual research benchmarks below were measured at 4 K, 9 K or room temperature as individually stated."
+  },
+  "selected_architecture": {
+    "snv_cavity_topology": "single_sided_diamond_photonic_crystal_cavity",
+    "optical_transfer": "evanescent_diamond_to_exposed_sin_waveguide_in_oxide_window",
+    "mechanical_tuning": "AlN_piezoelectric_cantilever_coupled_to_diamond_quantum_microchiplet",
+    "remote_interconnect": "two_remote_nodes_with_photon_interference_at_a_central_analyser",
+    "integration_status": "cross-paper engineering concept; not co-demonstrated as one stack"
+  },
+  "snv_cavity_references": {
+    "primary_high_coherent_cavity": {
+      "source_id": "CODREANU_PRX_2026",
+      "citation": "Codreanu et al., Above-Unity Coherent Cooperativity of Tin-Vacancy Centers in Diamond Photonic Crystal Cavities, Physical Review X 16, 021060 (2026)",
+      "doi": "10.1103/z514-v4n6",
+      "url": "https://doi.org/10.1103/z514-v4n6",
+      "measurement_context": {
+        "snv_zpl_nm": 619,
+        "cryogenic_characterization_temperature_K": 9,
+        "quality_factor_max": 25400,
+        "quality_factor_uncertainty": 400,
+        "purcell_reduced_lifetime_cooperativity": 20.6,
+        "cooperativity_uncertainty": 1.1,
+        "coherent_cooperativity": 8.3,
+        "coherent_cooperativity_uncertainty": 1.2,
+        "cavity_transmission_extinction_contrast_percent": 98.8,
+        "extinction_contrast_uncertainty_percent": 0.4,
+        "data_classification": "published experimental results on the authors' devices; not TRIFLECT measurements"
+      },
+      "reported_design_table_geometry": {
+        "lattice_constant_nm": 206,
+        "hole_radius_nm": 71,
+        "waveguide_and_cavity_width_nm": 275,
+        "table_thickness_parameter_nm": 230,
+        "fractional_defect_deviation": 0.1,
+        "defect_profile_slope_parameter": 1.05,
+        "defect_half_cells_N": 7,
+        "strong_mirror_unit_cells": 13,
+        "weak_mirror_unit_cells_range": [1, 6],
+        "minimum_waveguide_taper_hole_radius_nm_approx": 25,
+        "inter_device_pitch_um": 3,
+        "support_anchor_offset_from_strong_mirror_nm_approx": 850
+      },
+      "reported_fabrication_note": {
+        "post_upward_etch_thickness_nm_approx": 180,
+        "thickness_reconciliation_required": true,
+        "reason": "The paper's cavity design table lists a 230 nm thickness parameter, while its fabrication narrative reports thinning devices to approximately 180 nm. Resolve the actual cavity cross-section from the source data/SEM/AFM before any 3-D model run."
+      },
+      "derived_defect_pitch_profile": {
+        "method": "Derived from the paper's published equations using a_n=206 nm, d=0.1, eta=1.05, N=7. Values are mathematical reconstruction of the published design profile, not a measured device hole-by-hole SEM trace.",
+        "from_cavity_center_to_mirror_nm": [185.4, 186.4132, 189.2868, 193.4084, 197.9916, 202.1132, 204.9868, 206.0],
+        "dimensionless_period_factors": [0.9, 0.9049184, 0.9188678, 0.9388756, 0.9611244, 0.9811322, 0.9950816, 1.0]
+      },
+      "geometry_limits": [
+        "The single-sided cavity contains a strong mirror, a 2N-cell defect region, a weak mirror and an adiabatic taper to a diamond waveguide.",
+        "The waveguide taper length and end width are not specified by the extracted main-text parameters.",
+        "The complete cavity thickness is internally inconsistent between the design table and fabrication narrative and must be resolved.",
+        "The reference device is not the TRIFLECT device; the reported Q and cooperativity must not be assigned to TRIFLECT."
+      ]
+    },
+    "secondary_measured_thin_film_geometry": {
+      "source_id": "LEE_PRAPPLIED_2026",
+      "citation": "Lee et al., Quantum Nanophotonic Interface for Tin-Vacancy Centers in Thin-Film Diamond, Physical Review Applied 25, 044074 (2026)",
+      "doi": "10.1103/vwt7-b64x",
+      "url": "https://doi.org/10.1103/vwt7-b64x",
+      "design_geometry": {
+        "diamond_membrane_thickness_nm": 180,
+        "designed_beam_width_nm": 300,
+        "designed_hole_diameter_nm": 115,
+        "mirror_holes_each_side": 10,
+        "central_cavity_holes": 12,
+        "design_lattice_spacing_sweep_nm": [180, 210],
+        "lattice_spacing_step_nm": 2.5
+      },
+      "measured_angled_device_geometry": {
+        "beam_width_nm": 325,
+        "beam_width_uncertainty_nm": 2,
+        "average_hole_diameter_nm": 119,
+        "hole_diameter_uncertainty_nm": 4,
+        "lattice_constant_nm": 197.5,
+        "sidewall_angle_deg_range": [5, 10]
+      },
+      "measured_parallel_device_geometry": {
+        "beam_width_nm": 326,
+        "beam_width_uncertainty_nm": 13,
+        "average_hole_diameter_nm": 134,
+        "hole_diameter_uncertainty_nm": 3,
+        "lattice_constant_nm": 210,
+        "sidewall_angle_deg_range": [5, 10]
+      },
+      "performance_context": {
+        "temperature_K": 4,
+        "quality_factor_max_approx": 6000,
+        "maximum_lifetime_reduction_factor": 12,
+        "targeted_C_transition_purcell_factor": 26.2,
+        "purcell_uncertainty": 1.5,
+        "C_to_D_branching_ratio": 0.75,
+        "branching_ratio_uncertainty": 0.01,
+        "data_classification": "published measurements on the authors' thin-film devices; not TRIFLECT measurements"
+      },
+      "geometry_limits": [
+        "This thin-film cavity study explicitly did not include waveguide transmission access to the cavities; devices were probed confocally out of plane.",
+        "The measured geometry is therefore a cavity reference, not a demonstrated diamond-to-SiN coupler geometry."
+      ]
+    }
+  },
+  "diamond_sin_transfer_reference": {
+    "source_id": "CHEN_OPTICA_QUANTUM_2024",
+    "citation": "Chen et al., A Scalable Cavity-Based Spin-Photon Interface in a Photonic Integrated Circuit, Optica Quantum 2 (2024)",
+    "doi": "10.1364/OPTICAQ.509233",
+    "url": "https://doi.org/10.1364/OPTICAQ.509233",
+    "operating_wavelength_nm": 619,
+    "stack_architecture": "oxide-clad SiN PIC with an oxide window exposing the local SiN waveguide; diamond quantum microchiplet transferred above the exposed waveguide; a microwave line is beneath the diamond nanostructure in the demonstrated reference architecture",
+    "reported_geometry": {
+      "exposed_sin_waveguide_thickness_nm": 100,
+      "diamond_taper_width_start_nm": 260,
+      "diamond_taper_width_end_nm": 50,
+      "diamond_taper_length_um": 9,
+      "sin_taper_width_start_nm": 1000,
+      "sin_taper_width_end_nm_nominal": 0,
+      "sin_taper_length_um": 4,
+      "diamond_sin_overlap_length_um_approx": 21
+    },
+    "reported_transfer": {
+      "simulated_transfer_efficiency_zero_angular_offset": 0.944,
+      "estimated_transfer_efficiency_at_0p5_degree_offset": 0.91,
+      "data_classification": "FDTD simulation and SEM-based alignment estimate from the cited paper, not TRIFLECT measurements"
+    },
+    "reported_integrated_cavity_benchmarks": {
+      "measured_Q_values": [900, 767, 631, 840],
+      "measurement_context": "room-temperature integrated channels reported in the paper",
+      "average_SnV_cavity_purcell_factor_approx": 7
+    },
+    "limits": [
+      "The transfer result corresponds to the source paper's specific oxide-window, transfer-printed geometry and boundary conditions.",
+      "The repository's first Meep transfer solver uses a homogeneous-background counter-taper model and is not a faithful reproduction of the full oxide-window stack.",
+      "The 94.4% and 91% figures are reference benchmarks only and must not replace the 70% legacy virtual link-budget assumption as if measured on TRIFLECT."
+    ]
+  },
+  "aln_strain_actuator_reference": {
+    "source_id": "CLARK_NANOLETT_2024",
+    "citation": "Clark et al., Nanoelectromechanical Control of Spin-Photon Interfaces in a Hybrid Quantum System on Chip, Nano Letters 24, 1316-1323 (2024)",
+    "doi": "10.1021/acs.nanolett.3c04301",
+    "url": "https://doi.org/10.1021/acs.nanolett.3c04301",
+    "architecture": "AlN piezoelectric cantilever mechanically coupled to a diamond quantum microchiplet; trenches confine actuator motion; SiN waveguides provide optical coupling through inverse tapers",
+    "reported_device_footprint_um2_approx": 100,
+    "reported_performance": {
+      "dc_optical_transition_tuning_GHz_lower_bound": 20,
+      "dc_hold_voltage_V": 60,
+      "dc_hold_power_nW_upper_bound": 1,
+      "ac_drive_voltage_V": 0.25,
+      "ac_resonant_frequency_MHz": 10,
+      "ac_transition_modulation_GHz_approx": 1.9,
+      "device_capacitance_pF_approx": 1,
+      "snv_strain_susceptibility_PHz_per_strain": -0.490,
+      "strain_susceptibility_uncertainty_PHz_per_strain": 0.075,
+      "snv_implant_depth_nm": 75,
+      "snv_implant_depth_uncertainty_nm": 5,
+      "optical_linewidth_MHz_for_one_reported_emitter": 120,
+      "optical_linewidth_uncertainty_MHz": 18,
+      "data_classification": "published measurements and calibrated FEM interpretation on the authors' device"
+    },
+    "geometry_not_reported_in_main_text": [
+      "cantilever length and width",
+      "AlN film thickness",
+      "electrode thickness, width, gap and routing",
+      "mechanical anchor and trench dimensions",
+      "QMC bond/contact dimensions"
+    ],
+    "limits": [
+      "The approximately 100 um^2 figure is a device-footprint area, not an exact length-by-width specification.",
+      "The 1.9 GHz response is measured under resonant mechanical drive and must not be treated as a static tuning gain.",
+      "The reported strain susceptibility and tuning data are reference measurements, not a calibrated TRIFLECT actuator curve."
+    ]
+  },
+  "aln_material_reference_only": {
+    "elastic_piezoelectric_source": {
+      "source_id": "WANG_MICROMACHINES_2022",
+      "citation": "Wang et al., A Strategy for Extracting Full Material Coefficients of AlN Thin Film Based on Resonance Method, Micromachines 13(4), 513 (2022)",
+      "doi": "10.3390/mi13040513",
+      "url": "https://doi.org/10.3390/mi13040513",
+      "orientation": "c-axis-oriented AlN thin-film reference",
+      "elastic_stiffness_CE_GPa": {"c11": 345, "c12": 125, "c13": 120, "c33": 395, "c44": 118},
+      "piezoelectric_stress_coefficients_C_per_m2": {"e31": -0.58, "e33": 1.55, "e15": -0.48},
+      "relative_permittivity_at_constant_stress": {"epsilon11_T": 8.2, "epsilon33_T": 10.8},
+      "density_kg_per_m3": 3260,
+      "classification": "literature reference coefficients; not same-sample cryogenic measurements"
+    },
+    "photoelastic_source": {
+      "source_id": "LIU_BRUCH_TANG_AOP_2023",
+      "citation": "Liu, Bruch and Tang, Aluminum Nitride Photonic Integrated Circuits: From Piezo-Optomechanics to Nonlinear Optics, Advances in Optics and Photonics 15, 236-317 (2023)",
+      "doi": "10.1364/AOP.479017",
+      "url": "https://doi.org/10.1364/AOP.479017",
+      "photoelastic_coefficients": {"p11": -0.100, "p12": -0.027, "p13": -0.019, "p33": -0.107, "p44": -0.032, "p66": -0.037},
+      "classification": "review-compiled reference values; not a temperature-resolved TRIFLECT film tensor"
+    }
+  },
+  "dbr_reference_design": {
+    "source_id": "TRIFLECT_LEGACY_CONFIG_DERIVED",
+    "wavelength_nm": 619,
+    "pair_count": 12,
+    "sequence_from_diamond": ["SiO2", "Ta2O5"],
+    "material_indices_real_assumed": {"SiO2": 1.457, "Ta2O5": 2.12},
+    "quarter_wave_layer_thickness_nm_calculated": {"SiO2": 106.2113933, "Ta2O5": 72.9952830},
+    "total_12_pair_thickness_nm_calculated": 2150.4801156,
+    "calculation": "d=lambda/(4*n), normal incidence",
+    "classification": "calculated from the repository's legacy assumed real refractive indices; no complex n,k, measured thickness or sample-specific coating data"
+  },
+  "proposed_engineering_decisions": {
+    "reference_wavelength_nm": 619,
+    "candidate_sin_waveguide_thickness_nm": 100,
+    "candidate_sin_waveguide_thickness_basis": "reported exposed SiN waveguide in Chen et al. 2024",
+    "diamond_sin_overlap_length_um": 21,
+    "diamond_taper_dimensions": {"width_start_nm": 260, "width_end_nm": 50, "length_um": 9},
+    "sin_taper_dimensions": {"width_start_nm": 1000, "width_end_nm_nominal": 0, "length_um": 4},
+    "snv_cavity_candidate": "Codreanu et al. 2026 single-sided cavity reference; use table geometry as a design starting point only and resolve 230 nm versus approximately 180 nm thickness before 3-D modelling",
+    "aln_actuator_candidate": "Clark et al. 2024 AlN cantilever/QMC mechanical coupling architecture; do not set cantilever dimensions until the supporting information or a selected process layout is reviewed",
+    "dbr_candidate": "12-pair legacy quarter-wave starting stack; replace with coating-specific layer thicknesses and complex n,k before optimization",
+    "unassigned_values_must_remain_null": [
+      "actual_substrate_thickness",
+      "oxide_window_dimensions",
+      "diamond_sin_vertical_gap",
+      "bond_layer_thickness",
+      "AlN_cantilever_length",
+      "AlN_cantilever_width",
+      "AlN_film_thickness",
+      "AlN_electrode_gap",
+      "actual_SnV_xyz_position",
+      "actual_SnV_dipole_vector_in_device_frame",
+      "actual_DBR_layer_thicknesses",
+      "actual_DBR_complex_nk",
+      "actual_device_temperature"
+    ]
+  },
+  "integration_boundaries": [
+    "The primary SnV cavity performance reference, the diamond-SiN transfer reference and the AlN actuator reference come from different published devices and fabrication flows.",
+    "The diagrams are original redraws based on published dimensions and descriptions, not reproduced paper figures or fabrication masks.",
+    "No 3-D Meep FDTD, MPB, FEM, transfer-matrix sample simulation or quantum-protocol performance result is claimed by this reference design.",
+    "Existing physical solver templates must remain incomplete and fail-closed until actual geometry/material data are reviewed.",
+    "The previous integrated virtual system results and 70% transfer assumption remain unchanged by this reference package."
+  ],
+  "sources": [
+    {"id":"CODREANU_PRX_2026","doi":"10.1103/z514-v4n6","url":"https://doi.org/10.1103/z514-v4n6","role":"single-sided SnV cavity geometry and coherent-coupling measurements"},
+    {"id":"LEE_PRAPPLIED_2026","doi":"10.1103/vwt7-b64x","url":"https://doi.org/10.1103/vwt7-b64x","role":"thin-film SnV cavity SEM dimensions and 4 K Purcell measurements"},
+    {"id":"CHEN_OPTICA_QUANTUM_2024","doi":"10.1364/OPTICAQ.509233","url":"https://doi.org/10.1364/OPTICAQ.509233","role":"diamond-SiN coupler geometry and FDTD transfer benchmark"},
+    {"id":"CLARK_NANOLETT_2024","doi":"10.1021/acs.nanolett.3c04301","url":"https://doi.org/10.1021/acs.nanolett.3c04301","role":"AlN cantilever strain-control architecture and measured SnV tuning"},
+    {"id":"WANG_MICROMACHINES_2022","doi":"10.3390/mi13040513","url":"https://doi.org/10.3390/mi13040513","role":"c-axis AlN elastic, piezoelectric and dielectric reference coefficients"},
+    {"id":"LIU_BRUCH_TANG_AOP_2023","doi":"10.1364/AOP.479017","url":"https://doi.org/10.1364/AOP.479017","role":"AlN photoelastic reference compilation"},
+    {"id":"RODRIGUEZ_DE_MARCOS_OME_2016","doi":"10.1364/OME.6.003622","url":"https://doi.org/10.1364/OME.6.003622","role":"SiO2/Ta2O5 thin-film optical-constant reference; not loaded as device n,k"}
+  ]
+}
