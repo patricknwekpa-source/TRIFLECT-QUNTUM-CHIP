@@ -28,13 +28,15 @@ def main() -> int:
     run("tests/verify_spin_photon_heralding.py")
     run("simulations/bosonic_spin_photon_interference.py", "--expect-blocked")
     run("tests/verify_bosonic_spin_photon_interference.py")
+    run("simulations/triflect_heralded_gate_fidelity.py", "--expect-blocked")
+    run("tests/verify_triflect_heralded_gate_fidelity.py")
     run("simulations/triflect_system_performance.py", "--expect-blocked")
     run("tests/verify_triflect_system_performance.py")
     run("simulations/aln_piezo_optical_model.py", "--expect-blocked")
     run("tests/verify_aln_piezo_optical_model.py")
     run("simulations/sn_v_cavity_qed_input_output.py", "--expect-blocked")
     run("tests/verify_cavity_qed_input_output.py")
-    print("PASS: protocol, system-performance, AlN and cavity-QED input gates remain closed; synthetic quantum and tensor benchmarks pass.")
+    print("PASS: entanglement, system-performance, heralded-gate, AlN and cavity-QED gates remain closed; synthetic quantum and tensor benchmarks pass.")
     return 0
 
 
