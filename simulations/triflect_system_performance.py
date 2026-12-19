@@ -49,7 +49,7 @@ DEFAULT_OUTPUT = ROOT / "results" / "triflect_system_performance" / "summary.jso
 I2 = np.eye(2, dtype=complex)
 I4 = np.eye(4, dtype=complex)
 PAULI_Z = np.diag([1.0, -1.0]).astype(complex)
-HBAR_PLANCK = 6.62607015e-34
+PLANCK_H = 6.62607015e-34
 BOLTZMANN = 1.380649e-23
 MODE_NAMES = ("L_H", "L_V", "R_H", "R_V")
 
@@ -103,7 +103,7 @@ def thermal_spin_channel(
     if temperature_K == 0.0:
         p_excited = 0.0
     else:
-        exponent = HBAR_PLANCK * spin_splitting_hz / (BOLTZMANN * temperature_K)
+        exponent = PLANCK_H * spin_splitting_hz / (BOLTZMANN * temperature_K)
         p_excited = 0.0 if exponent > 700 else 1.0 / (1.0 + math.exp(exponent))
 
     gamma = -math.expm1(-storage_time_s / t1_s)
