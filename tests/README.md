@@ -27,7 +27,7 @@ The MPB test validates output schema, consistency with the shared configuration 
 
 Passing software/solver tests does not validate a fabricated device, actual material dispersion/loss, process DRC/LVS, cavity-QED performance or quantum entanglement.
 
-The per-band MPB survey is a single-mesh/single-domain screen. A root that is not bracketed is recorded and skipped; only roots that pass the configured cladding light-line and core-overlap tests are marked as candidates. Extra candidates are not accepted without their own convergence study.
+The per-band MPB survey is a single-mesh/single-domain screen. In the 619 nm legacy baseline, bands 1–4 had target roots; only 1–2 passed the current core-guided criteria, while bands 3–4 fell below the assumed SiO2 cladding light line. Bands 5–8 had no sampled sign change, which does not prove that no mode exists outside the finite range. Extra candidate branches are not accepted without their own convergence study.
 
 The reviewed-device cross-section gate checks the input drawing checksum, review status, core top/bottom widths, height, top/bottom claddings, substrate, numerical buffers, n/k data provenance, wavelength and temperature. The template intentionally remains blank and is expected to be blocked. The device solver is syntax-checked in CI, but it is not run against a fabricated or guessed geometry.
 

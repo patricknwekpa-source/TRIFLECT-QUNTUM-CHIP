@@ -19,8 +19,8 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | DBR layer errors | 2,000 Monte Carlo samples per assumed sigma of 0.5/1/2 nm | Analyst-selected scenarios, not measured coating tolerances |
 | SiN scalar models | EIM and scalar 2-D Helmholtz screening | Approximate scalar models |
 | SiN full-vector mode screen | Two guided vectorial branches; n_eff 1.562735 and 1.506490 in the highest-resolution/largest-domain run | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
-| Higher-order band screen | Direct frequency-versus-k root search requested bands 1–8 | Roots must match 619 nm; only bands above the cladding light line and core-overlap threshold are candidates; single mesh/domain only |
-| Material-source audit | SiO2 and SiN reference sources documented with process and temperature limits | Literature rows are not project-specific device inputs; the 2–4 K material dataset remains missing |
+| Higher-order band screen | 8 bands scanned; 4 target roots, 2 core-guided candidates on the legacy assumed geometry | Bands 3–4 below assumed SiO2 light line; 5–8 not bracketed in sampled range; single mesh/domain only |
+| Material-source audit | Five material rows remain UNKNOWN; six literature references audited | No actual-device n/k data at 619 nm and 2–4 K; references remain literature-only |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
 | SnV cavity/Purcell | Not simulated | Requires complete 3-D geometry and sourced optical constants |
 | Diamond-to-SiN transfer | Not simulated | Requires taper/gap geometry and electromagnetic coupling analysis |
@@ -58,7 +58,7 @@ python simulations/analytic_slab_crosscheck.py
 python tests/verify_analytic_slab_crosscheck.py
 ```
 
-The baseline solver outputs the two lowest vectorial branches and mesh/domain convergence under `results/mpb_full_vector_waveguide/`. The higher-order survey samples MPB's sorted frequency spectrum against wavevector, refines individual target-frequency roots, and records all eight requested bands under `results/mpb_higher_order_survey/`. Any extra branch is only a candidate pending its own mesh/domain convergence. A separate scalar symmetric-slab TE0 calculation checks whether the MPB strip-mode indices lie below the vertical-slab bound; this is a plausibility check, not a second full-vector solver. GitHub Actions uploads E/H fields and reports as workflow artifacts.
+The baseline solver outputs the two lowest vectorial branches and mesh/domain convergence under `results/mpb_full_vector_waveguide/`. The higher-order screen found four target roots among eight requested bands, but only bands 1 and 2 meet the assumed core-guided tests; bands 3 and 4 lie below the assumed SiO2 light line, while bands 5–8 had no sign change in the sampled k-range. This remains a single-mesh/domain survey, not a complete mode count. The independent scalar slab calculation gives TE0 n_eff=1.709974 and passes its strip-mode plausibility bound; it is not a second full-vector solver. The successful complete verification run is [50503668427](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50503668427).
 
 **Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
 

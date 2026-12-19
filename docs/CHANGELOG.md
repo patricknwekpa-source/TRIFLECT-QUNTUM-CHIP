@@ -1,5 +1,13 @@
 # Change log
 
+## v8.3.2 — 2026-12-19
+
+- Completed the direct frequency-versus-k higher-order survey and committed a compact result table/report.
+- Found four target-frequency roots in the provisional baseline; two satisfy the current core-guided criteria. Bands 3–4 fall below the assumed SiO2 cladding light line; bands 5–8 have no sign change in the finite sampled k interval.
+- Added the CI-validated analytical symmetric-slab TE0 comparison (n_eff = 1.709974) as a scalar plausibility check, explicitly not a second full-vector solver.
+- Completed the material intake/reference audit: five UNKNOWN material rows and six literature-only source rows passed.
+- Verified full workflow success: scientific-models, conceptual-gds and full-vector-waveguide jobs all passed in run 50503668427.
+
 ## v8.3.1 — 2026-12-19
 
 - Corrected the material intake template so UNKNOWN markers occupy the status column, with all numeric n/k/temperature/wavelength fields blank.

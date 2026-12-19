@@ -1,6 +1,6 @@
 # TRIFLECT simulation upgrade programme
 
-**Version:** v8.1 programme, 19 December 2026  
+**Version:** v8.3 programme, 19 December 2026  
 **Purpose:** move the proposal from first-order component estimates toward defensible, reproducible component and system models.
 
 ## Current v8 work completed
@@ -131,3 +131,16 @@ No physical device dimensions have been inserted because no dimensioned device d
 - Added a closed-form symmetric 1-D TE0 slab-dispersion calculation as a plausibility bound on the 2-D MPB strip-mode indices.
 - Added a direct frequency-versus-k higher-order search with SciPy root refinement and target-wavelength assertions. The previous MPB `find_k` higher-band values are not used.
 - Important material gap: the available fused-silica cryogenic references identified here reach only 30 K or approximately 73 K; the device's likely 2–4 K environment still needs sample-specific or suitably justified optical data. SiN literature data are deposition/stoichiometry dependent and cannot be substituted for the actual film.
+
+
+## v8.3.2 — verified screening results
+
+The latest full workflow run [50503668427](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50503668427) passed all three jobs.
+
+- Higher-order survey: eight bands requested; four target-frequency roots; two core-guided candidates. Bands 1–2 have n_eff 1.5627349633 and 1.5064899071. Bands 3–4 have roots at n_eff 1.4549652909 and 1.4543489217, both below the assumed SiO2 cladding light line 1.457. Bands 5–8 have no sign change in the finite sampled k range. This is one mesh/domain screen, not a complete mode count.
+- Analytical vertical slab check: the scalar symmetric TE0 solution gives n_eff = 1.7099739013 for the legacy 120 nm film and assumed indices. The full-vector strip-mode values lie below this slab bound and above the cladding index. This is an analytical scalar plausibility check, not independent full-vector validation.
+- Material-source audit: five project material rows remain UNKNOWN and numeric-free; six published reference rows carry sample/process, temperature and wavelength limits and remain reference-only.
+
+Raw field arrays and full simulation summaries are retained in the workflow artifact. Compact checked tables and reports are committed under `results/mpb_higher_order_survey/` and `results/mpb_scalar_benchmark/`.
+
+The device-specific solver remains intentionally blocked until the real dimensioned cross-section and sample-specific optical properties are supplied. The 2–4 K material-data gap is still unresolved.

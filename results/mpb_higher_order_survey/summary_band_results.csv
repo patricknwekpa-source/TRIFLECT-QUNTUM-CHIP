@@ -1,0 +1,9 @@
+band,status,wavelength_nm,effective_index,classification,note
+1,ROOT_FOUND,618.999996120363,1.5627349632909109,CORE_GUIDED_CANDIDATE,Above assumed SiO2 cladding light line; passes core-overlap threshold.
+2,ROOT_FOUND,618.9999991977887,1.5064899071150857,CORE_GUIDED_CANDIDATE,Above assumed SiO2 cladding light line; passes core-overlap threshold.
+3,ROOT_FOUND,619.000887220747,1.4549652909076658,NOT_CORE_GUIDED,Below assumed SiO2 cladding light line n=1.457.
+4,ROOT_FOUND,618.9994924614632,1.4543489216534329,NOT_CORE_GUIDED,Below assumed SiO2 cladding light line n=1.457.
+5,NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE,,,UNRESOLVED,No sign change detected in the finite sampled k interval; not proof of mode absence.
+6,NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE,,,UNRESOLVED,No sign change detected in the finite sampled k interval; not proof of mode absence.
+7,NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE,,,UNRESOLVED,No sign change detected in the finite sampled k interval; not proof of mode absence.
+8,NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE,,,UNRESOLVED,No sign change detected in the finite sampled k interval; not proof of mode absence.
