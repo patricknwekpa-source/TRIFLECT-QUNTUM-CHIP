@@ -33,7 +33,6 @@ def main() -> int:
     assert aln["phase_matched_positive_drive"]["electric_field_magnitude_V_per_m"] <= config["aln_virtual_actuator"]["maximum_electric_field_V_per_m"]
     assert math.isclose(
         abs(aln["phase_matched_positive_drive"]["first_order_frequency_shift_Hz"]),
-        report["layer2_controlled_reflection_gate"]["nonlocal_controlled_phase_rad"] * 0 + 
         aln["target_cavity_detuning_rad_per_s"] / (2 * math.pi),
         rel_tol=1e-8,
     )
@@ -49,9 +48,13 @@ def main() -> int:
     assert 0.5 < two_node["aggregate"]["bell_state_fidelity"] <= 1.0
     assert 0.0 <= two_node["aggregate"]["concurrence"] <= 1.0
     assert 0.0 <= two_node["aggregate"]["negativity"] <= 0.5
+    assert abs(100.0 * two_node["aggregate"]["bell_state_fidelity"] - 97.34801702949205) < 1e-8
+    assert abs(two_node["accepted_PNR_herald_probability_before_path_and_detector_losses"] - 0.4999493034100892) < 1e-8
 
     link = report["end_to_end_virtual_link_budget"]
     assert 0.0 < link["end_to_end_pair_herald_probability_per_attempt"] < 1.0
+    assert abs(link["end_to_end_pair_herald_probability_per_attempt"] - 0.0026915439767777973) < 1e-10
+    assert abs(link["virtual_entanglement_generation_rate_per_s"] - 269.15439767777974) < 1e-7
     assert math.isclose(
         link["virtual_entanglement_generation_rate_per_s"],
         link["end_to_end_pair_herald_probability_per_attempt"] *
