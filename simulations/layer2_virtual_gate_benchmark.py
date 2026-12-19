@@ -223,7 +223,7 @@ def build_sensitivity_rows(config: dict[str, Any], validated: dict[str, Any]) ->
         rows.append({
             "sweep": "structural_coherence_visibility",
             "input_value": float(visibility),
-            "optimized_detuning_GHz": result["optimized_detuning_rad_per_s"] / 1e9,
+            "optimized_detuning_billion_rad_per_s": result["optimized_detuning_rad_per_s"] / 1e9,
             "nonlocal_phase_error_deg": result["nonlocal_phase_error_deg"],
             "conditional_process_fidelity_percent": 100.0 * result["conditional_choi_process_fidelity"],
             "success_weighted_average_gate_fidelity_percent": 100.0 * result["success_weighted_average_gate_fidelity"],
@@ -237,7 +237,7 @@ def build_sensitivity_rows(config: dict[str, Any], validated: dict[str, Any]) ->
         rows.append({
             "sweep": "internal_to_external_cavity_loss_ratio",
             "input_value": float(ratio),
-            "optimized_detuning_GHz": result["optimized_detuning_rad_per_s"] / 1e9,
+            "optimized_detuning_billion_rad_per_s": result["optimized_detuning_rad_per_s"] / 1e9,
             "nonlocal_phase_error_deg": result["nonlocal_phase_error_deg"],
             "conditional_process_fidelity_percent": 100.0 * result["conditional_choi_process_fidelity"],
             "success_weighted_average_gate_fidelity_percent": 100.0 * result["success_weighted_average_gate_fidelity"],
@@ -248,7 +248,7 @@ def build_sensitivity_rows(config: dict[str, Any], validated: dict[str, Any]) ->
         rows.append({
             "sweep": "detuning_calibration_error_fraction",
             "input_value": 100.0 * float(error),
-            "optimized_detuning_GHz": result["optimized_detuning_rad_per_s"] / 1e9,
+            "optimized_detuning_billion_rad_per_s": result["optimized_detuning_rad_per_s"] / 1e9,
             "nonlocal_phase_error_deg": result["nonlocal_phase_error_deg"],
             "conditional_process_fidelity_percent": 100.0 * result["conditional_choi_process_fidelity"],
             "success_weighted_average_gate_fidelity_percent": 100.0 * result["success_weighted_average_gate_fidelity"],
@@ -312,7 +312,7 @@ def build_report(config: dict[str, Any], config_sha256: str) -> tuple[dict[str, 
 def write_sensitivity_csv(rows: list[dict[str, Any]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
-        "sweep", "input_value", "optimized_detuning_GHz", "nonlocal_phase_error_deg",
+        "sweep", "input_value", "optimized_detuning_billion_rad_per_s", "nonlocal_phase_error_deg",
         "conditional_process_fidelity_percent", "success_weighted_average_gate_fidelity_percent",
         "accepted_reflection_probability_percent",
     ]
