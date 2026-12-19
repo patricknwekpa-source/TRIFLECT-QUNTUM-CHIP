@@ -134,8 +134,54 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
             if geometry.get(key) in (None, "", [], {}):
                 raise CavityInputError(f"geometry_um.{key} is required unless explicit hole arrays are supplied.")
         hole_centres, hole_radii = hole_profile_um(geometry)
-    if geometry.get("suspended_nanobeam_in_uniform_background") is not True:
-        raise CavityInputError("This solver supports only a suspended beam in a uniform background.")
+    additional_blocks = geometry.get("additional_blocks") or []
+    if geometry.get("suspended_nanobeam_in_uniform_background") is not True and not additional_blocks:
+        raise CavityInputError(
+            "A non-suspended nanobeam requires explicit geometry_um.additional_blocks for support/stack solids."
+        )
+    beam_segments = geometry.get("beam_segments")
+    if beam_segments is not None:
+        if not isinstance(beam_segments, list) or not beam_segments:
+            raise CavityInputError("geometry_um.beam_segments must be a nonempty list when supplied.")
+        ordered_segments = sorted(beam_segments, key=lambda item: float(item.get("x_start_um", float("nan"))))
+        if not math.isclose(float(ordered_segments[0]["x_start_um"]), -float(geometry["beam_length_um"])/2, abs_tol=1e-9):
+            raise CavityInputError("Beam segments must begin at the declared beam left edge.")
+        if not math.isclose(float(ordered_segments[-1]["x_end_um"]), float(geometry["beam_length_um"])/2, abs_tol=1e-9):
+            raise CavityInputError("Beam segments must end at the declared beam right edge.")
+        previous = None
+        for segment in ordered_segments:
+            for key in ("x_start_um", "x_end_um", "width_start_um", "width_end_um", "height_um"):
+                if key not in segment or not math.isfinite(float(segment[key])):
+                    raise CavityInputError(f"Every beam segment requires finite {key}.")
+            if float(segment["x_end_um"]) <= float(segment["x_start_um"]):
+                raise CavityInputError("Beam segment x_end_um must exceed x_start_um.")
+            if min(float(segment["width_start_um"]), float(segment["width_end_um"]), float(segment["height_um"])) <= 0:
+                raise CavityInputError("Beam segment widths and height must be positive.")
+            if max(float(segment["width_start_um"]), float(segment["width_end_um"])) > float(geometry["beam_width_um"]) + 1e-9:
+                raise CavityInputError("Beam segment width may not exceed the declared maximum beam width.")
+            if previous is not None:
+                if not math.isclose(float(previous["x_end_um"]), float(segment["x_start_um"]), abs_tol=1e-9):
+                    raise CavityInputError("Beam segments must be contiguous without gaps or overlaps.")
+                if not math.isclose(float(previous["width_end_um"]), float(segment["width_start_um"]), abs_tol=1e-9):
+                    raise CavityInputError("Adjacent beam segments must join continuously in width.")
+            previous = segment
+    if not isinstance(additional_blocks, list):
+        raise CavityInputError("geometry_um.additional_blocks must be a list.")
+    for region in additional_blocks:
+        if not isinstance(region, dict):
+            raise CavityInputError("Each additional support/stack solid must be an object.")
+        for key in ("center_xyz_um", "size_xyz_um", "n_real", "source_or_sample_id"):
+            if region.get(key) in (None, "", [], {}):
+                raise CavityInputError(f"additional_blocks.{key} is required.")
+        centre = np.asarray(region["center_xyz_um"], dtype=float)
+        size = np.asarray(region["size_xyz_um"], dtype=float)
+        if centre.shape != (3,) or size.shape != (3,) or not np.all(np.isfinite(centre)) or not np.all(np.isfinite(size)):
+            raise CavityInputError("Additional support/stack solids require finite xyz centre and size vectors.")
+        if np.any(size <= 0) or not math.isfinite(float(region["n_real"])) or float(region["n_real"]) <= 0:
+            raise CavityInputError("Additional support/stack solids require positive dimensions and refractive index.")
+        if float(region.get("k_imag", 0.0)) != 0:
+            raise CavityInputError("Additional cavity solids currently require lossless real indices.")
+
     materials = cfg.get("materials") or {}
     for key in ("diamond_n_real", "diamond_k_imag", "background_n_real",
                 "background_k_imag", "diamond_source_or_sample_id",
@@ -219,9 +265,41 @@ def make_geometry(cfg: dict[str, Any]) -> tuple[list[Any], mp.Medium]:
     length = float(g["beam_length_um"])
     width = float(g["beam_width_um"])
     thickness = float(g["beam_thickness_um"])
-    geometry: list[Any] = [
-        mp.Block(size=mp.Vector3(length, width, thickness), material=diamond)
-    ]
+    geometry: list[Any] = []
+    # Add finite support/stack regions first; beam and etched holes are then
+    # placed explicitly so the local nanobeam profile remains well defined.
+    for region in g.get("additional_blocks") or []:
+        region_material = mp.Medium(index=float(region["n_real"]))
+        geometry.append(mp.Block(
+            size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
+            center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
+            material=region_material,
+        ))
+    segments = g.get("beam_segments")
+    if segments:
+        for segment in sorted(segments, key=lambda item: float(item["x_start_um"])):
+            x0 = float(segment["x_start_um"])
+            x1 = float(segment["x_end_um"])
+            w0 = float(segment["width_start_um"])
+            w1 = float(segment["width_end_um"])
+            zc = float(segment.get("center_z_um", 0.0))
+            vertices = [
+                mp.Vector3(x0, -w0/2, 0),
+                mp.Vector3(x1, -w1/2, 0),
+                mp.Vector3(x1, w1/2, 0),
+                mp.Vector3(x0, w0/2, 0),
+            ]
+            geometry.append(mp.Prism(
+                vertices=vertices,
+                height=float(segment["height_um"]),
+                axis=mp.Vector3(0, 0, 1),
+                center=mp.Vector3(0, 0, zc),
+                material=diamond,
+            ))
+    else:
+        geometry.append(mp.Block(
+            size=mp.Vector3(length, width, thickness), material=diamond
+        ))
     hole_centres, hole_radii = hole_profile_um(g)
     for x, radius in zip(hole_centres, hole_radii):
         geometry.append(mp.Cylinder(
@@ -247,7 +325,13 @@ def run_case(cfg: dict[str, Any], wavelength_nm: float, case: dict[str, Any]) ->
     pml = float(case["pml_thickness_um"])
     padding = [float(value) for value in case["padding_um"]]
     beam = [float(g["beam_length_um"]), float(g["beam_width_um"]), float(g["beam_thickness_um"])]
-    cell = [beam[i] + 2 * (pml + padding[i]) for i in range(3)]
+    domain_spans = list(beam)
+    for region in g.get("additional_blocks") or []:
+        centre = [float(value) for value in region["center_xyz_um"]]
+        size = [float(value) for value in region["size_xyz_um"]]
+        for axis in range(3):
+            domain_spans[axis] = max(domain_spans[axis], 2 * abs(centre[axis]) + size[axis])
+    cell = [domain_spans[i] + 2 * (pml + padding[i]) for i in range(3)]
     cell_vector = mp.Vector3(*cell)
     non_pml = mp.Vector3(*(value - 2 * pml for value in cell))
     source_position = np.asarray(g["emitter_position_xyz_um"], dtype=float)
@@ -409,7 +493,11 @@ def main() -> int:
     )
     report = {
         "status": "CAVITY_3D_FDTD_COMPLETED" if convergence["within_all_configured_tolerances"] else "CAVITY_3D_FDTD_COMPLETED_CONVERGENCE_NOT_MET",
-        "model_scope": "finite suspended circular-hole diamond nanobeam in uniform nondispersive lossless background",
+        "model_scope": (
+            "finite diamond nanobeam with explicit taper sections and finite lossless support/stack regions"
+            if cfg["geometry_um"].get("additional_blocks") or cfg["geometry_um"].get("beam_segments")
+            else "finite suspended circular-hole diamond nanobeam in uniform nondispersive lossless background"
+        ),
         "shared_configuration_sha256": shared_digest,
         "cavity_configuration_sha256": digest,
         "wavelength_target_nm": wavelength_nm,
