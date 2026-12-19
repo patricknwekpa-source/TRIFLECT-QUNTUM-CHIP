@@ -84,10 +84,12 @@ def survey_one_band(
     captured: dict[str, Any] = {}
     fields: dict[str, np.ndarray] = {}
 
-    def collect_band(ms, _local_band_index: int) -> None:
-        # find_k callback indices are local to the requested band slice; use the
-        # absolute configured MPB band captured by this closure for all arrays.
-        which_band = int(band)
+    def collect_band(ms, which_band: int) -> None:
+        # find_k solves a single requested global band but compresses the
+        # eigensolver arrays to a local one-band slice (index 1). Use that local
+        # index for MPB field/frequency APIs; preserve the configured global
+        # band number separately in the result metadata.
+        requested_band = int(band)
         current_k = getattr(ms, "current_k", None)
         if current_k is None:
             current_k = getattr(mpb, "current_k", None)
@@ -117,7 +119,8 @@ def survey_one_band(
         core_overlap = core_fraction >= min_core_fraction
         dominant_d_component = max(d_components, key=d_components.get)
         captured.update({
-            "band": int(which_band),
+            "band": requested_band,
+            "local_eigensolver_band_index": int(which_band),
             "frequency_per_um": frequency,
             "wavelength_nm": (1.0 / frequency) * 1000.0 if frequency > 0 else None,
             "k_reciprocal_x": k_magnitude,
@@ -132,8 +135,8 @@ def survey_one_band(
             "core_overlap_passes_threshold": core_overlap,
         })
         if capture_fields and guided and core_overlap:
-            fields[f"E_band_{which_band}"] = np.asarray(ms.get_efield(which_band))
-            fields[f"H_band_{which_band}"] = np.asarray(ms.get_hfield(which_band))
+            fields[f"E_band_{requested_band}"] = np.asarray(ms.get_efield(which_band))
+            fields[f"H_band_{requested_band}"] = np.asarray(ms.get_hfield(which_band))
 
     try:
         solver.find_k(
