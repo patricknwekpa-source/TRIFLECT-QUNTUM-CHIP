@@ -7,14 +7,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+# The script is executed as a file from tests/, so explicitly expose the repo
+# root for the namespace-package imports used by the solver modules.
+sys.path.insert(0, str(ROOT))
+
 from simulations.diamond_nanobeam_cavity_3d import CavityInputError, make_geometry, validate_inputs as validate_cavity
 from simulations.diamond_sin_transfer_3d import (
     TransferInputError,
     build_geometry as build_transfer_geometry,
     validate_inputs as validate_transfer,
 )
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def run_geometry_preview(script: str, config: str) -> dict:
