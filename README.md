@@ -69,6 +69,22 @@ The reference package keeps the 230 nm cavity design-table thickness versus appr
 
 <sub>Drawings are original schematic redraws based on cited publications, not reproduced paper figures, measured TRIFLECT cross-sections, or fabrication masks. See the report for exact source context and unassigned dimensions.</sub>
 
+## 3-D reference geometry ingestion (preview only)
+
+The 3-D Meep solvers can now import the literature reference shapes separately from physical solver authorization. The SnV cavity preset preserves the six published weak-mirror variants and explicit hole-centre/radius arrays; the transfer preset preserves the reported diamond and SiN taper sections, while leaving their x-placement and the actual vertical stack unresolved.
+
+Run geometry previews (these do **not** run FDTD):
+
+```bash
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reference_geometry.json --geometry-only
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_reference_geometry.json --geometry-only
+python tests/verify_reference_solver_geometry.py
+```
+
+For a later reviewed cavity input, copy the selected explicit arrays into `geometry_um.hole_centres_x_um` and `geometry_um.hole_radii_um`; the solver retains each centre and radius. For a later reviewed transfer input, add a `geometry_um.taper_sections` list with explicit positive x coordinates and finite nonzero tip widths. These fields do not bypass any status, material, review, PML, port or convergence gate.
+
+**Model boundary:** the 2024 diamond/SiN paper uses an oxide-window/socket stack; the current transfer solver still supports a homogeneous lossless background approximation. The new segment builder accepts separately placed tapers but does not yet model that full oxide-window/substrate stack. The reference preview intentionally leaves the vertical gap, taper x-placement, substrate, bond/contact layer and port planes null. A 0 nm ideal SiN tip is reported by the paper but is rejected for a physical Meep run; a finite fabricated tip measurement is required.
+
 ## Architecture at a glance
 
 ```mermaid
