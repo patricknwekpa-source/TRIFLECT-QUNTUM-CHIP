@@ -116,164 +116,164 @@
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 0.9,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 94.99847782278582,
       "success_weighted_average_gate_fidelity_percent": 95.99878225822866,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 0.95,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 97.49843776549073,
       "success_weighted_average_gate_fidelity_percent": 97.99875021239258,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 0.98,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 98.99841373111367,
       "success_weighted_average_gate_fidelity_percent": 99.19873098489093,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 0.99,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.49840571965464,
       "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 0.995,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.74840171392513,
       "success_weighted_average_gate_fidelity_percent": 99.7987213711401,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "structural_coherence_visibility",
       "input_value": 1,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.99839770819563,
       "success_weighted_average_gate_fidelity_percent": 99.9987181665565,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "internal_to_external_cavity_loss_ratio",
       "input_value": 0,
-      "optimized_detuning_rad_per_s": 2499820019.436735,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.49641838679099,
       "success_weighted_average_gate_fidelity_percent": 99.5971347094328,
-      "accepted_reflection_probability_percent": 98.81431360007417
+      "accepted_reflection_probability_percent": 98.81431360007417,
+      "optimized_detuning_billion_rad_per_s": 2.499820019436735
     },
     {
       "sweep": "internal_to_external_cavity_loss_ratio",
       "input_value": 0.01,
-      "optimized_detuning_rad_per_s": 2499695046.9024963,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.49990070513167,
       "success_weighted_average_gate_fidelity_percent": 99.59992056410533,
-      "accepted_reflection_probability_percent": 97.82421430868352
+      "accepted_reflection_probability_percent": 97.82421430868352,
+      "optimized_detuning_billion_rad_per_s": 2.4996950469024966
     },
     {
       "sweep": "internal_to_external_cavity_loss_ratio",
       "input_value": 0.02,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.49840571965464,
       "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "internal_to_external_cavity_loss_ratio",
       "input_value": 0.05,
-      "optimized_detuning_rad_per_s": 2496693396.759963,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.46400911468056,
       "success_weighted_average_gate_fidelity_percent": 99.57120729174443,
-      "accepted_reflection_probability_percent": 94.05243457208843
+      "accepted_reflection_probability_percent": 94.05243457208843,
+      "optimized_detuning_billion_rad_per_s": 2.496693396759963
     },
     {
       "sweep": "internal_to_external_cavity_loss_ratio",
       "input_value": 0.1,
-      "optimized_detuning_rad_per_s": 2487289728.9805546,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.30646208544108,
       "success_weighted_average_gate_fidelity_percent": 99.44516966835285,
-      "accepted_reflection_probability_percent": 89.72351820904417
+      "accepted_reflection_probability_percent": 89.72351820904417,
+      "optimized_detuning_billion_rad_per_s": 2.4872897289805547
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": -5,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": -5.874431205395596,
       "conditional_process_fidelity_percent": 99.30294857053875,
       "success_weighted_average_gate_fidelity_percent": 99.442358856431,
-      "accepted_reflection_probability_percent": 96.7551516527647
+      "accepted_reflection_probability_percent": 96.7551516527647,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": -2,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": -2.3146025902336613,
       "conditional_process_fidelity_percent": 99.46793540307439,
       "success_weighted_average_gate_fidelity_percent": 99.57434832245951,
-      "accepted_reflection_probability_percent": 96.8147300852458
+      "accepted_reflection_probability_percent": 96.8147300852458,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": -1,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": -1.1515159645817443,
       "conditional_process_fidelity_percent": 99.49082260057035,
       "success_weighted_average_gate_fidelity_percent": 99.59265808045629,
-      "accepted_reflection_probability_percent": 96.83422287047551
+      "accepted_reflection_probability_percent": 96.83422287047551,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": 0,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 0,
       "conditional_process_fidelity_percent": 99.49840571965464,
       "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
-      "accepted_reflection_probability_percent": 96.85353151833733
+      "accepted_reflection_probability_percent": 96.85353151833733,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": 1,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 1.1400599241609481,
       "conditional_process_fidelity_percent": 99.49112944921191,
       "success_weighted_average_gate_fidelity_percent": 99.59290355936953,
-      "accepted_reflection_probability_percent": 96.87265574199823
+      "accepted_reflection_probability_percent": 96.87265574199823,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": 2,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 2.2687784241185476,
       "conditional_process_fidelity_percent": 99.46943420784451,
       "success_weighted_average_gate_fidelity_percent": 99.5755473662756,
-      "accepted_reflection_probability_percent": 96.8915953719836
+      "accepted_reflection_probability_percent": 96.8915953719836,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     },
     {
       "sweep": "detuning_calibration_error_fraction",
       "input_value": 5,
-      "optimized_detuning_rad_per_s": 2499320048.598118,
       "nonlocal_phase_error_deg": 5.588030093503848,
       "conditional_process_fidelity_percent": 99.32216601206994,
       "success_weighted_average_gate_fidelity_percent": 99.45773280965595,
-      "accepted_reflection_probability_percent": 96.94730665213439
+      "accepted_reflection_probability_percent": 96.94730665213439,
+      "optimized_detuning_billion_rad_per_s": 2.499320048598118
     }
   ],
   "interpretation_limits": [
