@@ -505,8 +505,9 @@ def write_sensitivity_plot(rows: list[dict[str, Any]], path: Path) -> None:
     ]
     for axis, (kind, heading, ylabel) in zip(axes, specifications):
         group = [row for row in rows if row["sweep"] == kind]
-        x = [row["input_value"] * (100 if kind == "photon_indistinguishability" else 1)
-             for row in group]
+        x = [row["input_value"] * (100 if kind in (
+                 "photon_indistinguishability", "diamond_to_sin_transfer_efficiency"
+             ) else 1) for row in group]
         if kind == "diamond_to_sin_transfer_efficiency":
             y = [row["end_to_end_pair_probability_percent"] for row in group]
             axis.set_xlabel("Transfer efficiency (%)")
