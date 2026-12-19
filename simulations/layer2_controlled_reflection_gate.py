@@ -393,6 +393,10 @@ def analyze(config: dict[str, Any], shared: dict[str, Any]) -> dict[str, Any]:
             "accepted_effect_eigenvalue_range": [float(effect_eigenvalues.min()), float(effect_eigenvalues.max())],
             "nonlocal_controlled_phase_rad": entangling_phase,
             "nonlocal_reflection_is_entangling_in_ideal_diagonal_model": entangling,
+            "structural_control_coherence_preserved": bool(visibility > 1e-8),
+            "entangling_controlled_reflection_with_measured_coherence": (
+                bool(entangling and visibility > 1e-8) if entangling is not None else None
+            ),
             "distance_of_nonlocal_phase_from_ideal_CZ_rad": (
                 float(abs(np.angle(np.exp(1j * (entangling_phase - math.pi)))))
                 if entangling_phase is not None else None
