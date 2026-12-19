@@ -356,7 +356,7 @@ def main() -> int:
         text = json.dumps(report, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(text + "\\n", encoding="utf-8")
+            args.output.write_text(text + "\n", encoding="utf-8")
         print(text)
         return 0
     shared_raw = args.shared_config.read_bytes()
