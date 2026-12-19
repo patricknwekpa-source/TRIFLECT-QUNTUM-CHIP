@@ -152,7 +152,7 @@ def evaluate_gate(
 
     nonlocal_phase = float(np.angle(amplitudes[0] * amplitudes[3] *
                                     np.conjugate(amplitudes[1]) * np.conjugate(amplitudes[2])))
-    phase_error = float(np.angle(np.exp(1j * (nonlocal_phase - math.pi)))
+    phase_error = float(np.angle(np.exp(1j * (nonlocal_phase - math.pi))))
 
     # Calibrate the global phase and two independent local Z phases using the
     # first three basis branches. The remaining |11> phase is the invariant
