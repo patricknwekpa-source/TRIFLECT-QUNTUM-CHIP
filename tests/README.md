@@ -51,4 +51,4 @@ python tests/verify_3d_em_input_gates.py
 python tests/verify_next_stage_input_gates.py
 ```
 
-The tests use synthetic density matrices and synthetic elastic/piezoelectric coefficients solely to check mathematical implementation. They are not TRIFLECT material measurements or predicted chip performance. The 3-D cavity and transfer solvers are compiled and their incomplete templates are checked in CI; no physical 3-D run is claimed until separate reviewed inputs are supplied.
+The tests use synthetic density matrices, elastic/piezoelectric coefficients and cavity-QED rates solely to check mathematical implementation. They are not TRIFLECT material measurements or predicted chip performance. The 3-D cavity and transfer solvers are compiled and their incomplete templates are checked in CI; no physical 3-D run is claimed until separate reviewed inputs are supplied.
