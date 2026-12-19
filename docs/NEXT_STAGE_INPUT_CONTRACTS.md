@@ -1,8 +1,8 @@
 # TRIFLECT next-stage input contracts
 
-**Status: specification scaffolding only. No new electromagnetic or quantum simulation is claimed.**
+**Status: input contracts plus generic simulation engines. No physical TRIFLECT cavity/coupler/protocol result is claimed.**
 
-The 19 December 2026 engineering review identifies a gap between component-level screening and a complete integrated SnV spin-photon device. The repository already contains a provisional full-vector SiN model, a blank SnV nanobeam geometry input, a blank AlN actuator input, and conceptual GDS tools. Two additional contracts now make the missing integration and quantum-protocol inputs explicit.
+The 19 December 2026 engineering review identifies a gap between component-level screening and a complete integrated SnV spin-photon device. Since the original input-contract work, the repository has added a 3-D Meep cavity solver, a 3-D Meep diamond-to-SiN modal S-parameter solver, a tensor-based AlN screening model and a generic two-node density-matrix engine. The physical input templates remain blank, and the generic solvers have not generated actual TRIFLECT device predictions.
 
 ## 1. Diamond-to-SiN optical transfer
 
@@ -50,3 +50,16 @@ To work on either model later, make a separate reviewed input file and preserve 
 6. Select a fabrication process/PDK, create physical component layouts, and run its official DRC/LVS and engineering review.
 
 The candidate values in existing screening studies remain assumptions unless their source and applicability are independently established. No new geometry, refractive index, actuator coefficient, cavity Q, Purcell factor, coupling efficiency, heralding rate or Bell fidelity has been invented by this upgrade.
+
+
+## 5. v8.5 simulation-engine status
+
+The input contracts are now paired with generic implementations:
+
+- `simulations/diamond_nanobeam_cavity_3d.py` and `config/diamond_cavity_fdtd_template.json`: 3-D Meep cavity resonance/Q, emitter-local mode-volume and ideal Purcell workflow. Physical run blocked pending reviewed geometry and sample optical data.
+- `simulations/diamond_sin_transfer_3d.py` and `config/diamond_sin_transfer_fdtd_template.json`: 3-D Meep modal S-parameter workflow for an initial stacked counter-taper model. It assumes homogeneous lossless background and is not yet a substrate/bonded-interface model.
+- `simulations/aln_piezo_optical_model.py` and `config/aln_piezo_optical_template.json`: reduced-order tensor piezoelectric/elastic and first-order photoelastic model. Device tensor inputs and actuator geometry remain unknown.
+- `simulations/spin_photon_heralding.py` and `config/spin_photon_density_matrix_template.json`: generic density-matrix and detector-POVM engine. It requires the actual protocol to define the states, optical unitary, detector effects and corrections.
+- `simulations/mpb_sin_device_waveguide.py`: existing reviewed-cross-section MPB route, still gated by dimensioned geometry and traceable optical data.
+
+CI compiles the new 3-D solvers, verifies their default input templates remain blocked, and runs synthetic algebraic checks for the AlN and density-matrix engines. Those automated checks establish code-path and mathematical properties only. They do not establish the actual TRIFLECT cavity Q, transfer efficiency, actuator tuning, spin entanglement or device performance.
