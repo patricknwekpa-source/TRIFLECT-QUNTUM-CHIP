@@ -8,7 +8,10 @@
   "design_intent": "A coherent reference concept for a 619 nm SnV spin-photon interconnect, assembled from separately published SnV cavity, diamond-SiN transfer and AlN actuator demonstrations. The combined stack is a new integration hypothesis, not a device already demonstrated in the cited papers.",
   "project_target": {
     "snv_zero_phonon_line_nm": 619,
-    "intended_operating_temperature_K": [2, 4],
+    "intended_operating_temperature_K": [
+      2,
+      4
+    ],
     "temperature_note": "Project target only. Individual research benchmarks below were measured at 4 K, 9 K or room temperature as individually stated."
   },
   "selected_architecture": {
@@ -29,7 +32,7 @@
         "cryogenic_characterization_temperature_K": 9,
         "quality_factor_max": 25400,
         "quality_factor_uncertainty": 400,
-        "purcell_reduced_lifetime_cooperativity": 20.6,
+        "purcell_reduced_lifetime_cooperativity": 20.3,
         "cooperativity_uncertainty": 1.1,
         "coherent_cooperativity": 8.3,
         "coherent_cooperativity_uncertainty": 1.2,
@@ -46,10 +49,16 @@
         "defect_profile_slope_parameter": 1.05,
         "defect_half_cells_N": 7,
         "strong_mirror_unit_cells": 13,
-        "weak_mirror_unit_cells_range": [1, 6],
+        "weak_mirror_unit_cells_range": [
+          1,
+          6
+        ],
         "minimum_waveguide_taper_hole_radius_nm_approx": 25,
         "inter_device_pitch_um": 3,
-        "support_anchor_offset_from_strong_mirror_nm_approx": 850
+        "support_anchor_offset_from_strong_mirror_nm_approx": 850,
+        "source_ion_isotope": "120Sn",
+        "implantation_depth_nm": 88,
+        "implantation_depth_uncertainty_nm": 16
       },
       "reported_fabrication_note": {
         "post_upward_etch_thickness_nm_approx": 180,
@@ -58,15 +67,47 @@
       },
       "derived_defect_pitch_profile": {
         "method": "Derived from the paper's published equations using a_n=206 nm, d=0.1, eta=1.05, N=7. Values are mathematical reconstruction of the published design profile, not a measured device hole-by-hole SEM trace.",
-        "from_cavity_center_to_mirror_nm": [185.4, 186.4132, 189.2868, 193.4084, 197.9916, 202.1132, 204.9868, 206.0],
-        "dimensionless_period_factors": [0.9, 0.9049184, 0.9188678, 0.9388756, 0.9611244, 0.9811322, 0.9950816, 1.0]
+        "from_cavity_center_to_mirror_nm": [
+          185.4,
+          186.4132,
+          189.2868,
+          193.4084,
+          197.9916,
+          202.1132,
+          204.9868,
+          206
+        ],
+        "dimensionless_period_factors": [
+          0.9,
+          0.9049184,
+          0.9188678,
+          0.9388756,
+          0.9611244,
+          0.9811322,
+          0.9950816,
+          1
+        ]
       },
       "geometry_limits": [
-        "The single-sided cavity contains a strong mirror, a 2N-cell defect region, a weak mirror and an adiabatic taper to a diamond waveguide.",
-        "The waveguide taper length and end width are not specified by the extracted main-text parameters.",
-        "The complete cavity thickness is internally inconsistent between the design table and fabrication narrative and must be resolved.",
-        "The reference device is not the TRIFLECT device; the reported Q and cooperativity must not be assigned to TRIFLECT."
-      ]
+        "The single-sided cavity contains a strong mirror, a 2N-cell defect region, a weak mirror, seven tapered-mirror unit cells and an adiabatically narrowed diamond output waveguide.",
+        "The published layout table specifies a 50 nm taper-end width, an approximately 8–15 um coupling taper, and 60 um taper-end-to-substrate clearance; detailed process-specific 3-D sidewall/profile geometry must still be taken from device SEM/CAD.",
+        "The complete cavity thickness requires reconciliation: the design table lists 230 nm, while the fabrication narrative reports thinning devices to approximately 180 nm.",
+        "The published cavity reference was characterized at 9 K, not the TRIFLECT target range of 2–4 K.",
+        "The reference device is not the TRIFLECT device; its measured Q, cooperativity and contrast must not be assigned to TRIFLECT."
+      ],
+      "reported_device_layout_table_II": {
+        "tapered_mirror_unit_cells": 7,
+        "coupling_taper_end_width_nm": 50,
+        "optional_holding_bar_width_nm": 200,
+        "center_to_center_device_gap_um": 3,
+        "coupling_taper_length_um_range": [
+          8,
+          15
+        ],
+        "taper_end_to_substrate_distance_um": 60,
+        "coupling_taper_minimum_hole_radius_nm": 25,
+        "data_source": "Codreanu et al. (2026), Physical Review X 16, 021060, Table II"
+      }
     },
     "secondary_measured_thin_film_geometry": {
       "source_id": "LEE_PRAPPLIED_2026",
@@ -79,7 +120,10 @@
         "designed_hole_diameter_nm": 115,
         "mirror_holes_each_side": 10,
         "central_cavity_holes": 12,
-        "design_lattice_spacing_sweep_nm": [180, 210],
+        "design_lattice_spacing_sweep_nm": [
+          180,
+          210
+        ],
         "lattice_spacing_step_nm": 2.5
       },
       "measured_angled_device_geometry": {
@@ -88,7 +132,10 @@
         "average_hole_diameter_nm": 119,
         "hole_diameter_uncertainty_nm": 4,
         "lattice_constant_nm": 197.5,
-        "sidewall_angle_deg_range": [5, 10]
+        "sidewall_angle_deg_range": [
+          5,
+          10
+        ]
       },
       "measured_parallel_device_geometry": {
         "beam_width_nm": 326,
@@ -96,7 +143,10 @@
         "average_hole_diameter_nm": 134,
         "hole_diameter_uncertainty_nm": 3,
         "lattice_constant_nm": 210,
-        "sidewall_angle_deg_range": [5, 10]
+        "sidewall_angle_deg_range": [
+          5,
+          10
+        ]
       },
       "performance_context": {
         "temperature_K": 4,
@@ -137,7 +187,12 @@
       "data_classification": "FDTD simulation and SEM-based alignment estimate from the cited paper, not TRIFLECT measurements"
     },
     "reported_integrated_cavity_benchmarks": {
-      "measured_Q_values": [900, 767, 631, 840],
+      "measured_Q_values": [
+        900,
+        767,
+        631,
+        840
+      ],
       "measurement_context": "room-temperature integrated channels reported in the paper",
       "average_SnV_cavity_purcell_factor_approx": 7
     },
@@ -153,7 +208,6 @@
     "doi": "10.1021/acs.nanolett.3c04301",
     "url": "https://doi.org/10.1021/acs.nanolett.3c04301",
     "architecture": "AlN piezoelectric cantilever mechanically coupled to a diamond quantum microchiplet; trenches confine actuator motion; SiN waveguides provide optical coupling through inverse tapers",
-    "reported_device_footprint_um2_approx": 100,
     "reported_performance": {
       "dc_optical_transition_tuning_GHz_lower_bound": 20,
       "dc_hold_voltage_V": 60,
@@ -162,24 +216,30 @@
       "ac_resonant_frequency_MHz": 10,
       "ac_transition_modulation_GHz_approx": 1.9,
       "device_capacitance_pF_approx": 1,
-      "snv_strain_susceptibility_PHz_per_strain": -0.490,
+      "snv_strain_susceptibility_PHz_per_strain": -0.49,
       "strain_susceptibility_uncertainty_PHz_per_strain": 0.075,
       "snv_implant_depth_nm": 75,
       "snv_implant_depth_uncertainty_nm": 5,
       "optical_linewidth_MHz_for_one_reported_emitter": 120,
       "optical_linewidth_uncertainty_MHz": 18,
-      "data_classification": "published measurements and calibrated FEM interpretation on the authors' device"
+      "data_classification": "published measurements and calibrated FEM interpretation on the authors' device",
+      "off_resonance_ac_transition_modulation_GHz_approx": 0.1,
+      "ac_resonance_note": "The approximately 1.9 GHz transition modulation was observed under resonant drive at 10 MHz; the off-resonance/DC comparison at the same 0.25 V AC drive was approximately 0.1 GHz. Do not use the resonantly enhanced value as a static tuning coefficient.",
+      "strain_susceptibility_second_emitter_PHz_per_strain": -0.436,
+      "strain_susceptibility_second_emitter_uncertainty_PHz_per_strain": 0.071,
+      "sn_v_implant_depth_note": "75 +/- 5 nm from SRIM estimate for the separately cited AlN-cantilever experiment; do not conflate with the 88 +/- 16 nm Sn implantation estimate in the Codreanu cavity reference."
     },
     "geometry_not_reported_in_main_text": [
       "cantilever length and width",
-      "AlN film thickness",
+      "AlN active-layer thickness",
       "electrode thickness, width, gap and routing",
       "mechanical anchor and trench dimensions",
-      "QMC bond/contact dimensions"
+      "QMC bond/contact dimensions",
+      "full dimensioned CAD for the cantilever/QMC attachment"
     ],
     "limits": [
-      "The approximately 100 um^2 figure is a device-footprint area, not an exact length-by-width specification.",
-      "The 1.9 GHz response is measured under resonant mechanical drive and must not be treated as a static tuning gain.",
+      "Do not infer absolute cantilever dimensions from schematic figures or the 10 um scale bar without calibrated image metrology.",
+      "The 1.9 GHz transition modulation is resonantly enhanced at a 10 MHz mechanical resonance; the off-resonance comparison is approximately 0.1 GHz at the same 0.25 V AC amplitude.",
       "The reported strain susceptibility and tuning data are reference measurements, not a calibrated TRIFLECT actuator curve."
     ]
   },
@@ -190,9 +250,22 @@
       "doi": "10.3390/mi13040513",
       "url": "https://doi.org/10.3390/mi13040513",
       "orientation": "c-axis-oriented AlN thin-film reference",
-      "elastic_stiffness_CE_GPa": {"c11": 345, "c12": 125, "c13": 120, "c33": 395, "c44": 118},
-      "piezoelectric_stress_coefficients_C_per_m2": {"e31": -0.58, "e33": 1.55, "e15": -0.48},
-      "relative_permittivity_at_constant_stress": {"epsilon11_T": 8.2, "epsilon33_T": 10.8},
+      "elastic_stiffness_CE_GPa": {
+        "c11": 345,
+        "c12": 125,
+        "c13": 120,
+        "c33": 395,
+        "c44": 118
+      },
+      "piezoelectric_stress_coefficients_C_per_m2": {
+        "e31": -0.58,
+        "e33": 1.55,
+        "e15": -0.48
+      },
+      "relative_permittivity_at_constant_stress": {
+        "epsilon11_T": 8.2,
+        "epsilon33_T": 10.8
+      },
       "density_kg_per_m3": 3260,
       "classification": "literature reference coefficients; not same-sample cryogenic measurements"
     },
@@ -201,7 +274,14 @@
       "citation": "Liu, Bruch and Tang, Aluminum Nitride Photonic Integrated Circuits: From Piezo-Optomechanics to Nonlinear Optics, Advances in Optics and Photonics 15, 236-317 (2023)",
       "doi": "10.1364/AOP.479017",
       "url": "https://doi.org/10.1364/AOP.479017",
-      "photoelastic_coefficients": {"p11": -0.100, "p12": -0.027, "p13": -0.019, "p33": -0.107, "p44": -0.032, "p66": -0.037},
+      "photoelastic_coefficients": {
+        "p11": -0.1,
+        "p12": -0.027,
+        "p13": -0.019,
+        "p33": -0.107,
+        "p44": -0.032,
+        "p66": -0.037
+      },
       "classification": "review-compiled reference values; not a temperature-resolved TRIFLECT film tensor"
     }
   },
@@ -209,9 +289,18 @@
     "source_id": "TRIFLECT_LEGACY_CONFIG_DERIVED",
     "wavelength_nm": 619,
     "pair_count": 12,
-    "sequence_from_diamond": ["SiO2", "Ta2O5"],
-    "material_indices_real_assumed": {"SiO2": 1.457, "Ta2O5": 2.12},
-    "quarter_wave_layer_thickness_nm_calculated": {"SiO2": 106.2113933, "Ta2O5": 72.9952830},
+    "sequence_from_diamond": [
+      "SiO2",
+      "Ta2O5"
+    ],
+    "material_indices_real_assumed": {
+      "SiO2": 1.457,
+      "Ta2O5": 2.12
+    },
+    "quarter_wave_layer_thickness_nm_calculated": {
+      "SiO2": 106.2113933,
+      "Ta2O5": 72.995283
+    },
     "total_12_pair_thickness_nm_calculated": 2150.4801156,
     "calculation": "d=lambda/(4*n), normal incidence",
     "classification": "calculated from the repository's legacy assumed real refractive indices; no complex n,k, measured thickness or sample-specific coating data"
@@ -221,8 +310,16 @@
     "candidate_sin_waveguide_thickness_nm": 100,
     "candidate_sin_waveguide_thickness_basis": "reported exposed SiN waveguide in Chen et al. 2024",
     "diamond_sin_overlap_length_um": 21,
-    "diamond_taper_dimensions": {"width_start_nm": 260, "width_end_nm": 50, "length_um": 9},
-    "sin_taper_dimensions": {"width_start_nm": 1000, "width_end_nm_nominal": 0, "length_um": 4},
+    "diamond_taper_dimensions": {
+      "width_start_nm": 260,
+      "width_end_nm": 50,
+      "length_um": 9
+    },
+    "sin_taper_dimensions": {
+      "width_start_nm": 1000,
+      "width_end_nm_nominal": 0,
+      "length_um": 4
+    },
     "snv_cavity_candidate": "Codreanu et al. 2026 single-sided cavity reference; use table geometry as a design starting point only and resolve 230 nm versus approximately 180 nm thickness before 3-D modelling",
     "aln_actuator_candidate": "Clark et al. 2024 AlN cantilever/QMC mechanical coupling architecture; do not set cantilever dimensions until the supporting information or a selected process layout is reviewed",
     "dbr_candidate": "12-pair legacy quarter-wave starting stack; replace with coating-specific layer thicknesses and complex n,k before optimization",
@@ -250,12 +347,47 @@
     "The previous integrated virtual system results and 70% transfer assumption remain unchanged by this reference package."
   ],
   "sources": [
-    {"id":"CODREANU_PRX_2026","doi":"10.1103/z514-v4n6","url":"https://doi.org/10.1103/z514-v4n6","role":"single-sided SnV cavity geometry and coherent-coupling measurements"},
-    {"id":"LEE_PRAPPLIED_2026","doi":"10.1103/vwt7-b64x","url":"https://doi.org/10.1103/vwt7-b64x","role":"thin-film SnV cavity SEM dimensions and 4 K Purcell measurements"},
-    {"id":"CHEN_OPTICA_QUANTUM_2024","doi":"10.1364/OPTICAQ.509233","url":"https://doi.org/10.1364/OPTICAQ.509233","role":"diamond-SiN coupler geometry and FDTD transfer benchmark"},
-    {"id":"CLARK_NANOLETT_2024","doi":"10.1021/acs.nanolett.3c04301","url":"https://doi.org/10.1021/acs.nanolett.3c04301","role":"AlN cantilever strain-control architecture and measured SnV tuning"},
-    {"id":"WANG_MICROMACHINES_2022","doi":"10.3390/mi13040513","url":"https://doi.org/10.3390/mi13040513","role":"c-axis AlN elastic, piezoelectric and dielectric reference coefficients"},
-    {"id":"LIU_BRUCH_TANG_AOP_2023","doi":"10.1364/AOP.479017","url":"https://doi.org/10.1364/AOP.479017","role":"AlN photoelastic reference compilation"},
-    {"id":"RODRIGUEZ_DE_MARCOS_OME_2016","doi":"10.1364/OME.6.003622","url":"https://doi.org/10.1364/OME.6.003622","role":"SiO2/Ta2O5 thin-film optical-constant reference; not loaded as device n,k"}
+    {
+      "id": "CODREANU_PRX_2026",
+      "doi": "10.1103/z514-v4n6",
+      "url": "https://doi.org/10.1103/z514-v4n6",
+      "role": "single-sided SnV cavity geometry and coherent-coupling measurements"
+    },
+    {
+      "id": "LEE_PRAPPLIED_2026",
+      "doi": "10.1103/vwt7-b64x",
+      "url": "https://doi.org/10.1103/vwt7-b64x",
+      "role": "thin-film SnV cavity SEM dimensions and 4 K Purcell measurements"
+    },
+    {
+      "id": "CHEN_OPTICA_QUANTUM_2024",
+      "doi": "10.1364/OPTICAQ.509233",
+      "url": "https://doi.org/10.1364/OPTICAQ.509233",
+      "role": "diamond-SiN coupler geometry and FDTD transfer benchmark"
+    },
+    {
+      "id": "CLARK_NANOLETT_2024",
+      "doi": "10.1021/acs.nanolett.3c04301",
+      "url": "https://doi.org/10.1021/acs.nanolett.3c04301",
+      "role": "AlN cantilever strain-control architecture and measured SnV tuning"
+    },
+    {
+      "id": "WANG_MICROMACHINES_2022",
+      "doi": "10.3390/mi13040513",
+      "url": "https://doi.org/10.3390/mi13040513",
+      "role": "c-axis AlN elastic, piezoelectric and dielectric reference coefficients"
+    },
+    {
+      "id": "LIU_BRUCH_TANG_AOP_2023",
+      "doi": "10.1364/AOP.479017",
+      "url": "https://doi.org/10.1364/AOP.479017",
+      "role": "AlN photoelastic reference compilation"
+    },
+    {
+      "id": "RODRIGUEZ_DE_MARCOS_OME_2016",
+      "doi": "10.1364/OME.6.003622",
+      "url": "https://doi.org/10.1364/OME.6.003622",
+      "role": "SiO2/Ta2O5 thin-film optical-constant reference; not loaded as device n,k"
+    }
   ]
 }
