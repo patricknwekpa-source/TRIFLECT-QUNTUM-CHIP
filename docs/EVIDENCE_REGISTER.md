@@ -19,10 +19,10 @@
 | Hierarchical GDS integration map | Source node, cavity/DBR, transfer, SiN routing, AlN concept, partner node and detector block | Schematic annotation-only GDS | Replace schematic boxes only after physical geometry, stack and process are fixed |
 | Parameterized SiN test geometry | Gated straight/S-bend/MMI generator | Geometry generator; no optical simulation | Sourced geometry, solver verification and process review |
 | Parameterized nanobeam pattern | Gated 2-D hole-pattern generator | Geometry generator; no cavity solution | Complete dimensions, 3-D electromagnetic model and process review |
-| SnV nanobeam cavity | no TRIFLECT cavity result | Not simulated | 3-D eigenmode/FDTD or FEM with complete geometry and material data |
-| Diamond-SiN transfer interface | no TRIFLECT coupling result | Not simulated | 3-D FDTD/EME with alignment and gap sweeps |
-| AlN tuning | design hypothesis | Not simulated | Piezoelectric/structural/optical model and cryogenic measurement |
-| Spin-spin entanglement | intended research outcome | Not demonstrated | Protocol derivation, conditional-state model, tomography/witness and independent review |
+| SnV nanobeam cavity | 3-D Meep FDTD/Harminv/DFT solver implemented; default template blocked; no physical TRIFLECT run | Solver implementation only; no device-specific Q, mode volume or Purcell result | Supply reviewed nanobeam geometry, emitter position/dipole, substrate and traceable optical constants; run and converge the reviewed model |
+| Diamond-SiN transfer interface | 3-D Meep eigenmode S-parameter solver implemented for a stacked counter-taper model; default template blocked | Generic solver implementation only; no physical TRIFLECT S11/S21 or transfer-efficiency result | Supply reviewed diamond/SiN geometries, bond/gap stack, material data and alignment tolerances; extend model for substrate/dispersion as required |
+| AlN tuning | Tensor-based quasi-static piezoelectric/elastic solver with optional first-order photoelastic perturbation implemented; template blocked | Reduced-order mathematical model only; no TRIFLECT actuator displacement or optical-tuning result | Supply crystal orientation, device-frame tensors, electrode/actuator geometry, mechanical boundary conditions and cryogenic data; validate against FEM/measurement |
+| Spin-spin entanglement | Generic two-node density-matrix/POVM engine and synthetic Bell-projection test implemented; TRIFLECT protocol remains unspecified | Generic algebraic engine only; no protocol-derived TRIFLECT entanglement prediction or measurement | Derive spin basis/selection rules, photon states, optical unitary, accepted detector patterns, corrections and noise model; obtain independent review and experimental tomography/witness |
 | Fabrication | no process-specific layout or DRC/LVS sign-off | Not fabrication ready | Select process and complete design-rule and packaging reviews |
 
 **Baseline MPB run provenance:** [GitHub Actions run 50496544482](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482); [committed MPB outputs](../results/mpb_full_vector_waveguide/).
@@ -41,3 +41,7 @@
 - **Independently reviewed:** a qualified reviewer completed a documented review and the permitted scope of that review is recorded.
 
 A passing software test does not convert a modelled quantity into a measured one. An external paper is a literature benchmark, not a TRIFLECT measurement.
+
+## v8.5 implementation note
+
+The repository contains new source implementations for the SnV cavity FDTD screen, diamond-to-SiN modal transfer, AlN tensor/photoelastic screen and generic spin-photon density-matrix protocol engine. CI compiles and fail-closed checks the two 3-D Meep solvers; it also runs synthetic algebraic tests for the AlN and quantum-state routines. These software checks are not physical device simulations. The default physical inputs remain unreviewed and blank, so the actual TRIFLECT device metrics remain uncomputed.
