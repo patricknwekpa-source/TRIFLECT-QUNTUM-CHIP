@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate TRIFLECT design assumptions and blank experiment/config templates.
+"""Validate TRIFLECT's central assumptions, simulation settings and input templates.
 
-The checker validates structure, units conventions and algebraic relationships.
-It does not establish that assumed values describe a physical TRIFLECT device.
+This checks configuration structure, units and internal arithmetic. It does not
+validate the assumed material values or establish physical device performance.
 """
 from __future__ import annotations
 import argparse
@@ -36,18 +36,16 @@ def main() -> int:
     require(pair_count >= 1, "DBR pair_count must be >= 1.")
     materials = dbr["materials"]
     first = str(dbr["first_layer_from_diamond"])
-    require(first in materials, "DBR first_layer_from_diamond is not present in materials.")
-    names = list(materials)
-    require(len(names) == 2, "Current alternating DBR model expects exactly two material entries.")
-    second = next(name for name in names if name != first)
+    require(first in materials and len(materials) == 2,
+            "DBR must define exactly two alternating materials and a valid first layer.")
+    second = next(name for name in materials if name != first)
     layer_order = [name for _ in range(pair_count) for name in (first, second)]
-    for name in names:
-        entry = materials[name]
+    for name, entry in materials.items():
         n = float(entry["refractive_index_assumed"])
         thickness = float(entry["quarter_wave_thickness_nm_calculated"])
         require(n > 1.0, f"{name} assumed refractive index must be > 1.")
         expected = wavelength / (4.0 * n)
-        require(abs(thickness - expected) <= max(1e-8, expected*1e-8),
+        require(abs(thickness - expected) <= max(1e-8, expected * 1e-8),
                 f"{name} quarter-wave thickness is inconsistent with lambda/(4n).")
     require(float(dbr["incident_index_assumed"]) > 0, "DBR incident index must be positive.")
     require(float(dbr["exit_index_assumed"]) > 0, "DBR exit index must be positive.")
@@ -59,6 +57,10 @@ def main() -> int:
     height = float(wg["core_height_nm"])
     require(n_core > n_clad > 1.0, "Waveguide indices must satisfy n_core > n_cladding > 1.")
     require(width > 0 and height > 0, "Waveguide width and height must be positive.")
+    require(wg.get("geometry_status") == "LEGACY_V6_ASSUMED_NOT_MEASURED",
+            "Waveguide geometry must remain explicitly tagged as a legacy assumption.")
+    require(wg.get("sidewall_angle_deg") is None,
+            "Unknown sidewall angle must remain null, not be silently assumed.")
 
     link = cfg["link_budget_inputs"]
     fraction_keys = [
@@ -72,8 +74,40 @@ def main() -> int:
     for key in fraction_keys:
         value = float(link[key])
         require(0.0 < value <= 1.0, f"{key} must be in (0, 1].")
-    path_loss = float(link["waveguide_path_loss_dB_assumed"])
-    require(path_loss >= 0, "Waveguide path loss must be >= 0 dB.")
+    require(float(link["waveguide_path_loss_dB_assumed"]) >= 0,
+            "Waveguide path loss must be >= 0 dB.")
+
+    sim = cfg["simulation_settings"]
+    v7 = sim["v7"]
+    v8 = sim["v8"]
+    mpb = sim["mpb_full_vector_waveguide"]
+    require(int(v7["dbr_spectrum"]["points"]) >= 3,
+            "v7 DBR spectrum needs at least three samples.")
+    require(len(v7["uniform_thickness_error_fraction"]) >= 3,
+            "v7 thickness sweep is too short.")
+    require(len(v8["dbr_incidence_angle_sweep_deg"]) >= 2,
+            "v8 DBR angle sweep is too short.")
+    mc = v8["monte_carlo"]
+    require(int(mc["default_samples"]) >= int(mc["minimum_samples"]) >= 100,
+            "Monte Carlo defaults must respect the configured minimum.")
+    require(all(float(x) > 0 for x in mc["layer_thickness_sigma_nm"]),
+            "Monte Carlo thickness scenarios must be positive.")
+    scalar = v8["scalar_waveguide_2d"]
+    require(all(float(x) > 0 for x in scalar["mesh_step_nm"]),
+            "Scalar mesh steps must be positive.")
+    require(all(float(x) > 0 for x in scalar["width_sweep_nm"]),
+            "Scalar width sweep must be positive.")
+    require(mpb["solver"] == "MPB via official PyMeep Python package",
+            "Full-vector solver name must match the supported environment.")
+    require(all(int(x) >= 20 for x in mpb["resolution_pixels_per_um"]),
+            "MPB mesh resolutions should be at least 20 pixels per micrometre.")
+    require(all(len(x) == 2 and min(float(v) for v in x) > 0
+                for x in mpb["transverse_supercells_um"]),
+            "MPB transverse supercells must be positive [y,z] dimensions.")
+    require(int(mpb["num_bands"]) >= 2,
+            "MPB must compute at least two bands to inspect mode families.")
+    require(0 < float(mpb["relative_neff_convergence_tolerance"]) < 0.1,
+            "MPB relative effective-index tolerance is unreasonable.")
 
     expected_headers = {
         ROOT / "config" / "material_properties_template.csv": [
@@ -100,20 +134,27 @@ def main() -> int:
         template_summary[str(path.relative_to(ROOT))] = {
             "columns": len(headers),
             "rows": len(rows),
-            "required_columns_present": True
+            "required_columns_present": True,
         }
 
     report = {
         "status": "PASS_CONFIGURATION_STRUCTURE_AND_ARITHMETIC",
-        "configuration": str(config_path.relative_to(ROOT)) if config_path.is_relative_to(ROOT) else str(config_path),
+        "configuration": str(config_path.relative_to(ROOT))
+            if config_path.is_relative_to(ROOT) else str(config_path),
         "data_status": cfg["data_status"],
         "wavelength_nm": wavelength,
         "dbr_layer_count": len(layer_order),
         "dbr_layer_order_from_incident_medium": layer_order,
         "waveguide_cross_section_nm": {"width": width, "height": height},
+        "waveguide_geometry_status": wg["geometry_status"],
+        "simulation_settings_valid": {
+            "v7": True,
+            "v8": True,
+            "mpb_full_vector": bool(mpb["enabled"]),
+        },
         "link_budget_inputs_valid": True,
         "templates": template_summary,
-        "interpretation": "This checks file structure and arithmetic consistency only; it does not validate material values or physical device behaviour."
+        "interpretation": "This checks structure, internal arithmetic and configured run settings only; it does not validate material values or physical device behaviour.",
     }
     print(json.dumps(report, indent=2))
     return 0

@@ -6,8 +6,9 @@
 | DBR at normal incidence | 99.9702% at 619 nm | First-order ideal planar TMM | Dispersive/absorptive n,k, real stack and witness measurement |
 | DBR angular/polarisation sweep | TE/TM calculation at 0–30 degrees internal incidence | Ideal isotropic planar TMM | Actual ray-angle distribution, material dispersion and measured coating |
 | DBR thickness Monte Carlo | 2,000 samples per analyst-selected sigma of 0.5, 1.0 and 2.0 nm | Hypothetical independent-error sensitivity study | Replace sigma values with process data; include correlated/index errors |
-| SiN EIM waveguide | n_eff about 1.6109 at nominal cross-section | Scalar 1-D effective-index estimate | Full-vector solver |
-| SiN scalar 2-D waveguide | n_eff about 1.5964 at 10 nm grid; one bound scalar mode at 300 nm width | Scalar 2-D transverse Helmholtz screening | Full-vector anisotropic mode solver, domain/mesh convergence and measured loss |
+| SiN EIM waveguide | n_eff about 1.6109 at nominal cross-section | Scalar 1-D effective-index estimate | Full-vector comparison and confirmed process cross-section |
+| SiN MPB full-vector eigenmode screen | Implemented from the shared configuration; CI run and artifact provide vector fields, n_eff/n_g estimates and convergence | Fully-vectorial Maxwell eigensolver on the provisional legacy 300 x 120 nm rectangular cross-section with constant real indices | Re-run with the confirmed dimensioned cross-section, sourced dispersive/complex material data, actual substrate/claddings and independent comparison |
+| SiN scalar 2-D waveguide | n_eff about 1.5964 at 10 nm grid; one bound scalar mode at 300 nm width | Scalar 2-D transverse Helmholtz screening | Compare against MPB; retain scalar result as a separate approximate model |
 | Waveguide width sweep | Scalar model shows a second bound mode at 460 and 500 nm width | Design-screening result only | Full-vector TE/TM mode count and process geometry |
 | Option A link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
 | Option B link budget | about 0.80% using v6 factors and idealised 50% projection | Product-only arithmetic | Re-derive per-node chain and include indistinguishability/heralding |

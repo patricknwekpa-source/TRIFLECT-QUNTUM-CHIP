@@ -1,6 +1,14 @@
 # Configuration
 
-- `design_assumptions.json`: v7 legacy design inputs and model boundaries.
+## Shared source of truth
+
+- `design_assumptions.json` is the shared source for the design wavelength, DBR stack/material assumptions, baseline SiN cross-section/material assumptions, link-budget factors, and v7/v8/MPB run settings.
+- The v7 and v8 simulation scripts load this file directly and record its SHA-256 in each run summary and manifest.
+- The MPB full-vector solver uses the shared wavelength, cross-section, core/cladding indices, mesh resolutions and transverse-supercell settings.
+- The AlN first-order screen also loads the shared config and records its SHA-256, while its actuator-only geometry/tensor data remain in `aln_actuator_template.json`.
+
+## Component-specific input templates
+
 - `material_properties_template.csv`: traceable n/k and material-tensor values, measurement conditions and uncertainty.
 - `geometry_parameters_template.csv`: dimensioned device geometry and tolerance/provenance.
 - `fabrication_parameters_template.json`: process/PDK, approved layer map and review gates.
@@ -8,6 +16,8 @@
 - `aln_actuator_template.json`: orientation-specific AlN actuator input; deliberately incomplete.
 - `sin_photonic_layout_template.json`: SiN test-layout geometry and layer mapping.
 
-Run `python tools/validate_project_inputs.py` to check the central assumptions file and template headers.
+Component-specific inputs must not silently override shared wavelength or material assumptions. Any intentional override must be explicit, recorded in the run manifest and justified.
+
+Run `python tools/validate_project_inputs.py` to check shared-config structure, sweep settings, arithmetic consistency and CSV template headers.
 
 Unknown values should remain blank or null and be marked UNKNOWN. Do not invent values to make a simulation or geometry generator run.

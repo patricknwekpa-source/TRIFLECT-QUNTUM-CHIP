@@ -2,19 +2,22 @@
 
 ## Environment
 
-The repository includes a Python 3.12 Codespaces container. It installs the scientific dependencies in `requirements.txt` and GDS/layout packages GDSTK and KLayout Python API from `requirements-codespace.txt`.
+The repository includes a Python 3.12 Codespaces container. It installs:
+- scientific dependencies from `requirements.txt`;
+- GDS/layout packages GDSTK and KLayout Python API from `requirements-codespace.txt`;
+- the full-vector MPB solver through official PyMeep 1.36.0 from `requirements-fullwave.txt`.
 
-After a container rebuild, check the environment:
+After a container rebuild, check:
 
 ```bash
 python --version
-python -c "import numpy, scipy, matplotlib, gdstk, klayout.db; print('TRIFLECT environment OK')"
+python -c "import numpy, scipy, matplotlib, gdstk, klayout.db, meep; from meep import mpb; print('TRIFLECT environment OK', meep.__version__, mpb.ModeSolver)"
 git status --short
 ```
 
 Expected Python version: 3.12.x.
 
-## Validate inputs and run simulations
+## Validate inputs and run scalar models
 
 ```bash
 python tools/validate_project_inputs.py
@@ -23,9 +26,20 @@ python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-The input validator checks JSON/CSV structure and algebraic consistency. The v7/v8 simulations are simplified screening models; neither is a full-vector Maxwell solver or a quantum-entanglement simulation.
+The v7/v8 scripts read shared parameters from `config/design_assumptions.json`. Each run records its SHA-256 hash in the result summary and manifest.
 
-## Generate and inspect concept GDS
+## Run the full-vector SiN eigenmode study
+
+```bash
+python simulations/mpb_sin_waveguide.py
+python tests/verify_mpb_waveguide.py
+```
+
+The MPB script solves fully-vectorial eigenmodes at the configured design wavelength, repeats the solve across configured mesh resolutions and transverse supercell sizes, and writes mode CSV, summary JSON, run manifest, electric-field NPZ and vector-field plots to `results/mpb_full_vector_waveguide/`.
+
+The current configuration deliberately labels the 300 nm x 120 nm rectangular core and constant Si3N4/SiO2 indices as legacy assumptions. The solver uses a symmetric homogeneous SiO2 background and does not include a real substrate, top-air interface, sidewall angle, material dispersion or absorption. This is a full-vector solution of that assumed cross-section, not a verified result for the eventual device.
+
+## Generate and inspect conceptual GDS
 
 ```bash
 python gds/generate_concept_layout.py
@@ -33,44 +47,17 @@ python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
 
 python gds/generate_integrated_concept.py
 python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
-```
 
-The integrated layout contains a hierarchy for the source node, SnV cavity/DBR concept, diamond-to-SiN transfer block, SiN routing/beam-splitter concept, AlN tuning concept, partner node and detector interface. The shapes and links are annotation-only. The coordinates are not device dimensions and the connectors are not optical waveguides.
-
-## Check the blocked design gates
-
-```bash
 python gds/check_fabrication_inputs.py
 python tests/check_design_gates.py
 ```
 
-The current templates intentionally contain unknown dimensions and no selected process. The checks should report that fabrication, AlN actuator calculation, nanobeam geometry generation and SiN component layout remain blocked. This is expected, not a test failure.
+The integrated layout is an annotation-only hierarchy. Its blocks and links are not physical waveguides, cavities, electrodes or process masks.
 
-## Parameterized geometry tools
+## Parameterized component geometry and fabrication
 
-After you have actual, reviewed source geometry and process information, copy the relevant blank template to a new reviewed file and populate it:
-
-- `config/sin_photonic_layout_template.json` for straight, S-bend and 2×2 MMI test geometry.
-- `config/diamond_cavity_template.json` for a 2-D nanobeam plan-view hole pattern.
-- `config/fabrication_parameters_template.json` for process/PDK, approved layer map and device review gates.
-- `config/aln_actuator_template.json` for the first-order free-strain screening calculation.
-
-Do not fill missing values by guesswork. The nanobeam geometry script is not a cavity solver. The AlN script is not a finite-element simulation and does not predict optical tuning.
-
-## Physical mask requirements
-
-Do not submit any current GDS to a foundry. A real mask requires:
-
-- a named foundry or research fabrication process and PDK revision;
-- an approved layer map and design-rule deck;
-- physical cross-sections and dimensioned component geometry;
-- sourced material optical and electromechanical properties;
-- full-vector waveguide/cavity/interface analysis;
-- process-specific DRC and connectivity/LVS review;
-- packaging, alignment, thermal and cryogenic compatibility review.
-
-A generic GDS read-back or geometry sanity check is not foundry sign-off.
+Use the reviewed input templates for SiN test-layout, diamond nanobeam, AlN and fabrication settings. Do not fill missing values by guesswork. A real process mask requires a selected PDK, approved layer map/design rules, full device geometry and process-specific DRC/LVS review.
 
 ## Returning run output for review
 
-Include the exact command, terminal output, Python/package versions and repository commit SHA. Keep raw data separate from processed files. Run generated outputs under `build/` or a separate results directory; `build/` is excluded from Git.
+Include the exact command, terminal output, Python/package versions and repository commit SHA. Keep raw data separate from processed files. GitHub Actions also uploads the full-vector result bundle as an artifact for each successful workflow run.

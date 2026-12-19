@@ -17,7 +17,8 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | 12-pair SiO2/Ta2O5 DBR | 99.9702% at 619 nm | Ideal planar, normal-incidence TMM with constant real indices |
 | DBR angular response | TE/TM sweep from 0–30 degrees internal incidence | Fixed wavelength; ideal isotropic and lossless model |
 | DBR layer errors | 2,000 Monte Carlo samples per assumed sigma of 0.5/1/2 nm | Analyst-selected scenarios, not measured coating tolerances |
-| SiN waveguide | Scalar EIM and scalar 2-D Helmholtz screening | Not a full-vector Maxwell mode solution |
+| SiN scalar models | EIM and scalar 2-D Helmholtz screening | Approximate scalar models |
+| SiN full-vector mode screen | MPB solver with mesh/supercell sweep and vector-field export | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
 | SnV cavity/Purcell | Not simulated | Requires complete 3-D geometry and sourced optical constants |
 | Diamond-to-SiN transfer | Not simulated | Requires taper/gap geometry and electromagnetic coupling analysis |
@@ -25,11 +26,11 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Two-node spin protocol | Not simulated | Conditional-state derivation and measurement protocol are outstanding |
 | Fabrication layout | Not available | No selected process/PDK, mask layer map or DRC/LVS deck |
 
-The model inputs are legacy design assumptions or sensitivity scenarios, not measurements of a TRIFLECT device.
+The shared parameters are loaded from [config/design_assumptions.json](config/design_assumptions.json). The configured 300 nm x 120 nm cross-section and refractive indices are legacy assumptions, not measurements or confirmed drawings.
 
-## Reproduce and validate the current models
+## Reproduce the scalar screening models
 
-Use the repository's Python 3.12 Codespaces container.
+Use the repository's Python 3.12 Codespaces container:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -39,7 +40,21 @@ python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-The validator checks configuration structure and algebraic consistency. The simulation scripts perform first-order screening calculations. Passing tests checks software execution and selected invariants only.
+Each v7/v8 result summary records the central configuration SHA-256.
+
+## Run the full-vector SiN eigenmode screen
+
+PyMeep 1.36.0 supplies the MPB Python API on Python 3.12 Linux. It is included in the Codespaces dev container and the full-vector CI job.
+
+```bash
+python -m pip install -r requirements-fullwave.txt
+python simulations/mpb_sin_waveguide.py
+python tests/verify_mpb_waveguide.py
+```
+
+The solver outputs guided-mode candidates, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. GitHub Actions uploads this folder as a workflow artifact.
+
+**Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
 
 ## GDS and component layout
 
@@ -56,44 +71,25 @@ python gds/check_fabrication_inputs.py
 python tests/check_design_gates.py
 ```
 
-The integrated GDS is a **schematic hierarchy**, not physical layout geometry. All its polygons and connectors are diagram annotations. It contains no process-specific waveguide routes, nanobeam holes, DBR coating masks, AlN electrodes or detector ports.
+The integrated GDS is a **schematic hierarchy**, not physical layout geometry. Parameterised SiN test-layout and nanobeam pattern generators remain blocked until dimensioned inputs and process information exist. No current GDS is for fabrication.
 
-Parameterized SiN test-layout and nanobeam pattern generators are included behind input gates. They refuse to run until geometry and process inputs are supplied. Even when geometry is generated, it remains not for fabrication until a real process/PDK, layer map, DRC/LVS and engineering review exist.
+## Research priorities
 
-See [GDS documentation](gds/README.md) and [Codespaces instructions](docs/CODESPACES_AND_GDS.md).
-
-## Repository structure
-
-- `01_mode_profile/` — SiN mode modelling and full-vector follow-up.
-- `02_dbr_mirror/` — SiO2/Ta2O5 mirror model.
-- `03_diamond_cavity/` — planned SnV nanobeam cavity modelling.
-- `04_quantum_protocol/` — two-photon interference baseline and cavity-reflection stretch route.
-- `.devcontainer/` — reproducible Codespaces environment.
-- `config/` — design assumptions and material, geometry, fabrication and actuator templates.
-- `simulations/` — v7 first-order and v8 sensitivity scripts.
-- `results/` — generated CSV, JSON, SVG/PNG plots and run logs.
-- `experiments/` — test plan and measurement metadata template.
-- `gds/` — conceptual GDS generators, validators and gated component-layout tools.
-- `docs/` — architecture, audit, simulation upgrade plan, literature feedback and evidence records.
-- `tests/` and `tools/` — automated checks and input validation.
-
-## Next research priorities
-
-1. Make the JSON design assumptions the single source of truth for every model.
-2. Run a full-vector SiN eigenmode analysis using the actual cross-section and sourced material data.
+1. Replace the provisional waveguide geometry with a reviewed, dimensioned cross-section and sourced optical material data.
+2. Repeat MPB with the actual top/bottom claddings, substrate, sidewall profile and confirmed dimensions; compare with a second solver or benchmark.
 3. Rebuild the DBR model with wavelength-dependent complex refractive indices and measured thickness statistics.
-4. Complete the SnV nanobeam geometry before starting a 3-D cavity simulation.
-5. Model the diamond-to-SiN interface and AlN actuator as separate subsystems.
+4. Complete SnV nanobeam geometry before starting a 3-D cavity calculation.
+5. Model the diamond-to-SiN interface and AlN actuator independently.
 6. Specify the spin-photon protocol before calculating heralding probability or entanglement fidelity.
 7. Select a process/PDK before preparing a physical mask layout.
 
-The detailed status and priorities are recorded in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md) and [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md).
+The detailed status is in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md), [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md), and [evidence register](docs/EVIDENCE_REGISTER.md).
 
 ## Evidence and publication rules
 
 - Keep raw experimental data immutable and separate from processed data.
-- Mark digitised literature figures as digitised, not raw measurement data.
-- Label model-generated curves and hypothetical sensitivity scenarios.
+- Label digitised literature figures as digitised, not raw measurement data.
+- Mark model-generated curves and hypothetical sensitivity scenarios.
 - Record source, units, uncertainty and conditions for every physical parameter.
 - Do not describe software checks as physical validation, a conceptual GDS as a mask, or an external publication as a TRIFLECT measurement.
 - Do not claim fabrication readiness, foundry DRC/LVS approval, independent review or demonstrated quantum entanglement without supporting evidence.

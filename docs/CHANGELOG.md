@@ -1,14 +1,14 @@
 # Change log
 
-## Repository-audit hardening — 2026-12-19
+## v8.1 — 2026-12-19
 
-- Added a repository-wide audit and an input/configuration structure validator.
-- Added a hierarchical conceptual GDS map for all proposed functional blocks.
-- Added read-back checks for hierarchy, layer IDs and the explicit not-for-fabrication manifest.
-- Added gated parametric SiN test-layout and diamond nanobeam geometry generators.
-- Added process, cavity and AlN parameter templates; incomplete inputs are expected to remain blocked.
-- Expanded CI to check input templates, both conceptual GDS outputs and the design gates.
-- Explicitly deferred Meep/MPB installation until the Python 3.12 Codespaces image has a reproducible native build.
+- Made `config/design_assumptions.json` the shared input source for the v7 and v8 simulation scripts.
+- Added configuration SHA-256 provenance to v7/v8 result summaries and run manifests.
+- Added a full-vector MPB SiN eigenmode study using the official PyMeep 1.36.0 package.
+- Added mesh-resolution and transverse-supercell sweeps, vector electric-field output, effective/group-index estimates and core-energy confinement reporting.
+- Added a separate GitHub Actions job for full-vector execution and artifact upload.
+- Kept the current 300 nm x 120 nm waveguide cross-section explicitly labelled as a legacy assumption, not confirmed device geometry.
+- Added automated checks for shared configuration provenance and MPB result bounds.
 
 ## v8 programme — 2026-12-19
 

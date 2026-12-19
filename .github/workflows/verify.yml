@@ -53,3 +53,30 @@ jobs:
         run: |
           python gds/check_fabrication_inputs.py
           python tests/check_design_gates.py
+
+  full-vector-waveguide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific and full-vector solver dependencies
+        run: python -m pip install -r requirements.txt -r requirements-fullwave.txt
+      - name: Confirm Meep and MPB Python interfaces
+        run: |
+          python -c "import meep; from meep import mpb; print('Meep', meep.__version__); print('MPB ModeSolver', mpb.ModeSolver)"
+      - name: Run full-vector SiN eigenmode and convergence study
+        env:
+          MPLBACKEND: Agg
+        run: python simulations/mpb_sin_waveguide.py
+      - name: Validate mode results and central-configuration provenance
+        run: python tests/verify_mpb_waveguide.py
+      - name: Upload full-vector mode fields and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-mpb-full-vector-${{ github.sha }}
+          path: results/mpb_full_vector_waveguide/
+          if-no-files-found: error
+          retention-days: 30

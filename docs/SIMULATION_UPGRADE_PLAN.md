@@ -1,6 +1,6 @@
 # TRIFLECT simulation upgrade programme
 
-**Version:** v8 programme, 19 December 2026  
+**Version:** v8.1 programme, 19 December 2026  
 **Purpose:** move the proposal from first-order component estimates toward defensible, reproducible component and system models.
 
 ## Current v8 work completed
@@ -25,7 +25,7 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 | Priority | Work package | Tool class | Required output | Current status |
 |---|---|---|---|---|
 | P0 | Freeze architecture and inputs | Geometry/material register | A single signed-off stack and parameter set | **Required before more detailed runs** |
-| P1 | Full-vector SiN mode solver | FDE/eigenmode solver | TE/TM fields, n_eff, n_g, confinement, mode count, loss estimate | Not run |
+| P1 | Full-vector SiN mode solver | MPB via PyMeep | Vector E/H fields, n_eff, n_g estimate, core-energy fraction, guided modes, mesh/supercell convergence | Implemented; provisional baseline run in CI |
 | P2 | Dispersive DBR | Transfer matrix with complex n + measured witness | R/T vs wavelength, angle, TE/TM, thickness tolerance | First-order model only |
 | P3 | SnV nanobeam cavity | 3-D FDTD/FEM eigenmode | Resonance, Q, V_eff, local field, dipole overlap, Purcell estimate | Not run |
 | P4 | Diamond-to-SiN transfer | 3-D FDTD/EME | Coupling efficiency and reflection vs gap/alignment/taper geometry | Not run |
@@ -37,12 +37,20 @@ The outputs go under `results/v8_sensitivity/`. They are computational screening
 
 ## P1 — Full-vector waveguide model
 
+### v8.1 baseline implementation
+
+The repository now includes `simulations/mpb_sin_waveguide.py`, driven by the central `config/design_assumptions.json`. It runs MPB through the official PyMeep Python interface and performs a full-vector Maxwell eigenmode solve for the configured straight-waveguide cross-section at the shared design wavelength. It records guided-mode candidates, vector-field components, effective-index and group-index estimates, electric-energy confinement, and resolution/supercell sensitivity. The output bundle is uploaded by the `full-vector-waveguide` GitHub Actions job.
+
+**Important geometry boundary:** the current values (300 nm width, 120 nm height, assumed Si3N4/SiO2 indices) are tagged `LEGACY_V6_ASSUMED_NOT_MEASURED`. The solver therefore runs a provisional assumed cross-section, not the user's confirmed physical device cross-section. It uses a rectangular core surrounded by homogeneous symmetric SiO2; it does not represent a substrate, top-air cladding, sloped sidewalls or process-specific stack. Replace this only after a dimensioned cross-section is supplied and reviewed.
+
+MPB is fully vectorial, but its frequency-domain material model is real and wavelength-independent. This baseline does not include dispersion, absorption or lossy materials. See [MPB's documented scope](https://mpb.readthedocs.io/en/stable/) and [PyMeep installation details](https://meep.readthedocs.io/en/stable/Installation/).
+
 Use the actual cross-section, not just nominal width and height. Required geometry: SiN width/height, sidewall angle, top and bottom cladding, substrate, undercladding thickness, roughness assumptions and bend radius. Required optical inputs: wavelength-dependent complex refractive index for each layer and the intended polarisation.
 
 Outputs: vector E/H fields, effective index, group index, confinement fraction, polarisation fraction, higher-order modes, bend loss and parameter sweeps. Run at least three mesh resolutions and document convergence.
 
 Suitable routes:
-- Open-source MPB for fully vectorial eigenmodes and photonic-crystal problems; confirm the particular material/geometry assumptions fit its frequency-domain model.
+- Open-source MPB via PyMeep for fully vectorial eigenmodes and photonic-crystal problems. The initial repository run is implemented; it must be repeated with the confirmed device stack and then checked against independent solver/material data.
 - Meep for FDTD, dispersive/anisotropic material modelling and transmission/reflection studies.
 - A commercial FDE/EME package such as Ansys Lumerical MODE or an equivalent solver if accessible.
 
