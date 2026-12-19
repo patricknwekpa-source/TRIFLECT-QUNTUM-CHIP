@@ -56,3 +56,6 @@ The repository contains new source implementations for the SnV cavity FDTD scree
 
 
 **v8.7 gate realism status:** the T1/T2, gate-duration, coherent-control, spectator-crosstalk and leakage channel engine is implemented with Shapley error attribution. The 10/50/100 network screen and fabrication-sensitivity Monte Carlo are present with synthetic tests. The gate-realism template remains incomplete; no physical coherence/control data, reviewed qubit-frequency graph, process distributions or validated sensitivity coefficients have been entered. These software additions do not establish gate fidelity, chip scalability, 80–90% process yield or foundry acceptance.
+
+
+**v8.8 virtual gate benchmark:** a deterministic synthetic CNOT benchmark now executes in CI and generates a SHA-256-tagged report. Nominal illustrative outputs: 99.7982% process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. These values are generated from analyst-selected T1/T2, gate duration, coherent control, crosstalk and leakage assumptions. They are software/model demonstration outputs, not sample measurements or device-validated TRIFLECT performance.
