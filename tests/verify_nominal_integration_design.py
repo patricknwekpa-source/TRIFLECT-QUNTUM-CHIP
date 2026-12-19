@@ -144,6 +144,22 @@ def main() -> int:
     dispersion_medium = make_meep_medium(1.91, synthetic_fit)
     if dispersion_medium is None:
         raise AssertionError("Meep Lorentzian medium builder returned no medium.")
+    dispersive_fixture = copy.deepcopy(fixture)
+    dispersive_fixture["materials"]["dispersion_models"] = {
+        "diamond": synthetic_fit,
+        "sin": {
+            **synthetic_fit,
+            "epsilon_inf": 2.2,
+            "source_dataset_id": "synthetic-sin-unit-test-only",
+        },
+    }
+    validate_transfer(dispersive_fixture)
+    dispersive_geometry, _, _, _, _ = build_geometry(
+        dispersive_fixture, dispersive_fixture["geometry_um"]["alignment_cases"][6], 30.0
+    )
+    if len(dispersive_geometry) != expected_shapes:
+        raise AssertionError("Dispersive material models changed the transfer geometry shape count.")
+
     bad_temperature = copy.deepcopy(synthetic_fit)
     try:
         validate_lorentzian_material_model(bad_temperature, [619], "synthetic", 4.0)
