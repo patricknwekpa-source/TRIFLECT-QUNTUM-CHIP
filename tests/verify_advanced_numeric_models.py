@@ -28,7 +28,9 @@ def main() -> int:
     run("tests/verify_spin_photon_heralding.py")
     run("simulations/aln_piezo_optical_model.py", "--expect-blocked")
     run("tests/verify_aln_piezo_optical_model.py")
-    print("PASS: unreviewed protocol/AlN templates are blocked and synthetic algebraic benchmarks pass.")
+    run("simulations/sn_v_cavity_qed_input_output.py", "--expect-blocked")
+    run("tests/verify_cavity_qed_input_output.py")
+    print("PASS: unreviewed protocol/AlN/cavity-QED templates are blocked and synthetic algebraic benchmarks pass.")
     return 0
 
 
