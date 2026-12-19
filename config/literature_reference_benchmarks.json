@@ -1,0 +1,146 @@
+{
+  "schema_version": "TRIFLECT_LITERATURE_REFERENCE_BENCHMARKS_V1",
+  "status": "LITERATURE_ONLY_NOT_DEVICE_INPUT",
+  "not_measured_triflect_data": true,
+  "not_authorized_for_physical_solver": true,
+  "operating_context": {
+    "design_wavelength_nm": 619,
+    "nominal_project_temperature_K": 3,
+    "note": "Project wavelength/temperature context only; these are not verified conditions for every cited reference dataset."
+  },
+  "dbr": {
+    "source_id": "RODRIGUEZ_DE_MARCOS_2016_OME",
+    "citation": "Rodriguez-de Marcos et al., Self-consistent optical constants of SiO2 and Ta2O5 films, Optical Materials Express 6, 3622-3637 (2016)",
+    "doi": "10.1364/OME.6.003622",
+    "url": "https://doi.org/10.1364/OME.6.003622",
+    "materials": ["SiO2", "Ta2O5"],
+    "source_scope": "Reactive electron-beam-evaporated thin films; broad spectral range; constants derived from measured transmittance, reflectance and ellipsometry with Kramers-Kronig consistency checks.",
+    "limitations": [
+      "Film constants depend on deposition method and conditions.",
+      "Not the TRIFLECT coating sample or coating lot.",
+      "Does not establish the project coating's cryogenic n,k.",
+      "No project-specific layer-thickness record is supplied."
+    ],
+    "device_use": "REFERENCE_ONLY"
+  },
+  "diamond_to_sin_transfer": {
+    "source_id": "CHEN_2024_ARXIV_2402_18057",
+    "citation": "Chen et al., A scalable cavity-based spin-photon interface in a photonic integrated circuit (2024)",
+    "url": "https://arxiv.org/abs/2402.18057",
+    "reference_geometry": {
+      "wavelength_nm": 619,
+      "diamond_taper_width_start_nm": 260,
+      "diamond_taper_width_end_nm": 50,
+      "diamond_taper_length_um": 9,
+      "sin_taper_width_start_nm": 1000,
+      "sin_taper_width_end_nm": 0,
+      "sin_taper_length_um": 4,
+      "reported_overlap_length_um": 21
+    },
+    "reported_fdt_transfer_efficiency_zero_angle": 0.944,
+    "reported_estimated_transfer_efficiency_at_0p5_degree": 0.91,
+    "limitations": [
+      "Values describe the cited paper's transferred diamond QMC / SiN PIC geometry.",
+      "The reported FDTD model and its full oxide-window/transfer-print stack are not automatically equivalent to the simplified homogeneous-background Meep model in this repository.",
+      "Not a TRIFLECT measurement or a validated coupling value for the project."
+    ],
+    "device_use": "REFERENCE_ONLY"
+  },
+  "snv_nanobeam_cavity": {
+    "source_id": "CHEN_2024_ARXIV_2402_18057",
+    "citation": "Chen et al., A scalable cavity-based spin-photon interface in a photonic integrated circuit (2024)",
+    "url": "https://arxiv.org/abs/2402.18057",
+    "reference_geometry": {
+      "beam_width_nm": 260,
+      "beam_thickness_nm": 201,
+      "hole_radius_nm": 64,
+      "resonance_context_nm": 619,
+      "complete_period_and_chirp_profile_available_in_project": false
+    },
+    "reported_design_simulation": {
+      "quality_factor": 3000000,
+      "mode_volume_units": "0.8*(lambda/n)^3"
+    },
+    "reported_example_measurement": {
+      "resonance_wavelength_nm": 618.45,
+      "resonance_uncertainty_nm": 0.02,
+      "quality_factor": 634,
+      "quality_factor_uncertainty": 14,
+      "measurement_context": "Representative fabricated channel at room temperature; authors report about 2.4x Q improvement on cooling to 4 K."
+    },
+    "limitations": [
+      "Design-simulated Q and measured packaged-device Q are different quantities/stages.",
+      "Not the TRIFLECT nanobeam geometry or SnV emitter position/orientation.",
+      "Does not supply all geometry fields required by the repository's FDTD template."
+    ],
+    "device_use": "REFERENCE_ONLY"
+  },
+  "aln": {
+    "elastic_piezoelectric_reference": {
+      "source_id": "WANG_2022_MICROMACHINES_13_513",
+      "citation": "Wang et al., A Strategy for Extracting Full Material Coefficients of AlN Thin Film Based on Resonance Method, Micromachines 13(4), 513 (2022)",
+      "doi": "10.3390/mi13040513",
+      "url": "https://doi.org/10.3390/mi13040513",
+      "crystal_class": "6mm",
+      "orientation_scope": "c-axis-oriented AlN thin film",
+      "elastic_stiffness_C_E_GPa": {
+        "c11": 345,
+        "c12": 125,
+        "c13": 120,
+        "c33": 395,
+        "c44": 118
+      },
+      "piezoelectric_stress_C_per_m2": {
+        "e31": -0.58,
+        "e33": 1.55,
+        "e15": -0.48
+      },
+      "relative_permittivity_at_constant_stress": {
+        "epsilon11_T": 8.2,
+        "epsilon33_T": 10.8
+      },
+      "density_kg_per_m3": 3260,
+      "data_classification": "Published thin-film reference coefficient set used as the assumed target in an extraction-method study; not an independently measured TRIFLECT film dataset and not a cryogenic calibration."
+    },
+    "photoelastic_reference": {
+      "source_id": "LIU_BRUCH_TANG_2023_AOP",
+      "citation": "Liu, Bruch and Tang, Aluminum nitride photonic integrated circuits: from piezo-optomechanics to nonlinear optics, Advances in Optics and Photonics 15, 236-317 (2023)",
+      "doi": "10.1364/AOP.479017",
+      "url": "https://doi.org/10.1364/AOP.479017",
+      "crystal_class": "6mm",
+      "compiled_photoelastic_coefficients": {
+        "p11": -0.100,
+        "p12": -0.027,
+        "p13": -0.019,
+        "p33": -0.107,
+        "p44": -0.032,
+        "p66": -0.037
+      },
+      "data_classification": "Review compilation; not a temperature-resolved tensor measurement on the TRIFLECT film."
+    },
+    "limitations": [
+      "Crystal-to-device coordinate transform and polarity are not known.",
+      "No same-sample tensor, temperature, thickness, electrode geometry, mechanical boundary condition or actuator calibration is supplied.",
+      "Photoelastic coefficients in a review table are not a cryogenic sample certificate."
+    ],
+    "device_use": "REFERENCE_ONLY"
+  },
+  "remote_snv_photon_interference": {
+    "source_id": "BUSHMAKIN_2026_PRAPPLIED_26_044023",
+    "citation": "Bushmakin et al., Spectrally reconfigurable tin-vacancy centers for remote two-photon interference, Physical Review Applied 26, 044023 (2026)",
+    "doi": "10.1103/cgf7-dd1b",
+    "url": "https://doi.org/10.1103/cgf7-dd1b",
+    "reported_remote_stark_tuning_GHz": 4,
+    "reported_zero_delay_hom_visibility": 0.80,
+    "reported_hom_visibility_uncertainty": 0.06,
+    "reported_dynamic_spectral_control_max_frequency_GHz": 1.5,
+    "interpretation": "Remote SnV optical interference and spectral tuning benchmark; not a complete TRIFLECT spin-entanglement protocol, detector-POVM definition or measured Bell-state fidelity.",
+    "device_use": "REFERENCE_ONLY"
+  },
+  "usage_rules": [
+    "Do not copy literature values into reviewed physical-device configurations without an applicability review.",
+    "Do not remove sample, temperature, process, wavelength, coordinate-frame or uncertainty metadata.",
+    "Keep literature-reference runs separate from device-specific solver outputs and label every plot and report.",
+    "The benchmark pack does not authorize any of the blocked physical solvers."
+  ]
+}
