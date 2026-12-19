@@ -15,9 +15,10 @@ For the cavity topology, the strongest recent system-level benchmark is Codreanu
 - cavity/waveguide width (w=275) nm;
 - defect depth parameter (d=0.1), profile parameter (eta=1.05), and (N=7);
 - 13 strong-mirror unit cells and 1–6 weak-mirror unit cells;
-- taper holes decreasing toward a minimum radius of approximately 25 nm.
+- seven tapered-mirror unit cells, reducing the hole radius toward approximately 25 nm;
+- 50 nm coupling-taper end width, optional 200 nm holding-bar width, 3 µm centre-to-centre device spacing, 8–15 µm coupling-taper length, and 60 µm taper-end-to-substrate clearance (Table II).
 
-Their results include a cavity (Q) up to (25.4(4)	imes10^3), lifetime-derived cooperativity (C=20.6(11)), coherent cooperativity (C_mathrm{coh}=8.3(12)), and on-resonance extinction contrast (98.8(4)%). These are reported research measurements, not TRIFLECT results. The cryogenic characterization was at 9 K, not the project's intended 2–4 K.
+Their results include a cavity (Q) up to (25.4(4)	imes10^3), lifetime-derived cooperativity (C=20.3(11)), coherent cooperativity (C_mathrm{coh}=8.3(12)), and on-resonance extinction contrast (98.8(4)%). These are reported research measurements, not TRIFLECT results. The cryogenic characterization was at 9 K, not the project's intended 2–4 K.
 
 **Important geometry reconciliation:** the same paper's design table lists a 230 nm thickness parameter, while its fabrication description says that an upward etch thins the devices to approximately 180 nm. The reference package preserves both numbers and blocks final thickness selection until the source data/SEM/AFM profile is reconciled. It does not quietly choose whichever value produces the desired simulation.
 
@@ -39,16 +40,16 @@ The proposed upgrade therefore keeps these as the **reference coupler geometry**
 
 ## 3. AlN actuator dimensions and measured response
 
-Clark et al. (2024) demonstrated a piezoelectric AlN cantilever mechanically coupled to a diamond quantum microchiplet, with trenches to confine mechanical motion and SiN inverse-taper waveguides for optical connection. Their reported device footprint is approximately 100 µm²; the main article does not give a complete cantilever length/width/thickness/electrode-gap dimension set, so those values remain null rather than guessed.
+Clark et al. (2024) demonstrated a piezoelectric AlN cantilever mechanically coupled to a diamond quantum microchiplet, with trenches to confine mechanical motion and SiN inverse-taper waveguides for optical connection. The main article and accessible supporting-information text describe the cantilever/QMC attachment and calibrated displacement/strain model, but do not provide a complete cantilever length/width/AlN-thickness/electrode-gap dimension set. Those values remain unassigned rather than guessed.
 
 Their published device measurements include:
 - more than 20 GHz DC tuning of SnV optical transitions;
 - below 1 nW hold power at 60 V;
 - approximately 1.9 GHz transition modulation at a 10 MHz mechanical resonance with 0.25 V AC drive, compared with approximately 0.1 GHz away from resonance at the same drive amplitude;
 - approximately 1 pF device capacitance;
-- an axial SnV strain susceptibility estimate of (-0.490±0.075) PHz/strain.
+- axial SnV strain-susceptibility estimates of (-0.490±0.075) and (-0.436±0.071) PHz/strain for two high-strain emitters; the cited experiment estimates SnV depth as 75±5 nm.
 
-The AC result is resonantly enhanced and must not be interpreted as a static tuning coefficient. The reported values belong to the cited experimental actuator and are only reference targets for TRIFLECT.
+The 1.9 GHz AC result is resonantly enhanced at 10 MHz; the approximately 0.1 GHz off-resonance comparison makes clear that it must not be interpreted as a static tuning coefficient. The reported values belong to the cited experimental actuator and are only reference targets for TRIFLECT.
 
 For material modelling, the package records published c-axis AlN elastic/piezoelectric/dielectric reference coefficients and a review-derived photoelastic coefficient set. These are literature references, not a same-film 2–4 K tensor characterization.
 
