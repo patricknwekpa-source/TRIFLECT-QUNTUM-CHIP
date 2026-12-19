@@ -210,7 +210,7 @@ def _channel_kraus(
 
     if "crosstalk" in components and spectators > 0:
         per_spectator = float(gate["crosstalk_phase_flip_probability_per_spectator"])
-        total_probability = 1.0 - (1.0 - per_spectator) ** spectators
+        total_probability = 0.5 * (1.0 - (1.0 - 2.0 * per_spectator) ** spectators)
         local_xt = [
             [
                 math.sqrt(1.0 - total_probability) * identity,
@@ -313,7 +313,7 @@ def analyse_gate(gate: dict[str, Any], spectators_override: int | None = None) -
         2.0 * math.pi * float(value) * duration for value in gate["control_detuning_hz"]
     ]
     per_spectator = float(gate["crosstalk_phase_flip_probability_per_spectator"])
-    effective_xt = 1.0 - (1.0 - per_spectator) ** spectators if spectators else 0.0
+    effective_xt = 0.5 * (1.0 - (1.0 - 2.0 * per_spectator) ** spectators) if spectators else 0.0
     return {
         "computational_dimension": target.shape[0],
         "local_qubit_count": local_qubits,
