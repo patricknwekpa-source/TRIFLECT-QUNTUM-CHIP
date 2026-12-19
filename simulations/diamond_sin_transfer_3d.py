@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""3-D Meep FDTD eigenmode S-parameter screen for a diamond-to-SiN taper coupler.
+"""3-D Meep FDTD eigenmode S-parameter screen for a diamond-to-SiN coupler.
 
-The model is a vertically stacked counter-taper pair in a homogeneous
-lossless background. A straight-diamond reference run normalizes the incident
-mode. S11/S21 use Meep's unit-power eigenmode decomposition at the stated
-port planes. The source configuration must be reviewed before any run.
+The model supports a homogeneous background or finite explicit dielectric
+regions, and constant-index or provenance-linked Lorentz-dispersive materials.
+A straight-diamond reference run normalizes the incident mode. S11/S21 use
+Meep eigenmode decomposition at reviewed port planes.
 """
 from __future__ import annotations
 
@@ -29,7 +29,8 @@ class TransferInputError(ValueError):
 
 
 def validate_lorentzian_material_model(
-    model: dict[str, Any], wavelengths_nm: list[float], material_name: str
+    model: dict[str, Any], wavelengths_nm: list[float], material_name: str,
+    operating_temperature_K: float | None,
 ) -> None:
     """Validate a provenance-linked Meep Lorentz susceptibility fit.
 
@@ -53,8 +54,16 @@ def validate_lorentzian_material_model(
         raise TransferInputError(f"{material_name}.valid_wavelength_range_nm must be [min,max].")
     if wavelength_range[0] <= 0 or wavelength_range[1] <= wavelength_range[0]:
         raise TransferInputError(f"{material_name} wavelength fit range is invalid.")
+    if not wavelengths_nm:
+        raise TransferInputError("A wavelength sweep is required when dispersive material fits are enabled.")
     if not all(wavelength_range[0] <= float(w) <= wavelength_range[1] for w in wavelengths_nm):
         raise TransferInputError(f"{material_name} dispersion fit does not cover every requested wavelength.")
+    if operating_temperature_K is None or not math.isclose(
+        temperature, float(operating_temperature_K), rel_tol=0.0, abs_tol=1e-6
+    ):
+        raise TransferInputError(
+            f"{material_name} dispersion fit temperature must exactly match operating_point.temperature_K."
+        )
     poles = model["poles"]
     if not isinstance(poles, list) or not poles:
         raise TransferInputError(f"{material_name}.poles must be a nonempty list.")
@@ -253,7 +262,11 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
         if materials.get(key) in (None, "", [], {}):
             raise TransferInputError(f"materials.{key} is required.")
     dispersion_models = materials.get("dispersion_models") or {}
-    wavelengths_for_fit = [float(v) for v in (cfg.get("operating_point") or {}).get("wavelength_sweep_nm", [])]
+    operating_point = cfg.get("operating_point") or {}
+    wavelengths_for_fit = [float(v) for v in (operating_point.get("wavelength_sweep_nm") or [])]
+    operating_temperature = operating_point.get("temperature_K")
+    if set(dispersion_models) - {"diamond", "sin", "background"}:
+        raise TransferInputError("dispersion_models may only define diamond, sin and background.")
     for material_name, k_key in (
         ("diamond", "diamond_k_imag"),
         ("sin", "sin_k_imag"),
@@ -265,7 +278,8 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
                     f"{material_name} cannot specify both a Lorentz fit and a separate constant k_imag value."
                 )
             validate_lorentzian_material_model(
-                dispersion_models[material_name], wavelengths_for_fit, material_name
+                dispersion_models[material_name], wavelengths_for_fit, material_name,
+                None if operating_temperature is None else float(operating_temperature),
             )
         elif abs(float(materials[k_key])) > 1e-12:
             raise TransferInputError(
@@ -291,7 +305,11 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
                 raise TransferInputError("Background regions require positive dimensions and n_real > 1.")
             region_model = region.get("dispersion_model")
             if region_model is not None:
-                validate_lorentzian_material_model(region_model, wavelengths_for_fit, str(region.get("label", "background region")))
+                validate_lorentzian_material_model(
+                    region_model, wavelengths_for_fit,
+                    str(region.get("label", "background region")),
+                    None if operating_temperature is None else float(operating_temperature),
+                )
                 if abs(float(region["k_imag"])) > 1e-12:
                     raise TransferInputError("A background region cannot combine a Lorentz fit and constant k_imag.")
             elif abs(float(region["k_imag"])) > 1e-12:
@@ -469,7 +487,7 @@ def run_one(
     background = material_medium(cfg["materials"], "background")
     ref_geometry = []
     for region in g.get("background_regions") or []:
-        region_material = mp.Medium(index=float(region["n_real"]))
+        region_material = make_meep_medium(float(region["n_real"]), region.get("dispersion_model"))
         ref_geometry.append(mp.Block(
             size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
             center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
@@ -622,9 +640,9 @@ def main() -> int:
         "results": results,
         "mesh_convergence_comparisons": convergence,
         "caveats": [
-            "Background regions, when supplied, are finite isotropic lossless blocks with constant real indices; no dispersion, absorption, anisotropy or roughness is included.",
+            "Background regions are finite isotropic blocks; a region is dispersive only when it supplies its own provenance-linked Lorentz fit. No anisotropy, roughness or graded-index profile is included.",
             "The complete oxide-window/socket/contact geometry must be represented by reviewed background regions and compared against device CAD/SEM; otherwise the model is only a homogeneous-background approximation.",
-            "Materials without a supplied Lorentz fit remain constant-index and lossless. A fit is valid only over its declared wavelength and temperature range and must be sourced from the same-process sample.",
+            "Materials without a supplied Lorentz fit remain constant-index and lossless. A fit must cover the complete wavelength sweep, match operating_point.temperature_K, and be sourced from the same-process sample.",
             "Lorentz fits use Meep's LorentzianSusceptibility model; they do not represent arbitrary anisotropic or spatially graded optical constants.",
             "A fitted material response is not a cryogenic correction unless the fit dataset itself was measured at the stated temperature.",
             "S parameters are for the first propagating eigenmode at the specified port planes; uncollected power includes radiation and other modes.",
