@@ -123,6 +123,8 @@ def test_two_layer2_basis_trajectories_generate_two_qubit_operator() -> None:
     diagonal = report["composite_reflection_operator_diagonal_real_imag"]
     assert len(diagonal) == 4
     assert report["metrics"]["nonlocal_reflection_is_entangling_in_ideal_diagonal_model"] is True
+    assert report["metrics"]["entangling_controlled_reflection_with_measured_coherence"] is True
+    assert report["metrics"]["structural_control_coherence_preserved"] is True
     assert abs(report["metrics"]["nonlocal_controlled_phase_rad"]) > 0.1
     metrics = report["metrics"]
     assert 0.0 < metrics["accepted_reflection_probability_per_attempt_maximally_mixed_input"] <= 1.0
