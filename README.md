@@ -47,6 +47,26 @@ The new integrated screen connects the available subsystem models into a candida
 
 ![Integrated TRIFLECT virtual-system sensitivity](results/integrated_virtual_system/sensitivity.svg)
 
+## Research-benchmarked reference design v0.1
+
+A new literature-backed 619 nm reference concept records a single-sided SnV photonic-crystal cavity, diamond-to-SiN inverse-taper interface, AlN strain-actuator architecture and a 12-pair DBR starting stack. The component benchmarks come from separate research devices; their combination is a new integration hypothesis, not an already demonstrated device.
+
+The reference package keeps the 230 nm cavity design-table thickness versus approximately 180 nm post-etch thickness discrepancy visible, leaves unreported AlN cantilever dimensions unassigned, and does not authorize the physical solvers or fabrication. All numbers have source IDs and data classifications.
+
+[Reference design report](docs/RESEARCH_BENCHMARKED_REFERENCE_DESIGN_V0_1.md) · [Machine-readable reference data](design/reference_design_v0_1.json) · [Reference validation script](tools/validate_reference_design.py)
+
+**Original dimensioned reference redraws:**
+
+![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)
+
+![Diamond-to-SiN taper coupler](docs/drawings/diamond_sin_taper_reference.svg)
+
+![Hybrid diamond-SiN-AlN integration concept](docs/drawings/triflect_hybrid_cross_section_reference.svg)
+
+![12-pair DBR reference stack](docs/drawings/dbr_quarter_wave_reference.svg)
+
+<sub>Drawings are original schematic redraws based on cited publications, not reproduced paper figures, measured TRIFLECT cross-sections, or fabrication masks. See the report for exact source context and unassigned dimensions.</sub>
+
 ## Architecture at a glance
 
 ```mermaid
