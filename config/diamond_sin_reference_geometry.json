@@ -1,0 +1,80 @@
+{
+  "schema_version": "TRIFLECT_DIAMOND_SIN_REFERENCE_GEOMETRY_V1",
+  "status": "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED",
+  "model_authorized": false,
+  "solver_authorized": false,
+  "fabrication_authorized": false,
+  "source_id": "CHEN_OPTICA_QUANTUM_2024",
+  "source_url": "https://doi.org/10.1364/OPTICAQ.509233",
+  "wavelength_nm": 619,
+  "model_scope": "Reference geometry preview of the published 619 nm diamond/SiN inverse-taper interface. The current Meep solver supports a homogeneous-background lossless approximation only; it does not model the source paper's full oxide-window/socket/substrate stack.",
+  "reference_geometry": {
+    "architecture": "transferred diamond quantum microchiplet over an oxide-window SiN photonic integrated circuit",
+    "measured_reference_dimensions": {
+      "diamond_waveguide_height_nm": 201,
+      "sin_waveguide_thickness_nm": 100,
+      "diamond_taper": {
+        "width_start_nm": 260,
+        "width_end_nm": 50,
+        "length_um": 9
+      },
+      "sin_taper": {
+        "width_start_nm": 1000,
+        "width_end_nm_nm_nominal": 0,
+        "length_um": 4
+      },
+      "diamond_sin_overlap_length_um_approx": 21
+    },
+    "reported_fdt_reference": {
+      "transfer_efficiency_zero_angular_offset": 0.944,
+      "estimated_transfer_efficiency_at_0p5_degree_angular_offset": 0.91
+    },
+    "taper_sections_for_solver": [
+      {
+        "material": "diamond",
+        "x_start_um": null,
+        "x_end_um": null,
+        "width_start_um": 0.26,
+        "width_end_um": 0.05,
+        "height_um": 0.201,
+        "source": "CHEN_OPTICA_QUANTUM_2024",
+        "position_status": "REQUIRES_GEOMETRY_REVIEW"
+      },
+      {
+        "material": "sin",
+        "x_start_um": null,
+        "x_end_um": null,
+        "width_start_um": 1,
+        "width_end_um": 0,
+        "height_um": 0.1,
+        "source": "CHEN_OPTICA_QUANTUM_2024",
+        "position_status": "REQUIRES_GEOMETRY_REVIEW"
+      }
+    ],
+    "coupler_length_um": null,
+    "access_length_um": null,
+    "vertical_surface_gap_nm": null,
+    "lateral_offset_nm": null,
+    "substrate_layers": null,
+    "oxide_window_geometry": null,
+    "bonding_or_contact_layer": null,
+    "input_output_port_planes": null,
+    "mode_span_y_um": null,
+    "mode_span_z_um": null
+  },
+  "required_device_inputs": [
+    "Exact x-start/x-end placement of each taper section from source supplement/SEM/CAD",
+    "Actual diamond/SiN vertical and lateral separation including bond/contact layer",
+    "oxide window, buried oxide, substrate and surrounding stack dimensions",
+    "SiN and diamond optical constants at 619 nm and operating temperature",
+    "nonzero finite fabricated SiN taper tip width; nominal zero-width mathematical tip must not be used as a physical cross-section",
+    "port reference planes and normalized eigenmodes",
+    "alignment/metrology tolerances and convergence cases"
+  ],
+  "notes": [
+    "Geometry preview only; no FDTD or S-parameter simulation is performed.",
+    "The 94.4% and 91% values are source-paper FDTD/alignment estimates, not TRIFLECT results.",
+    "The taper segment x positions and actual vertical gap are deliberately null because they must be obtained from device metrology or exact supplementary geometry.",
+    "The current Meep implementation must not be used to reproduce the paper's published transfer until the oxide-window/socket stack and boundary conditions are represented."
+  ]
+}
