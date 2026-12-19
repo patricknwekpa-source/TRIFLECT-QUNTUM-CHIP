@@ -44,7 +44,7 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
     required = ("beam_width_um", "beam_thickness_um", "beam_length_um",
                 "lattice_period_um", "hole_radius_um", "hole_count_each_side",
                 "period_scale_factors", "emitter_position_xyz_um",
-                "emitter_dipole_orientation_xyz")
+                "emitter_dipole_orientation_xyz", "mode_excitation_position_xyz_um")
     for key in required:
         if geometry.get(key) in (None, "", [], {}):
             raise CavityInputError(f"geometry_um.{key} is required.")
@@ -91,18 +91,26 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
     ])
     if np.any(np.abs(position) >= beam_half_extents):
         raise CavityInputError("Emitter position must lie strictly inside the diamond beam envelope.")
+    excitation_position = np.asarray(geometry["mode_excitation_position_xyz_um"], dtype=float)
+    if excitation_position.shape != (3,) or not np.all(np.isfinite(excitation_position)):
+        raise CavityInputError("mode_excitation_position_xyz_um must be a finite 3-vector.")
+    if np.any(np.abs(excitation_position) >= beam_half_extents):
+        raise CavityInputError("Mode-excitation position must lie strictly inside the diamond beam envelope.")
+    if np.linalg.norm(excitation_position - position) <= 1e-12:
+        raise CavityInputError("Mode-excitation point must be spatially distinct from the SnV emitter point.")
     cumulative_hole_position = 0.0
     hole_centres_x = []
     for factor in factors:
         cumulative_hole_position += float(geometry["lattice_period_um"]) * float(factor)
         hole_centres_x.extend((-cumulative_hole_position, cumulative_hole_position))
     hole_radius = float(geometry["hole_radius_um"])
-    for hole_x in hole_centres_x:
-        radial_distance_sq = (float(position[0]) - hole_x) ** 2 + float(position[1]) ** 2
-        if radial_distance_sq < hole_radius ** 2:
-            raise CavityInputError(
-                "Emitter position falls inside a through-hole; use a reviewed diamond location outside all etched holes."
-            )
+    for location_name, location in (("Emitter", position), ("Mode-excitation", excitation_position)):
+        for hole_x in hole_centres_x:
+            radial_distance_sq = (float(location[0]) - hole_x) ** 2 + float(location[1]) ** 2
+            if radial_distance_sq < hole_radius ** 2:
+                raise CavityInputError(
+                    f"{location_name} position falls inside a through-hole; place it in diamond material outside all etched holes."
+                )
     simulation = cfg.get("simulation") or {}
     cases = simulation.get("convergence_cases")
     if not isinstance(cases, list) or len(cases) < 2:
@@ -198,10 +206,11 @@ def run_case(cfg: dict[str, Any], wavelength_nm: float, case: dict[str, Any]) ->
 
     # A separate on-resonance DFT run provides the complex field profile used
     # for the dipole-position/orientation-specific electric mode volume.
+    mode_probe_position = np.asarray(g["mode_excitation_position_xyz_um"], dtype=float)
     mode_source = [mp.Source(
         src=mp.GaussianSource(frequency, fwidth=max(frequency * 0.004, 1e-5)),
         component=source_component,
-        center=center,
+        center=mp.Vector3(*mode_probe_position.tolist()),
     )]
     sim_fields = mp.Simulation(
         cell_size=cell_vector,
