@@ -90,3 +90,13 @@ python tests/verify_virtual_gate_benchmark.py
 ```
 
 The runner creates `results/virtual_gate_benchmark/summary.json`, including normalized-Choi process fidelity, average gate fidelity, leakage-adjusted fidelity, Shapley error budget, favourable/nominal/stress sensitivity and synthetic 10/50/100-node network screens. CI executes the runner and uploads this JSON report. All input values are explicitly illustrative, not device characterization.
+
+
+The integrated virtual system regression check runs:
+
+```bash
+python simulations/integrated_virtual_system_model.py
+python tests/verify_integrated_virtual_system_model.py
+```
+
+It checks imported MPB/legacy DBR results, the synthetic AlN-to-cavity phase-matching run, virtual local gate metrics, two-node PNR conditioning, end-to-end probability/rate arithmetic and the continued blocked status of missing physical solvers.
