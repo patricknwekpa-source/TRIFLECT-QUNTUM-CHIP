@@ -203,3 +203,9 @@ TRIFLECT is a separate research direction from [photonic-unit-cell-fusion-sim](h
 ## Author and research status
 
 Independently developed early-stage research concept by Patrick Nwekpa. This repository is open for technical critique and independent reproduction.
+### Reproducible virtual gate-fidelity reference
+
+The repository includes an illustrative virtual two-qubit CNOT benchmark. Run `python simulations/virtual_gate_benchmark.py` to generate a SHA-256-tagged JSON report. The baseline assumptions currently produce **99.7982% normalized-Choi process fidelity**, **99.8386% computational average gate fidelity**, and **99.7188% leakage-adjusted average gate fidelity**. A four-source Shapley budget decomposes the 0.2812% total error under the stated assumed T1/T2, control, crosstalk and leakage values. Favourable and stress cases plus synthetic 10/50/100-node connectivity fixtures are included.
+
+These are **virtual illustrative results, not measured TRIFLECT device performance**. The CNOT is a generic benchmark gate, the noise values are analyst-selected assumptions, and the frequency maps are synthetic. The comparison threshold is a demonstration setting, not an external acceptance standard. See [VIRTUAL_GATE_BENCHMARK.md](docs/VIRTUAL_GATE_BENCHMARK.md) and [the assumptions file](config/virtual_gate_benchmark_assumptions.json). CI uploads the report artifact.
+
