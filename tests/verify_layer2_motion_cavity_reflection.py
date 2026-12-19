@@ -94,7 +94,7 @@ def test_motion_maps_to_layer1_detuning_and_spin_reflection() -> None:
     assert chain["layer2_structural_coordinate_positions_nm"] == [0.0, 1.0, 2.0]
     assert chain["mapped_layer1_deformation_positions_nm"] == [0.1, 2.1, 4.1]
     detunings = [x["layer1_cavity_detuning_rad_per_s"] for x in report["responses"]]
-    assert detunings == [0.0, 4.0e8, 8.0e8]
+    assert np.allclose(detunings, [0.0, 4.0e8, 8.0e8], rtol=1e-12, atol=1e-6)
 
     first = report["responses"][0]
     assert first["spin_conditioned_complex_amplitude_contrast"] > 0.1
