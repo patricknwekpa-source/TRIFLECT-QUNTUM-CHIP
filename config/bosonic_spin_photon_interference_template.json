@@ -15,5 +15,51 @@
     "review_date": null,
     "review_record": null
   },
-  "notes": "Ideal bosonic model only: two perfectly indistinguishable photons, lossless passive linear optics and ideal photon-number-resolving detection. It does not define SnV selection rules or infer any device parameters. Complex arrays are encoded as [real, imaginary] pairs."
+  "notes": "Ideal bosonic model only: two perfectly indistinguishable photons, lossless passive linear optics and ideal photon-number-resolving detection. It does not define SnV selection rules or infer any device parameters. Complex arrays are encoded as [real, imaginary] pairs. System-level extension additionally requires reviewed photon indistinguishability, static Jones matrices, stage-resolved efficiencies, mode-dependent output/detector efficiencies and cryogenic T1/T2/temperature/splitting data.",
+  "system_effects": {
+    "photon_indistinguishability": null,
+    "path_polarization_unitaries_2x2": null,
+    "upstream_efficiencies": {
+      "node_a": {
+        "snv_cavity_collection": null,
+        "diamond_to_sin_transfer": null,
+        "input_link_transmission": null,
+        "evidence_record": null
+      },
+      "node_b": {
+        "snv_cavity_collection": null,
+        "diamond_to_sin_transfer": null,
+        "input_link_transmission": null,
+        "evidence_record": null
+      }
+    },
+    "output_mode_path_transmission": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "output_path_evidence_record": null,
+    "detector_quantum_efficiency": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "detector_evidence_record": null,
+    "spin_coherence": {
+      "temperature_K": null,
+      "storage_time_s": null,
+      "node_a": {
+        "T1_s": null,
+        "T2_s": null,
+        "spin_splitting_hz": null
+      },
+      "node_b": {
+        "T1_s": null,
+        "T2_s": null,
+        "spin_splitting_hz": null
+      }
+    }
+  }
 }
