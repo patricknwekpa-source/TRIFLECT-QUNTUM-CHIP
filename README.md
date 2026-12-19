@@ -28,7 +28,6 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
 | AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
 | Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
-| Quantum gate fidelity | Process/average gate-fidelity engine implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is a different metric |
 | Quantum gate fidelity | Kraus/Choi process and average gate-fidelity analysis implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is not gate fidelity |
 | System robustness | Monte Carlo stage-success and gate-fidelity uncertainty engine implemented | Physical output requires sourced distributions; current tests use synthetic distributions |
 | Fabrication release | Evidence validator implemented; release blocked | No selected process/PDK, physical mask GDS, official DRC/LVS/reliability reports or signed release approval |
@@ -209,3 +208,12 @@ The repository includes an illustrative virtual two-qubit CNOT benchmark. Run `p
 
 These are **virtual illustrative results, not measured TRIFLECT device performance**. The CNOT is a generic benchmark gate, the noise values are analyst-selected assumptions, and the frequency maps are synthetic. The comparison threshold is a demonstration setting, not an external acceptance standard. See [VIRTUAL_GATE_BENCHMARK.md](docs/VIRTUAL_GATE_BENCHMARK.md) and [the assumptions file](config/virtual_gate_benchmark_assumptions.json). CI uploads the report artifact.
 
+
+## Latest repository verification — 19 December 2026
+
+The latest pull-request workflow screenshot supplied for this review shows **Success** for all three jobs: `scientific-models`, `conceptual-gds`, and `full-vector-waveguide`. The displayed run duration is 8m 10s and GitHub reports two artifacts. This closes the previously pending higher-order MPB survey for that workflow run. Use the Actions page for the authoritative run record and downloadable artifacts:
+
+- [Verify workflow history](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml)
+- [Open the review pull request](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/1)
+
+A successful workflow verifies the committed software checks and the stated legacy-geometry waveguide screen. It does not turn synthetic gate assumptions into measured device performance, validate a physical TRIFLECT stack, or authorize fabrication. The virtual CNOT benchmark remains illustrative; the physical-input and foundry-release gates remain closed.
