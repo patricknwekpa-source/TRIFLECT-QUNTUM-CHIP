@@ -14,8 +14,12 @@ import json
 import math
 from pathlib import Path
 from typing import Any
+import sys
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from simulations.aln_piezo_optical_model import (
     inverse_index_voigt_to_tensor,
@@ -41,7 +45,6 @@ from simulations.triflect_system_performance import (
     thermal_spin_channel,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "integrated_virtual_system_assumptions.json"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "integrated_virtual_system"
 MPB_SUMMARY = ROOT / "results" / "mpb_full_vector_waveguide" / "mpb_waveguide_summary.json"
@@ -264,8 +267,6 @@ def build_node_spin_photon_state(
             np.diag([1.0, -1.0]), I2
         ),
     ]
-    for operator in dephase:
-        pass
     rho = sum((operator @ rho @ operator.conj().T for operator in dephase),
               np.zeros((4, 4), dtype=complex))
 
