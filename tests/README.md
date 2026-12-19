@@ -1,7 +1,15 @@
 # Tests
 
-Run `python verify.py` from the repository root. It reruns the v7 baseline models and the v8 sensitivity suite in temporary directories, then checks numerical invariants and required output files.
+Run the complete software checks from the repository root:
 
-The GitHub Actions workflow runs these checks on Python 3.12 for pushes and pull requests.
+```bash
+python tools/validate_project_inputs.py
+python verify.py
+python tests/check_design_gates.py
+```
 
-The tests check software execution and selected model invariants only. They do not validate a fabricated device, certify full-vector electromagnetic behaviour, demonstrate spin-photon coupling or establish quantum entanglement.
+GitHub Actions runs these on Python 3.12. The separate GDS job installs GDSTK and the KLayout Python API, generates both the simple and hierarchical concept GDS files, and reads them back.
+
+The design-gate test deliberately confirms that missing physical inputs block AlN screening, nanobeam pattern generation, SiN test-layout generation and fabrication readiness. This is an expected PASS state, not a missing-test failure.
+
+These checks validate configuration structure, code execution, numerical invariants and conceptual GDS structure only. They do not validate a fabricated device, certify full-vector electromagnetic behaviour, establish a quantum protocol or constitute foundry DRC/LVS.

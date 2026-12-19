@@ -1,0 +1,37 @@
+{
+  "status": "BLOCKED_UNTIL_PROCESS_AND_GEOMETRY_ARE_CONFIRMED",
+  "process": {
+    "foundry_or_facility": null,
+    "process_name": null,
+    "pdk_name": null,
+    "pdk_version": null,
+    "design_rule_deck": null,
+    "layer_map": null,
+    "approved_stack_file": null
+  },
+  "device": {
+    "die_size_um": null,
+    "scribe_width_um": null,
+    "alignment_mark_spec": null,
+    "substrate": null,
+    "top_cladding": null,
+    "bottom_cladding": null
+  },
+  "requirements": {
+    "full_vector_waveguide_model_reviewed": false,
+    "diamond_cavity_geometry_reviewed": false,
+    "aln_actuator_geometry_reviewed": false,
+    "diamond_sin_interface_reviewed": false,
+    "process_drc_passed": false,
+    "process_lvs_or_connectivity_reviewed": false
+  },
+  "required_before_fabrication": [
+    "Named foundry or research-fabrication process with controlled PDK revision",
+    "Foundry-authorized layer map and design-rule deck",
+    "Approved physical layer stack and material optical/electromechanical properties",
+    "Dimensioned device geometry with tolerances and provenance",
+    "Full-vector waveguide/cavity/interface analyses and review",
+    "Process-specific DRC and connectivity/LVS review",
+    "Packaging, alignment, thermal and cryogenic compatibility review"
+  ]
+}

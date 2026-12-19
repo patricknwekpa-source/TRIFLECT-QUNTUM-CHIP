@@ -11,8 +11,11 @@
 | Waveguide width sweep | Scalar model shows a second bound mode at 460 and 500 nm width | Design-screening result only | Full-vector TE/TM mode count and process geometry |
 | Option A link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
 | Option B link budget | about 0.80% using v6 factors and idealised 50% projection | Product-only arithmetic | Re-derive per-node chain and include indistinguishability/heralding |
+| Hierarchical GDS integration map | Source node, cavity/DBR, transfer, SiN routing, AlN concept, partner node and detector block | Schematic annotation-only GDS | Replace schematic boxes only after physical geometry, stack and process are fixed |
+| Parameterized SiN test geometry | Gated straight/S-bend/MMI generator | Geometry generator; no optical simulation | Sourced geometry, solver verification and process review |
+| Parameterized nanobeam pattern | Gated 2-D hole-pattern generator | Geometry generator; no cavity solution | Complete dimensions, 3-D electromagnetic model and process review |
 | SnV nanobeam cavity | no TRIFLECT cavity result | Not simulated | 3-D eigenmode/FDTD or FEM with complete geometry and material data |
-| Diamond-SiN transfer interface | no TRIFLECT result | Not simulated | 3-D FDTD/EME with alignment and gap sweeps |
+| Diamond-SiN transfer interface | no TRIFLECT coupling result | Not simulated | 3-D FDTD/EME with alignment and gap sweeps |
 | AlN tuning | design hypothesis | Not simulated | Piezoelectric/structural/optical model and cryogenic measurement |
 | Spin-spin entanglement | intended research outcome | Not demonstrated | Protocol derivation, conditional-state model, tomography/witness and independent review |
 | Fabrication | no process-specific layout or DRC/LVS sign-off | Not fabrication ready | Select process and complete design-rule and packaging reviews |

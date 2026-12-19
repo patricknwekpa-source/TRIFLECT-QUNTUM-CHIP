@@ -1,0 +1,62 @@
+{
+  "status": "INTEGRATED_CONCEPT_ONLY_NOT_FOR_FABRICATION",
+  "units": "schematic coordinates in micrometre GDS database units; not physical dimensions",
+  "die_outline": [
+    0,
+    0,
+    2100,
+    1250
+  ],
+  "cells": {
+    "source_node": {
+      "origin": [
+        100,
+        590
+      ],
+      "cell": "TRIFLECT_SOURCE_NODE"
+    },
+    "diamond_cavity_dbr": {
+      "origin": [
+        150,
+        280
+      ],
+      "cell": "TRIFLECT_DIAMOND_CAVITY_DBR"
+    },
+    "transfer_interface": {
+      "origin": [
+        550,
+        550
+      ],
+      "cell": "TRIFLECT_DIAMOND_SIN_TRANSFER"
+    },
+    "sin_interconnect": {
+      "origin": [
+        760,
+        430
+      ],
+      "cell": "TRIFLECT_SIN_INTERCONNECT"
+    },
+    "aln_tuner": {
+      "origin": [
+        1080,
+        760
+      ],
+      "cell": "TRIFLECT_ALN_TUNER"
+    },
+    "partner_node": {
+      "origin": [
+        1510,
+        590
+      ],
+      "cell": "TRIFLECT_PARTNER_NODE"
+    },
+    "detector_interface": {
+      "origin": [
+        1510,
+        230
+      ],
+      "cell": "TRIFLECT_DETECTOR_INTERFACE"
+    }
+  },
+  "caution": "All positions, box sizes and connector widths are diagram coordinates only. They are not waveguide widths, chip dimensions, cavity parameters, electrode geometries or process-mask design rules."
+}

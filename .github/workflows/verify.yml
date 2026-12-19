@@ -2,7 +2,7 @@ name: Verify TRIFLECT models and layout tools
 
 on:
   push:
-    branches: [main]
+    branches: [main, repository-audit-hardening]
   pull_request:
   workflow_dispatch:
 
@@ -21,6 +21,8 @@ jobs:
           cache-dependency-path: requirements.txt
       - name: Install numerical dependencies
         run: python -m pip install -r requirements.txt
+      - name: Validate central design assumptions and input templates
+        run: python tools/validate_project_inputs.py
       - name: Run v7 and v8 reproducibility checks
         env:
           MPLBACKEND: Agg
@@ -39,7 +41,15 @@ jobs:
         run: python -m pip install -r requirements-codespace.txt
       - name: Check the KLayout Python API
         run: python -c "import klayout.db; print('KLayout Python API available')"
-      - name: Generate conceptual GDS
-        run: python gds/generate_concept_layout.py --output build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
-      - name: Read back and validate conceptual GDS
-        run: python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Generate and validate original concept GDS
+        run: |
+          python gds/generate_concept_layout.py --output build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+          python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Generate and validate hierarchical integration concept
+        run: |
+          python gds/generate_integrated_concept.py
+          python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Verify fabrication and component design gates remain closed
+        run: |
+          python gds/check_fabrication_inputs.py
+          python tests/check_design_gates.py

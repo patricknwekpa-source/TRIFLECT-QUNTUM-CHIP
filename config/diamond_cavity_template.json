@@ -1,0 +1,30 @@
+{
+  "status": "INCOMPLETE_STARTING_POINT_NOT_AN_OPTIMIZED_CAVITY",
+  "source": "v6 preliminary geometry notes; legacy assumptions only, not optimized or experimentally validated",
+  "geometry_reviewed": false,
+  "wavelength_nm": 619,
+  "membrane_thickness_nm": {
+    "value": 200,
+    "classification": "legacy starting assumption"
+  },
+  "beam_width_nm": {
+    "value": 450,
+    "classification": "legacy starting assumption"
+  },
+  "beam_length_nm": null,
+  "lattice_period_nm": {
+    "value": 200,
+    "classification": "legacy starting assumption"
+  },
+  "hole_radius_nm": null,
+  "hole_shape": null,
+  "hole_count_each_side": null,
+  "period_scale_factors": null,
+  "defect_taper_profile": null,
+  "substrate_and_suspension": null,
+  "snv_position_xyz_nm": null,
+  "snv_dipole_orientation": null,
+  "dispersive_complex_material_data": null,
+  "boundary_conditions": null,
+  "notes": "Beam width, membrane thickness and lattice period are legacy starting assumptions only. Hole radius/count/taper and full geometry remain unknown. The parameterized GDS generator requires all geometry and geometry_reviewed=true. No cavity resonance, Q or Purcell result may be reported before a validated electromagnetic solve."
+}

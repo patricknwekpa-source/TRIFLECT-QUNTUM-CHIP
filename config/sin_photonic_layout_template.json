@@ -1,0 +1,20 @@
+{
+  "status": "INCOMPLETE_RESEARCH_LAYOUT_INPUTS",
+  "process_or_pdk": null,
+  "geometry": {
+    "waveguide_width_nm": null,
+    "bend_radius_um": null,
+    "straight_length_um": null,
+    "sbend_offset_um": null,
+    "mmi_length_um": null,
+    "mmi_width_um": null,
+    "port_separation_um": null
+  },
+  "layer_map": {
+    "waveguide_layer": null,
+    "annotation_layer": null
+  },
+  "coordinate_units": "micrometres",
+  "model_scope": "2-D plan-view geometry generation only; no optical simulation or process DRC",
+  "notes": "Populate from the selected SiN process and full-vector optical design. Do not copy nominal cross-section width as a mask width without confirming process stack and mode solver."
+}

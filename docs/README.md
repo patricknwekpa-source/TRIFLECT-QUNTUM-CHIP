@@ -1,10 +1,11 @@
 # Documentation index
 
-- [TRIFLECT v7 architecture report](TRIFLECT_Quantum_Chip_Project_v7.md): current physics-corrected architecture and initial component calculations.
-- [Simulation upgrade programme](SIMULATION_UPGRADE_PLAN.md): ordered component-to-system simulation plan and the inputs required.
-- [Codespaces and GDS setup](CODESPACES_AND_GDS.md): custom Python 3.12 dev container and layout commands.
+- [Repository audit — 19 December 2026](REPOSITORY_AUDIT_2026-12-19.md): current strengths, gaps and recommended engineering priorities.
+- [TRIFLECT v7 architecture report](TRIFLECT_Quantum_Chip_Project_v7.md): physics-qualified architecture and initial component calculations.
+- [Simulation upgrade programme](SIMULATION_UPGRADE_PLAN.md): ordered component-to-system simulation sequence and required inputs.
+- [Codespaces and GDS setup](CODESPACES_AND_GDS.md): Python 3.12 container and layout commands.
 - [v8 technical feedback](TECHNICAL_FEEDBACK_v8.md): feedback from the first sensitivity campaign.
-- [Recent literature feedback](RECENT_LITERATURE_FEEDBACK.md): 2026 SnV cavity/network benchmarks and novelty implications.
+- [Recent literature feedback](RECENT_LITERATURE_FEEDBACK.md): SnV cavity/network benchmarks and novelty implications.
 - [Architecture](ARCHITECTURE.md): functional layers and quantum objective.
 - [Research roadmap](RESEARCH_ROADMAP.md): staged technical and experimental evidence gates.
 - [Evidence register](EVIDENCE_REGISTER.md): status of calculations and missing evidence.

@@ -1,0 +1,22 @@
+{
+  "status": "INCOMPLETE_NO_ACTUATOR_SIMULATION_YET",
+  "material": "AlN",
+  "temperature_K": null,
+  "crystal_cut_and_orientation": null,
+  "electric_field_axis": null,
+  "actuation_axis": null,
+  "effective_piezoelectric_coefficient_pm_per_V": null,
+  "piezoelectric_tensor_source": null,
+  "elastic_tensor_source": null,
+  "dielectric_tensor_source": null,
+  "photoelastic_tensor_source": null,
+  "film_thickness_nm": null,
+  "electrode_gap_um": null,
+  "electrode_geometry_file": null,
+  "active_length_um": null,
+  "applied_voltage_V": null,
+  "mechanical_clamping_boundary": null,
+  "substrate_and_bonding_stack": null,
+  "maximum_electric_field_V_per_m": null,
+  "notes": "The first-order screening model requires sourced orientation-specific effective piezoelectric data and a defined field/actuation axis. Unknown fields must remain null. The present model estimates only linear free strain/displacement; it does not compute optical tuning or device dynamics."
+}

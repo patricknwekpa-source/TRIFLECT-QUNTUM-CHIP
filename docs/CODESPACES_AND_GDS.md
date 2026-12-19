@@ -1,19 +1,10 @@
 # Running TRIFLECT in GitHub Codespaces
 
-## What this environment is for
+## Environment
 
-The repository includes a reproducible Python 3.12 Codespaces development container. It installs the existing numerical stack plus GDSTK and the KLayout Python API. Codespaces is a cloud-hosted development container; use its integrated terminal for commands. A larger Codespaces machine may be needed for heavier electromagnetic simulations, and compute/storage usage is subject to GitHub's quotas and billing.
+The repository includes a Python 3.12 Codespaces container. It installs the scientific dependencies in `requirements.txt` and GDS/layout packages GDSTK and KLayout Python API from `requirements-codespace.txt`.
 
-## Create or rebuild your Codespace
-
-1. Open [TRIFLECT-QUNTUM-CHIP](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP).
-2. Select **Code** → **Codespaces** → **Create codespace on main**.
-3. The repository's `.devcontainer/devcontainer.json` selects Python 3.12 and installs `requirements.txt` plus `requirements-codespace.txt`.
-4. If you already have a Codespace for this repository, use **Codespaces: Rebuild Container** from the VS Code Command Palette so the new configuration is applied.
-
-## Check the environment
-
-In the Codespaces integrated terminal run:
+After a container rebuild, check the environment:
 
 ```bash
 python --version
@@ -23,41 +14,63 @@ git status --short
 
 Expected Python version: 3.12.x.
 
-## Run the existing scientific screening models
+## Validate inputs and run simulations
 
 ```bash
+python tools/validate_project_inputs.py
 python simulations/triflect_v7_simulations.py
 python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-The v7/v8 scripts are simplified first-order models, not a full-vector Maxwell solver or a quantum-entanglement simulation.
+The input validator checks JSON/CSV structure and algebraic consistency. The v7/v8 simulations are simplified screening models; neither is a full-vector Maxwell solver or a quantum-entanglement simulation.
 
-## Generate and inspect the conceptual GDS
+## Generate and inspect concept GDS
 
 ```bash
 python gds/generate_concept_layout.py
 python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+
+python gds/generate_integrated_concept.py
+python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
 ```
 
-The output is under `build/gds/`, which is ignored by Git. The GDS contains only annotation layers 100-103: subsystem boxes, schematic connectors and labels. The connectors are not optical waveguides. This file is explicitly **not for fabrication**.
+The integrated layout contains a hierarchy for the source node, SnV cavity/DBR concept, diamond-to-SiN transfer block, SiN routing/beam-splitter concept, AlN tuning concept, partner node and detector interface. The shapes and links are annotation-only. The coordinates are not device dimensions and the connectors are not optical waveguides.
 
-For visual inspection, download the GDS from the Codespaces file explorer and open it in a local KLayout installation, or inspect its hierarchy/layers programmatically with the installed KLayout Python API.
+## Check the blocked design gates
 
-## What is required for a real mask layout
+```bash
+python gds/check_fabrication_inputs.py
+python tests/check_design_gates.py
+```
 
-Do not convert the conceptual diagram into a mask until the following are fixed:
+The current templates intentionally contain unknown dimensions and no selected process. The checks should report that fabrication, AlN actuator calculation, nanobeam geometry generation and SiN component layout remain blocked. This is expected, not a test failure.
 
-- foundry/process or research-fab PDK and its design rules;
-- actual SiN stack, thickness, width, sidewall angle, cladding and substrate;
-- exact diamond nanobeam geometry and SnV position/orientation;
-- diamond-to-SiN interface, gap and taper geometry;
-- DBR coating stack and whether it is deposited/assembled separately;
-- AlN film orientation, electrode layout, actuator geometry and clearances;
-- alignment marks, keep-outs, die boundary, pads and packaging constraints.
+## Parameterized geometry tools
 
-Once those are supplied, a process-specific GDS can be generated, then checked with that PDK's DRC/LVS deck. A generic geometric sanity check is not foundry sign-off.
+After you have actual, reviewed source geometry and process information, copy the relevant blank template to a new reviewed file and populate it:
 
-## Getting results back for review
+- `config/sin_photonic_layout_template.json` for straight, S-bend and 2×2 MMI test geometry.
+- `config/diamond_cavity_template.json` for a 2-D nanobeam plan-view hole pattern.
+- `config/fabrication_parameters_template.json` for process/PDK, approved layer map and device review gates.
+- `config/aln_actuator_template.json` for the first-order free-strain screening calculation.
 
-After running commands, copy the terminal output here. If the run creates CSV/JSON/PNG/GDS files, upload the relevant outputs or commit them on a separate branch and share the branch link. Include the exact command, Python/package versions and the repository commit SHA so the run is reproducible.
+Do not fill missing values by guesswork. The nanobeam geometry script is not a cavity solver. The AlN script is not a finite-element simulation and does not predict optical tuning.
+
+## Physical mask requirements
+
+Do not submit any current GDS to a foundry. A real mask requires:
+
+- a named foundry or research fabrication process and PDK revision;
+- an approved layer map and design-rule deck;
+- physical cross-sections and dimensioned component geometry;
+- sourced material optical and electromechanical properties;
+- full-vector waveguide/cavity/interface analysis;
+- process-specific DRC and connectivity/LVS review;
+- packaging, alignment, thermal and cryogenic compatibility review.
+
+A generic GDS read-back or geometry sanity check is not foundry sign-off.
+
+## Returning run output for review
+
+Include the exact command, terminal output, Python/package versions and repository commit SHA. Keep raw data separate from processed files. Run generated outputs under `build/` or a separate results directory; `build/` is excluded from Git.

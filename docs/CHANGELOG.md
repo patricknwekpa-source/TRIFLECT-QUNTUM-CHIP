@@ -1,5 +1,15 @@
 # Change log
 
+## Repository-audit hardening — 2026-12-19
+
+- Added a repository-wide audit and an input/configuration structure validator.
+- Added a hierarchical conceptual GDS map for all proposed functional blocks.
+- Added read-back checks for hierarchy, layer IDs and the explicit not-for-fabrication manifest.
+- Added gated parametric SiN test-layout and diamond nanobeam geometry generators.
+- Added process, cavity and AlN parameter templates; incomplete inputs are expected to remain blocked.
+- Expanded CI to check input templates, both conceptual GDS outputs and the design gates.
+- Explicitly deferred Meep/MPB installation until the Python 3.12 Codespaces image has a reproducible native build.
+
 ## v8 programme — 2026-12-19
 
 - Added oblique-incidence TE/TM DBR sensitivity calculations.
