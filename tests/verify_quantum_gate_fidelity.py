@@ -49,6 +49,16 @@ def make_reviewed_config(target: np.ndarray, kraus: list[np.ndarray], leakage: f
 def main() -> int:
     identity = np.eye(2, dtype=complex)
     identity_metrics = analyse_channel(identity, [identity], 0.0, 100, 7)
+    # Two-qubit CNOT process also has unit process and average gate fidelity.
+    cnot = np.array([
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+        [0, 0, 1, 0],
+    ], dtype=complex)
+    cnot_metrics = analyse_channel(cnot, [cnot], 0.0, 100, 9)
+    assert abs(cnot_metrics["process_fidelity_normalized_choi"] - 1.0) < 1e-12
+    assert abs(cnot_metrics["average_gate_fidelity"] - 1.0) < 1e-12
     assert abs(identity_metrics["process_fidelity_normalized_choi"] - 1.0) < 1e-12
     assert abs(identity_metrics["average_gate_fidelity"] - 1.0) < 1e-12
     assert abs(identity_metrics["haar_state_fidelity_sampling"]["mean"] - 1.0) < 1e-12
