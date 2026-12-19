@@ -47,7 +47,7 @@ def main() -> int:
         "review_record": "synthetic test fixture; not an engineering review",
     }
     validate_transfer(fixture)
-    alignment = fixture["geometry_um"]["alignment_cases"][7]  # centred, zero-gap case
+    alignment = fixture["geometry_um"]["alignment_cases"][6]  # centred, zero-gap case
     geometry, _, _, _, _ = build_geometry(fixture, alignment, 30.0)
     expected_shapes = (
         len(fixture["geometry_um"]["background_regions"]) + 2
