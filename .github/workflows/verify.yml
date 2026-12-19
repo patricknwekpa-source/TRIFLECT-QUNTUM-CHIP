@@ -33,9 +33,9 @@ jobs:
         run: python -m py_compile tools/validate_next_stage_inputs.py tests/verify_next_stage_input_gates.py
       - name: Compile material audit and analytical benchmark
         run: python -m py_compile tools/audit_material_inputs.py simulations/analytic_slab_crosscheck.py
-      - name: Verify quantum density-matrix and AlN tensor model checks
+      - name: Verify quantum, AlN tensor and cavity-QED model checks
         run: |
-          python -m py_compile simulations/spin_photon_heralding.py simulations/aln_piezo_optical_model.py
+          python -m py_compile simulations/spin_photon_heralding.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
           python tests/verify_advanced_numeric_models.py
       - name: Verify physical cross-section input remains fail-closed
         run: python tests/verify_device_cross_section_gate.py
