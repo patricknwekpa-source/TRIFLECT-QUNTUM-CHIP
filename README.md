@@ -12,6 +12,8 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 
 ## Current evidence and simulation status
 
+**Latest main-branch verification (2026-12-19):** the post-merge [GitHub Actions run](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50532581368) completed successfully across `full-vector-waveguide`, `scientific-models` and `conceptual-gds`. This confirms the repository's automated checks passed; it is not experimental validation of a physical device.
+
 | Area | Current result/status | Evidence boundary |
 |---|---|---|
 | 12-pair SiO2/Ta2O5 DBR | 99.9702% at 619 nm | Ideal planar, normal-incidence TMM with constant real indices |
