@@ -60,6 +60,9 @@
         "T2_s": null,
         "spin_splitting_hz": null
       }
-    }
+    },
+    "photon_indistinguishability_evidence_record": null,
+    "path_polarization_evidence_record": null,
+    "spin_coherence_evidence_record": null
   }
 }
