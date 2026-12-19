@@ -15,6 +15,8 @@ from simulations.diamond_sin_transfer_3d import (
     TransferInputError,
     build_geometry,
     validate_inputs as validate_transfer,
+    make_meep_medium,
+    validate_lorentzian_material_model,
 )
 from simulations.diamond_nanobeam_cavity_3d import (
     CavityInputError,
@@ -129,9 +131,39 @@ def main() -> int:
     else:
         raise AssertionError("Background index below air must be rejected.")
 
+    synthetic_fit = {
+        "model": "meep_lorentzian",
+        "epsilon_inf": 2.0,
+        "valid_wavelength_range_nm": [610, 630],
+        "temperature_K": 3.0,
+        "source_dataset_id": "synthetic-unit-test-fit-only",
+        "fit_method": "synthetic Lorentz pole for API validation only",
+        "poles": [{"frequency_per_um": 3.0, "gamma_per_um": 0.02, "sigma": 0.01}],
+    }
+    validate_lorentzian_material_model(synthetic_fit, [617, 619, 621], "synthetic")
+    dispersion_medium = make_meep_medium(1.91, synthetic_fit)
+    if dispersion_medium is None:
+        raise AssertionError("Meep Lorentzian medium builder returned no medium.")
+    bad_temperature = copy.deepcopy(synthetic_fit)
+    try:
+        validate_lorentzian_material_model(bad_temperature, [619], "synthetic", 4.0)
+    except TransferInputError:
+        pass
+    else:
+        raise AssertionError("Dispersion fit at 3 K was accepted for a 4 K run.")
+    bad_range = copy.deepcopy(synthetic_fit)
+    bad_range["valid_wavelength_range_nm"] = [620, 630]
+    try:
+        validate_lorentzian_material_model(bad_range, [617, 619, 621], "synthetic")
+    except TransferInputError:
+        pass
+    else:
+        raise AssertionError("Dispersion fit outside its wavelength range was accepted.")
+
     print("PASS: nominal v0.2 remains unauthorized by default")
     print("PASS: test-only review validates explicit taper sections, 0 nm contact and n=1 air")
     print("PASS: Meep geometry builder constructs the nominal stack without running FDTD")
+    print("PASS: provenance-gated Lorentz dispersion input and Meep material construction")
     print("PASS: negative gap and nonphysical background index remain rejected")
     return 0
 
