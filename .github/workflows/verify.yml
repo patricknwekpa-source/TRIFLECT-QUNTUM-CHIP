@@ -1,4 +1,4 @@
-name: Verify TRIFLECT v7/v8 models
+name: Verify TRIFLECT models and layout tools
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  scientific-models:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,3 +25,21 @@ jobs:
         env:
           MPLBACKEND: Agg
         run: python verify.py
+
+  conceptual-gds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-codespace.txt
+      - name: Install GDS and layout dependencies
+        run: python -m pip install -r requirements-codespace.txt
+      - name: Check the KLayout Python API
+        run: python -c "import klayout.db; print('KLayout Python API available')"
+      - name: Generate conceptual GDS
+        run: python gds/generate_concept_layout.py --output build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Read back and validate conceptual GDS
+        run: python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds

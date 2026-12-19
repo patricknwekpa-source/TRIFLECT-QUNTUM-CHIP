@@ -35,18 +35,31 @@ The three "layers" are functional subsystems, not a signed-off vertical fabricat
 
 All inputs are design assumptions or idealisations, not measurements of a TRIFLECT device. The current models are screening calculations only.
 
-## Reproduce
+## Reproduce scientific screening models
 
 Use Python 3.12:
 
 ```bash
 python -m pip install -r requirements.txt
 python simulations/triflect_v7_simulations.py
-python simulations/triflect_v8_sensitivity_studies.py
+python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-Outputs go under `results/v7_first_order/` and `results/v8_sensitivity/`. To use another output folder, pass `--output-dir PATH`. The v8 Monte Carlo sample count can be changed with `--mc-samples N`.
+Outputs go under `results/v7_first_order/` and `results/v8_sensitivity/`.
+
+## Codespaces, GDS and layout
+
+The repository now includes a Python 3.12 Codespaces container with GDSTK and the KLayout Python API. See [docs/CODESPACES_AND_GDS.md](docs/CODESPACES_AND_GDS.md).
+
+The current GDS generator produces a **conceptual annotation-only diagram**, not a photonic mask. Generate and validate it with:
+
+```bash
+python gds/generate_concept_layout.py
+python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+```
+
+The GDS uses annotation layers 100-103 only. It contains no process-specific waveguide, cavity, DBR, electrode or mask geometry. A physical GDS requires the selected PDK/process, frozen dimensions and DRC/LVS sign-off.
 
 ## Repository structure
 
@@ -54,12 +67,13 @@ Outputs go under `results/v7_first_order/` and `results/v8_sensitivity/`. To use
 - `02_dbr_mirror/` - SiO2/Ta2O5 mirror model.
 - `03_diamond_cavity/` - planned SnV nanobeam cavity modelling.
 - `04_quantum_protocol/` - two-photon interference baseline and cavity-reflection stretch route.
+- `.devcontainer/` - reproducible Codespaces environment.
 - `config/` - design assumptions and material/geometry input templates.
 - `simulations/` - reproducible first-order and sensitivity scripts.
 - `results/` - generated CSV, JSON, SVG/PNG plots and run logs.
 - `experiments/test_devices/` - staged component test plan and measurement metadata template.
-- `gds/` and `layouts/` - reserved for process-specific design files; no GDS mask is supplied.
-- `docs/` - architecture, simulation upgrade plan, recent literature feedback, evidence register, roadmap and logs.
+- `gds/` - conceptual GDS generator and future process-specific layout work.
+- `docs/` - architecture, simulation upgrade plan, literature feedback, Codespaces setup and logs.
 - `tests/` and `tools/` - software verification and repository utilities.
 
 ## What should be simulated next
@@ -84,6 +98,8 @@ Use the blank input templates before adding missing data:
 
 - [v7 architecture and initial component analysis](docs/TRIFLECT_Quantum_Chip_Project_v7.md)
 - [v8 simulation upgrade programme](docs/SIMULATION_UPGRADE_PLAN.md)
+- [Codespaces and GDS setup](docs/CODESPACES_AND_GDS.md)
+- [v8 technical feedback](docs/TECHNICAL_FEEDBACK_v8.md)
 - [Recent literature feedback](docs/RECENT_LITERATURE_FEEDBACK.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Research roadmap](docs/RESEARCH_ROADMAP.md)

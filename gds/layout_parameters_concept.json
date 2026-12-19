@@ -1,0 +1,37 @@
+{
+  "status": "CONCEPTUAL_DIAGRAM_ONLY_NOT_FABRICATION",
+  "units": "um",
+  "die_outline": [
+    0,
+    0,
+    1200,
+    700
+  ],
+  "source_node": [
+    70,
+    270,
+    290,
+    450
+  ],
+  "interconnect": [
+    420,
+    230,
+    780,
+    490
+  ],
+  "partner_node": [
+    910,
+    270,
+    1130,
+    450
+  ],
+  "link_y": 360,
+  "link_width": 5,
+  "labels": {
+    "source": "LAYER 2 - SOURCE SnV SPIN NODE",
+    "interconnect": "LAYER 3 - SiN PHOTONIC INTERCONNECT",
+    "partner": "LAYER 1 - PARTNER SnV SPIN NODE",
+    "caution": "CONCEPTUAL GDS - NOT A MASK - NOT FOR FABRICATION"
+  },
+  "note": "Coordinates only arrange functional blocks for visual communication. They are not measured or process-qualified chip dimensions."
+}

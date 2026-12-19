@@ -1,0 +1,23 @@
+{
+  "status": "CONCEPTUAL_DIAGRAM_ONLY_NOT_FABRICATION",
+  "unit": "micrometres",
+  "layers": {
+    "100/0": {
+      "name": "CONCEPT_DIE_OUTLINE",
+      "purpose": "visual outline only"
+    },
+    "101/0": {
+      "name": "FUNCTIONAL_BLOCKS",
+      "purpose": "functional subsystem boxes only"
+    },
+    "102/0": {
+      "name": "CONCEPT_PHOTONIC_LINK",
+      "purpose": "schematic connector only; not a waveguide mask"
+    },
+    "103/0": {
+      "name": "ANNOTATIONS",
+      "purpose": "labels and caution notes"
+    }
+  },
+  "restriction": "No process-mask geometry, PDK layer map, GDS design rules, optical port geometry, cavity holes, electrodes or DBR stack are represented."
+}
