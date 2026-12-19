@@ -2,10 +2,14 @@
 """Regression checks for the synthetic Layer 2 controlled-Z virtual benchmark."""
 from __future__ import annotations
 
+import sys
 import hashlib
 import json
 import math
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from simulations.layer2_virtual_gate_benchmark import (
     DEFAULT_CONFIG,
