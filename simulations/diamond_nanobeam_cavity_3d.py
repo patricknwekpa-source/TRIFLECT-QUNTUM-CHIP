@@ -28,6 +28,81 @@ class CavityInputError(ValueError):
     """Raised when reviewed cavity inputs are incomplete."""
 
 
+def hole_profile_um(geometry: dict[str, Any]) -> tuple[list[float], list[float]]:
+    """Return explicit hole centres/radii, or convert the legacy symmetric pitch input."""
+    explicit_centres = geometry.get("hole_centres_x_um")
+    explicit_radii = geometry.get("hole_radii_um")
+    if explicit_centres is not None:
+        if not isinstance(explicit_centres, list) or not isinstance(explicit_radii, list):
+            raise CavityInputError("Explicit hole_centres_x_um and hole_radii_um must both be arrays.")
+        if not explicit_centres or len(explicit_centres) != len(explicit_radii):
+            raise CavityInputError("Explicit hole centre/radius arrays must be nonempty and have equal lengths.")
+        centres = [float(value) for value in explicit_centres]
+        radii = [float(value) for value in explicit_radii]
+        if not all(math.isfinite(value) for value in centres + radii):
+            raise CavityInputError("Explicit hole centre/radius arrays must contain finite values.")
+        if any(value <= 0 for value in radii):
+            raise CavityInputError("Explicit hole radii must be positive.")
+        return centres, radii
+
+    period = float(geometry["lattice_period_um"])
+    base_radius = float(geometry["hole_radius_um"])
+    centres: list[float] = []
+    radii: list[float] = []
+    cumulative = 0.0
+    for factor in geometry["period_scale_factors"]:
+        cumulative += period * float(factor)
+        centres.extend((-cumulative, cumulative))
+        radii.extend((base_radius, base_radius))
+    return centres, radii
+
+
+def reference_geometry_preview(cfg: dict[str, Any]) -> dict[str, Any]:
+    """Describe published geometry variants without creating Meep fields or running FDTD."""
+    if cfg.get("status") != "REFERENCE_GEOMETRY_ONLY_NOT_AUTHORIZED":
+        raise CavityInputError("Geometry-only mode requires a reference-only cavity preset.")
+    if cfg.get("model_authorized") is not False or cfg.get("solver_authorized") is not False:
+        raise CavityInputError("Reference geometry presets must remain unauthorized.")
+    reference = cfg.get("reference_geometry") or {}
+    variants = reference.get("variants")
+    if not isinstance(variants, list) or len(variants) != 6:
+        raise CavityInputError("Reference cavity preset must provide all six weak-mirror variants.")
+    reports = []
+    for variant in variants:
+        centres = variant.get("hole_centres_x_um")
+        radii = variant.get("hole_radii_um")
+        if not isinstance(centres, list) or not isinstance(radii, list) or len(centres) != len(radii) or not centres:
+            raise CavityInputError("Each reference variant needs matching explicit hole centre/radius arrays.")
+        if len(centres) != len(set(centres)):
+            raise CavityInputError("Reference cavity hole centres must be unique.")
+        if any(float(radius) <= 0 for radius in radii):
+            raise CavityInputError("Reference cavity hole radii must be positive.")
+        if len(centres) != int(variant.get("hole_count", -1)):
+            raise CavityInputError("Reference cavity hole_count does not match the explicit arrays.")
+        reports.append({
+            "weak_mirror_cells": int(variant["weak_mirror_cells"]),
+            "hole_count": len(centres),
+            "x_extent_um": [min(centres), max(centres)],
+            "hole_radius_extent_um": [min(radii), max(radii)],
+            "hole_centres_x_um": centres,
+            "hole_radii_um": radii,
+            "taper_radius_interpolation": variant.get("taper_radius_interpolation"),
+        })
+    return {
+        "status": "CAVITY_REFERENCE_GEOMETRY_PREVIEW_ONLY",
+        "simulation_executed": False,
+        "solver_authorized": False,
+        "fabrication_authorized": False,
+        "source_id": cfg.get("source_id"),
+        "wavelength_nm": cfg.get("wavelength_nm"),
+        "beam_width_nm": reference.get("beam_width_nm"),
+        "thickness_variants_nm": reference.get("thickness_variants_nm"),
+        "variants": reports,
+        "unresolved_inputs": cfg.get("required_device_inputs", []),
+        "notes": cfg.get("notes", []),
+    }
+
+
 def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
     if cfg.get("status") != "REVIEWED_CAVITY_FDTD_INPUT":
         raise CavityInputError("status must be REVIEWED_CAVITY_FDTD_INPUT.")
@@ -42,12 +117,23 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
             raise CavityInputError(f"review.{key} is required.")
     geometry = cfg.get("geometry_um") or {}
     required = ("beam_width_um", "beam_thickness_um", "beam_length_um",
-                "lattice_period_um", "hole_radius_um", "hole_count_each_side",
-                "period_scale_factors", "emitter_position_xyz_um",
-                "emitter_dipole_orientation_xyz", "mode_excitation_position_xyz_um")
+                "emitter_position_xyz_um", "emitter_dipole_orientation_xyz",
+                "mode_excitation_position_xyz_um")
     for key in required:
         if geometry.get(key) in (None, "", [], {}):
             raise CavityInputError(f"geometry_um.{key} is required.")
+    explicit_holes = geometry.get("hole_centres_x_um") is not None
+    if explicit_holes:
+        # Published reference hole lists can be imported without collapsing them into
+        # one pitch and one radius. Device-specific runs still need a reviewed beam,
+        # emitter, materials and convergence package below.
+        hole_centres, hole_radii = hole_profile_um(geometry)
+    else:
+        legacy_required = ("lattice_period_um", "hole_radius_um", "hole_count_each_side", "period_scale_factors")
+        for key in legacy_required:
+            if geometry.get(key) in (None, "", [], {}):
+                raise CavityInputError(f"geometry_um.{key} is required unless explicit hole arrays are supplied.")
+        hole_centres, hole_radii = hole_profile_um(geometry)
     if geometry.get("suspended_nanobeam_in_uniform_background") is not True:
         raise CavityInputError("This solver supports only a suspended beam in a uniform background.")
     materials = cfg.get("materials") or {}
@@ -60,23 +146,23 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
         raise CavityInputError("This initial Meep setup accepts lossless real indices only; use a dispersive/loss-aware model for nonzero k.")
     if float(materials["background_n_real"]) <= 0 or float(materials["diamond_n_real"]) <= float(materials["background_n_real"]):
         raise CavityInputError("Diamond index must be positive and exceed the background index.")
-    values = [float(geometry[key]) for key in (
-        "beam_width_um", "beam_thickness_um", "beam_length_um",
-        "lattice_period_um", "hole_radius_um",
-    )]
+    values = [float(geometry[key]) for key in ("beam_width_um", "beam_thickness_um", "beam_length_um")]
     if min(values) <= 0:
-        raise CavityInputError("All cavity dimensions must be positive.")
-    count = int(geometry["hole_count_each_side"])
-    factors = geometry["period_scale_factors"]
-    if count < 1 or not isinstance(factors, list) or len(factors) != count:
-        raise CavityInputError("period_scale_factors must contain one entry per hole on each side.")
-    if any(float(value) <= 0 for value in factors):
-        raise CavityInputError("All hole-period scaling factors must be positive.")
-    hole_radius = float(geometry["hole_radius_um"])
-    if 2 * hole_radius >= min(float(geometry["beam_width_um"]), float(geometry["lattice_period_um"])):
-        raise CavityInputError("Hole diameter must be smaller than both beam width and pitch.")
-    furthest_hole = sum(float(geometry["lattice_period_um"]) * float(v) for v in factors)
-    if furthest_hole + hole_radius >= float(geometry["beam_length_um"]) / 2:
+        raise CavityInputError("Beam width, thickness and length must be positive.")
+    if not explicit_holes:
+        count = int(geometry["hole_count_each_side"])
+        factors = geometry["period_scale_factors"]
+        if count < 1 or not isinstance(factors, list) or len(factors) != count:
+            raise CavityInputError("period_scale_factors must contain one entry per hole on each side.")
+        if any(float(value) <= 0 for value in factors) or float(geometry["lattice_period_um"]) <= 0:
+            raise CavityInputError("Legacy period and all period scale factors must be positive.")
+    hole_pairs = sorted(zip(hole_centres, hole_radii))
+    if any(radius * 2 >= float(geometry["beam_width_um"]) for radius in hole_radii):
+        raise CavityInputError("Every hole diameter must be smaller than the beam width.")
+    for (x0, r0), (x1, r1) in zip(hole_pairs, hole_pairs[1:]):
+        if x1 - x0 <= r0 + r1:
+            raise CavityInputError("Adjacent explicit holes overlap or touch.")
+    if any(abs(x) + r >= float(geometry["beam_length_um"]) / 2 for x, r in hole_pairs):
         raise CavityInputError("Hole pattern does not fit inside the supplied beam length.")
     position = np.asarray(geometry["emitter_position_xyz_um"], dtype=float)
     dipole = np.asarray(geometry["emitter_dipole_orientation_xyz"], dtype=float)
@@ -98,14 +184,8 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
         raise CavityInputError("Mode-excitation position must lie strictly inside the diamond beam envelope.")
     if np.linalg.norm(excitation_position - position) <= 1e-12:
         raise CavityInputError("Mode-excitation point must be spatially distinct from the SnV emitter point.")
-    cumulative_hole_position = 0.0
-    hole_centres_x = []
-    for factor in factors:
-        cumulative_hole_position += float(geometry["lattice_period_um"]) * float(factor)
-        hole_centres_x.extend((-cumulative_hole_position, cumulative_hole_position))
-    hole_radius = float(geometry["hole_radius_um"])
     for location_name, location in (("Emitter", position), ("Mode-excitation", excitation_position)):
-        for hole_x in hole_centres_x:
+        for hole_x, hole_radius in zip(hole_centres, hole_radii):
             radial_distance_sq = (float(location[0]) - hole_x) ** 2 + float(location[1]) ** 2
             if radial_distance_sq < hole_radius ** 2:
                 raise CavityInputError(
@@ -142,17 +222,15 @@ def make_geometry(cfg: dict[str, Any]) -> tuple[list[Any], mp.Medium]:
     geometry: list[Any] = [
         mp.Block(size=mp.Vector3(length, width, thickness), material=diamond)
     ]
-    cumulative = 0.0
-    for factor in g["period_scale_factors"]:
-        cumulative += float(g["lattice_period_um"]) * float(factor)
-        for x in (-cumulative, cumulative):
-            geometry.append(mp.Cylinder(
-                radius=float(g["hole_radius_um"]),
-                height=thickness * 1.5,
-                axis=mp.Vector3(0, 0, 1),
-                center=mp.Vector3(x, 0, 0),
-                material=background,
-            ))
+    hole_centres, hole_radii = hole_profile_um(g)
+    for x, radius in zip(hole_centres, hole_radii):
+        geometry.append(mp.Cylinder(
+            radius=float(radius),
+            height=thickness * 1.5,
+            axis=mp.Vector3(0, 0, 1),
+            center=mp.Vector3(float(x), 0, 0),
+            material=background,
+        ))
     return geometry, background
 
 
@@ -268,10 +346,20 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--expect-blocked", action="store_true")
+    parser.add_argument("--geometry-only", action="store_true",
+                        help="Validate and print a literature reference geometry preview without running Meep.")
     args = parser.parse_args()
     raw = args.config.read_bytes()
-    shared_raw = args.shared_config.read_bytes()
     cfg = json.loads(raw.decode("utf-8"))
+    if args.geometry_only:
+        report = reference_geometry_preview(cfg)
+        text = json.dumps(report, indent=2)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(text + "\\n", encoding="utf-8")
+        print(text)
+        return 0
+    shared_raw = args.shared_config.read_bytes()
     shared = json.loads(shared_raw.decode("utf-8"))
     digest = hashlib.sha256(raw).hexdigest()
     shared_digest = hashlib.sha256(shared_raw).hexdigest()
