@@ -84,7 +84,10 @@ def survey_one_band(
     captured: dict[str, Any] = {}
     fields: dict[str, np.ndarray] = {}
 
-    def collect_band(ms, which_band: int) -> None:
+    def collect_band(ms, _local_band_index: int) -> None:
+        # find_k callback indices are local to the requested band slice; use the
+        # absolute configured MPB band captured by this closure for all arrays.
+        which_band = int(band)
         current_k = getattr(ms, "current_k", None)
         if current_k is None:
             current_k = getattr(mpb, "current_k", None)
