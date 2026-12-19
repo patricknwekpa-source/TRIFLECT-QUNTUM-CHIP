@@ -25,13 +25,13 @@ def main() -> int:
     wavelength = 620.0
     n_low, n_high = 1.45 + 0j, 2.10 + 0j
     layers = []
-    for _ in range(4):
+    for _ in range(6):
         layers.append((n_low, wavelength / (4 * n_low.real)))
         layers.append((n_high, wavelength / (4 * n_high.real)))
     rb, tb, ab, _, _ = transfer_matrix_rt(
         wavelength, 0.0, "TE", 2.4 + 0j, 1.45 + 0j, layers
     )
-    assert rb > 0.90
+    assert rb > 0.95
     assert abs(rb + tb + ab - 1.0) < 1e-9
 
     # A synthetic lossy finite layer must give nonnegative absorptance within tolerance.
