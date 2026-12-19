@@ -298,7 +298,15 @@ def build_report(config: dict[str, Any], config_sha256: str) -> tuple[dict[str, 
                 "second": "Layer 1 SnV spin basis",
             },
         },
-        "synthetic_cavity_qed_parameters": validated["rates"],
+        "synthetic_cavity_qed_parameters": {
+            **validated["rates"],
+            "single_emitter_cooperativity_using_population_decay_only": float(
+                4.0 * float(validated["rates"]["emitter_cavity_coupling_g_rad_per_s"]) ** 2 /
+                ((float(validated["rates"]["kappa_external_rad_per_s"]) +
+                  float(validated["rates"]["kappa_internal_rad_per_s"])) *
+                 float(validated["rates"]["emitter_population_decay_gamma_rad_per_s"]))
+            ),
+        },
         "structural_branch_coherence_visibility": validated["visibility"],
         "nominal_virtual_gate_metrics": base,
         "sensitivity_rows": rows,
