@@ -122,3 +122,12 @@ The device-specific geometry uses separate top and bottom core widths, allowing 
 The field-fraction metadata has also been corrected: MPB `compute_field_energy()` was called after loading D = epsilon E, so the component fractions are now labelled as displacement-field energy fractions, not raw E-field amplitudes. A separate E/H field export is retained for vector inspection.
 
 No physical device dimensions have been inserted because no dimensioned device drawing or cryogenic material dataset was supplied. The template is intentionally blocked in CI until reviewed data are supplied.
+
+
+## v8.3 — material-source register and scalar analytical sanity check
+
+- Added a literature-source register for fused silica and silicon nitride that records sample/process, wavelength range, temperature coverage and limitations.
+- Added an intake auditor so UNKNOWN material rows remain blank and populated optical values require source, wavelength, temperature, process/sample and uncertainty metadata.
+- Added a closed-form symmetric 1-D TE0 slab-dispersion calculation as a plausibility bound on the 2-D MPB strip-mode indices.
+- Added a direct frequency-versus-k higher-order search with SciPy root refinement and target-wavelength assertions. The previous MPB `find_k` higher-band values are not used.
+- Important material gap: the available fused-silica cryogenic references identified here reach only 30 K or approximately 73 K; the device's likely 2–4 K environment still needs sample-specific or suitably justified optical data. SiN literature data are deposition/stoichiometry dependent and cannot be substituted for the actual film.

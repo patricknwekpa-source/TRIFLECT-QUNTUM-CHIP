@@ -10,8 +10,10 @@
 | SiN scalar 2-D waveguide | n_eff about 1.5964 at 10 nm grid; one bound scalar mode at 300 nm width | Scalar 2-D transverse Helmholtz screening | Compare against MPB; retain scalar result as a separate approximate model |
 | SiN MPB full-vector eigenmode screen | Two guided vectorial branches at 619 nm; n_eff = 1.562735 (D_y-dominant) and 1.506490 (D_z-dominant) in the highest-resolution/largest-domain run | MPB full-vector Maxwell solve on provisional legacy 300 x 120 nm rectangular core with constant real indices; six mesh/supercell cases pass the configured 0.5% numerical tolerance. Component energy fractions are D-field energy fractions, not raw E amplitudes. | Repeat with confirmed dimensioned physical cross-section, actual substrate/claddings, sidewall profile and sourced dispersive/complex material data; compare against an independent solver |
 | MPB numerical convergence | Last-two-mesh relative n_eff change 0.01057%; largest-resolution domain-size change 0.000446% | Numerical convergence for the assumed symmetric SiO2 model | Re-run after replacing provisional model inputs; independently validate solver setup |
-| MPB higher-order band survey | Bands 1–8 scanned independently at 80 px/µm and 3.2 × 2.4 µm supercell | Single-case screening for the legacy geometry; per-band root failures are recorded, not treated as zero modes | Check the actual survey result; converge every extra guided candidate across mesh and domain settings before design use |
+| MPB higher-order band survey | Direct frequency-root screen at 619 nm; bands 1–4 have target roots, with only bands 1–2 meeting the legacy core-guided test; bands 5–8 have no sampled sign change | Single-case screening for the legacy geometry; bands 3–4 lie below the SiO2 cladding light line and are not core-guided candidates; bands 5–8 are not proven absent outside the sampled k-range | Converge all additional candidate branches over mesh/domain; review mode identity crossings and confirm with actual geometry |
 | Reviewed device cross-section input gate | Blank template, validator and trapezoidal/layered device MPB script added | Input schema and fail-closed software gate; no actual device geometry supplied | Populate a reviewed copy from a dimensioned cross-section and sourced cryogenic optical constants |
+| Analytical symmetric-slab cross-check | Fundamental scalar TE0 n_eff ≈ 1.709974 for the legacy 120 nm vertical film | Independent 1-D analytical scalar slab bound; checks 2-D MPB strip indices are below the vertical slab n_eff | Does not replace an independent full-vector 2-D solver; rerun for confirmed geometry/materials |
+| Material-source register | Malitson fused-silica dispersion; Waxler/Cleek and NASA CHARMS temperature data; Beliaev/Kluska/Bonneville SiN studies | Literature references with explicit sample, wavelength and temperature limits | Obtain actual SiN/cladding/substrate n,k at the operating wavelength and temperature; available silica low-temperature data identified here do not reach 2–4 K |
 | Link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
 | Option B link budget | about 0.80% using v6 factors and idealised 50% projection | Product-only arithmetic | Re-derive per-node chain and include indistinguishability/heralding |
 | Hierarchical GDS integration map | Source node, cavity/DBR, transfer, SiN routing, AlN concept, partner node and detector block | Schematic annotation-only GDS | Replace schematic boxes only after physical geometry, stack and process are fixed |
@@ -25,7 +27,9 @@
 
 **Baseline MPB run provenance:** [GitHub Actions run 50496544482](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482); [committed MPB outputs](../results/mpb_full_vector_waveguide/).
 
-**Higher-order survey provenance:** [higher-order survey implementation](../simulations/mpb_higher_order_survey.py); its CI result will be recorded after the run.
+**Higher-order survey provenance:** [implementation](../simulations/mpb_higher_order_survey.py); validated workflow run to be linked after the corrected CI test passes.
+
+**Material-source provenance:** [material reference register](../config/material_reference_sources.csv) and [sourcing guide](MATERIAL_PROPERTY_SOURCING.md).
 
 ## Status rules
 

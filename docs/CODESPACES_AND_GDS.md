@@ -21,6 +21,7 @@ Expected Python version: 3.12.x.
 
 ```bash
 python tools/validate_project_inputs.py
+python tools/audit_material_inputs.py --expect-template
 python simulations/triflect_v7_simulations.py
 python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
@@ -35,10 +36,12 @@ python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
 python simulations/mpb_higher_order_survey.py
 python tests/verify_mpb_higher_order.py
+python simulations/analytic_slab_crosscheck.py
+python tests/verify_analytic_slab_crosscheck.py
 python tests/verify_device_cross_section_gate.py
 ```
 
-The baseline MPB script solves the two lowest fully-vectorial branches and checks mesh/domain convergence. The separate higher-order survey scans bands 1–8 one at a time at the finest mesh/largest domain, records unbracketed roots and exports E/H fields under `results/mpb_higher_order_survey/`. It is a screening run, not a converged higher-order mode count. The survey operates on the provisional legacy geometry, not the actual device.
+The baseline MPB script solves the two lowest fully-vectorial branches and checks mesh/domain convergence. The higher-order survey evaluates sorted MPB frequency bands versus wavevector and refines roots at the target wavelength. Bands without a sampled sign change are recorded but are not proven absent outside the sampled range. The scalar slab cross-check separately computes the analytical symmetric 1-D TE0 bound and verifies the strip-mode indices lie below it. That is a plausibility check, not another full-vector solver.
 
 The current configuration deliberately labels the 300 nm x 120 nm rectangular core and constant Si3N4/SiO2 indices as legacy assumptions. The solver uses a symmetric homogeneous SiO2 background and does not include a real substrate, top-air interface, sidewall angle, material dispersion or absorption. This is a full-vector solution of that assumed cross-section, not a verified result for the eventual device.
 

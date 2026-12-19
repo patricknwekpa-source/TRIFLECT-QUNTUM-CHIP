@@ -1,5 +1,13 @@
 # Change log
 
+## v8.3 — 2026-12-19
+
+- Added a source register and bibliography for fused-silica and silicon-nitride optical data, with deposition/sample and temperature limits.
+- Added a material-input audit that prevents numeric values being entered in UNKNOWN rows and requires full source/condition/uncertainty metadata for project measurements.
+- Added an analytical symmetric 1-D TE0 slab benchmark to sanity-check the MPB strip-mode effective-index range; clearly labelled as scalar and not a second full-vector solver.
+- Replaced higher-order `find_k` calls with direct frequency-versus-k sampling and per-band brentq refinement; added target-wavelength residual checks.
+- Fixed the higher-order result validator's configuration-variable typo.
+
 ## v8.2 — 2026-12-19
 
 - Added a per-band MPB higher-order survey for bands 1–8; unbracketed roots are recorded individually.

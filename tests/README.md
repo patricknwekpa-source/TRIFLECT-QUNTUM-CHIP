@@ -4,6 +4,7 @@ Run the standard checks:
 
 ```bash
 python tools/validate_project_inputs.py
+python tools/audit_material_inputs.py --expect-template
 python verify.py
 python tests/check_design_gates.py
 ```
@@ -15,6 +16,8 @@ python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
 python simulations/mpb_higher_order_survey.py
 python tests/verify_mpb_higher_order.py
+python simulations/analytic_slab_crosscheck.py
+python tests/verify_analytic_slab_crosscheck.py
 python tests/verify_device_cross_section_gate.py
 ```
 
@@ -29,3 +32,7 @@ The per-band MPB survey is a single-mesh/single-domain screen. A root that is no
 The reviewed-device cross-section gate checks the input drawing checksum, review status, core top/bottom widths, height, top/bottom claddings, substrate, numerical buffers, n/k data provenance, wavelength and temperature. The template intentionally remains blank and is expected to be blocked. The device solver is syntax-checked in CI, but it is not run against a fabricated or guessed geometry.
 
 MPB component energy fractions obtained after loading D = epsilon E are documented as displacement-field energy fractions, not raw E-field amplitudes. E and H arrays are exported separately for field inspection.
+
+The analytic slab cross-check independently solves the symmetric 1-D TE0 dispersion equation for the configured vertical film and checks that the 2-D strip MPB effective indices lie between the cladding index and the 1-D slab effective index. It is a scalar plausibility bound, not a second full-vector solver or device validation.
+
+The material audit checks intake completeness and status discipline. It does not decide whether a cited paper matches the actual film or cryogenic operating point.

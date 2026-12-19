@@ -11,7 +11,9 @@ A component-specific input file may add parameters that do not yet belong in the
 - `triflect_v7_simulations.py`: ideal planar DBR transfer matrix, scalar 1-D slab/EIM waveguide approximation and link-budget arithmetic audit.
 - `triflect_v8_sensitivity_studies.py`: DBR oblique-incidence TE/TM response, seeded independent layer-thickness Monte Carlo, scalar 2-D transverse Helmholtz mesh and width sweeps.
 - `mpb_sin_waveguide.py`: full-vector Maxwell eigenmode screen for the provisional legacy straight SiN cross-section using MPB via PyMeep. Resolves the two lowest vectorial branches and includes mesh/domain convergence.
-- `mpb_higher_order_survey.py`: independent per-band `find_k` survey of configured bands 1–8 on the provisional baseline. A band with no root in the target-frequency k interval is recorded and skipped instead of aborting the survey. Higher-order candidates are not design-accepted until converged.
+- `mpb_higher_order_survey.py`: direct MPB frequency-versus-k scan for configured bands 1–8, with SciPy brentq refinement at the target frequency. A band with no sampled sign change is recorded; this is not proof that no mode exists outside the sampled interval. Higher-order candidates are not design-accepted until converged.
+- `analytic_slab_crosscheck.py`: independent scalar 1-D symmetric-slab TE0 solution used as an upper-bound plausibility check for the 2-D strip MPB indices. This is not a second full-vector solver.
+- `audit_material_inputs.py`: fail-closed audit for the material n/k intake CSV; it enforces traceable source and operating-point metadata.
 - `mpb_sin_device_waveguide.py`: full-vector MPB solve using a reviewed device-specific cross-section, trapezoidal core, distinct top/bottom claddings, finite substrate buffer and sourced n/k metadata. It refuses the blank template and nonzero k for this lossless MPB workflow.
 - `aln_actuator_first_order.py`: parameter-gated linear piezoelectric free-strain/displacement screen; it refuses to run with unknown inputs and is not a finite-element or optical-tuning simulation.
 
@@ -30,5 +32,7 @@ A full-vector solver does not make assumed material properties or geometry exper
 - Conditional spin-state model after the spin-photon protocol and accepted herald patterns are specified.
 
 See the [device cross-section input guide](../docs/DEVICE_CROSS_SECTION_INPUT_GUIDE.md) before supplying physical geometry. Unknowns remain blank.
+
+See the [material sourcing guide](../docs/MATERIAL_PROPERTY_SOURCING.md) and [source bibliography](../docs/MATERIAL_REFERENCE_BIBLIOGRAPHY.md). Literature constants are not automatically device inputs.
 
 Never report software tests or conceptual GDS as physical validation.

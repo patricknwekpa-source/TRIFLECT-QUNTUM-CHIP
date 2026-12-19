@@ -28,9 +28,8 @@ def main() -> int:
     assert summary["geometry_status"] == "LEGACY_V6_ASSUMED_NOT_MEASURED"
     assert summary["bands_requested"] == len(expected_bands)
     assert len(summary["band_results"]) == len(expected_bands)
-    target_frequency = float(cfg["wavelength_nm"]) ** -1 * 1000.0
-    # frequency is in 1/um while the shared wavelength is in nm.
-    target_frequency = 1000.0 / float(cfg["wavelength_nm"])
+    # Frequency is in 1/um while the shared wavelength is in nm.
+    target_frequency = 1000.0 / float(config["wavelength_nm"])
 
 
     rows = list(csv.DictReader(TABLE.open("r", newline="", encoding="utf-8")))
@@ -42,7 +41,7 @@ def main() -> int:
     assert all(row["band"] in expected_bands for row in summary["band_results"])
     for row in found:
         assert abs(float(row["frequency_per_um"]) - target_frequency) / target_frequency < 2e-5
-        assert abs(float(row["wavelength_nm"]) - float(cfg["wavelength_nm"])) < 0.02
+        assert abs(float(row["wavelength_nm"]) - float(config["wavelength_nm"])) < 0.02
         assert float(row["relative_frequency_residual"]) < 2e-5
 
     for row in found:
