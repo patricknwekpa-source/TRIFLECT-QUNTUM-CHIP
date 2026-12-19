@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">TRIFLECT three-functional-layer quantum photonic architecture</title>
+<desc id="desc">Conceptual block diagram with a partner spin node, photonic interconnect and source spin node. It is a functional architecture diagram, not a fabrication cross-section.</desc>
+<rect width="1280" height="720" fill="#f6f8fb"/>
+<text x="72" y="74" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#14263d">TRIFLECT</text>
+<text x="72" y="110" font-family="Arial,sans-serif" font-size="17" fill="#526579">Three functional layers · conceptual data path · not a fabrication cross-section</text>
+<g font-family="Arial,sans-serif">
+  <rect x="120" y="170" width="1040" height="122" rx="16" fill="#e8eef7" stroke="#9bb0c9" stroke-width="2"/>
+  <rect x="120" y="170" width="16" height="122" rx="8" fill="#243d5b"/>
+  <text x="168" y="215" font-size="15" font-weight="700" letter-spacing="1.2" fill="#4c617b">LAYER 1 · PARTNER SPIN NODE</text>
+  <text x="168" y="250" font-size="24" font-weight="700" fill="#14263d">SnV diamond interface</text>
+  <text x="168" y="276" font-size="15" fill="#526579">Proposed receiving node, local spin readout and optical detection</text>
+  <rect x="120" y="338" width="1040" height="122" rx="16" fill="#e6f1f1" stroke="#88b5b7" stroke-width="2"/>
+  <rect x="120" y="338" width="16" height="122" rx="8" fill="#177b82"/>
+  <text x="168" y="383" font-size="15" font-weight="700" letter-spacing="1.2" fill="#39777b">LAYER 3 · PHOTONIC INTERCONNECT</text>
+  <text x="168" y="418" font-size="24" font-weight="700" fill="#14263d">Si₃N₄ waveguide network</text>
+  <text x="168" y="444" font-size="15" fill="#526579">Proposed routing, two-photon interference and detector access · AlN actuation under study</text>
+  <rect x="120" y="506" width="1040" height="122" rx="16" fill="#f5eee2" stroke="#c6a36a" stroke-width="2"/>
+  <rect x="120" y="506" width="16" height="122" rx="8" fill="#a87628"/>
+  <text x="168" y="551" font-size="15" font-weight="700" letter-spacing="1.2" fill="#8b6a35">LAYER 2 · SOURCE SPIN NODE</text>
+  <text x="168" y="586" font-size="24" font-weight="700" fill="#14263d">SnV diamond interface</text>
+  <text x="168" y="612" font-size="15" fill="#526579">Proposed spin preparation/control and generation of spin-correlated photons</text>
+  <path d="M640 295 L640 329 M632 320 L640 330 L648 320" stroke="#177b82" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M640 463 L640 497 M632 488 L640 498 L648 488" stroke="#177b82" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="690" y="317" font-size="13" fill="#526579">photonic herald / readout path</text>
+  <text x="690" y="485" font-size="13" fill="#526579">spin-correlated photon source path</text>
+  <text x="72" y="678" font-size="13" fill="#6b7d91">Research status: proposed architecture with first-order component models; no TRIFLECT device has been fabricated or experimentally validated.</text>
+</g>
+</svg>

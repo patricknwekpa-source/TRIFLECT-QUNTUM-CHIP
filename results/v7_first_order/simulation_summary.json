@@ -1,0 +1,59 @@
+{
+  "document_version": "TRIFLECT v7 - computational design update",
+  "simulation_inputs_are_from_v6_not_measured": true,
+  "dbr": {
+    "pairs": 12,
+    "incident_index_diamond": 2.41,
+    "exit_index_silica": 1.457,
+    "layer_order_from_diamond": [
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5",
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5",
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5",
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5",
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5",
+      "SiO2", "Ta2O5", "SiO2", "Ta2O5"
+    ],
+    "refractive_indices_assumed": {"SiO2": 1.457, "Ta2O5": 2.12},
+    "quarter_wave_thickness_nm": {"SiO2": 106.21139327385038, "Ta2O5": 72.99528301886792},
+    "reflectance_at_619_pct": 99.97018695502378,
+    "band_above_99_pct_nm": [560.5, 691.25],
+    "band_above_99_9_pct_nm": [581.0, 662.5],
+    "uniform_thickness_sensitivity": [
+      {"uniform_thickness_error_pct": -5.0, "reflectance_at_619_pct": 99.94101734064908},
+      {"uniform_thickness_error_pct": -2.0, "reflectance_at_619_pct": 99.96685261565874},
+      {"uniform_thickness_error_pct": -1.0, "reflectance_at_619_pct": 99.9693894280119},
+      {"uniform_thickness_error_pct": 0, "reflectance_at_619_pct": 99.97018695502378},
+      {"uniform_thickness_error_pct": 1.0, "reflectance_at_619_pct": 99.96938942801187},
+      {"uniform_thickness_error_pct": 2.0, "reflectance_at_619_pct": 99.96685261565872},
+      {"uniform_thickness_error_pct": 5.0, "reflectance_at_619_pct": 99.94101734064908}
+    ],
+    "model_label": "normal-incidence, lossless, isotropic, planar TMM; no roughness, absorption, angle/polarization spread or cavity coupling"
+  },
+  "waveguide": {
+    "wavelength_nm": 619.0,
+    "si3n4_core_index_input": 2.04,
+    "silica_cladding_index_input": 1.457,
+    "core_height_nm": 120.0,
+    "core_width_nm": 300.0,
+    "vertical_scalar_slab_bound_modes": [1.7101463980423315],
+    "vertical_fundamental_neff": 1.7101463980423315,
+    "lateral_scalar_eim_bound_modes_at_300nm": [1.6108932635956077],
+    "lateral_mode_count_at_300nm": 1,
+    "model_label": "scalar TE slab + effective-index approximation; not full-vector 2D/3D Maxwell"
+  },
+  "link_budget": {
+    "v6_optionA_product_pct": 7.56,
+    "recomputed_from_rounded_v6_inputs_pct": 7.577950972444357,
+    "per_node_optionB_detection_product_pct": 12.62991828740726,
+    "optionB_with_half_bell_projection_pct": 0.7975741797329217,
+    "v6_optionB_assumed_per_photon_efficiency_pct": 17.8,
+    "note": "The listed v6 stage efficiencies give 12.6% per node when using the listed source collection, taper, 3 dB path, routing and detector factors; this differs from the 17.8% per-photon input stated for Option B. These product-only estimates omit protocol-specific spin-photon fidelity, interference visibility, indistinguishability, excitation/reset, dark counts, memory decoherence and false heralds.",
+    "optionA_path_loss_sweep": [
+      {"waveguide_path_loss_db": 1.0, "product_only_optionA_probability_pct": 12.010242909031135, "caveat": "all other v6 assumptions held fixed; not physical entanglement fidelity"},
+      {"waveguide_path_loss_db": 1.5, "product_only_optionA_probability_pct": 10.704140259888165, "caveat": "all other v6 assumptions held fixed; not physical entanglement fidelity"},
+      {"waveguide_path_loss_db": 3.0, "product_only_optionA_probability_pct": 7.577950972444357, "caveat": "all other v6 assumptions held fixed; not physical entanglement fidelity"},
+      {"waveguide_path_loss_db": 4.5, "product_only_optionA_probability_pct": 5.364778445211662, "caveat": "all other v6 assumptions held fixed; not physical entanglement fidelity"},
+      {"waveguide_path_loss_db": 6.0, "product_only_optionA_probability_pct": 3.7979722844424857, "caveat": "all other v6 assumptions held fixed; not physical entanglement fidelity"}
+    ]
+  }
+}

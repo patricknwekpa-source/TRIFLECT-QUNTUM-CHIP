@@ -1,0 +1,38 @@
+{
+  "document_version": "TRIFLECT v7",
+  "data_status": "design assumptions and literature-context inputs; no project-device measurements",
+  "wavelength_nm": 619.0,
+  "temperature_K_range": [2.0, 4.0],
+  "dbr": {
+    "pair_count": 12,
+    "incident_medium": "diamond",
+    "incident_index_assumed": 2.41,
+    "exit_medium": "silica",
+    "exit_index_assumed": 1.457,
+    "first_layer_from_diamond": "SiO2",
+    "materials": {
+      "SiO2": {"refractive_index_assumed": 1.457, "quarter_wave_thickness_nm_calculated": 106.21139327385038},
+      "Ta2O5": {"refractive_index_assumed": 2.12, "quarter_wave_thickness_nm_calculated": 72.99528301886792}
+    },
+    "model_scope": "normal-incidence, lossless, planar transfer matrix with constant indices"
+  },
+  "waveguide": {
+    "core_material": "Si3N4",
+    "core_index_assumed": 2.04,
+    "cladding_material": "SiO2",
+    "cladding_index_assumed": 1.457,
+    "core_height_nm": 120.0,
+    "core_width_nm": 300.0,
+    "model_scope": "scalar TE slab finite-difference plus effective-index approximation"
+  },
+  "link_budget_inputs": {
+    "emission_collection_fraction_assumed": 0.5,
+    "source_to_waveguide_transfer_fraction_assumed": 0.7,
+    "waveguide_path_loss_dB_assumed": 3.0,
+    "receiver_return_or_port_coupling_fraction_assumed": 0.6,
+    "routing_to_detector_fraction_assumed": 0.9,
+    "detector_efficiency_fraction_assumed": 0.8,
+    "bell_projection_fraction_idealised": 0.5,
+    "model_scope": "product-only arithmetic; excludes protocol-dependent fidelity, visibility, false heralds, excitation/reset and decoherence"
+  }
+}

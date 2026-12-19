@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the TRIFLECT research materials or simulation code, please cite this repository and its version."
+title: "TRIFLECT: Three-Layer Mirror-Inspired Spin-Photon Quantum Interconnect"
+authors:
+  - family-names: Nwekpa
+    given-names: Patrick
+version: 7.0.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP"
+keywords:
+  - quantum photonics
+  - tin-vacancy centres
+  - spin-photon interfaces
+  - silicon nitride
+  - heralded entanglement
+  - computational modelling
