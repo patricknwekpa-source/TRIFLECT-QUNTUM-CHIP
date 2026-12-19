@@ -1,0 +1,53 @@
+{
+  "schema_version": "TRIFLECT_FABRICATION_RELEASE_V1",
+  "status": "INCOMPLETE_NO_FOUNDRY_RELEASE_EVIDENCE",
+  "fabrication_release_authorized": false,
+  "foundry": {
+    "organization": null,
+    "process_name": null,
+    "pdk_name": null,
+    "pdk_version": null,
+    "official_pdk_source_url": null,
+    "pdk_archive_path": null,
+    "pdk_archive_sha256": null
+  },
+  "physical_layout": {
+    "gds_path": null,
+    "gds_sha256": null,
+    "layer_map_path": null,
+    "layer_map_sha256": null,
+    "grid_nm": null,
+    "die_size_um": null,
+    "package_and_cryogenic_interconnect_review": null
+  },
+  "signoff_reports": {
+    "drc_report_path": null,
+    "drc_report_sha256": null,
+    "drc_report_source_url": null,
+    "drc_status": null,
+    "drc_error_count": null,
+    "lvs_report_path": null,
+    "lvs_report_sha256": null,
+    "lvs_report_source_url": null,
+    "lvs_status": null,
+    "erc_or_reliability_report_path": null,
+    "erc_or_reliability_report_sha256": null,
+    "erc_or_reliability_source_url": null
+  },
+  "review": {
+    "layout_reviewed": false,
+    "process_compatibility_reviewed": false,
+    "packaging_reviewed": false,
+    "cryogenic_reviewed": false,
+    "independent_signoff_reviewed": false,
+    "reviewer_roles": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "release_authorization": {
+    "project_owner_approval_record": null,
+    "foundry_or_process_owner_acceptance_record": null,
+    "authorized_release_identifier": null
+  },
+  "notes": "Template only. The validator checks local evidence-file hashes and fail-closed status fields; it does not execute foundry DRC/LVS, certify a PDK, or authorize tape-out. Reports must be genuine outputs from the selected process/foundry and reviewed by qualified responsible parties. The existing conceptual GDS must not be used as a fabrication layout."
+}
