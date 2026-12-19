@@ -6,7 +6,7 @@
 
 > **A three-subsystem spin–photon interconnect architecture** exploring motion-controlled cavity reflection for heralded spin–spin entanglement with SnV centres in diamond.
 
-<badge>Research prototype</badge> <badge color="success">Virtual gate benchmark published</badge> <badge>Physical validation in progress</badge>
+![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
 ## Virtual Layer 2 gate snapshot
 
