@@ -2,7 +2,7 @@ name: Verify TRIFLECT models and layout tools
 
 on:
   push:
-    branches: [main, repository-audit-hardening]
+    branches: [main, repository-audit-hardening, prefabrication-virtual-platform]
   pull_request:
   workflow_dispatch:
 
@@ -62,6 +62,11 @@ jobs:
         run: python tests/verify_device_cross_section_gate.py
       - name: Compile device-specific solver and validator entry points
         run: python -m py_compile tools/validate_device_cross_section.py simulations/mpb_sin_device_waveguide.py
+      - name: Verify pre-fabrication platform and fail-closed readiness report
+        run: |
+          python -m py_compile tools/prefab_readiness.py simulations/virtual_nanobeam_design.py simulations/tensor_frame_transforms.py tests/verify_prefabrication_platform.py
+          python tools/prefab_readiness.py --expect-blocked
+          python tests/verify_prefabrication_platform.py
       - name: Run v7 and v8 reproducibility checks
         env:
           MPLBACKEND: Agg

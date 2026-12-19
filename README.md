@@ -186,6 +186,31 @@ python tests/verify_next_stage_input_gates.py
 
 The detailed status is in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md), [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md), and [evidence register](docs/EVIDENCE_REGISTER.md).
 
+## Pre-fabrication virtual design platform
+
+The pre-fabrication platform adds a shared [device configuration template](config/prefabrication_device_template.json), an evidence-aware [readiness report generator](tools/prefab_readiness.py), a parameterized [nanobeam design-intent generator](simulations/virtual_nanobeam_design.py), and crystal-to-device Cartesian tensor-frame transformations in [tensor_frame_transforms.py](simulations/tensor_frame_transforms.py).
+
+The platform intentionally separates design-intent values, literature references, synthetic test fixtures, measured device data and foundry-approved evidence. The blank shared configuration is expected to report BLOCKED until its source records and review gates are populated. The readiness tool does not execute device solvers or authorize fabrication.
+
+Run the software checks:
+
+```bash
+python tools/prefab_readiness.py --expect-blocked
+python tests/verify_prefabrication_platform.py
+python -m py_compile tools/prefab_readiness.py simulations/virtual_nanobeam_design.py simulations/tensor_frame_transforms.py
+```
+
+Generate a clearly labelled parameterized design-intent nanobeam only after choosing explicit dimensions:
+
+```bash
+python simulations/virtual_nanobeam_design.py \\
+  --period-nm 230 --hole-radius-nm 48 --beam-width-nm 500 --beam-height-nm 220 \\
+  --mirror-period-count 5 --taper-period-count 3 \\
+  --output results/virtual_nanobeam_design/design_intent.json
+```
+
+The command-line values above are a **synthetic software-test example**, not a recommended or measured TRIFLECT geometry. The generated JSON is a 1-D hole-center design-intent manifest, not GDS or a validated optical design. Existing two-node, cavity, transfer, gate-fidelity and AlN solvers remain separate engines and retain their own reviewed-input gates; the shared configuration records their links rather than bypassing those gates.
+
 ## Evidence and publication rules
 
 - Keep raw experimental data immutable and separate from processed data.
