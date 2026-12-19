@@ -1,63 +1,86 @@
 # Running TRIFLECT in GitHub Codespaces
 
-## What this environment is for
+## Environment
 
-The repository includes a reproducible Python 3.12 Codespaces development container. It installs the existing numerical stack plus GDSTK and the KLayout Python API. Codespaces is a cloud-hosted development container; use its integrated terminal for commands. A larger Codespaces machine may be needed for heavier electromagnetic simulations, and compute/storage usage is subject to GitHub's quotas and billing.
+The repository includes a Python 3.12 Codespaces container. It installs:
+- scientific dependencies from `requirements.txt`;
+- GDS/layout packages GDSTK and KLayout Python API from `requirements-codespace.txt`;
+- the full-vector MPB solver through official PyMeep 1.36.0 from `requirements-fullwave.txt`.
 
-## Create or rebuild your Codespace
-
-1. Open [TRIFLECT-QUNTUM-CHIP](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP).
-2. Select **Code** → **Codespaces** → **Create codespace on main**.
-3. The repository's `.devcontainer/devcontainer.json` selects Python 3.12 and installs `requirements.txt` plus `requirements-codespace.txt`.
-4. If you already have a Codespace for this repository, use **Codespaces: Rebuild Container** from the VS Code Command Palette so the new configuration is applied.
-
-## Check the environment
-
-In the Codespaces integrated terminal run:
+After a container rebuild, check:
 
 ```bash
 python --version
-python -c "import numpy, scipy, matplotlib, gdstk, klayout.db; print('TRIFLECT environment OK')"
+python -c "import numpy, scipy, matplotlib, gdstk, klayout.db, meep; from meep import mpb; print('TRIFLECT environment OK', meep.__version__, mpb.ModeSolver)"
 git status --short
 ```
 
 Expected Python version: 3.12.x.
 
-## Run the existing scientific screening models
+## Validate inputs and run scalar models
 
 ```bash
+python tools/validate_project_inputs.py
+python tools/audit_material_inputs.py --expect-template
 python simulations/triflect_v7_simulations.py
 python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-The v7/v8 scripts are simplified first-order models, not a full-vector Maxwell solver or a quantum-entanglement simulation.
+The v7/v8 scripts read shared parameters from `config/design_assumptions.json`. Each run records its SHA-256 hash in the result summary and manifest.
 
-## Generate and inspect the conceptual GDS
+## Run the full-vector SiN eigenmode study
+
+```bash
+python simulations/mpb_sin_waveguide.py
+python tests/verify_mpb_waveguide.py
+python simulations/mpb_higher_order_survey.py
+python tests/verify_mpb_higher_order.py
+python simulations/analytic_slab_crosscheck.py
+python tests/verify_analytic_slab_crosscheck.py
+python tests/verify_device_cross_section_gate.py
+```
+
+The baseline MPB script solves the two lowest fully-vectorial branches and checks mesh/domain convergence. The higher-order survey evaluates sorted MPB frequency bands versus wavevector and refines roots at the target wavelength. Bands without a sampled sign change are recorded but are not proven absent outside the sampled range. The scalar slab cross-check separately computes the analytical symmetric 1-D TE0 bound and verifies the strip-mode indices lie below it. That is a plausibility check, not another full-vector solver.
+
+The current configuration deliberately labels the 300 nm x 120 nm rectangular core and constant Si3N4/SiO2 indices as legacy assumptions. The solver uses a symmetric homogeneous SiO2 background and does not include a real substrate, top-air interface, sidewall angle, material dispersion or absorption. This is a full-vector solution of that assumed cross-section, not a verified result for the eventual device.
+
+## Run the reviewed-device cross-section model
+
+The blank template is supposed to fail normal validation. The test verifies this:
+
+```bash
+python tests/verify_device_cross_section_gate.py
+```
+
+Once a dimensioned drawing and material data at the actual operating point have been reviewed, copy `config/device_cross_section_template.json` to `config/device_cross_section_reviewed.json`, populate only sourced values, then run:
+
+```bash
+python tools/validate_device_cross_section.py --config config/device_cross_section_reviewed.json
+python simulations/mpb_sin_device_waveguide.py --device-config config/device_cross_section_reviewed.json
+```
+
+The device solver supports a trapezoidal core described by top/bottom widths, a distinct bottom-cladding layer, top cladding, substrate and numerical buffers. It rejects nonzero `k_imag` because this MPB workflow is lossless. Its substrate is a finite computational region and possible substrate radiation channels are flagged; the calculation is not an open-boundary substrate-loss solution. See [the input guide](DEVICE_CROSS_SECTION_INPUT_GUIDE.md).
+
+## Generate and inspect conceptual GDS
 
 ```bash
 python gds/generate_concept_layout.py
 python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+
+python gds/generate_integrated_concept.py
+python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
+
+python gds/check_fabrication_inputs.py
+python tests/check_design_gates.py
 ```
 
-The output is under `build/gds/`, which is ignored by Git. The GDS contains only annotation layers 100-103: subsystem boxes, schematic connectors and labels. The connectors are not optical waveguides. This file is explicitly **not for fabrication**.
+The integrated layout is an annotation-only hierarchy. Its blocks and links are not physical waveguides, cavities, electrodes or process masks.
 
-For visual inspection, download the GDS from the Codespaces file explorer and open it in a local KLayout installation, or inspect its hierarchy/layers programmatically with the installed KLayout Python API.
+## Parameterized component geometry and fabrication
 
-## What is required for a real mask layout
+Use the reviewed input templates for SiN test-layout, diamond nanobeam, AlN and fabrication settings. Do not fill missing values by guesswork. A real process mask requires a selected PDK, approved layer map/design rules, full device geometry and process-specific DRC/LVS review.
 
-Do not convert the conceptual diagram into a mask until the following are fixed:
+## Returning run output for review
 
-- foundry/process or research-fab PDK and its design rules;
-- actual SiN stack, thickness, width, sidewall angle, cladding and substrate;
-- exact diamond nanobeam geometry and SnV position/orientation;
-- diamond-to-SiN interface, gap and taper geometry;
-- DBR coating stack and whether it is deposited/assembled separately;
-- AlN film orientation, electrode layout, actuator geometry and clearances;
-- alignment marks, keep-outs, die boundary, pads and packaging constraints.
-
-Once those are supplied, a process-specific GDS can be generated, then checked with that PDK's DRC/LVS deck. A generic geometric sanity check is not foundry sign-off.
-
-## Getting results back for review
-
-After running commands, copy the terminal output here. If the run creates CSV/JSON/PNG/GDS files, upload the relevant outputs or commit them on a separate branch and share the branch link. Include the exact command, Python/package versions and the repository commit SHA so the run is reproducible.
+Include the exact command, terminal output, Python/package versions and repository commit SHA. Keep raw data separate from processed files. GitHub Actions also uploads the full-vector result bundle as an artifact for each successful workflow run.

@@ -1,5 +1,47 @@
 # Change log
 
+## v8.3.2 — 2026-12-19
+
+- Completed the direct frequency-versus-k higher-order survey and committed a compact result table/report.
+- Found four target-frequency roots in the provisional baseline; two satisfy the current core-guided criteria. Bands 3–4 fall below the assumed SiO2 cladding light line; bands 5–8 have no sign change in the finite sampled k interval.
+- Added the CI-validated analytical symmetric-slab TE0 comparison (n_eff = 1.709974) as a scalar plausibility check, explicitly not a second full-vector solver.
+- Completed the material intake/reference audit: five UNKNOWN material rows and six literature-only source rows passed.
+- Verified full workflow success: scientific-models, conceptual-gds and full-vector-waveguide jobs all passed in run 50503668427.
+
+## v8.3.1 — 2026-12-19
+
+- Corrected the material intake template so UNKNOWN markers occupy the status column, with all numeric n/k/temperature/wavelength fields blank.
+- Extended the material audit to parse the reference register and require every literature row to remain reference-only.
+
+## v8.3 — 2026-12-19
+
+- Added a source register and bibliography for fused-silica and silicon-nitride optical data, with deposition/sample and temperature limits.
+- Added a material-input audit that prevents numeric values being entered in UNKNOWN rows and requires full source/condition/uncertainty metadata for project measurements.
+- Added an analytical symmetric 1-D TE0 slab benchmark to sanity-check the MPB strip-mode effective-index range; clearly labelled as scalar and not a second full-vector solver.
+- Replaced higher-order `find_k` calls with direct frequency-versus-k sampling and per-band brentq refinement; added target-wavelength residual checks.
+- Fixed the higher-order result validator's configuration-variable typo.
+
+## v8.2 — 2026-12-19
+
+- Added a per-band MPB higher-order survey for bands 1–8; unbracketed roots are recorded individually.
+- Added E/H vector-field export for the higher-order survey and distinct D/H energy-component reporting.
+- Corrected the baseline result labels: MPB component energy fractions were computed from D = epsilon E, not raw E amplitudes.
+- Added a fail-closed physical-device cross-section template and provenance/material validator.
+- Added a device-specific MPB entry point with trapezoidal core, top/bottom cladding, substrate buffer and per-band search.
+- Kept the actual-device run blocked until a reviewed dimensioned drawing and sourced optical data at the operating point are supplied.
+- Added CI checks for higher-order survey output, device-input gating and static compilation.
+
+## v8.1 — 2026-12-19
+
+- Made `config/design_assumptions.json` the shared input source for the v7 and v8 simulation scripts.
+- Added configuration SHA-256 provenance to v7/v8 result summaries and run manifests.
+- Added a full-vector MPB SiN eigenmode study of the two lowest branches using the official PyMeep 1.36.0 package.
+- Added mesh-resolution and transverse-supercell sweeps, vector electric-field output, effective/group-index estimates and core-energy confinement reporting.
+- Added a separate GitHub Actions job for full-vector execution and artifact upload.
+- Completed the first six-case mesh/supercell MPB baseline, committed its summary/mode table, and recorded the convergence metrics.
+- Kept the current 300 nm x 120 nm waveguide cross-section explicitly labelled as a legacy assumption, not confirmed device geometry.
+- Added automated checks for shared configuration provenance and MPB result bounds.
+
 ## v8 programme — 2026-12-19
 
 - Added oblique-incidence TE/TM DBR sensitivity calculations.

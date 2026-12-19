@@ -1,0 +1,39 @@
+{
+  "schema_version": "TRIFLECT_GATE_FIDELITY_V1",
+  "status": "INCOMPLETE_GATE_PROCESS_INPUTS",
+  "model_authorized": false,
+  "gate_name": null,
+  "computational_dimension": 4,
+  "target_unitary": null,
+  "kraus_operators": null,
+  "leakage_probability": null,
+  "state_sampling": {
+    "haar_state_count": 2000,
+    "random_seed": 619
+  },
+  "uncertainty_ensemble": null,
+  "provenance": {
+    "process_tomography_or_model_source": null,
+    "calibration_record": null,
+    "sample_or_device_id": null,
+    "operating_point": null
+  },
+  "review": {
+    "channel_reviewed": false,
+    "target_gate_reviewed": false,
+    "leakage_model_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "normalized-Choi process fidelity against target unitary",
+    "average gate fidelity and average gate infidelity",
+    "sampled Haar-state fidelity mean, 5th percentile and minimum",
+    "trace-preservation and Choi positivity diagnostics",
+    "computational-subspace leakage-adjusted average gate fidelity",
+    "uncertainty-ensemble statistics where provided",
+    "input provenance and SHA-256"
+  ],
+  "notes": "Template only. Supply a CPTP channel through a complete set of square computational-space Kraus operators and a reviewed target unitary. leakage_probability is a separate experimentally/model-derived probability of leaving the computational subspace; the adjusted metric assumes leakage is orthogonal to the target computational output. Uncertainty ensemble entries must each contain a complete Kraus set and optional leakage_probability. Do not use synthetic/default numbers as TRIFLECT performance."
+}

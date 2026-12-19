@@ -2,9 +2,10 @@
   "name": "TRIFLECT photonics simulation and GDS",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "remoteUser": "vscode",
-  "updateContentCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements.txt -r requirements-codespace.txt",
+  "updateContentCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements.txt -r requirements-codespace.txt -r requirements-fullwave.txt",
   "containerEnv": {
-    "MPLBACKEND": "Agg"
+    "MPLBACKEND": "Agg",
+    "UCX_TLS": "self,sm"
   },
   "customizations": {
     "vscode": {

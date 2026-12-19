@@ -1,0 +1,101 @@
+{
+  "schema_version": "TRIFLECT_DEVICE_CROSS_SECTION_V1",
+  "status": "TEMPLATE_ONLY",
+  "data_status": "No project-specific dimensioned drawing or cryogenic material dataset has been supplied. This file intentionally contains unknown values.",
+  "device_id": null,
+  "source_drawing": {
+    "drawing_id": null,
+    "revision": null,
+    "sha256": null
+  },
+  "review": {
+    "status": "NOT_REVIEWED",
+    "reviewer_role": null,
+    "review_date": null
+  },
+  "operating_point": {
+    "wavelength_nm": null,
+    "temperature_K": null
+  },
+  "materials": {
+    "core": {
+      "name": "Si3N4",
+      "n_real": null,
+      "k_imag": null,
+      "uncertainty_n": null,
+      "data_wavelength_nm": null,
+      "data_temperature_K": null,
+      "source": null
+    },
+    "top_cladding": {
+      "name": null,
+      "n_real": null,
+      "k_imag": null,
+      "uncertainty_n": null,
+      "data_wavelength_nm": null,
+      "data_temperature_K": null,
+      "source": null
+    },
+    "bottom_cladding": {
+      "name": null,
+      "n_real": null,
+      "k_imag": null,
+      "uncertainty_n": null,
+      "data_wavelength_nm": null,
+      "data_temperature_K": null,
+      "source": null
+    },
+    "substrate": {
+      "name": null,
+      "n_real": null,
+      "k_imag": null,
+      "uncertainty_n": null,
+      "data_wavelength_nm": null,
+      "data_temperature_K": null,
+      "source": null
+    }
+  },
+  "geometry": {
+    "coordinate_convention": "Propagation=x; waveguide width=y; vertical stack=z; core centre is z=0.",
+    "core": {
+      "material_key": "core",
+      "width_top_nm": null,
+      "width_bottom_nm": null,
+      "height_nm": null
+    },
+    "top_cladding_material_key": "top_cladding",
+    "bottom_cladding_material_key": "bottom_cladding",
+    "bottom_cladding_thickness_nm": null,
+    "substrate_material_key": "substrate",
+    "numerical_buffers_nm": {
+      "lateral_each_side": null,
+      "top_cladding": null,
+      "substrate_below": null
+    }
+  },
+  "numerical_settings": {
+    "resolution_pixels_per_um": [
+      40,
+      60,
+      80
+    ],
+    "buffer_scale_factors": [
+      1,
+      1.25
+    ],
+    "band_indices_to_scan": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "solver_tolerance": 1e-7,
+    "find_k_tolerance": 0.00001,
+    "minimum_core_energy_fraction": 0.01,
+    "relative_neff_convergence_tolerance": 0.005
+  }
+}

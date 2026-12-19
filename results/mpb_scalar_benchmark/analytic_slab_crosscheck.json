@@ -1,0 +1,37 @@
+{
+  "status": "PASS_ANALYTICAL_SLAB_SANITY_CHECK",
+  "configuration": "config/design_assumptions.json",
+  "configuration_sha256": "2f0822b0322d05466d5a0efed0ab5e62e3b77ba3742eb2b47b314b1da00e581c",
+  "mpb_run": "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50503668427",
+  "inputs": {
+    "wavelength_nm": 619,
+    "core_material": "Si3N4",
+    "core_index_assumed": 2.04,
+    "cladding_material": "SiO2",
+    "cladding_index_assumed": 1.457,
+    "core_height_nm": 120,
+    "model": "symmetric, lossless, isotropic 1-D slab; fundamental even TE branch"
+  },
+  "analytical_scalar_slab": {
+    "normalised_frequency_V": 0.8696060714351587,
+    "u_root": 0.6775303201594283,
+    "fundamental_even_TE_effective_index": 1.7099739012902242
+  },
+  "mpb_comparison": [
+    {
+      "band": 1,
+      "mpb_full_vector_neff": 1.5627349632909109,
+      "scalar_slab_neff_upper_reference": 1.7099739012902242,
+      "within_expected_symmetric_slab_bound": true,
+      "relative_gap_to_scalar_slab_bound": 0.08610595628869969
+    },
+    {
+      "band": 2,
+      "mpb_full_vector_neff": 1.5064899071150857,
+      "scalar_slab_neff_upper_reference": 1.7099739012902242,
+      "within_expected_symmetric_slab_bound": true,
+      "relative_gap_to_scalar_slab_bound": 0.11899830402183567
+    }
+  ],
+  "scope_warning": "Scalar plausibility bound only. Not a second full-vector 2-D strip-waveguide solver or physical-device validation."
+}

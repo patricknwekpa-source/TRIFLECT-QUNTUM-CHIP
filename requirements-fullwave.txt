@@ -1,0 +1,3 @@
+# Optional full-vector electromagnetic mode solver.
+# Official CPython 3.12 Linux wheel bundles Meep, MPB and native dependencies.
+pymeep==1.36.0

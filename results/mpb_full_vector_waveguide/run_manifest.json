@@ -1,0 +1,21 @@
+{
+  "script": "simulations/mpb_sin_waveguide.py",
+  "configuration": "config/design_assumptions.json",
+  "configuration_sha256": "ad54fe40af674d6024c157545043fb1cc52b8f91882077643f8008a69f0c0f97",
+  "workflow_run_id": 50496544482,
+  "workflow_url": "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482",
+  "commit": "a28c457a576671a5dbd4071843c760d41bbf7772",
+  "outputs": [
+    "mpb_waveguide_modes.csv",
+    "mpb_waveguide_summary.json",
+    "mpb_waveguide_vector_field.png",
+    "mpb_waveguide_vector_field.svg",
+    "mpb_waveguide_electric_fields.npz"
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "meep": "1.36.0"
+  },
+  "not_physical_validation": true
+}

@@ -30,6 +30,14 @@ The papers below provide context for component choices, modelling methods and th
 - Ansys MODE overview: https://ansys.synopsys.com/products/optics/mode
 - QuTiP solver documentation: https://qutip.readthedocs.io/en/latest/apidoc/solver.html
 
+## Full-vector modelling software
+
+[R11] S. G. Johnson and J. D. Joannopoulos, “Block-iterative frequency-domain methods for Maxwell's equations in a planewave basis,” *Optics Express* 8(3), 173–190 (2001). This is the frequency-domain eigensolver method used by MPB. See the [MPB documentation](https://mpb.readthedocs.io/en/stable/).
+
+[R12] A. F. Oskooi et al., “MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method,” *Computer Physics Communications* 181, 687–702 (2010). DOI: https://doi.org/10.1016/j.cpc.2009.11.008. See the [Meep documentation](https://meep.readthedocs.io/en/stable/).
+
+[R13] NanoComp, “PyMeep” 1.36.0, PyPI release (19 November 2026). The official release publishes CPython 3.12 Linux wheels that bundle MPB and native dependencies. See [PyPI release files](https://pypi.org/project/pymeep/).
+
 ## Literature interpretation
 
 External measurements establish the state of the art on their reported platforms. They are comparison points, not parameter values to copy into TRIFLECT. For each benchmark used in a model, document the sample, temperature, optical transition, geometry, measurement method and uncertainty.

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "status": "INCOMPLETE_TRANSFER_INPUTS",
+  "model_authorized": false,
+  "candidate_route": {
+    "value": null,
+    "allowed_values": [
+      "adiabatic_taper",
+      "butt_coupler",
+      "evanescent_coupler"
+    ],
+    "classification": "not selected; no preferred geometry is assumed"
+  },
+  "operating_point": {
+    "wavelength_nm_source": "config/design_assumptions.json",
+    "temperature_K_range_source": "config/design_assumptions.json"
+  },
+  "geometry": {
+    "diamond": {
+      "source_drawing": null,
+      "source_drawing_sha256": null,
+      "geometry_revision": null,
+      "membrane_thickness_nm": null,
+      "beam_width_nm": null,
+      "beam_end_profile": null,
+      "support_and_suspension_geometry": null
+    },
+    "sin_waveguide": {
+      "reviewed_device_cross_section_file": null,
+      "source_drawing_sha256": null,
+      "width_top_nm": null,
+      "width_bottom_nm": null,
+      "height_nm": null,
+      "sidewall_profile_source": null
+    },
+    "transition": {
+      "coupler_type": null,
+      "minimum_separation_nm": null,
+      "maximum_separation_nm": null,
+      "interaction_length_um": null,
+      "diamond_taper_profile": null,
+      "sin_taper_profile": null,
+      "transition_axis_and_reference": null,
+      "bond_or_gap_material": null,
+      "bond_or_gap_thickness_nm": null
+    }
+  },
+  "alignment": {
+    "lateral_offset_nm": null,
+    "vertical_offset_nm": null,
+    "longitudinal_offset_nm": null,
+    "angular_misalignment_deg": null,
+    "tolerance_sweep_definition": null,
+    "alignment_source_or_metrology_record": null
+  },
+  "materials": {
+    "diamond": {
+      "n_real_dataset": null,
+      "k_imag_dataset": null,
+      "temperature_K": null,
+      "source_or_measurement_id": null,
+      "uncertainty": null
+    },
+    "sin": {
+      "n_real_dataset": null,
+      "k_imag_dataset": null,
+      "temperature_K": null,
+      "film_process_and_sample_id": null,
+      "source_or_measurement_id": null,
+      "uncertainty": null
+    },
+    "gap_or_bond_layer": {
+      "material_identity": null,
+      "n_real_dataset": null,
+      "k_imag_dataset": null,
+      "temperature_K": null,
+      "source_or_measurement_id": null,
+      "uncertainty": null
+    }
+  },
+  "numerical_model": {
+    "solver_and_version": null,
+    "electromagnetic_formulation": null,
+    "boundary_conditions": null,
+    "input_and_output_port_planes": null,
+    "wavelength_sweep_nm": null,
+    "polarisation_cases": null,
+    "mesh_convergence_levels": null,
+    "domain_convergence_levels": null,
+    "power_balance_tolerance": null
+  },
+  "required_outputs": [
+    "complex port S-parameters with a documented port normalisation",
+    "forward transfer and back-reflection versus wavelength",
+    "power balance including radiation and absorption channels where modelled",
+    "mode-overlap definition at both interfaces",
+    "lateral, vertical, longitudinal and angular alignment sensitivity",
+    "mesh and domain convergence evidence",
+    "input provenance and solver run manifest"
+  ],
+  "review": {
+    "geometry_reviewed": false,
+    "materials_reviewed": false,
+    "numerical_setup_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Specification template only. The diamond-to-SiN transfer has not been electromagnetically simulated. All unknown physical values remain null. Copy this file for reviewed inputs; do not fill it with assumed values merely to unlock a solver."
+}

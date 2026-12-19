@@ -1,0 +1,47 @@
+{
+  "schema_version": "TRIFLECT_SNV_CAVITY_QED_V1",
+  "status": "INCOMPLETE_CAVITY_QED_INPUTS",
+  "model_authorized": false,
+  "model_scope": "Single-sided, one-port, linear weak-excitation cavity input-output response with one optical emitter transition. No time-domain pulse propagation, multi-level spin dynamics, spectral diffusion or phonon sideband is included.",
+  "operating_point": {
+    "wavelength_nm_source": "config/design_assumptions.json",
+    "temperature_K_source": "config/design_assumptions.json"
+  },
+  "rates_rad_per_s": {
+    "cavity_external_energy_decay_rate_kappa_ex": null,
+    "cavity_internal_energy_decay_rate_kappa_i": null,
+    "emitter_cavity_coupling_g": null,
+    "emitter_population_decay_rate_gamma": null,
+    "emitter_pure_dephasing_rate_gamma_phi": null
+  },
+  "spin_selectivity": {
+    "spin_0_transition_coupled": null,
+    "spin_1_transition_coupled": null,
+    "selection_rule_source": null
+  },
+  "detuning_cases": null,
+  "provenance": {
+    "cavity_external_loss_source": null,
+    "cavity_internal_loss_source": null,
+    "emitter_coupling_source_or_fit": null,
+    "emitter_decay_source": null,
+    "emitter_dephasing_source": null,
+    "sample_or_device_id": null
+  },
+  "review": {
+    "model_reviewed": false,
+    "parameter_provenance_reviewed": false,
+    "selection_rules_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "complex reflection coefficient for each spin branch",
+    "reflection probability and phase response",
+    "spin-conditional complex-amplitude and phase contrast",
+    "single-emitter cooperativity with explicit linewidth convention",
+    "detuning-sweep response and input hash"
+  ],
+  "notes": "Template only. Do not fill with literature values unless the sample, device, transition, temperature and coupling configuration are demonstrably applicable. The model is linear and weak-excitation; it is not a full optical Bloch, pulsed quantum-trajectory or multi-level SnV simulation."
+}

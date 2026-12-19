@@ -1,0 +1,58 @@
+{
+  "schema_version": "TRIFLECT_DIAMOND_SIN_TRANSFER_FDTD_V1",
+  "status": "INCOMPLETE_TRANSFER_FDTD_INPUTS",
+  "model_authorized": false,
+  "model_scope": "Vertically stacked, counter-tapered diamond and SiN waveguides in a homogeneous lossless background. This solver does not include a substrate or bonding-layer dispersion.",
+  "operating_point": {
+    "wavelengths_nm_source": "config/design_assumptions.json",
+    "wavelength_sweep_nm": null
+  },
+  "geometry_um": {
+    "coupler_length_um": null,
+    "access_length_um": null,
+    "diamond_width_start_um": null,
+    "diamond_width_end_um": null,
+    "diamond_height_um": null,
+    "sin_width_start_um": null,
+    "sin_width_end_um": null,
+    "sin_height_um": null,
+    "vertical_surface_gap_nm": null,
+    "mode_span_y_um": null,
+    "mode_span_z_um": null,
+    "alignment_cases": null
+  },
+  "materials": {
+    "diamond_n_real": null,
+    "diamond_k_imag": null,
+    "sin_n_real": null,
+    "sin_k_imag": null,
+    "background_n_real": null,
+    "background_k_imag": null,
+    "diamond_source_or_sample_id": null,
+    "sin_film_process_and_sample_id": null,
+    "background_source_or_sample_id": null
+  },
+  "simulation": {
+    "resolution_cases": null,
+    "fractional_source_bandwidth": null,
+    "run_time_after_sources": null,
+    "power_balance_tolerance": null
+  },
+  "review": {
+    "geometry_reviewed": false,
+    "materials_reviewed": false,
+    "alignment_reviewed": false,
+    "numerical_setup_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "complex S11/S21 from eigenmode decomposition with defined port planes",
+    "modal reflectance, transmission and uncollected/radiated power",
+    "alignment and wavelength sensitivity",
+    "mesh/PML convergence",
+    "input checksums and run manifest"
+  ],
+  "notes": "Input template only. A nonzero-k or dispersive material model, substrate, or bond layer requires extending this solver. The 3-D run must not be described as the actual device until the geometry and optical data match a reviewed drawing and sample."
+}

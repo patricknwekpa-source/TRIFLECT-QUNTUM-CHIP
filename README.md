@@ -4,114 +4,216 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**What this is:** an independent early-stage research architecture exploring a three-functional-layer quantum-photonic interconnect for heralded spin-spin entanglement between tin-vacancy (SnV) centres in diamond.
+**What this is:** an independent early-stage research architecture exploring a three-functional-subsystem quantum-photonic interconnect for heralded spin-spin entanglement between tin-vacancy (SnV) centres in diamond.
 
-**What it is not:** a fabricated chip, demonstrated quantum processor, foundry-qualified layout, or experimentally validated entanglement system.
+**What it is not:** a fabricated chip, demonstrated quantum processor, foundry-qualified layout or experimentally validated entanglement system.
 
-**Operating wavelength region:** approximately 619 nm, corresponding to the SnV zero-phonon-line region. The precise cryogenic transition, polarisation and device conditions remain to be selected and characterised.
+The three "layers" currently describe functional subsystems, not a signed-off vertical fabrication stack. The mirror is an architectural metaphor; entanglement is not cloning an arbitrary unknown quantum state.
 
-## Research objective
+## Current evidence and simulation status
 
-- **Layer 2 - Source spin node:** prepare/control an SnV spin qubit and generate a spin-correlated photon.
-- **Layer 3 - Photonic interconnect:** route photons and support two-photon interference and detector readout.
-- **Layer 1 - Partner spin node:** provide a second SnV spin interface and local readout for a heralded remote spin-spin entanglement protocol.
-
-The three "layers" are functional subsystems, not a signed-off vertical fabrication stack. The mirror is a design metaphor. Entanglement does not copy an arbitrary unknown quantum state; the no-cloning theorem remains in force.
-
-## Current simulation status
-
-| Work | Result | Model boundary |
+| Area | Current result/status | Evidence boundary |
 |---|---|---|
-| DBR normal incidence | 99.9702% at 619 nm | Ideal planar TMM, constant real n |
-| DBR angle/polarisation | TE/TM sweep to 30 degrees inside diamond | Isotropic, lossless planar TMM; no dispersion |
-| DBR thickness error | 2,000 seeded samples at sigma 0.5/1/2 nm | Hypothetical independent errors, not process capability |
-| SiN scalar EIM | n_eff about 1.6109 at nominal section | Scalar 1-D effective-index method |
-| SiN scalar 2-D cross-section | n_eff about 1.5964 at 10 nm grid | Scalar Helmholtz, not full-vector Maxwell |
-| Link budget | v6 multiplication audit | Product-only arithmetic, not entanglement fidelity |
-| SnV cavity/Purcell | Not simulated | Requires full 3-D geometry and optical constants |
-| Diamond-to-SiN transfer | Not simulated | Requires complete taper/gap geometry |
-| AlN tuning | Not simulated | Requires piezoelectric/structural/optical properties |
-| Two-node spin protocol | Not simulated | Conditional protocol not yet fully specified |
+| 12-pair SiO2/Ta2O5 DBR | 99.9702% at 619 nm | Ideal planar, normal-incidence TMM with constant real indices |
+| DBR angular response | TE/TM sweep from 0–30 degrees internal incidence | Fixed wavelength; ideal isotropic and lossless model |
+| Dispersive DBR model | Complex-index TE/TM planar TMM implemented; physical run blocked | Requires reviewed layer thicknesses and actual sample/process n,k CSV at target temperature |
+| DBR layer errors | 2,000 Monte Carlo samples per assumed sigma of 0.5/1/2 nm | Analyst-selected scenarios, not measured coating tolerances |
+| SiN scalar models | EIM and scalar 2-D Helmholtz screening | Approximate scalar models |
+| SiN full-vector mode screen | Two guided vectorial branches; n_eff 1.562735 and 1.506490 in the highest-resolution/largest-domain run | Provisional legacy 300 x 120 nm rectangular core in symmetric SiO2; not actual device geometry |
+| Higher-order band screen | 8 bands scanned; 4 target roots, 2 core-guided candidates on the legacy assumed geometry | Bands 3–4 below assumed SiO2 light line; 5–8 not bracketed in sampled range; single mesh/domain only |
+| Material-source audit | Five material rows remain UNKNOWN; six literature references audited | No actual-device n/k data at 619 nm and 2–4 K; references remain literature-only |
+| Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
+| SnV cavity/Purcell | 3-D Meep FDTD solver implemented; physical run blocked | Requires reviewed nanobeam geometry, emitter position/orientation and sourced optical indices; no TRIFLECT Q/Purcell result yet |
+| SnV cavity-QED reflection | Single-sided input-output model implemented; physical run blocked | Requires sourced cavity/emitter rates and reviewed spin selection rules; no TRIFLECT spin-selective reflection result yet |
+| Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
+| AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
+| Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
+| Quantum gate fidelity | Kraus/Choi process and average gate-fidelity analysis implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is not gate fidelity |
+| System robustness | Monte Carlo stage-success and gate-fidelity uncertainty engine implemented | Physical output requires sourced distributions; current tests use synthetic distributions |
+| Fabrication release | Evidence validator implemented; release blocked | No selected process/PDK, physical mask GDS, official DRC/LVS/reliability reports or signed release approval |
 
-All inputs are design assumptions or idealisations, not measurements of a TRIFLECT device. The current models are screening calculations only.
+The shared parameters are loaded from [config/design_assumptions.json](config/design_assumptions.json). The configured 300 nm x 120 nm cross-section and refractive indices are legacy assumptions, not measurements or confirmed drawings.
 
-## Reproduce scientific screening models
+## Reproduce the scalar screening models
 
-Use Python 3.12:
+Use the repository's Python 3.12 Codespaces container:
 
 ```bash
 python -m pip install -r requirements.txt
+python tools/validate_project_inputs.py
 python simulations/triflect_v7_simulations.py
 python simulations/triflect_v8_sensitivity_studies.py --mc-samples 2000
 python verify.py
 ```
 
-Outputs go under `results/v7_first_order/` and `results/v8_sensitivity/`.
+Each v7/v8 result summary records the central configuration SHA-256.
 
-## Codespaces, GDS and layout
+## Run the full-vector SiN eigenmode screen
 
-The repository now includes a Python 3.12 Codespaces container with GDSTK and the KLayout Python API. See [docs/CODESPACES_AND_GDS.md](docs/CODESPACES_AND_GDS.md).
+PyMeep 1.36.0 supplies the MPB Python API on Python 3.12 Linux. It is included in the Codespaces dev container and the full-vector CI job.
 
-The current GDS generator produces a **conceptual annotation-only diagram**, not a photonic mask. Generate and validate it with:
+```bash
+python -m pip install -r requirements-fullwave.txt
+python simulations/mpb_sin_waveguide.py
+python tests/verify_mpb_waveguide.py
+python simulations/mpb_higher_order_survey.py
+python tests/verify_mpb_higher_order.py
+python simulations/analytic_slab_crosscheck.py
+python tests/verify_analytic_slab_crosscheck.py
+```
+
+The baseline solver outputs the two lowest vectorial branches and mesh/domain convergence under `results/mpb_full_vector_waveguide/`. The higher-order screen found four target roots among eight requested bands, but only bands 1 and 2 meet the assumed core-guided tests; bands 3 and 4 lie below the assumed SiO2 light line, while bands 5–8 had no sign change in the sampled k-range. This remains a single-mesh/domain survey, not a complete mode count. The independent scalar slab calculation gives TE0 n_eff=1.709974 and passes its strip-mode plausibility bound; it is not a second full-vector solver. The successful complete verification run is [50503668427](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50503668427).
+
+**Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
+
+## Actual device cross-section: input gate and next solve
+
+The repository now contains [a device cross-section input guide](docs/DEVICE_CROSS_SECTION_INPUT_GUIDE.md), a blank [dimensioned cross-section template](config/device_cross_section_template.json), a strict provenance/material validator, and a device-specific full-vector MPB entry point.
+
+The current baseline geometry is **not** silently upgraded or replaced. The device solver requires a reviewed drawing checksum, top/bottom core widths, core height, substrate/cladding materials, numerical buffer distances, and optical constants sourced at the configured wavelength and temperature. It rejects nonzero `k_imag` because this MPB workflow is lossless.
+
+Once the dimensioned drawing and data are entered into a copy of the template, run:
+
+```bash
+python tools/validate_device_cross_section.py --config config/device_cross_section_reviewed.json
+python simulations/mpb_sin_device_waveguide.py --device-config config/device_cross_section_reviewed.json
+```
+
+The original blank template is expected to remain blocked. No fabricated geometry is created from guessed dimensions.
+
+## Material-property sources and cryogenic limits
+
+The repository includes a [material-reference register](config/material_reference_sources.csv), a [material-sourcing guide](docs/MATERIAL_PROPERTY_SOURCING.md), and a [material reference bibliography](docs/MATERIAL_REFERENCE_BIBLIOGRAPHY.md). A separate intake audit checks that UNKNOWN rows remain blank and populated rows carry sample/process, wavelength, temperature, uncertainty and source metadata:
+
+```bash
+python tools/audit_material_inputs.py --expect-template
+```
+
+The references show useful room-temperature dispersion and deposition-dependent SiN n,k data, but they do not substitute for the actual device films. The available fused-silica temperature data identified here extend down to 30 K or about 73 K, not 2–4 K; no project-specific 619 nm/2–4 K SiN/cladding material dataset has been supplied. Literature n values are not inserted into the device input template.
+
+## GDS and component layout
+
+The GDS tools include both an original three-block diagram and a hierarchical conceptual integration map:
 
 ```bash
 python gds/generate_concept_layout.py
 python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+
+python gds/generate_integrated_concept.py
+python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
+
+python gds/check_fabrication_inputs.py
+python tests/check_design_gates.py
 ```
 
-The GDS uses annotation layers 100-103 only. It contains no process-specific waveguide, cavity, DBR, electrode or mask geometry. A physical GDS requires the selected PDK/process, frozen dimensions and DRC/LVS sign-off.
+The integrated GDS is a **schematic hierarchy**, not physical layout geometry. Parameterised SiN test-layout and nanobeam pattern generators remain blocked until dimensioned inputs and process information exist. No current GDS is for fabrication.
 
-## Repository structure
+## Gate fidelity, DBR and system robustness
 
-- `01_mode_profile/` - SiN mode modelling and full-vector follow-up.
-- `02_dbr_mirror/` - SiO2/Ta2O5 mirror model.
-- `03_diamond_cavity/` - planned SnV nanobeam cavity modelling.
-- `04_quantum_protocol/` - two-photon interference baseline and cavity-reflection stretch route.
-- `.devcontainer/` - reproducible Codespaces environment.
-- `config/` - design assumptions and material/geometry input templates.
-- `simulations/` - reproducible first-order and sensitivity scripts.
-- `results/` - generated CSV, JSON, SVG/PNG plots and run logs.
-- `experiments/test_devices/` - staged component test plan and measurement metadata template.
-- `gds/` - conceptual GDS generator and future process-specific layout work.
-- `docs/` - architecture, simulation upgrade plan, literature feedback, Codespaces setup and logs.
-- `tests/` and `tools/` - software verification and repository utilities.
+The new [gate-fidelity analysis guide](docs/QUANTUM_GATE_FIDELITY.md) covers normalized-Choi process fidelity, average gate fidelity, sampled state fidelity and leakage adjustment. Run it only with a reviewed target unitary and process-channel Kraus operators:
 
-## What should be simulated next
+```bash
+python simulations/quantum_gate_fidelity.py --config config/gate_characterization_reviewed.json
+```
 
-The ordered campaign is in [docs/SIMULATION_UPGRADE_PLAN.md](docs/SIMULATION_UPGRADE_PLAN.md). The next highest-value step is a **full-vector SiN mode solution** using the actual stack and sourced material parameters. In parallel, freeze the exact SnV transition and complete diamond nanobeam geometry before starting a 3-D cavity model.
+The [complex-index DBR TMM](simulations/dbr_dispersive_tmm.py) requires a reviewed layer stack and the blank [n,k intake CSV](config/dbr_material_optical_constants_template.csv). The [system robustness model](docs/SYSTEM_ROBUSTNESS.md) propagates supplied stage-success and gate-fidelity distributions without conflating event success with gate fidelity.
 
-Use the blank input templates before adding missing data:
-- [Material properties](config/material_properties_template.csv)
-- [Geometry parameters](config/geometry_parameters_template.csv)
-- [Measurement metadata](experiments/measurement_metadata_template.csv)
+```bash
+python simulations/dbr_dispersive_tmm.py --config config/dbr_dispersive_reviewed.json
+python simulations/system_robustness.py --config config/system_robustness_reviewed.json
+python tests/verify_remaining_upgrades.py
+```
+
+The process-specific [fabrication release validator](tools/validate_fabrication_release.py) checks evidence-file hashes and declared sign-off fields; it does not run foundry DRC/LVS or authenticate a foundry report. See [the fabrication release input guide](docs/FABRICATION_RELEASE_INPUT_GUIDE.md).
+
+### Gate realism, 10/50/100-qubit scaling and fabrication yield
+
+The [gate realism and scale guide](docs/GATE_REALISM_SCALING.md) adds a review-gated channel model for T1/T2 decoherence, gate duration, control overrotation/detuning, spectator crosstalk and leakage. It reports a four-factor Shapley error budget, checks supplied 10-, 50- and 100-qubit frequency/connectivity/control-resource scenarios, and propagates reviewed fabrication sensitivities into Monte Carlo gate-yield estimates.
+
+The model is deliberately reduced-order. It requires traceable gate, coherence, frequency, topology, process-distribution and parameter-sensitivity inputs. The default [gate-realism template](config/gate_realism_scaling_template.json) is incomplete and blocked. Synthetic CI tests are not measured gate fidelity, 80–90% foundry yield or proof of scalable hardware.
+
+Run after preparing a separate reviewed input file:
+
+```bash
+python simulations/gate_realism_scaling.py --config config/gate_realism_scaling_reviewed.json
+python tests/verify_gate_realism_scaling.py
+```
+
+## Advanced simulation methods
+
+The next-stage solver implementations and their model boundaries are documented in [ADVANCED_SIMULATION_METHODS.md](docs/ADVANCED_SIMULATION_METHODS.md).
+
+- **3-D SnV cavity:** `simulations/diamond_nanobeam_cavity_3d.py` uses Meep FDTD/Harminv for resonance and Q, then DFT fields for an emitter-position/orientation-dependent mode-volume and ideal Purcell estimate. The default template remains blocked.
+- **SnV cavity-QED interface:** `simulations/sn_v_cavity_qed_input_output.py` computes one-port, weak-excitation spin-branch reflection amplitudes/phases and cooperativity from reviewed cavity/emitter rates and selection-rule flags. It does not derive those physical inputs.
+- **3-D diamond-to-SiN transfer:** `simulations/diamond_sin_transfer_3d.py` uses eigenmode-source and eigenmode-monitor decomposition for complex S11/S21, modal power balance, wavelength/alignment sweeps and resolution/PML comparisons. Its first geometry is a vertically stacked counter-taper pair in a homogeneous background, not a general substrate/bonding-stack model.
+- **AlN actuator:** `simulations/aln_piezo_optical_model.py` implements a uniform-field, linear tensor constitutive solve and optional first-order photoelastic resonance perturbation. It is not a finite-element actuator model.
+- **Two-node protocol:** `simulations/spin_photon_heralding.py` computes conditional spin density matrices, accepted-outcome herald probability, Bell fidelity, concurrence and negativity from explicit reviewed states, a photon unitary, a detector POVM and corrections. It does not invent the TRIFLECT protocol.
+- **Device-specific SiN:** `simulations/mpb_sin_device_waveguide.py` remains the reviewed-cross-section MPB path and requires actual dimensioned geometry and traceable n/k data.
+
+The default geometry/material/protocol templates intentionally remain unfilled. Therefore, the new physical device solvers are implemented but have not been run as a TRIFLECT device prediction. The numeric CI tests use synthetic mathematical inputs only.
+
+Typical commands after the corresponding reviewed input copies exist:
+
+```bash
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
+python simulations/sn_v_cavity_qed_input_output.py --config config/sn_v_cavity_qed_reviewed.json
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
+python simulations/aln_piezo_optical_model.py --config config/aln_piezo_optical_reviewed.json
+python simulations/spin_photon_heralding.py --config config/spin_photon_protocol_reviewed.json
+```
+
+## Next-stage input contracts
+
+The repository includes blocked machine-readable specifications for [cavity FDTD](config/diamond_cavity_fdtd_template.json), [diamond-to-SiN transfer FDTD](config/diamond_sin_transfer_fdtd_template.json), [AlN tensor modelling](config/aln_piezo_optical_template.json), and [spin-photon density-matrix modelling](config/spin_photon_density_matrix_template.json), in addition to the earlier [transfer](config/diamond_sin_transfer_template.json) and [protocol](config/spin_photon_protocol_template.json) input contracts. CI checks the incomplete templates remain blocked; it does not substitute guessed values for physical measurements or run an unreviewed device model.
+
+The numeric checks and fail-closed tests are:
+
+```bash
+python tests/verify_advanced_numeric_models.py
+python tests/verify_3d_em_input_gates.py
+python tests/verify_next_stage_input_gates.py
+```
+
+## Research priorities
+
+1. Supply reviewed dimensioned geometry and sample/process-specific optical data for the SiN and diamond structures at the operating temperature.
+2. Populate and run the 3-D cavity solver, including substrate/bonding effects and independent Q/mode-volume convergence when those stack inputs exist.
+3. Populate and run the diamond-to-SiN transfer solver with the actual gap/bond stack, port reference planes and alignment tolerances.
+4. Complete the AlN input tensor/geometry package and compare the reduced-order constitutive model against a device-specific finite-element model.
+5. Freeze the SnV spin-photon protocol, derive physically valid detector POVMs and connect the cavity-QED parameters to the two-node density-matrix engine.
+6. Replace ideal DBR constants with traceable dispersive complex optical data and measured coating thicknesses.
+7. Select a process/PDK and complete a real mask layout, official DRC/LVS and packaging/cryogenic engineering review.
+
+The detailed status is in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md), [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md), and [evidence register](docs/EVIDENCE_REGISTER.md).
 
 ## Evidence and publication rules
 
-1. Keep raw experimental data immutable and separate from processed data.
-2. Label digitised literature figures as digitised, not raw measurements.
-3. Mark synthetic data and model-generated curves explicitly.
-4. Record transition, wavelength, temperature, polarisation, geometry, uncertainty and source provenance for future calibration datasets.
-5. Do not describe software tests as physical validation, a planar DBR result as integrated cavity performance, or a design target as an achieved result.
-6. Do not claim fabrication readiness, foundry DRC/LVS approval, independent review or demonstrated quantum entanglement without supporting evidence.
-
-## Main documents
-
-- [v7 architecture and initial component analysis](docs/TRIFLECT_Quantum_Chip_Project_v7.md)
-- [v8 simulation upgrade programme](docs/SIMULATION_UPGRADE_PLAN.md)
-- [Codespaces and GDS setup](docs/CODESPACES_AND_GDS.md)
-- [v8 technical feedback](docs/TECHNICAL_FEEDBACK_v8.md)
-- [Recent literature feedback](docs/RECENT_LITERATURE_FEEDBACK.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Research roadmap](docs/RESEARCH_ROADMAP.md)
-- [Evidence register](docs/EVIDENCE_REGISTER.md)
-- [Feedback log](docs/FEEDBACK_LOG.md)
-- [Decision log](docs/DECISION_LOG.md)
-- [References](docs/REFERENCES.md)
+- Keep raw experimental data immutable and separate from processed data.
+- Label digitised literature figures as digitised, not raw measurement data.
+- Mark model-generated curves and hypothetical sensitivity scenarios.
+- Record source, units, uncertainty and conditions for every physical parameter.
+- Do not describe software checks as physical validation, a conceptual GDS as a mask, or an external publication as a TRIFLECT measurement.
+- Do not claim fabrication readiness, foundry DRC/LVS approval, independent review or demonstrated quantum entanglement without supporting evidence.
 
 ## Relationship to the companion project
 
-TRIFLECT is a separate research direction from [photonic-unit-cell-fusion-sim](https://github.com/patricknwekpa-source/photonic-unit-cell-fusion-sim). It has a different wavelength region, material system, device objective and quantum protocol. Keep the repositories independent; do not merge their calibration targets or claim they describe one device.
+TRIFLECT is a separate research direction from [photonic-unit-cell-fusion-sim](https://github.com/patricknwekpa-source/photonic-unit-cell-fusion-sim). It has a different wavelength region, material system, device objective and quantum protocol. Keep the repositories independent.
 
 ## Author and research status
 
-Independently developed research concept by Patrick Nwekpa. This repository records an early-stage computational design effort and its limitations. It is open for technical critique and independent reproduction.
+Independently developed early-stage research concept by Patrick Nwekpa. This repository is open for technical critique and independent reproduction.
+### Reproducible virtual gate-fidelity reference
+
+The repository includes an illustrative virtual two-qubit CNOT benchmark. Run `python simulations/virtual_gate_benchmark.py` to generate a SHA-256-tagged JSON report. The baseline assumptions currently produce **99.7982% normalized-Choi process fidelity**, **99.8386% computational average gate fidelity**, and **99.7188% leakage-adjusted average gate fidelity**. A four-source Shapley budget decomposes the 0.2812% total error under the stated assumed T1/T2, control, crosstalk and leakage values. Favourable and stress cases plus synthetic 10/50/100-node connectivity fixtures are included.
+
+These are **virtual illustrative results, not measured TRIFLECT device performance**. The CNOT is a generic benchmark gate, the noise values are analyst-selected assumptions, and the frequency maps are synthetic. The comparison threshold is a demonstration setting, not an external acceptance standard. See [VIRTUAL_GATE_BENCHMARK.md](docs/VIRTUAL_GATE_BENCHMARK.md) and [the assumptions file](config/virtual_gate_benchmark_assumptions.json). CI uploads the report artifact.
+
+
+## Latest repository verification — 19 December 2026
+
+The latest pull-request workflow screenshot supplied for this review shows **Success** for all three jobs: `scientific-models`, `conceptual-gds`, and `full-vector-waveguide`. The displayed run duration is 8m 10s and GitHub reports two artifacts. This closes the previously pending higher-order MPB survey for that workflow run. Use the Actions page for the authoritative run record and downloadable artifacts:
+
+- [Verify workflow history](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml)
+- [Open the review pull request](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/1)
+
+A successful workflow verifies the committed software checks and the stated legacy-geometry waveguide screen. It does not turn synthetic gate assumptions into measured device performance, validate a physical TRIFLECT stack, or authorize fabrication. The virtual CNOT benchmark remains illustrative; the physical-input and foundry-release gates remain closed.

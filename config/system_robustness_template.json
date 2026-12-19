@@ -1,0 +1,27 @@
+{
+  "schema_version": "TRIFLECT_SYSTEM_ROBUSTNESS_V1",
+  "status": "INCOMPLETE_SYSTEM_UNCERTAINTY_INPUTS",
+  "model_authorized": false,
+  "monte_carlo": {
+    "sample_count": 20000,
+    "random_seed": 619
+  },
+  "success_factors": null,
+  "gate_fidelity_factors": null,
+  "independence_assumption": "All factor distributions are sampled independently unless a future reviewed covariance model is explicitly supplied.",
+  "review": {
+    "architecture_reviewed": false,
+    "distribution_sources_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "end-to-end chain success probability distribution from supplied success factors",
+    "mean, standard deviation, median, 5th and 95th percentiles",
+    "per-factor sampled statistics and Pearson sensitivity screening",
+    "gate-fidelity distributions reported separately from success probability",
+    "input hashes, random seed and Monte Carlo run manifest"
+  ],
+  "notes": "Template only. Every factor distribution must be based on measured, supplier, reviewed simulation or clearly identified scenario data. The tool multiplies only success-probability factors. Gate fidelities are reported separately and are not multiplied into a success probability. Independent sampling is an explicit simplifying assumption, not evidence that physical errors are independent."
+}

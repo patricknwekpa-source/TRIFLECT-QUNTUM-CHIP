@@ -1,0 +1,53 @@
+{
+  "schema_version": "TRIFLECT_DIAMOND_CAVITY_FDTD_V1",
+  "status": "INCOMPLETE_CAVITY_FDTD_INPUTS",
+  "model_authorized": false,
+  "operating_point": {
+    "wavelength_nm_source": "config/design_assumptions.json",
+    "temperature_K_source": "config/design_assumptions.json"
+  },
+  "geometry_um": {
+    "beam_width_um": null,
+    "beam_thickness_um": null,
+    "beam_length_um": null,
+    "lattice_period_um": null,
+    "hole_radius_um": null,
+    "hole_count_each_side": null,
+    "period_scale_factors": null,
+    "emitter_position_xyz_um": null,
+    "emitter_dipole_orientation_xyz": null,
+    "mode_excitation_position_xyz_um": null,
+    "suspended_nanobeam_in_uniform_background": null
+  },
+  "materials": {
+    "diamond_n_real": null,
+    "diamond_k_imag": null,
+    "background_n_real": null,
+    "background_k_imag": null,
+    "diamond_source_or_sample_id": null,
+    "background_source_or_sample_id": null
+  },
+  "simulation": {
+    "fractional_frequency_window": null,
+    "convergence_cases": null,
+    "relative_resonance_tolerance": null,
+    "relative_q_tolerance": null,
+    "relative_mode_volume_tolerance": null
+  },
+  "review": {
+    "geometry_reviewed": false,
+    "materials_reviewed": false,
+    "boundary_conditions_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "required_outputs": [
+    "resonance wavelength and Harminv decay-derived Q",
+    "electric-field mode-volume estimate at the supplied SnV position and dipole orientation",
+    "ideal on-resonance Purcell estimate under the stated nondispersive assumptions",
+    "resolution and PML/domain convergence table",
+    "input checksums and solver run manifest"
+  ],
+  "notes": "Geometry is a finite suspended nanobeam with circular through-holes and a spatially uniform lossless background. This initial solver does not include a substrate, bonding layer, dispersion, absorption or anisotropy. Use only if that explicit model scope is appropriate; otherwise extend the solver and input schema before running. Every geometry and material value remains unknown until reviewed."
+}

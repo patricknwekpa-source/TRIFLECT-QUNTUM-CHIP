@@ -1,0 +1,75 @@
+{
+  "design_id": "TRIFLECT-SIN-619-PROPOSAL-V1",
+  "status": "ENGINEERING_PROPOSAL_NOT_MEASURED_OR_FABRICATED",
+  "purpose": "A simulation-screened starting geometry for the 619 nm TRIFLECT waveguide. This proposal is not a claim about an existing fabricated device.",
+  "design_basis": {
+    "selected_from": "Existing TRIFLECT legacy assumed geometry, promoted only as a separately labelled proposal",
+    "reason": "This exact cross-section has already passed the repository's full-vector MPB and higher-order survey CI path, allowing a reproducible starting point without inventing a new untested geometry.",
+    "source_commit": "31b96e2632ed51c64999c485c99215ca54e0fd9f",
+    "source_ci_run": "50508095050",
+    "source_ci_url": "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50508095050"
+  },
+  "operating_point": {
+    "wavelength_nm": 619,
+    "temperature_K": null,
+    "temperature_note": "The project target range is 2-4 K, but the refractive indices below are not established for this temperature."
+  },
+  "geometry": {
+    "core_material": "Si3N4",
+    "profile": "rectangular",
+    "core_width_nm": 300,
+    "core_height_nm": 120,
+    "top_width_nm": 300,
+    "bottom_width_nm": 300,
+    "sidewall_angle_deg_from_horizontal": 90,
+    "top_cladding_material": "SiO2",
+    "bottom_cladding_material": "SiO2",
+    "substrate_material": null,
+    "substrate_status": "NOT_SPECIFIED_IN_PROPOSAL",
+    "top_cladding_thickness_nm": null,
+    "bottom_cladding_thickness_nm": null,
+    "lateral_buffer_um": null,
+    "vertical_buffer_um": null
+  },
+  "optical_constants": {
+    "core_n_real": 2.04,
+    "core_k": 0.0,
+    "cladding_n_real": 1.457,
+    "cladding_k": 0.0,
+    "status": "ASSUMED_LOSSLESS_CONSTANT_VALUES_NOT_TRACEABLE_TO_THE_PROJECT_FILM",
+    "substrate_n_real": null,
+    "substrate_k": null
+  },
+  "simulation_screening": {
+    "solver": "MPB fully-vectorial eigenmode solver",
+    "model_scope": "Infinite straight waveguide, 2D transverse cross-section, isotropic real lossless wavelength-independent materials, symmetric homogeneous SiO2 background",
+    "tested": true,
+    "ci_run": "50508095050",
+    "higher_order_survey": {
+      "band_1_neff": 1.5627349632909109,
+      "band_2_neff": 1.5064899071150857,
+      "band_3_neff": 1.4549652909076658,
+      "band_4_neff": 1.4543489216534329,
+      "bands_5_to_8": "NO_BRACKET_FOUND_IN_SAMPLED_K_RANGE",
+      "interpretation": "Two core-guided candidates were identified in the sampled survey. Bands 3 and 4 fall below the assumed SiO2 light line. No-bracket results for bands 5-8 do not prove that no further modes exist."
+    },
+    "limitations": [
+      "Single mesh/domain higher-order screening is not a convergence study.",
+      "The assumed optical constants are not measured data for the actual SiN film or cryogenic stack.",
+      "Substrate radiation, finite cladding, absorption, anisotropy, sidewall roughness and fabrication tolerances are not represented.",
+      "This screening does not establish single-mode operation, fabrication readiness, or device performance."
+    ]
+  },
+  "release_gate": {
+    "may_be_used_as": "A clearly labelled conceptual and simulation-screened candidate for further parameter sweeps.",
+    "must_not_be_used_as": "Verified device geometry, measured material stack, fabrication drawing, foundry sign-off, or final design release.",
+    "required_before_device_specific_release": [
+      "Reviewed dimensioned cross-section and provenance",
+      "Actual substrate and top/bottom cladding definitions and thicknesses",
+      "Traceable n and k data for the actual SiN, cladding and substrate at the operating wavelength and temperature",
+      "Mesh and domain convergence for all relevant guided modes",
+      "A solver treatment appropriate to finite substrate, absorption and any anisotropy",
+      "Fabrication process design-rule review"
+    ]
+  }
+}

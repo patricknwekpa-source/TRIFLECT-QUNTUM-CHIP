@@ -2,12 +2,17 @@ name: Verify TRIFLECT models and layout tools
 
 on:
   push:
-    branches: [main]
+    branches: [main, repository-audit-hardening]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Keep only the newest run for each branch/event stream; intermediate commits are superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   scientific-models:
@@ -21,6 +26,42 @@ jobs:
           cache-dependency-path: requirements.txt
       - name: Install numerical dependencies
         run: python -m pip install -r requirements.txt
+      - name: Validate central design assumptions and input templates
+        run: python tools/validate_project_inputs.py
+      - name: Audit material-property intake template
+        run: python tools/audit_material_inputs.py --expect-template
+      - name: Verify diamond-to-SiN transfer and protocol templates remain blocked
+        run: |
+          python tools/validate_next_stage_inputs.py --expect-template
+          python tests/verify_next_stage_input_gates.py
+      - name: Compile next-stage input validator and gate test
+        run: python -m py_compile tools/validate_next_stage_inputs.py tests/verify_next_stage_input_gates.py
+      - name: Compile material audit and analytical benchmark
+        run: python -m py_compile tools/audit_material_inputs.py simulations/analytic_slab_crosscheck.py
+      - name: Verify quantum, AlN tensor and cavity-QED model checks
+        run: |
+          python -m py_compile simulations/spin_photon_heralding.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
+          python tests/verify_advanced_numeric_models.py
+      - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
+        run: |
+          python -m py_compile simulations/quantum_gate_fidelity.py simulations/gate_realism_scaling.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
+          python tests/verify_remaining_upgrades.py
+      - name: Generate and verify reproducible virtual gate-fidelity benchmark
+        run: |
+          python -m py_compile simulations/virtual_gate_benchmark.py tests/verify_virtual_gate_benchmark.py
+          python simulations/virtual_gate_benchmark.py
+          python tests/verify_virtual_gate_benchmark.py
+      - name: Upload virtual gate benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-virtual-gate-benchmark-${{ github.sha }}
+          path: results/virtual_gate_benchmark/summary.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify physical cross-section input remains fail-closed
+        run: python tests/verify_device_cross_section_gate.py
+      - name: Compile device-specific solver and validator entry points
+        run: python -m py_compile tools/validate_device_cross_section.py simulations/mpb_sin_device_waveguide.py
       - name: Run v7 and v8 reproducibility checks
         env:
           MPLBACKEND: Agg
@@ -39,7 +80,69 @@ jobs:
         run: python -m pip install -r requirements-codespace.txt
       - name: Check the KLayout Python API
         run: python -c "import klayout.db; print('KLayout Python API available')"
-      - name: Generate conceptual GDS
-        run: python gds/generate_concept_layout.py --output build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
-      - name: Read back and validate conceptual GDS
-        run: python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Generate and validate original concept GDS
+        run: |
+          python gds/generate_concept_layout.py --output build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+          python gds/validate_gds.py build/gds/TRIFLECT_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Generate and validate hierarchical integration concept
+        run: |
+          python gds/generate_integrated_concept.py
+          python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Verify fabrication and component design gates remain closed
+        run: |
+          python gds/check_fabrication_inputs.py
+          python tests/check_design_gates.py
+
+  full-vector-waveguide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The single-node CI/Codespaces solver must use local transports, not cloud NIC/verbs.
+      UCX_TLS: self,sm
+      UCX_LOG_LEVEL: warn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific and full-vector solver dependencies
+        run: python -m pip install -r requirements.txt -r requirements-fullwave.txt
+      - name: Confirm Meep and MPB Python interfaces
+        run: |
+          python -c "import meep; from meep import mpb; print('Meep', meep.__version__); print('MPB ModeSolver', mpb.ModeSolver)"
+      - name: Run full-vector SiN eigenmode and convergence study
+        env:
+          MPLBACKEND: Agg
+        run: python simulations/mpb_sin_waveguide.py
+      - name: Validate mode results and central-configuration provenance
+        run: python tests/verify_mpb_waveguide.py
+      - name: Run independent analytical symmetric-slab sanity check
+        env:
+          MPLBACKEND: Agg
+        run: python simulations/analytic_slab_crosscheck.py
+      - name: Validate analytical slab cross-check
+        run: python tests/verify_analytic_slab_crosscheck.py
+      - name: Run the per-band higher-order MPB survey
+        env:
+          MPLBACKEND: Agg
+        run: python simulations/mpb_higher_order_survey.py
+      - name: Validate higher-order band survey output
+        run: python tests/verify_mpb_higher_order.py
+      - name: Compile the reviewed-device MPB entry point and test blank-input gate
+        run: |
+          python -m py_compile simulations/mpb_higher_order_survey.py simulations/mpb_sin_device_waveguide.py
+          python tests/verify_device_cross_section_gate.py
+      - name: Compile 3-D cavity and diamond-to-SiN FDTD solvers; verify input gates
+        run: |
+          python -m py_compile simulations/diamond_nanobeam_cavity_3d.py simulations/diamond_sin_transfer_3d.py
+          python tests/verify_3d_em_input_gates.py
+      - name: Upload full-vector mode fields and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-mpb-full-vector-${{ github.sha }}
+          path: |
+            results/mpb_full_vector_waveguide/
+            results/mpb_higher_order_survey/
+            results/mpb_scalar_benchmark/
+          if-no-files-found: error
+          retention-days: 30
