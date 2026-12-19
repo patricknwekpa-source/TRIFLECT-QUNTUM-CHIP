@@ -54,7 +54,7 @@ Generated outputs are written to `results/v7_first_order/`.
 - 04_quantum_protocol/ - two-photon interference baseline and cavity-reflection stretch route.
 - config/ - machine-readable design assumptions.
 - simulations/ - reproducible first-order simulation code.
-- results/ - generated CSV, JSON, plots and run log.
+- results/ - generated CSV, JSON, SVG/PNG plots and run log.
 - experiments/test_devices/ - staged component test plan; no fabricated test devices are claimed.
 - gds/ and layouts/ - reserved for future process-specific layouts; no GDS mask is supplied.
 - docs/ - architecture, evidence register, roadmap, references and versioned report.

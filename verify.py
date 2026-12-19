@@ -31,7 +31,7 @@ def main() -> int:
         link = data["link_budget"]
         assert 7.4 < link["recomputed_from_rounded_v6_inputs_pct"] < 7.8
         assert 0.7 < link["optionB_with_half_bell_projection_pct"] < 0.9
-        required = ["dbr_spectrum.png", "dbr_thickness_sensitivity.png", "dbr_thickness_sensitivity.csv", "waveguide_eim_width_sweep.png", "waveguide_width_sweep.csv", "link_budget_path_loss_sweep.csv"]
+        required = ["dbr_spectrum.png", "dbr_spectrum.svg", "dbr_thickness_sensitivity.png", "dbr_thickness_sensitivity.svg", "dbr_thickness_sensitivity.csv", "waveguide_eim_width_sweep.png", "waveguide_eim_width_sweep.svg", "waveguide_width_sweep.csv", "link_budget_path_loss_sweep.csv"]
         missing = [name for name in required if not (out / name).is_file()]
         if missing: raise RuntimeError(f"Missing generated outputs: {missing}")
         print("TRIFLECT software verification passed.")

@@ -74,7 +74,7 @@ plt.axhline(99.9, linestyle='-.', linewidth=1, label='99.9% reference')
 plt.xlabel('Wavelength (nm)'); plt.ylabel('Reflectance (%)')
 plt.title('TRIFLECT v7: 12-pair SiO2/Ta2O5 DBR (first-order TMM)')
 plt.ylim(0,100.2); plt.grid(alpha=.22); plt.legend(fontsize=8); plt.tight_layout()
-plt.savefig(OUT/'dbr_spectrum.png', dpi=220); plt.close()
+plt.savefig(OUT/'dbr_spectrum.png', dpi=220); plt.savefig(OUT/'dbr_spectrum.svg', format='svg'); plt.close()
 
 plt.figure(figsize=(7.2,4.3))
 plt.plot([x['uniform_thickness_error_pct'] for x in thickness_rows],
@@ -82,7 +82,7 @@ plt.plot([x['uniform_thickness_error_pct'] for x in thickness_rows],
 plt.xlabel('Uniform layer-thickness error (%)'); plt.ylabel('Reflectance at 619 nm (%)')
 plt.title('DBR sensitivity to common thickness scale error')
 plt.grid(alpha=.25); plt.tight_layout()
-plt.savefig(OUT/'dbr_thickness_sensitivity.png', dpi=220); plt.close()
+plt.savefig(OUT/'dbr_thickness_sensitivity.png', dpi=220); plt.savefig(OUT/'dbr_thickness_sensitivity.svg', format='svg'); plt.close()
 
 # Scalar 1-D finite-difference slab eigenproblem, repeated as an effective-index method.
 def slab_modes(core_n: float, clad_n: float, core_width_nm: float,
@@ -141,7 +141,7 @@ plt.axhline(N_SIO2,linestyle=':',linewidth=1,label='silica cladding index')
 plt.xlabel('Si3N4 core width (nm)'); plt.ylabel('Effective index')
 plt.title('TRIFLECT v7: lateral effective-index sweep at 619 nm')
 plt.grid(alpha=.22); plt.legend(fontsize=8); plt.tight_layout()
-plt.savefig(OUT/'waveguide_eim_width_sweep.png',dpi=220); plt.close()
+plt.savefig(OUT/'waveguide_eim_width_sweep.png',dpi=220); plt.savefig(OUT/'waveguide_eim_width_sweep.svg',format='svg'); plt.close()
 
 # Link budget: audit v6 multiplication and derive an internal-consistency alternative.
 # It is a product-only detection probability, not entanglement success or fidelity.
