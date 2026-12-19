@@ -149,3 +149,10 @@ The same input package includes 10-, 50- and 100-qubit frequency arrays and coup
 Fabrication Monte Carlo uses declared parameter distributions and explicit sensitivity coefficients to perturb gate duration, T1/T2, control error, detuning, leakage and crosstalk. Every coefficient must cite a reviewed model or calibration. Current sampling assumes independent parameters and clipped bounded-normal draws; process covariance and spatial wafer maps remain open extensions.
 
 The input template is `config/gate_realism_scaling_template.json`; it is intentionally incomplete. Synthetic benchmarks validate algebra and software paths only. They do not establish TRIFLECT gate performance, foundry yield, or scalable-device capability. See [GATE_REALISM_SCALING.md](GATE_REALISM_SCALING.md) for the input contract and assumptions.
+
+
+## 13. Reproducible virtual gate-fidelity reference
+
+`simulations/virtual_gate_benchmark.py` reads the explicit assumption set in `config/virtual_gate_benchmark_assumptions.json` and evaluates a generic two-qubit CNOT channel with T1/T2, control distortion/detuning, spectator phase crosstalk and leakage. It produces favourable, nominal and stress profiles, a Shapley error budget and synthetic 10/50/100-node network screens. The JSON report is written to `results/virtual_gate_benchmark/summary.json` and uploaded from CI.
+
+The current nominal values are 99.7982% normalized-Choi process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. This is an **illustrative virtual benchmark only**: its gate, rates, duration, noise parameters, frequencies and threshold are analyst-selected. It is useful as a reproducible model demonstration and code-path benchmark, but it must not be reported as measured or validated TRIFLECT performance. See [VIRTUAL_GATE_BENCHMARK.md](VIRTUAL_GATE_BENCHMARK.md).
