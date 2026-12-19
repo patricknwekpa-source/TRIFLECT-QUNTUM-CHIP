@@ -7,7 +7,7 @@
   "not_calibrated_device_data": true,
   "not_foundry_process_data": true,
   "assumption_basis": "A transparent synthetic parameter point used to exercise the architecture-specific Layer 2 motion -> interlayer displacement transfer -> Layer 1 cavity detuning -> spin-dependent SnV reflection chain. The values are analyst-selected, not measured, literature-calibrated, or a design sign-off.",
-  "configuration_sha256": "e4fdc9132fbb105a06e43da06e04fb4e2ba1455881dadb2ebfcf6651cadf578b",
+  "configuration_sha256": "2f09a503d522c67b73aba1284070907b01836782f5e2944b90c9caca5cb72b38",
   "operating_point": {
     "wavelength_nm": 619,
     "temperature_K": 3
