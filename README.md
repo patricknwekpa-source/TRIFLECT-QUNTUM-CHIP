@@ -59,9 +59,17 @@ The reference package keeps the 230 nm cavity design-table thickness versus appr
 
 The follow-on nominal reference now fills the previous engineering input gaps with explicit, traceable starting values: a matched 95%-scale/188 nm SnV cavity candidate and emitter coordinate/dipole candidate; a positioned 21 µm diamond/SiN counter-taper with finite SiN tip; a 25 × 8 µm oxide-window baseline, direct-contact gap assumption and port planes; room-temperature optical-index proxies; 12-pair DBR layer thicknesses; and a first-mask AlN actuator geometry. Literature values, derived quantities and engineering choices are identified separately.
 
-**Important:** v0.2 is a complete nominal design scenario, not as-built device data. The two new solver configs remain unauthorized. The transfer model now accepts an ideal zero-gap interface and air as the external medium, but it remains lossless/nondispersive and needs sample-specific metrology/material data and human review. The cavity solver still lacks the support/substrate/output-taper model. No physical FDTD result is claimed.
+**Important:** v0.2 is a complete nominal design scenario, not as-built device data. The two solver configs remain unauthorized. In the v0.3 engineering update, the cavity solver accepts explicit taper segments and finite support solids; the nominal input contains an anchor neck, pad and finite diamond support-pedestal surrogate, not a full wafer/substrate stack. The transfer solver now accepts optional temperature- and wavelength-bounded Meep Lorentzian material fits; its nominal config remains constant-index/lossless until same-process fit data are supplied. No physical FDTD result is claimed.
 
 [Nominal design report](docs/NOMINAL_INTEGRATION_DESIGN_V0_2.md) · [Canonical design JSON](design/nominal_integration_design_v0_2.json) · [Nominal cavity input](config/diamond_cavity_nominal_v0_2.json) · [Nominal transfer input](config/diamond_sin_transfer_nominal_v0_2.json) · [Nominal design validator](tools/validate_nominal_integration_design.py)
+
+## Physical characterisation and full-stack solver update v0.3
+
+The follow-on engineering update adds an explicit cavity output-taper and finite support-solid geometry builder, and a temperature/wavelength-bounded Meep Lorentzian dispersion input path for the diamond-to-SiN transfer solver. It also adds a seven-package physical-characterisation intake for cryogenic SnV spectroscopy, SEM/AFM/FIB metrology, stack/interface cross-section, same-process optical constants, DBR witness coupons, optical port calibration and AlN actuator characterisation.
+
+All physical measurement packages intentionally start at `NOT_MEASURED`; no sample measurements are fabricated. The cavity and transfer configs remain blocked until actual data and independent review are available. The cavity mode-volume/Purcell implementation remains restricted to nondispersive material models.
+
+[Physical characterisation and calibration plan](docs/PHYSICAL_CHARACTERIZATION_AND_CALIBRATION_PLAN.md) · [Measurement intake JSON](data/physical_characterization/intake_v0_1.json) · [Intake validator](tools/validate_physical_characterization_intake.py)
 
 **Original dimensioned reference redraws:**
 
@@ -91,7 +99,7 @@ python tests/verify_reference_solver_geometry.py
 
 For a later reviewed cavity input, copy the selected explicit arrays into `geometry_um.hole_centres_x_um` and `geometry_um.hole_radii_um`; the solver retains each centre and radius. For a later reviewed transfer input, add a `geometry_um.taper_sections` list with explicit positive x coordinates and finite nonzero tip widths. These fields do not bypass any status, material, review, PML, port or convergence gate.
 
-**Model boundary:** the 2024 diamond/SiN paper uses an oxide-window/socket stack; the current transfer solver still supports a homogeneous lossless background approximation. The new segment builder accepts separately placed tapers, and the solver accepts reviewed finite dielectric background regions for substrate/oxide/contact blocks. It still requires the user to enter the actual window geometry and indices; it does not infer these from the paper, and it does not support dispersion, absorption or anisotropy. The reference preview intentionally leaves the vertical gap, taper x-placement, substrate, bond/contact layer and port planes null. A 0 nm ideal SiN tip is reported by the paper but is rejected for a physical Meep run; a finite fabricated tip measurement is required.
+**Model boundary:** the reference-only preview intentionally leaves sample-specific vertical gap, taper placement, substrate, bond/contact layer and port planes unresolved. The nominal v0.2 config supplies explicit engineering placeholders. The v0.3 transfer solver supports either a homogeneous or finite-region dielectric background, with optional isotropic Lorentz fits tied to a wavelength range, temperature and source dataset. It does not infer fitted coefficients from a single n,k point, and does not yet include anisotropy, arbitrary etched-window profiles, roughness or graded materials. The cavity solver accepts explicit beam taper segments and finite support solids, but its nominal support pedestal is only a surrogate; the full substrate/wafer process stack and dispersive mode-volume energy treatment are not implemented. Both physical inputs remain fail-closed until reviewed as-built values are supplied.
 
 ## Architecture at a glance
 

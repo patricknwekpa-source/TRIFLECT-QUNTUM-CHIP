@@ -7,7 +7,7 @@
   "source_id": "CODREANU_PRX_2026",
   "wavelength_nm": 619,
   "design_reference": "design/nominal_integration_design_v0_2.json#/cavity",
-  "model_scope": "Candidate cavity geometry derived from the paper's 95 percent in-plane geometry scale and 188 nm cross-section. Not a complete substrate-supported model: the current cavity solver does not implement anchor/support blocks or the longitudinal output taper.",
+  "model_scope": "Explicit perforated nanobeam, single-sided finite-width output taper, diamond anchor neck/pad and finite diamond support-pedestal surrogate. Constant-index lossless cavity model only; the complete wafer/substrate stack and dispersive mode-volume energy correction remain outside this solver.",
   "geometry_um": {
     "beam_width_um": 0.26125,
     "beam_thickness_um": 0.188,
@@ -119,7 +119,79 @@
         2
       ],
       "anchor_pad_thickness_um": 0.188
-    }
+    },
+    "beam_segments": [
+      {
+        "label": "perforated cavity nanobeam and strong mirror",
+        "x_start_um": -8.308405,
+        "x_end_um": -0.691595,
+        "width_start_um": 0.26125,
+        "width_end_um": 0.26125,
+        "height_um": 0.188,
+        "center_z_um": 0,
+        "geometry_status": "nominal_reference"
+      },
+      {
+        "label": "single-sided adiabatic output taper",
+        "x_start_um": -0.691595,
+        "x_end_um": 8.308405,
+        "width_start_um": 0.26125,
+        "width_end_um": 0.05,
+        "height_um": 0.188,
+        "center_z_um": 0,
+        "geometry_status": "linear engineering taper"
+      }
+    ],
+    "additional_blocks": [
+      {
+        "label": "diamond anchor neck",
+        "center_xyz_um": [
+          -8.733405000000001,
+          0,
+          0
+        ],
+        "size_xyz_um": [
+          0.85,
+          0.2,
+          0.188
+        ],
+        "n_real": 2.4118695783354185,
+        "k_imag": 0,
+        "source_or_sample_id": "ENGINEERING_ANCHOR_NECK_ASSUMPTION"
+      },
+      {
+        "label": "diamond anchor pad",
+        "center_xyz_um": [
+          -10.158405,
+          0,
+          0
+        ],
+        "size_xyz_um": [
+          2,
+          2,
+          0.188
+        ],
+        "n_real": 2.4118695783354185,
+        "k_imag": 0,
+        "source_or_sample_id": "ENGINEERING_ANCHOR_PAD_ASSUMPTION"
+      },
+      {
+        "label": "finite diamond support pedestal surrogate",
+        "center_xyz_um": [
+          -15.158405,
+          0,
+          -0.344
+        ],
+        "size_xyz_um": [
+          8,
+          6,
+          0.5
+        ],
+        "n_real": 2.4118695783354185,
+        "k_imag": 0,
+        "source_or_sample_id": "ENGINEERING_FINITE_DIAMOND_SUPPORT_SURROGATE"
+      }
+    ]
   },
   "materials": {
     "diamond_n_real": 2.4118695783354185,
@@ -176,8 +248,11 @@
     "review_record": null
   },
   "notes": [
-    "This config is intentionally blocked by status and authorization flags.",
-    "The current cavity solver cannot consume output_taper/support geometry; setting the review flags is insufficient until the solver is extended and the actual support geometry is reviewed.",
-    "Nominal SnV depth/orientation are candidate values; actual emitter class/location is sample-specific."
+    "The beam main section and output taper are split into contiguous prism sections so the taper is represented by an actual finite-width profile rather than overlapped with a full-width beam block.",
+    "The anchor neck, pad and finite diamond support pedestal are engineering geometry assumptions; they are not taken as exact dimensions from the reference paper or a fabricated chip.",
+    "The finite pedestal is a local support surrogate, not a complete wafer/substrate stack. Replace it with as-built cross-section metrology before quantitative device prediction.",
+    "The cavity solver remains constant-index/lossless. Its current mode-volume/Purcell energy-density expression does not include dispersive material-energy correction; do not use dispersive fits in this cavity solver.",
+    "Nominal emitter depth/orientation remain candidate values; actual emitter class/location is sample-specific.",
+    "The configuration remains unauthorized pending geometry, material, support and boundary-condition review."
   ]
 }

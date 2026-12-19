@@ -11,7 +11,8 @@
       617,
       619,
       621
-    ]
+    ],
+    "temperature_K": 3
   },
   "background_stack_model": "explicit_regions",
   "geometry_um": {
@@ -232,7 +233,8 @@
     "background_k_imag": 0,
     "diamond_source_or_sample_id": "TURRI_ROOM_TEMP_DISPERSION_PROXY_NOT_SAMPLE_DATA",
     "sin_film_process_and_sample_id": "VOGT_THIN_FILM_SINX_633NM_PROXY_NOT_CHEN_SAMPLE",
-    "background_source_or_sample_id": "IDEAL_AIR_BACKGROUND"
+    "background_source_or_sample_id": "IDEAL_AIR_BACKGROUND",
+    "dispersion_models": null
   },
   "simulation": {
     "resolution_cases": [

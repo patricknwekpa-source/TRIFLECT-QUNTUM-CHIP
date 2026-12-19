@@ -65,7 +65,24 @@ def validate() -> list[str]:
     if not _close(cavity_cfg["geometry_um"]["beam_thickness_um"], 0.188):
         errors.append("nominal cavity thickness mismatch")
     if cavity_cfg["geometry_um"].get("suspended_nanobeam_in_uniform_background") is not False:
-        errors.append("cavity must explicitly mark the unsupported substrate/anchor scope")
+        errors.append("cavity must explicitly distinguish the supported geometry model from the earlier suspended model")
+    beam_segments = cavity_cfg["geometry_um"].get("beam_segments") or []
+    support_blocks = cavity_cfg["geometry_um"].get("additional_blocks") or []
+    if len(beam_segments) != 2:
+        errors.append("nominal cavity requires a main beam segment and a single-sided output taper")
+    if len(support_blocks) < 3:
+        errors.append("nominal cavity requires explicit anchor neck, anchor pad and finite support surrogate")
+    if beam_segments:
+        ordered = sorted(beam_segments, key=lambda item: float(item["x_start_um"]))
+        if not _close(ordered[0]["x_start_um"], -cavity_cfg["geometry_um"]["beam_length_um"]/2):
+            errors.append("main cavity beam segment must begin at the declared beam edge")
+        if not _close(ordered[-1]["x_end_um"], cavity_cfg["geometry_um"]["beam_length_um"]/2):
+            errors.append("output taper must end at the declared beam edge")
+        for previous, current in zip(ordered, ordered[1:]):
+            if not _close(previous["x_end_um"], current["x_start_um"]):
+                errors.append("cavity beam and output taper segments must be contiguous")
+            if not _close(previous["width_end_um"], current["width_start_um"]):
+                errors.append("cavity beam and output taper widths must join continuously")
 
     transfer = design["diamond_sin_transfer"]
     g = transfer_cfg["geometry_um"]

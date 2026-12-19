@@ -5,7 +5,8 @@
   "model_scope": "Vertically stacked diamond/SiN taper coupler with an explicit homogeneous-lossless or finite lossless background-region model. Background regions can represent substrate/oxide/contact blocks, but remain constant-index and isotropic; dispersion, absorption, anisotropy, roughness and arbitrary window etch geometry still require additional solver physics.",
   "operating_point": {
     "wavelengths_nm_source": "config/design_assumptions.json",
-    "wavelength_sweep_nm": null
+    "wavelength_sweep_nm": null,
+    "temperature_K": null
   },
   "geometry_um": {
     "coupler_length_um": null,
@@ -31,7 +32,8 @@
     "background_k_imag": null,
     "diamond_source_or_sample_id": null,
     "sin_film_process_and_sample_id": null,
-    "background_source_or_sample_id": null
+    "background_source_or_sample_id": null,
+    "dispersion_models": null
   },
   "simulation": {
     "resolution_cases": null,
@@ -56,6 +58,6 @@
     "mesh/PML convergence",
     "input checksums and run manifest"
   ],
-  "notes": "Incomplete input template. Use background_stack_model='homogeneous_lossless' only when a reviewed homogeneous environment is appropriate, or 'explicit_regions' with reviewed geometry_um.background_regions for finite constant-index lossless substrate/oxide/contact blocks. Each region requires centre, size, n_real, k_imag=0 and sample/source ID, and review.background_stack_reviewed must be true. Dispersion, absorption, anisotropy, roughness and arbitrary etched-window profiles are not represented by this solver. The physical run must not be described as the actual device until taper positions, vertical gap, substrate/oxide/bond geometry, port planes and sample optical data match a reviewed drawing and sample.",
+  "notes": "Incomplete input template. Use background_stack_model='homogeneous_lossless' only when a reviewed homogeneous environment is appropriate, or 'explicit_regions' with reviewed geometry_um.background_regions for finite constant-index lossless substrate/oxide/contact blocks. Each region requires centre, size, n_real, k_imag=0 and sample/source ID, and review.background_stack_reviewed must be true. Dispersion, absorption, anisotropy, roughness and arbitrary etched-window profiles are not represented by this solver. The physical run must not be described as the actual device until taper positions, vertical gap, substrate/oxide/bond geometry, port planes and sample optical data match a reviewed drawing and sample. Optional materials.dispersion_models may supply a provenance-linked Meep Lorentz fit for diamond, SiN or the external background. Each fit must include epsilon_inf, Lorentz poles in 1/um, valid_wavelength_range_nm, temperature_K, source_dataset_id and fit_method; operating_point.temperature_K must match exactly. No fit is inferred from a single n,k point.",
   "background_stack_model": null
 }
