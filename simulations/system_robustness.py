@@ -151,7 +151,6 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
             "source": factor["source"],
             "distribution": factor["distribution"],
             **stats(values),
-            "pearson_correlation_with_chain_success": sensitivity_correlation(values, total_success),
         })
 
     return {
