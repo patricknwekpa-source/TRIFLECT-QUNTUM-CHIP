@@ -559,11 +559,38 @@ def build_report(config: dict[str, Any], config_sha256: str) -> tuple[dict[str, 
     df_per_v = float(aln_reference["first_order_frequency_shift_Hz"])
     if abs(df_per_v) <= 1e-12:
         raise IntegratedVirtualInputError("Virtual AlN optical tuning coefficient is too small to phase-match.")
-    required_voltage = detuning_target / (2.0 * math.pi * abs(df_per_v))
+    # The first-order photoelastic model is linear in strain, but converting
+    # perturbed impermeability to refractive index introduces a small nonlinear
+    # dependence on drive voltage. Solve the actual implemented response instead
+    # of linearly extrapolating a 1 V coefficient.
+    aln_cfg = config["aln_virtual_actuator"]
+    max_voltage = (
+        float(aln_cfg["maximum_electric_field_V_per_m"]) *
+        float(aln_cfg["electrode_gap_um"]) * 1e-6
+    )
+    target_frequency_shift_hz = detuning_target / (2.0 * math.pi)
+    max_drive = run_aln_virtual_actuator(
+        config, float(dbr["wavelength_nm"]), max_voltage
+    )
+    if abs(float(max_drive["first_order_frequency_shift_Hz"])) < target_frequency_shift_hz:
+        raise IntegratedVirtualInputError(
+            "The allowed AlN virtual electric field cannot reach the CZ phase-matching detuning."
+        )
+    low_voltage, high_voltage = 0.0, max_voltage
+    for _ in range(100):
+        middle_voltage = 0.5 * (low_voltage + high_voltage)
+        middle_drive = run_aln_virtual_actuator(
+            config, float(dbr["wavelength_nm"]), middle_voltage
+        )
+        if abs(float(middle_drive["first_order_frequency_shift_Hz"])) < target_frequency_shift_hz:
+            low_voltage = middle_voltage
+        else:
+            high_voltage = middle_voltage
+    required_voltage = 0.5 * (low_voltage + high_voltage)
     aln_positive = run_aln_virtual_actuator(config, float(dbr["wavelength_nm"]), required_voltage)
     aln_negative = run_aln_virtual_actuator(config, float(dbr["wavelength_nm"]), -required_voltage)
     achieved_detuning = 2.0 * math.pi * abs(float(aln_positive["first_order_frequency_shift_Hz"]))
-    if not math.isclose(achieved_detuning, detuning_target, rel_tol=1e-8, abs_tol=1e-3):
+    if not math.isclose(achieved_detuning, detuning_target, rel_tol=1e-10, abs_tol=1e-3):
         raise IntegratedVirtualInputError("AlN-generated optical shift does not meet the virtual CZ phase-matching condition.")
 
     gate_result = evaluate_gate(
