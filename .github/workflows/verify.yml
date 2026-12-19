@@ -57,6 +57,10 @@ jobs:
   full-vector-waveguide:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # The single-node CI/Codespaces solver must use local transports, not cloud NIC/verbs.
+      UCX_TLS: self,sm
+      UCX_LOG_LEVEL: warn
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
