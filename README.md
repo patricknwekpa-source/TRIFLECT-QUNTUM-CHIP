@@ -23,9 +23,9 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Material-source audit | Five material rows remain UNKNOWN; six literature references audited | No actual-device n/k data at 619 nm and 2–4 K; references remain literature-only |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
 | SnV cavity/Purcell | Not simulated | Requires complete 3-D geometry and sourced optical constants |
-| Diamond-to-SiN transfer | Not simulated | Requires taper/gap geometry and electromagnetic coupling analysis |
+| Diamond-to-SiN transfer | Input contract added; solver not run | Reviewed taper/gap geometry, materials and alignment data are still required |
 | AlN tuning | Not simulated | Requires orientation-specific tensors and actuator geometry |
-| Two-node spin protocol | Not simulated | Conditional-state derivation and measurement protocol are outstanding |
+| Two-node spin protocol | Input contract added; protocol not frozen | Spin/photon states, pulse sequence, detector outcomes and conditional-state derivation remain outstanding |
 | Fabrication layout | Not available | No selected process/PDK, mask layer map or DRC/LVS deck |
 
 The shared parameters are loaded from [config/design_assumptions.json](config/design_assumptions.json). The configured 300 nm x 120 nm cross-section and refractive indices are legacy assumptions, not measurements or confirmed drawings.
@@ -103,6 +103,17 @@ python tests/check_design_gates.py
 ```
 
 The integrated GDS is a **schematic hierarchy**, not physical layout geometry. Parameterised SiN test-layout and nanobeam pattern generators remain blocked until dimensioned inputs and process information exist. No current GDS is for fabrication.
+
+## Next-stage input contracts
+
+The repository now includes blocked, machine-readable input specifications for [diamond-to-SiN transfer](config/diamond_sin_transfer_template.json) and the [two-node spin-photon protocol](config/spin_photon_protocol_template.json). Their purpose is to identify required inputs without inventing geometry, optical constants or quantum-protocol settings. CI checks that unknown values and review flags remain fail-closed; these checks do not run an optical coupler or quantum-entanglement simulation. See [the input-contract guide](docs/NEXT_STAGE_INPUT_CONTRACTS.md).
+
+Run the template checks with:
+
+```bash
+python tools/validate_next_stage_inputs.py --expect-template
+python tests/verify_next_stage_input_gates.py
+```
 
 ## Research priorities
 
