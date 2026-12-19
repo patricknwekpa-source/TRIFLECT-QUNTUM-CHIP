@@ -110,3 +110,10 @@ These additions have synthetic numerical tests only. No real TRIFLECT gate proce
 A reduced-order gate-noise and manufacturing-sensitivity engine has been added. It models T1/T2 decoherence over the declared gate duration, coherent control rotation/detuning, spectator-induced phase crosstalk and leakage; it reports a Shapley error budget, topology/frequency/control-resource screens for 10/50/100 qubits, and conditional fabrication Monte Carlo yield from reviewed parameter sensitivities.
 
 The implementation is software-complete enough for synthetic CI checks, but its default input template is intentionally incomplete. No measured TRIFLECT T1/T2, calibrated pulse distortion, crosstalk matrix, leakage rate, 10/50/100-qubit frequency plan, foundry process distributions or physical sensitivity coefficients have been supplied. Therefore no numeric TRIFLECT gate fidelity, 80–90% yield, scalable-qubit capacity or fabrication readiness is established. Continue to mark the project **NOT RELEASED FOR FABRICATION** until the physical and foundry evidence gates are satisfied.
+
+
+## v8.8 virtual gate-fidelity reference
+
+A reproducible illustrative CNOT benchmark is now generated in CI. Under the explicit assumptions recorded in `config/virtual_gate_benchmark_assumptions.json`, it reports 99.7982% normalized-Choi process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. The report includes a Shapley error budget, sensitivity cases and synthetic 10/50/100-node network screens.
+
+This closes the gap of having no executable example result from the gate-realism model, but it does **not** close the physical-characterization gap. The CNOT and all rates/noise/frequency values are illustrative only. Do not label these values as measured TRIFLECT gate fidelity or use them as proof of hardware performance, wafer yield, or fabrication readiness. Replace the demo assumptions with reviewed device characterization before making device-specific claims.
