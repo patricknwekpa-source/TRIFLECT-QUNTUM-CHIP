@@ -44,7 +44,7 @@ Clark et al. (2024) demonstrated a piezoelectric AlN cantilever mechanically cou
 Their published device measurements include:
 - more than 20 GHz DC tuning of SnV optical transitions;
 - below 1 nW hold power at 60 V;
-- approximately 1.9 GHz transition modulation at a 10 MHz mechanical resonance with 0.25 V AC drive;
+- approximately 1.9 GHz transition modulation at a 10 MHz mechanical resonance with 0.25 V AC drive, compared with approximately 0.1 GHz away from resonance at the same drive amplitude;
 - approximately 1 pF device capacitance;
 - an axial SnV strain susceptibility estimate of (-0.490±0.075) PHz/strain.
 
