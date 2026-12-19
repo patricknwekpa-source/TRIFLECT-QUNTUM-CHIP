@@ -1,5 +1,11 @@
 # Layer-coupled logical gate: Layer 2 motion reflected at Layer 1
 
+## Relation to the direct controlled-reflection gate model
+
+The direct physics-linked implementation is now [LAYER2_CONTROLLED_REFLECTION_GATE.md](LAYER2_CONTROLLED_REFLECTION_GATE.md), with code in `simulations/layer2_controlled_reflection_gate.py`. That module takes the two Layer 2 logical basis trajectories and computes the Layer 1 SnV spin-branch reflection amplitudes from the cavity-QED input-output equation, then builds the four entries of the 4x4 two-qubit controlled-reflection operation. It also includes measured structural-branch coherence visibility.
+
+The more general model documented below remains useful when a full spin-conditioned 4x4 accepted-reflection Kraus response has already been obtained from a higher-fidelity multi-mode, multi-level, time-dependent simulation or experiment. It composes those supplied logical operators along a Layer 2 trajectory. The direct cavity-linked model is the reduced-order derivation path; the general matrix-input model is the extension point for more complete physics.
+
 ## Purpose
 
 This model implements the control principle described for TRIFLECT: the gate is driven by the structural/motional state of **Layer 2**, and that controlled state changes the effective response of **Layer 1**. The logical operation is derived from the resulting sequence of Layer 1 reflected interactions; it is not inserted as an unrelated ideal gate.
