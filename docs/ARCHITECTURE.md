@@ -31,3 +31,12 @@ A bare Layer 1 DBR reflectance is not the required quantum response. The gate mo
 
 
 The Layer 1 component bridge is also implemented in [LAYER2_MOTION_CAVITY_REFLECTION.md](LAYER2_MOTION_CAVITY_REFLECTION.md): the mapped Layer 1 deformation shifts the cavity detuning through a calibrated sensitivity, and the existing SnV cavity-QED input-output model calculates the complex reflection amplitudes for the two spin branches. This is a 2x2 single-spin interface response, not yet the 4x4 two-spin gate. The two-node optical routing, accepted detection branch and feed-forward are still needed to turn the component response into a logical gate process.
+
+
+## Two-qubit controlled-reflection gate interpretation
+
+The direct two-qubit gate hypothesis is now represented by [LAYER2_CONTROLLED_REFLECTION_GATE.md](LAYER2_CONTROLLED_REFLECTION_GATE.md). Layer 2 logical basis states |0> and |1> must drive distinct **coherent** structural/motional trajectories. The calibrated interlayer path maps those two trajectories to different Layer 1 deformation/cavity-detuning conditions. Layer 1's spin-selective SnV cavity reflection then produces four complex amplitudes for the basis states |00>, |01>, |10>, |11>, forming a 4x4 controlled-reflection operator.
+
+The nonlocal phase is determined from the product of the four amplitudes and is the gate's entangling phase in the ideal diagonal model. The model also includes a measured structural-branch coherence visibility: classical actuator commands that reveal which Layer 2 logical branch occurred do not preserve the coherent control needed for a quantum two-qubit gate.
+
+This is a stronger, architecture-specific statement than calculating an arbitrary unitary in isolation. It remains a reduced-order model: the physical Layer 2 motion map, coherence visibility, displacement transfer, Layer 1 cavity-detuning sensitivity and sample-specific SnV parameters must be measured or independently validated. The current code does not yet include the complete pulsed two-node photon-routing and detector POVM process, so it does not establish an experimental TRIFLECT gate fidelity.
