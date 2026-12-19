@@ -16,6 +16,7 @@
     "period_scale_factors": null,
     "emitter_position_xyz_um": null,
     "emitter_dipole_orientation_xyz": null,
+    "mode_excitation_position_xyz_um": null,
     "suspended_nanobeam_in_uniform_background": null
   },
   "materials": {
