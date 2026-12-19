@@ -138,3 +138,14 @@ The remote spin-photon engine's Bell-state fidelity is a state-overlap metric; i
 ## 11. Fabrication release evidence gate
 
 `tools/validate_fabrication_release.py` validates SHA-256 values for a supplied PDK archive, physical GDS, layer map and sign-off reports, together with declared DRC/LVS/reliability and review fields. It does not execute foundry DRC/LVS, authenticate report authorship or authorize tape-out. The default template must remain blocked until genuine process-specific evidence exists.
+
+
+## 12. Gate realism, multi-qubit scaling and process yield
+
+`simulations/gate_realism_scaling.py` constructs a local CPTP channel from reviewed gate duration, per-participant T1/T2, control overrotation/detuning, spectator count, crosstalk probability and external leakage. It reports gate-time/T1 and gate-time/T2, normalized-Choi process fidelity, average gate fidelity and Shapley-attributed error contributions for decoherence, control, crosstalk and leakage.
+
+The same input package includes 10-, 50- and 100-qubit frequency arrays and coupling graphs. The code checks graph connectivity, connected-pair frequency crowding, declared control-channel capacity and maximum coupler degree, then evaluates the representative gate at the worst graph degree. This is a reduced-order risk screen, not a many-body or simultaneous-pulse calculation.
+
+Fabrication Monte Carlo uses declared parameter distributions and explicit sensitivity coefficients to perturb gate duration, T1/T2, control error, detuning, leakage and crosstalk. Every coefficient must cite a reviewed model or calibration. Current sampling assumes independent parameters and clipped bounded-normal draws; process covariance and spatial wafer maps remain open extensions.
+
+The input template is `config/gate_realism_scaling_template.json`; it is intentionally incomplete. Synthetic benchmarks validate algebra and software paths only. They do not establish TRIFLECT gate performance, foundry yield, or scalable-device capability. See [GATE_REALISM_SCALING.md](GATE_REALISM_SCALING.md) for the input contract and assumptions.
