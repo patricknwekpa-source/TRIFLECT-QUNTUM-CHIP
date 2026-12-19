@@ -1,5 +1,13 @@
 # Change log
 
+## v8.4.2 — 2026-12-19
+
+- Added an architecture-specific Layer 2 motion-to-Layer 1 SnV cavity-reflection virtual CZ benchmark, reusing the repository cavity input-output equation and phase-damping model.
+- Added numerical CZ phase matching, ideal local Z phase feed-forward, accepted-reflection probabilities, conditional Choi process fidelity and success-weighted average gate fidelity with input-dependence checks.
+- Published a transparent synthetic parameter profile, machine-readable result, sensitivity CSV/chart, reproducibility test and full methodology note.
+- Added visibility, internal-cavity-loss and detuning-calibration sensitivity sweeps; connected the benchmark to scientific-model CI and artifact upload.
+- Explicitly labelled all inputs as synthetic and retained the fail-closed physical gate template. The virtual result is not measured/calibrated device performance or an end-to-end two-node entanglement rate.
+
 ## v8.4.1 — 2026-12-19
 
 - Published a consolidated implementation and validation register covering full-vector SiN modes, dispersive DBR optics, 3-D SnV cavity/Purcell analysis, diamond-to-SiN transfer, AlN actuation, spin-photon modelling, two-node conditional simulation and end-to-end sensitivity analysis.

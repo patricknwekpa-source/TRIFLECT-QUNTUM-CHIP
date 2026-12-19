@@ -36,3 +36,14 @@ See the [device cross-section input guide](../docs/DEVICE_CROSS_SECTION_INPUT_GU
 See the [material sourcing guide](../docs/MATERIAL_PROPERTY_SOURCING.md) and [source bibliography](../docs/MATERIAL_REFERENCE_BIBLIOGRAPHY.md). Literature constants are not automatically device inputs.
 
 Never report software tests or conceptual GDS as physical validation.
+
+## Layer 2 motion-controlled virtual CZ benchmark
+
+The architecture-specific virtual benchmark connects Layer 2 logical displacement through an interlayer transfer to Layer 1 spin-dependent SnV cavity reflection. It phase-matches a symmetric detuning pair to a CZ nonlocal phase, assumes ideal local Z feed-forward, and evaluates the heralded reflected channel plus visibility/loss/detuning sensitivity.
+
+```bash
+python simulations/layer2_virtual_gate_benchmark.py
+python tests/verify_layer2_virtual_gate_benchmark.py
+```
+
+See [the full benchmark methodology](../docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) and the tracked [summary](../results/layer2_virtual_gate/summary.json). All inputs are synthetic; the result is not device performance. The physical controlled-reflection input template remains fail-closed.

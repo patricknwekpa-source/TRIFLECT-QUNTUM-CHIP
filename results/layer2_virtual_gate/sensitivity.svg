@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="470" viewBox="0 0 1320 470">
+<rect width="1320" height="470" fill="#f5f7fb"/>
+<text x="40" y="40" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#14233b">TRIFLECT · Layer 2 virtual CZ sensitivity</text>
+<text x="40" y="65" font-family="Inter,Arial,sans-serif" font-size="12" fill="#59677c">Synthetic one-port cavity model · ideal local phase feed-forward · conditional reflected channel</text>
+<rect x="40" y="95" width="400" height="325" rx="12" fill="#ffffff" stroke="#dce3ee"/>
+<text x="60" y="123" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#23334d">Structural coherence visibility</text>
+<line x1="92" y1="378" x2="392" y2="378" stroke="#e7ecf3"/><line x1="92" y1="319.2" x2="392" y2="319.2" stroke="#e7ecf3"/><line x1="92" y1="260.5" x2="392" y2="260.5" stroke="#e7ecf3"/><line x1="92" y1="201.8" x2="392" y2="201.8" stroke="#e7ecf3"/><line x1="92" y1="143" x2="392" y2="143" stroke="#e7ecf3"/>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#6a7688" text-anchor="end"><text x="84" y="382">95.8</text><text x="84" y="323">96.9</text><text x="84" y="264">97.9</text><text x="84" y="205">99.0</text><text x="84" y="147">100.1</text></g>
+<line x1="92" y1="143" x2="92" y2="378" stroke="#8491a4"/><line x1="92" y1="378" x2="392" y2="378" stroke="#8491a4"/>
+<polyline points="92,367.1 242,257.8 332,192.3 362,170.4 377,159.5 392,148.5" fill="none" stroke="#3478c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#3478c5" stroke-width="2"><circle cx="92" cy="367.1" r="4"/><circle cx="242" cy="257.8" r="4"/><circle cx="332" cy="192.3" r="4"/><circle cx="362" cy="170.4" r="4"/><circle cx="377" cy="159.5" r="4"/><circle cx="392" cy="148.5" r="4"/></g>
+<text x="242" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">Visibility (%) · 90 to 100</text>
+<rect x="465" y="95" width="400" height="325" rx="12" fill="#ffffff" stroke="#dce3ee"/>
+<text x="485" y="123" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#23334d">Internal / external cavity loss</text>
+<line x1="517" y1="378" x2="817" y2="378" stroke="#e7ecf3"/><line x1="517" y1="319.2" x2="817" y2="319.2" stroke="#e7ecf3"/><line x1="517" y1="260.5" x2="817" y2="260.5" stroke="#e7ecf3"/><line x1="517" y1="201.8" x2="817" y2="201.8" stroke="#e7ecf3"/><line x1="517" y1="143" x2="817" y2="143" stroke="#e7ecf3"/>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#6a7688" text-anchor="end"><text x="509" y="382">99.3</text><text x="509" y="323">99.4</text><text x="509" y="264">99.5</text><text x="509" y="205">99.6</text><text x="509" y="147">99.7</text></g>
+<line x1="517" y1="143" x2="517" y2="378" stroke="#8491a4"/><line x1="517" y1="378" x2="817" y2="378" stroke="#8491a4"/>
+<polyline points="517,202 547,200 577,200.9 667,220.5 817,310.2" fill="none" stroke="#3478c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#3478c5" stroke-width="2"><circle cx="517" cy="202" r="4"/><circle cx="547" cy="200" r="4"/><circle cx="577" cy="200.9" r="4"/><circle cx="667" cy="220.5" r="4"/><circle cx="817" cy="310.2" r="4"/></g>
+<text x="667" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">κᵢ / κₑ · 0 to 0.10</text>
+<rect x="890" y="95" width="400" height="325" rx="12" fill="#ffffff" stroke="#dce3ee"/>
+<text x="910" y="123" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#23334d">Detuning calibration error</text>
+<line x1="942" y1="378" x2="1242" y2="378" stroke="#e7ecf3"/><line x1="942" y1="319.2" x2="1242" y2="319.2" stroke="#e7ecf3"/><line x1="942" y1="260.5" x2="1242" y2="260.5" stroke="#e7ecf3"/><line x1="942" y1="201.8" x2="1242" y2="201.8" stroke="#e7ecf3"/><line x1="942" y1="143" x2="1242" y2="143" stroke="#e7ecf3"/>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#6a7688" text-anchor="end"><text x="934" y="382">99.3</text><text x="934" y="323">99.4</text><text x="934" y="264">99.5</text><text x="934" y="205">99.6</text><text x="934" y="147">99.7</text></g>
+<line x1="942" y1="143" x2="942" y2="378" stroke="#8491a4"/><line x1="942" y1="378" x2="1242" y2="378" stroke="#8491a4"/>
+<polyline points="942,312.2 1032,218.2 1062,205.2 1092,200.9 1122,205 1152,217.4 1242,301.3" fill="none" stroke="#3478c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#3478c5" stroke-width="2"><circle cx="942" cy="312.2" r="4"/><circle cx="1032" cy="218.2" r="4"/><circle cx="1062" cy="205.2" r="4"/><circle cx="1092" cy="200.9" r="4"/><circle cx="1122" cy="205" r="4"/><circle cx="1152" cy="217.4" r="4"/><circle cx="1242" cy="301.3" r="4"/></g>
+<text x="1092" y="410" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">Calibration error (%) · −5 to +5</text>
+<text x="40" y="453" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6a7688">Success-weighted average gate fidelity (%) · virtual sensitivity sweep, not an experimental result</text>
+</svg>

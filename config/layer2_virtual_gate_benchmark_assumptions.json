@@ -1,0 +1,55 @@
+{
+  "schema_version": "TRIFLECT_LAYER2_VIRTUAL_GATE_BENCHMARK_V1",
+  "benchmark_status": "ILLUSTRATIVE_VIRTUAL_ONLY",
+  "benchmark_name": "TRIFLECT Layer 2 motion-controlled reflection CZ virtual benchmark",
+  "target_gate": "Controlled-Z (CZ), with ideal local Z phase feed-forward",
+  "not_measured_device_data": true,
+  "not_calibrated_device_data": true,
+  "not_foundry_process_data": true,
+  "assumption_basis": "A transparent synthetic parameter point used to exercise the architecture-specific Layer 2 motion -> interlayer displacement transfer -> Layer 1 cavity detuning -> spin-dependent SnV reflection chain. The values are analyst-selected, not measured, literature-calibrated, or a design sign-off.",
+  "operating_point": {
+    "wavelength_nm": 619.0,
+    "temperature_K": 3.0
+  },
+  "layer2_control": {
+    "logical_basis_order": ["|0>", "|1>"],
+    "structural_coordinates_nm": {
+      "0": -1.0,
+      "1": 1.0
+    },
+    "interlayer_transfer_gain": 1.0,
+    "interlayer_transfer_offset_nm": 0.0,
+    "cavity_detuning_reference_rad_per_s": 0.0,
+    "description": "The two logical Layer 2 branches are represented by symmetric synthetic displacements. A linear synthetic transfer maps them to Layer 1 deformations."
+  },
+  "cavity_qed": {
+    "kappa_external_rad_per_s": 5000000000.0,
+    "kappa_internal_rad_per_s": 100000000.0,
+    "emitter_cavity_coupling_g_rad_per_s": 5000000000.0,
+    "emitter_population_decay_gamma_rad_per_s": 100000000.0,
+    "emitter_pure_dephasing_gamma_phi_rad_per_s": 10000000.0,
+    "emitter_detuning_rad_per_s": 0.0,
+    "spin_0_transition_coupled": true,
+    "spin_1_transition_coupled": false
+  },
+  "structural_branch_coherence_visibility": 0.99,
+  "phase_feedforward": {
+    "enabled": true,
+    "model": "Ideal local single-qubit Z phase corrections that remove branch-local reflection phases; the nonlocal controlled phase is not corrected.",
+    "implementation_status": "VIRTUAL_IDEAL_CORRECTION_ONLY"
+  },
+  "sensitivity_sweeps": {
+    "coherence_visibilities": [0.9, 0.95, 0.98, 0.99, 0.995, 1.0],
+    "internal_to_external_cavity_loss_ratios": [0.0, 0.01, 0.02, 0.05, 0.1],
+    "detuning_calibration_error_fractions": [-0.05, -0.02, -0.01, 0.0, 0.01, 0.02, 0.05]
+  },
+  "interpretation_limits": [
+    "This is an architecture-specific virtual model result, not a measured or calibrated TRIFLECT device prediction.",
+    "The cavity model is single-sided, single-transition, quasi-static and weak-excitation. It does not model pulsed wavepackets, multiple optical ports, multilevel SnV dynamics, spectral diffusion, detector POVMs, dark counts or optical quantum trajectories.",
+    "The synthetic Layer 2 displacement, transfer gain and cavity-detuning sensitivity are chosen by the virtual phase-matching calculation and are not mechanical or optomechanical measurements.",
+    "Ideal local phase feed-forward is assumed. Real pulse/control errors and feed-forward latency are not included.",
+    "The returned-reflection probability is for this single logical reflection channel, averaged over a maximally mixed two-qubit input. It is not a two-node entanglement probability or end-to-end entanglement rate.",
+    "Success probability is input dependent. Therefore a conventional deterministic CPTP average gate fidelity is not reported; the benchmark reports conditional Choi process fidelity and a success-weighted average gate fidelity.",
+    "Synthetic parameter sweeps are sensitivity scenarios, not probability distributions or uncertainty bounds."
+  ]
+}

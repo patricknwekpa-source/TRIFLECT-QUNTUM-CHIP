@@ -4,15 +4,45 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**What this is:** an independent early-stage research architecture exploring a three-functional-subsystem quantum-photonic interconnect for heralded spin-spin entanglement between tin-vacancy (SnV) centres in diamond.
+> **A three-subsystem spin–photon interconnect architecture** exploring motion-controlled cavity reflection for heralded spin–spin entanglement with SnV centres in diamond.
 
-**What it is not:** a fabricated chip, demonstrated quantum processor, foundry-qualified layout or experimentally validated entanglement system.
+![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
-The three "layers" currently describe functional subsystems, not a signed-off vertical fabrication stack. The mirror is an architectural metaphor; entanglement is not cloning an arbitrary unknown quantum state.
+## Virtual Layer 2 gate snapshot
+
+The architecture-specific synthetic CZ screen now connects Layer 2 logical motion to Layer 1 spin-dependent SnV cavity reflection.
+
+| Metric | Virtual result |
+|---|---:|
+| **Success-weighted average gate fidelity** | **99.5987%** |
+| Conditional Choi process fidelity | 99.4984% |
+| Mean accepted-reflection probability | 96.8535% |
+| Nonlocal controlled phase | 180° (CZ) |
+| Structural branch visibility assumed | 99.0% |
+
+<sub>Illustrative synthetic input point with ideal local phase feed-forward. The accepted channel is input-state-dependent, so this is a success-weighted heralded metric, not deterministic CPTP average gate fidelity and not measured hardware performance.</sub>
+
+[Benchmark methodology](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) · [Machine-readable report](results/layer2_virtual_gate/summary.json) · [Sensitivity data](results/layer2_virtual_gate/sensitivity.csv)
+
+![TRIFLECT Layer 2 virtual CZ sensitivity](results/layer2_virtual_gate/sensitivity.svg)
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  A["Layer 2: coherent logical motion"] --> B["Layer 3: interlayer transfer"]
+  B --> C["Layer 1: SnV cavity detuning"]
+  C --> D["Spin-dependent optical reflection"]
+  D --> E["Heralded two-qubit operation"]
+```
+
+**Project scope:** TRIFLECT is an early-stage research architecture for a three-functional-subsystem quantum-photonic interconnect. The proposed system uses tin-vacancy (SnV) centres in diamond and a motion-controlled cavity-reflection interaction.
+
+**Evidence boundary:** this repository contains numerical models, synthetic virtual benchmarks and conceptual design tools. It is not a fabricated chip, demonstrated quantum processor, foundry-qualified layout or experimentally validated entanglement system. The three “layers” describe functional subsystems, not a signed-off vertical fabrication stack. The mirror is an architectural metaphor; quantum entanglement is not cloning an arbitrary unknown state.
 
 ## Implementation and validation roadmap
 
-The consolidated [v8.4 implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes software already present from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. It also defines the evidence required before reporting a TRIFLECT gate-fidelity number.
+The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes implemented software from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. The new [Layer 2 virtual CZ benchmark](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) provides a reproducible architecture-specific virtual fidelity screen.
 
 ## Current evidence and simulation status
 
