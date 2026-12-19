@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""3-D Meep FDTD screening solver for a reviewed suspended SnV diamond nanobeam.
+"""3-D Meep FDTD screening solver for a reviewed SnV diamond nanobeam.
 
-The solver requires a reviewed finite nanobeam geometry and sourced optical
-indices. It reports resonance/Q, dipole-position mode volume and an ideal
-Purcell estimate. It intentionally does not pretend to model a substrate,
-dispersive/absorbing material, bonding layer, or unprovided geometry.
+The solver supports explicit beam taper segments and finite lossless support
+solids, and reports resonance/Q plus a nondispersive ideal mode-volume/Purcell
+estimate. A finite support surrogate is not a full wafer stack; dispersive or
+absorbing materials and bonding layers require additional validated physics.
 """
 from __future__ import annotations
 
@@ -157,6 +157,8 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
                 raise CavityInputError("Beam segment x_end_um must exceed x_start_um.")
             if min(float(segment["width_start_um"]), float(segment["width_end_um"]), float(segment["height_um"])) <= 0:
                 raise CavityInputError("Beam segment widths and height must be positive.")
+            if "center_z_um" in segment and not math.isfinite(float(segment["center_z_um"])):
+                raise CavityInputError("Beam segment center_z_um must be finite when supplied.")
             if max(float(segment["width_start_um"]), float(segment["width_end_um"])) > float(geometry["beam_width_um"]) + 1e-9:
                 raise CavityInputError("Beam segment width may not exceed the declared maximum beam width.")
             if previous is not None:
