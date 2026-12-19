@@ -84,12 +84,25 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
         raise CavityInputError("emitter_position_xyz_um must be a finite 3-vector.")
     if dipole.shape != (3,) or not np.all(np.isfinite(dipole)) or np.linalg.norm(dipole) == 0:
         raise CavityInputError("emitter_dipole_orientation_xyz must be a nonzero finite 3-vector.")
-    if np.any(np.abs(position) > np.array([
+    beam_half_extents = np.array([
         float(geometry["beam_length_um"]) / 2,
         float(geometry["beam_width_um"]) / 2,
         float(geometry["beam_thickness_um"]) / 2,
-    ])):
-        raise CavityInputError("Emitter position must lie inside the rectangular diamond beam envelope.")
+    ])
+    if np.any(np.abs(position) >= beam_half_extents):
+        raise CavityInputError("Emitter position must lie strictly inside the diamond beam envelope.")
+    cumulative_hole_position = 0.0
+    hole_centres_x = []
+    for factor in factors:
+        cumulative_hole_position += float(geometry["lattice_period_um"]) * float(factor)
+        hole_centres_x.extend((-cumulative_hole_position, cumulative_hole_position))
+    hole_radius = float(geometry["hole_radius_um"])
+    for hole_x in hole_centres_x:
+        radial_distance_sq = (float(position[0]) - hole_x) ** 2 + float(position[1]) ** 2
+        if radial_distance_sq < hole_radius ** 2:
+            raise CavityInputError(
+                "Emitter position falls inside a through-hole; use a reviewed diamond location outside all etched holes."
+            )
     simulation = cfg.get("simulation") or {}
     cases = simulation.get("convergence_cases")
     if not isinstance(cases, list) or len(cases) < 2:
