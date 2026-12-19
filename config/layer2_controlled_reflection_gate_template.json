@@ -1,0 +1,77 @@
+{
+  "schema_version": "TRIFLECT_LAYER2_CONTROLLED_REFLECTION_GATE_V1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "model_authorized": false,
+  "gate_name": null,
+  "operating_point": {
+    "wavelength_nm": null,
+    "temperature_K": null
+  },
+  "layer2_logical_control": {
+    "logical_basis_definition": "Layer 2 logical |0> and |1> must produce two distinct, coherent structural/motional trajectories.",
+    "structural_coordinate_sequences_nm_by_basis": {
+      "0": null,
+      "1": null
+    }
+  },
+  "interlayer_transfer": {
+    "mapping": "layer1_deformation_nm = gain_layer2_to_layer1 * layer2_coordinate_nm + offset_layer1_nm",
+    "gain_layer2_to_layer1": null,
+    "offset_layer1_nm": null,
+    "calibration_record": null,
+    "mediating_path": "Document how the Layer 2 structural state controls Layer 1; include Layer 3 or other intermediary response."
+  },
+  "layer1_cavity_mechanics": {
+    "reference_layer1_deformation_nm": null,
+    "cavity_detuning_at_reference_rad_per_s": null,
+    "cavity_detuning_sensitivity_rad_per_s_per_nm": null,
+    "sensitivity_source": null,
+    "detuning_convention": "Use the same signed probe-minus-cavity convention as the SnV cavity-QED input-output model."
+  },
+  "cavity_qed": {
+    "rates_rad_per_s": {
+      "cavity_external_energy_decay_rate_kappa_ex": null,
+      "cavity_internal_energy_decay_rate_kappa_i": null,
+      "emitter_cavity_coupling_g": null,
+      "emitter_population_decay_rate_gamma": null,
+      "emitter_pure_dephasing_rate_gamma_phi": null
+    },
+    "emitter_detuning_rad_per_s": null,
+    "spin_selectivity": {
+      "spin_0_transition_coupled": null,
+      "spin_1_transition_coupled": null,
+      "selection_rule_source": null
+    }
+  },
+  "structural_control_coherence": {
+    "branch_coherence_visibility": null,
+    "measurement_record": null,
+    "definition": "Visibility of off-diagonal coherence between the two Layer 2 logical structural branches after the controlled motion/interlayer transfer."
+  },
+  "target_unitary_4x4": null,
+  "provenance": {
+    "layer2_logical_motion_map_source": null,
+    "structural_branch_coherence_measurement": null,
+    "interlayer_transfer_calibration": null,
+    "cavity_detuning_motion_sensitivity_source": null,
+    "cavity_qed_rate_sources": null,
+    "snv_selection_rule_source": null,
+    "target_gate_and_feedforward_definition": null,
+    "device_or_sample_id": null,
+    "operating_point": null,
+    "uncertainty_record": null
+  },
+  "review": {
+    "layer2_logical_motion_map_reviewed": false,
+    "coherent_control_preservation_reviewed": false,
+    "interlayer_transfer_reviewed": false,
+    "layer1_cavity_motion_sensitivity_reviewed": false,
+    "cavity_qed_parameters_reviewed": false,
+    "snv_selection_rules_reviewed": false,
+    "target_gate_and_feedforward_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "This model constructs a 4x4 diagonal two-qubit controlled-reflection operator. The first qubit is the Layer 2 logical structural-control state; the second is the Layer 1 SnV spin state. Layer 2 basis |0> and |1> must drive distinct coherent displacement trajectories; each trajectory maps through the calibrated transfer and detuning sensitivity to Layer 1 reflection amplitudes. The product of the four branch amplitudes is evaluated for a nonlocal controlled phase. Branch coherence visibility is required; classical actuation without preserved quantum coherence does not establish an entangling gate. The model is still reduced-order: weak-excitation, one-port cavity-QED response, one accepted reflection branch and lumped rejected/loss events."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "TRIFLECT_LAYER2_TO_LAYER1_CAVITY_REFLECTION_V1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "model_authorized": false,
+  "operating_point": {
+    "wavelength_nm": null,
+    "temperature_K": null
+  },
+  "layer2_control": {
+    "coordinate_definition": "Reviewed generalized structural/motional displacement coordinate in Layer 2.",
+    "structural_coordinate_positions_nm": null
+  },
+  "interlayer_transfer": {
+    "mapping": "layer1_deformation_nm = gain_layer2_to_layer1 * layer2_coordinate_nm + offset_layer1_nm",
+    "gain_layer2_to_layer1": null,
+    "offset_layer1_nm": null,
+    "calibration_record": null,
+    "mediating_path": "Document how Layer 2 structural motion reaches Layer 1; do not assume a direct mechanical bond between distinct nodes."
+  },
+  "layer1_cavity_mechanics": {
+    "reference_layer1_deformation_nm": null,
+    "cavity_detuning_at_reference_rad_per_s": null,
+    "cavity_detuning_sensitivity_rad_per_s_per_nm": null,
+    "sensitivity_source": null,
+    "detuning_convention": "Use the same signed probe-minus-cavity detuning convention as the cavity-QED input-output model."
+  },
+  "cavity_qed": {
+    "rates_rad_per_s": {
+      "cavity_external_energy_decay_rate_kappa_ex": null,
+      "cavity_internal_energy_decay_rate_kappa_i": null,
+      "emitter_cavity_coupling_g": null,
+      "emitter_population_decay_rate_gamma": null,
+      "emitter_pure_dephasing_rate_gamma_phi": null
+    },
+    "emitter_detuning_rad_per_s": null,
+    "spin_selectivity": {
+      "spin_0_transition_coupled": null,
+      "spin_1_transition_coupled": null,
+      "selection_rule_source": null
+    }
+  },
+  "provenance": {
+    "layer2_motion_source": null,
+    "interlayer_transfer_calibration": null,
+    "cavity_frequency_motion_sensitivity_source": null,
+    "cavity_qed_rate_sources": null,
+    "snv_selection_rule_source": null,
+    "device_or_sample_id": null,
+    "operating_point": null,
+    "uncertainty_record": null
+  },
+  "review": {
+    "layer2_motion_reviewed": false,
+    "interlayer_transfer_reviewed": false,
+    "cavity_mechanical_sensitivity_reviewed": false,
+    "cavity_qed_parameters_reviewed": false,
+    "snv_selection_rules_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "This model maps Layer 2 motion to Layer 1 cavity detuning and then uses the single-sided SnV cavity-QED input-output relation to calculate spin-branch complex reflection amplitudes. The cavity-frequency sensitivity must be measured or derived for the actual device. The output is a 2x2 single-spin reflection response, not a two-qubit logical gate."
+}

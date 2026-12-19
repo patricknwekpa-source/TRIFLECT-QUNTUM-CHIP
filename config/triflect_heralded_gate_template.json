@@ -1,0 +1,35 @@
+{
+  "schema_version": "TRIFLECT_HERALDED_TWO_QUBIT_GATE_V1",
+  "status": "INCOMPLETE_NOT_AN_AUTHORIZED_HERALDED_GATE_CHARACTERIZATION",
+  "model_authorized": false,
+  "gate_name": null,
+  "computational_dimension": 4,
+  "basis_convention": "Two-qubit computational basis |00>, |01>, |10>, |11>. Complex matrix entries are encoded as [real, imaginary] pairs.",
+  "target_unitary_4x4": null,
+  "accepted_detector_outcomes": null,
+  "computational_kraus_by_outcome": null,
+  "leakage_effect_by_outcome": null,
+  "state_sampling": {
+    "haar_state_count": 5000,
+    "random_seed": 619
+  },
+  "provenance": {
+    "protocol_definition": null,
+    "process_tomography_or_model_source": null,
+    "detector_calibration_record": null,
+    "sample_or_device_id": null,
+    "operating_point": null,
+    "uncertainty_record": null
+  },
+  "review": {
+    "target_gate_reviewed": false,
+    "accepted_outcomes_reviewed": false,
+    "process_data_reviewed": false,
+    "leakage_model_reviewed": false,
+    "feedforward_frame_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Each accepted detector outcome must supply computational-output Kraus operators after feed-forward into a common logical frame and a positive semidefinite leakage effect. For each outcome, sum(K_i^dagger K_i) + leakage_effect is its input-space accepted-event effect. The aggregate accepted-event effect must not exceed identity. Unheralded probability is the residual effect I - aggregate accepted-event effect. Do not treat Bell-state generation fidelity as a gate fidelity or insert illustrative benchmark numbers as measured TRIFLECT data."
+}

@@ -2,7 +2,7 @@ name: Verify TRIFLECT models and layout tools
 
 on:
   push:
-    branches: [main, repository-audit-hardening, prefabrication-virtual-platform, two-node-bosonic-interference, cryogenic-loss-polarization-model]
+    branches: [main, repository-audit-hardening, prefabrication-virtual-platform, two-node-bosonic-interference, cryogenic-loss-polarization-model, heralded-gate-fidelity-characterization]
   pull_request:
   workflow_dispatch:
 
@@ -40,8 +40,17 @@ jobs:
         run: python -m py_compile tools/audit_material_inputs.py simulations/analytic_slab_crosscheck.py
       - name: Verify quantum, AlN tensor and cavity-QED model checks
         run: |
-          python -m py_compile simulations/spin_photon_heralding.py simulations/bosonic_spin_photon_interference.py tests/verify_bosonic_spin_photon_interference.py simulations/triflect_system_performance.py tests/verify_triflect_system_performance.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
+          python -m py_compile simulations/spin_photon_heralding.py simulations/bosonic_spin_photon_interference.py tests/verify_bosonic_spin_photon_interference.py simulations/triflect_system_performance.py tests/verify_triflect_system_performance.py simulations/triflect_heralded_gate_fidelity.py tests/verify_triflect_heralded_gate_fidelity.py simulations/interconnect_architecture_comparison.py tests/verify_interconnect_architecture_comparison.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
           python tests/verify_advanced_numeric_models.py
+          python -m py_compile simulations/layer_coupled_gate.py tests/verify_layer_coupled_gate.py
+          python simulations/layer_coupled_gate.py --expect-blocked
+          python tests/verify_layer_coupled_gate.py
+          python -m py_compile simulations/layer2_motion_cavity_reflection.py tests/verify_layer2_motion_cavity_reflection.py
+          python simulations/layer2_motion_cavity_reflection.py --expect-blocked
+          python tests/verify_layer2_motion_cavity_reflection.py
+          python -m py_compile simulations/layer2_controlled_reflection_gate.py tests/verify_layer2_controlled_reflection_gate.py
+          python simulations/layer2_controlled_reflection_gate.py --expect-blocked
+          python tests/verify_layer2_controlled_reflection_gate.py
       - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
         run: |
           python -m py_compile simulations/quantum_gate_fidelity.py simulations/gate_realism_scaling.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
