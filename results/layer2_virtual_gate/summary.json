@@ -1,0 +1,289 @@
+{
+  "schema_version": "TRIFLECT_LAYER2_VIRTUAL_GATE_REPORT_V1",
+  "status": "VIRTUAL_LAYER2_CONTROLLED_Z_BENCHMARK_COMPLETED_NOT_DEVICE_PERFORMANCE",
+  "benchmark_name": "TRIFLECT Layer 2 motion-controlled reflection CZ virtual benchmark",
+  "target_gate": "Controlled-Z (CZ), with ideal local Z phase feed-forward",
+  "not_measured_device_data": true,
+  "not_calibrated_device_data": true,
+  "not_foundry_process_data": true,
+  "assumption_basis": "A transparent synthetic parameter point used to exercise the architecture-specific Layer 2 motion -> interlayer displacement transfer -> Layer 1 cavity detuning -> spin-dependent SnV reflection chain. The values are analyst-selected, not measured, literature-calibrated, or a design sign-off.",
+  "configuration_sha256": "e4fdc9132fbb105a06e43da06e04fb4e2ba1455881dadb2ebfcf6651cadf578b",
+  "operating_point": {
+    "wavelength_nm": 619,
+    "temperature_K": 3
+  },
+  "architecture_path": {
+    "layer2_coordinates_nm": {
+      "0": -1,
+      "1": 1
+    },
+    "mapped_layer1_deformation_nm": {
+      "0": -1,
+      "1": 1
+    },
+    "interlayer_transfer_gain": 1,
+    "interlayer_transfer_offset_nm": 0,
+    "virtual_cavity_detuning_sensitivity_rad_per_s_per_nm": 2499320048.598118,
+    "layer1_cavity_detuning_rad_per_s": {
+      "control_0": -2499320048.598118,
+      "control_1": 2499320048.598118
+    },
+    "basis_order": [
+      "|00>",
+      "|01>",
+      "|10>",
+      "|11>"
+    ],
+    "qubit_roles": {
+      "first": "Layer 2 coherent structural-control basis",
+      "second": "Layer 1 SnV spin basis"
+    }
+  },
+  "synthetic_cavity_qed_parameters": {
+    "kappa_external_rad_per_s": 5000000000,
+    "kappa_internal_rad_per_s": 100000000,
+    "emitter_cavity_coupling_g_rad_per_s": 5000000000,
+    "emitter_population_decay_gamma_rad_per_s": 100000000,
+    "emitter_pure_dephasing_gamma_phi_rad_per_s": 10000000,
+    "emitter_detuning_rad_per_s": 0,
+    "spin_0_transition_coupled": true,
+    "spin_1_transition_coupled": false,
+    "single_emitter_cooperativity_using_population_decay_only": 196.07843137254903
+  },
+  "structural_branch_coherence_visibility": 0.99,
+  "nominal_virtual_gate_metrics": {
+    "optimized_detuning_rad_per_s": 2499320048.598118,
+    "actual_detuning_rad_per_s": 2499320048.598118,
+    "nonlocal_controlled_phase_rad": 3.141592653589793,
+    "nonlocal_phase_error_rad": 0,
+    "nonlocal_phase_error_deg": 0,
+    "ideal_local_phase_feedforward_rad": {
+      "global_phase": -0.00007196314649297722,
+      "z_rotation_layer2_control": 0.00014392629298595443,
+      "z_rotation_layer1_spin": -1.5707963267948966
+    },
+    "reflection_amplitudes_basis_order_00_01_10_11_real_imag": [
+      [
+        0.9880734171999347,
+        0.00007110487219051896
+      ],
+      [
+        -0.0000705378909688914,
+        0.9801946452404715
+      ],
+      [
+        0.9880734171999347,
+        -0.00007110487219051896
+      ],
+      [
+        -0.0000705378909688914,
+        -0.9801946452404715
+      ]
+    ],
+    "basis_accepted_reflection_probabilities": [
+      0.9762890828330589,
+      0.9607815475336877,
+      0.9762890828330589,
+      0.9607815475336877
+    ],
+    "accepted_reflection_probability_per_attempt_maximally_mixed_input": 0.9685353151833733,
+    "accepted_reflection_probability_minimum_basis_input": 0.9607815475336877,
+    "accepted_reflection_probability_maximum_basis_input": 0.9762890828330589,
+    "success_is_input_state_independent": false,
+    "conditional_choi_process_fidelity": 0.9949840571965464,
+    "success_weighted_average_gate_fidelity": 0.9959872457572371,
+    "conventional_cptp_average_gate_fidelity": null,
+    "corrected_reflection_amplitudes_basis_order_00_01_10_11_real_imag": [
+      [
+        0.9880734197583999,
+        -3.908331033784019e-21
+      ],
+      [
+        0.9801946477785359,
+        -6.351306262502953e-17
+      ],
+      [
+        0.9880734197583999,
+        3.908331033784019e-21
+      ],
+      [
+        -0.9801946477785359,
+        2.5173227155228695e-16
+      ]
+    ]
+  },
+  "sensitivity_rows": [
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 0.9,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 94.99847782278582,
+      "success_weighted_average_gate_fidelity_percent": 95.99878225822866,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 0.95,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 97.49843776549073,
+      "success_weighted_average_gate_fidelity_percent": 97.99875021239258,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 0.98,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 98.99841373111367,
+      "success_weighted_average_gate_fidelity_percent": 99.19873098489093,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 0.99,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.49840571965464,
+      "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 0.995,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.74840171392513,
+      "success_weighted_average_gate_fidelity_percent": 99.7987213711401,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "structural_coherence_visibility",
+      "input_value": 1,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.99839770819563,
+      "success_weighted_average_gate_fidelity_percent": 99.9987181665565,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "internal_to_external_cavity_loss_ratio",
+      "input_value": 0,
+      "optimized_detuning_rad_per_s": 2499820019.436735,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.49641838679099,
+      "success_weighted_average_gate_fidelity_percent": 99.5971347094328,
+      "accepted_reflection_probability_percent": 98.81431360007417
+    },
+    {
+      "sweep": "internal_to_external_cavity_loss_ratio",
+      "input_value": 0.01,
+      "optimized_detuning_rad_per_s": 2499695046.9024963,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.49990070513167,
+      "success_weighted_average_gate_fidelity_percent": 99.59992056410533,
+      "accepted_reflection_probability_percent": 97.82421430868352
+    },
+    {
+      "sweep": "internal_to_external_cavity_loss_ratio",
+      "input_value": 0.02,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.49840571965464,
+      "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "internal_to_external_cavity_loss_ratio",
+      "input_value": 0.05,
+      "optimized_detuning_rad_per_s": 2496693396.759963,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.46400911468056,
+      "success_weighted_average_gate_fidelity_percent": 99.57120729174443,
+      "accepted_reflection_probability_percent": 94.05243457208843
+    },
+    {
+      "sweep": "internal_to_external_cavity_loss_ratio",
+      "input_value": 0.1,
+      "optimized_detuning_rad_per_s": 2487289728.9805546,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.30646208544108,
+      "success_weighted_average_gate_fidelity_percent": 99.44516966835285,
+      "accepted_reflection_probability_percent": 89.72351820904417
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": -5,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": -5.874431205395596,
+      "conditional_process_fidelity_percent": 99.30294857053875,
+      "success_weighted_average_gate_fidelity_percent": 99.442358856431,
+      "accepted_reflection_probability_percent": 96.7551516527647
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": -2,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": -2.3146025902336613,
+      "conditional_process_fidelity_percent": 99.46793540307439,
+      "success_weighted_average_gate_fidelity_percent": 99.57434832245951,
+      "accepted_reflection_probability_percent": 96.8147300852458
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": -1,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": -1.1515159645817443,
+      "conditional_process_fidelity_percent": 99.49082260057035,
+      "success_weighted_average_gate_fidelity_percent": 99.59265808045629,
+      "accepted_reflection_probability_percent": 96.83422287047551
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": 0,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 0,
+      "conditional_process_fidelity_percent": 99.49840571965464,
+      "success_weighted_average_gate_fidelity_percent": 99.59872457572371,
+      "accepted_reflection_probability_percent": 96.85353151833733
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": 1,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 1.1400599241609481,
+      "conditional_process_fidelity_percent": 99.49112944921191,
+      "success_weighted_average_gate_fidelity_percent": 99.59290355936953,
+      "accepted_reflection_probability_percent": 96.87265574199823
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": 2,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 2.2687784241185476,
+      "conditional_process_fidelity_percent": 99.46943420784451,
+      "success_weighted_average_gate_fidelity_percent": 99.5755473662756,
+      "accepted_reflection_probability_percent": 96.8915953719836
+    },
+    {
+      "sweep": "detuning_calibration_error_fraction",
+      "input_value": 5,
+      "optimized_detuning_rad_per_s": 2499320048.598118,
+      "nonlocal_phase_error_deg": 5.588030093503848,
+      "conditional_process_fidelity_percent": 99.32216601206994,
+      "success_weighted_average_gate_fidelity_percent": 99.45773280965595,
+      "accepted_reflection_probability_percent": 96.94730665213439
+    }
+  ],
+  "interpretation_limits": [
+    "This is an architecture-specific virtual model result, not a measured or calibrated TRIFLECT device prediction.",
+    "The cavity model is single-sided, single-transition, quasi-static and weak-excitation. It does not model pulsed wavepackets, multiple optical ports, multilevel SnV dynamics, spectral diffusion, detector POVMs, dark counts or optical quantum trajectories.",
+    "The synthetic Layer 2 displacement, transfer gain and cavity-detuning sensitivity are chosen by the virtual phase-matching calculation and are not mechanical or optomechanical measurements.",
+    "Ideal local phase feed-forward is assumed. Real pulse/control errors and feed-forward latency are not included.",
+    "The returned-reflection probability is for this single logical reflection channel, averaged over a maximally mixed two-qubit input. It is not a two-node entanglement probability or end-to-end entanglement rate.",
+    "Success probability is input dependent. Therefore a conventional deterministic CPTP average gate fidelity is not reported; the benchmark reports conditional Choi process fidelity and a success-weighted average gate fidelity.",
+    "Synthetic parameter sweeps are sensitivity scenarios, not probability distributions or uncertainty bounds."
+  ],
+  "reporting_note": "The success-weighted average gate fidelity is conditional on accepted reflection and is not the conventional deterministic CPTP average gate fidelity because the accepted probability depends on the computational basis input."
+}
