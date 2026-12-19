@@ -15,6 +15,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CSV = ROOT / "config" / "material_properties_template.csv"
+DEFAULT_REFERENCE_REGISTER = ROOT / "config" / "material_reference_sources.csv"
+REFERENCE_REQUIRED = [
+    "material", "source_id", "title", "doi_or_url", "data_scope",
+    "wavelength_range_nm", "temperature_scope", "sample_or_process",
+    "reported_data", "what_it_supports", "what_it_does_not_support", "adoption_status",
+]
 REQUIRED = [
     "material", "role", "lambda_nm", "temperature_K",
     "crystal_orientation_or_film_process", "polarization_or_tensor_axis",
@@ -38,6 +44,7 @@ def number_or_blank(value: str, field: str, row_number: int):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--reference-register", type=Path, default=DEFAULT_REFERENCE_REGISTER)
     parser.add_argument("--expect-template", action="store_true")
     args = parser.parse_args()
     with args.csv.open("r", newline="", encoding="utf-8") as handle:
@@ -97,6 +104,40 @@ def main() -> int:
             "source_present": bool(row.get("source_doi_or_url", "").strip()),
         })
 
+    with args.reference_register.open("r", newline="", encoding="utf-8") as handle:
+        reference_reader = csv.DictReader(handle)
+        reference_columns = reference_reader.fieldnames or []
+        reference_missing = [field for field in REFERENCE_REQUIRED if field not in reference_columns]
+        if reference_missing:
+            raise SystemExit(f"Material reference register missing columns: {reference_missing}")
+        reference_rows = list(reference_reader)
+
+    audited_references = []
+    for row_number, row in enumerate(reference_rows, start=2):
+        material = str(row.get("material", "")).strip()
+        if not material:
+            raise SystemExit(f"Reference register row {row_number}: material is required.")
+        for field in ("source_id", "title", "doi_or_url", "data_scope",
+                      "wavelength_range_nm", "temperature_scope", "sample_or_process",
+                      "reported_data", "what_it_supports", "what_it_does_not_support"):
+            if not str(row.get(field, "")).strip():
+                raise SystemExit(f"Reference register row {row_number}: {field} is required.")
+        source = str(row["doi_or_url"]).strip()
+        if not (source.startswith("https://") or source.startswith("http://")
+                or source.lower().startswith("doi:")):
+            raise SystemExit(f"Reference register row {row_number}: source must be a URL or DOI.")
+        status = str(row.get("adoption_status", "")).strip().upper()
+        if status != "REFERENCE_ONLY_NOT_DEVICE_INPUT":
+            raise SystemExit(
+                f"Reference register row {row_number}: literature rows must remain REFERENCE_ONLY_NOT_DEVICE_INPUT."
+            )
+        audited_references.append({
+            "material": material,
+            "source_id": row["source_id"],
+            "source_present": True,
+            "status": status,
+        })
+
     if args.expect_template:
         if numeric_count:
             raise SystemExit("Expected a blank template, but project measurement rows were found.")
@@ -107,6 +148,8 @@ def main() -> int:
         "input_file": str(args.csv),
         "rows_checked": len(audited),
         "project_measurement_rows": numeric_count,
+        "material_reference_rows": len(audited_references),
+        "reference_rows": audited_references,
         "rows": audited,
         "interpretation": "This checks metadata completeness only. It does not assess scientific source quality or applicability to the device.",
     }, indent=2))

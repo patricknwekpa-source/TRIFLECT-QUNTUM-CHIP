@@ -1,5 +1,10 @@
 # Change log
 
+## v8.3.1 — 2026-12-19
+
+- Corrected the material intake template so UNKNOWN markers occupy the status column, with all numeric n/k/temperature/wavelength fields blank.
+- Extended the material audit to parse the reference register and require every literature row to remain reference-only.
+
 ## v8.3 — 2026-12-19
 
 - Added a source register and bibliography for fused-silica and silicon-nitride optical data, with deposition/sample and temperature limits.
