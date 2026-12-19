@@ -1,0 +1,11 @@
+record_id,workstream,parameter_or_file,relative_path_or_controlled_uri,value,unit,sample_or_device_id,revision,classification,source_or_instrument,acquired_or_issued_utc,temperature_K,wavelength_nm,uncertainty,coordinate_frame,sha256,reviewer,review_date_utc,review_status,notes
+GEO-001,geometry,dimensioned_chip_drawing,,,,,,measured_or_design_source,,,,,,,,,,PENDING,
+GEO-002,geometry,nanobeam_cross_section,,,,,,measured_or_design_source,,,,,,,,,,PENDING,
+SNV-001,snv,spin_coherence_raw_data,,,,,,measured,,,,,,,,,,PENDING,
+SNV-002,snv,optical_spectrum_raw_data,,,,,,measured,,,,,,,,,,PENDING,
+MAT-001,optical_materials,diamond_complex_index,,,,,,measured_vendor_or_literature,,,,,,,,,,PENDING,
+MAT-002,optical_materials,sin_complex_index,,,,,,measured_vendor_or_literature,,,,,,,,,,PENDING,
+ALN-001,aln,piezoelectric_tensor,,,,,,measured_vendor_or_literature,,,,,,,,,,PENDING,
+ALN-002,aln,elastic_dielectric_photoelastic_tensors,,,,,,measured_vendor_or_literature,,,,,,,,,,PENDING,
+PDK-001,foundry,authorized_pdk_reference,,,,,,foundry_controlled,,,,,,,,,,PENDING,
+PDK-002,foundry,drc_lvs_decks_and_signoff_rules,,,,,,foundry_controlled,,,,,,,,,,PENDING,
