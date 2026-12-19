@@ -100,8 +100,8 @@ def make_meep_medium(index: float, dispersion_model: dict[str, Any] | None = Non
         epsilon=float(dispersion_model["epsilon_inf"]),
         E_susceptibilities=susceptibilities,
         valid_freq_range=mp.FreqRange(
-            1000.0 / wavelength_range[1],
-            1000.0 / wavelength_range[0],
+            min=1000.0 / wavelength_range[1],
+            max=1000.0 / wavelength_range[0],
         ),
     )
 
