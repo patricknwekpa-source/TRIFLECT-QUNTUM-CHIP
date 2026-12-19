@@ -97,6 +97,11 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
     for key in ("reviewer_role", "review_date", "review_record"):
         if not review.get(key):
             raise TransferInputError(f"review.{key} is required.")
+    if review.get("background_stack_reviewed") is not True:
+        raise TransferInputError("review.background_stack_reviewed must be true.")
+    stack_model = cfg.get("background_stack_model")
+    if stack_model not in {"homogeneous_lossless", "explicit_regions"}:
+        raise TransferInputError("background_stack_model must be homogeneous_lossless or explicit_regions.")
     g = cfg.get("geometry_um") or {}
     required_geometry = (
         "coupler_length_um", "access_length_um", "diamond_width_start_um",
@@ -173,6 +178,24 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
             raise TransferInputError("This initial transfer model is lossless/nondispersive; nonzero k requires another solver setup.")
     if not (float(materials["diamond_n_real"]) > float(materials["sin_n_real"]) > float(materials["background_n_real"]) > 1):
         raise TransferInputError("Expected real-index ordering: diamond > SiN > background > 1 for this modal-port implementation.")
+    background_regions = g.get("background_regions")
+    if cfg["background_stack_model"] == "explicit_regions":
+        if not isinstance(background_regions, list) or not background_regions:
+            raise TransferInputError("explicit_regions requires at least one geometry_um.background_regions entry.")
+        for region in background_regions:
+            if not isinstance(region, dict):
+                raise TransferInputError("Each background region must be a JSON object.")
+            for key in ("center_xyz_um", "size_xyz_um", "n_real", "k_imag", "source_or_sample_id"):
+                if region.get(key) in (None, "", [], {}):
+                    raise TransferInputError(f"background_regions.{key} is required.")
+            centre = np.asarray(region["center_xyz_um"], dtype=float)
+            size = np.asarray(region["size_xyz_um"], dtype=float)
+            if centre.shape != (3,) or size.shape != (3,) or not np.all(np.isfinite(centre)) or not np.all(np.isfinite(size)):
+                raise TransferInputError("Each background region requires finite 3-vector centre and size.")
+            if np.any(size <= 0) or float(region["n_real"]) <= 1 or abs(float(region["k_imag"])) > 1e-12:
+                raise TransferInputError("Background regions require positive dimensions, n_real > 1 and k=0 for this Meep model.")
+    elif background_regions not in (None, []):
+        raise TransferInputError("background_regions may only be supplied with background_stack_model=explicit_regions.")
     sim = cfg.get("simulation") or {}
     for key in ("resolution_cases", "fractional_source_bandwidth", "run_time_after_sources", "power_balance_tolerance"):
         if sim.get(key) in (None, "", [], {}):
@@ -228,7 +251,15 @@ def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float
     dy = float(alignment["lateral_offset_nm"]) * 1e-3
     diamond_z = gap / 2 + dh / 2
     sin_z = -gap / 2 - sh / 2
-    geometry: list[Any] = [
+    geometry: list[Any] = []
+    for region in g.get("background_regions") or []:
+        region_material = mp.Medium(index=float(region["n_real"]))
+        geometry.append(mp.Block(
+            size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
+            center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
+            material=region_material,
+        ))
+    geometry.extend([
         mp.Block(
             size=mp.Vector3(access, float(g["diamond_width_start_um"]), dh),
             center=mp.Vector3(left - access / 2, 0, diamond_z),
@@ -239,7 +270,7 @@ def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float
             center=mp.Vector3(right + access / 2, dy, sin_z),
             material=sin,
         ),
-    ]
+    ])
     if g.get("taper_sections") is not None:
         for section in g["taper_sections"]:
             if section["material"] == "diamond":
@@ -302,11 +333,17 @@ def run_one(
     max_width = max(base_widths)
     gap = (float(g["vertical_surface_gap_nm"]) + float(alignment["vertical_gap_offset_nm"])) * 1e-3
     z_span = float(g["diamond_height_um"]) + float(g["sin_height_um"]) + gap
-    cell = [
-        coupler + 2 * access + 2 * (pml + padding[0]),
-        max_width + abs(float(alignment["lateral_offset_nm"])) * 1e-3 + 2 * (pml + padding[1]),
-        z_span + 2 * (pml + padding[2]),
+    base_spans = [
+        coupler + 2 * access,
+        max_width + abs(float(alignment["lateral_offset_nm"])) * 1e-3,
+        z_span,
     ]
+    for region in g.get("background_regions") or []:
+        centre = [float(value) for value in region["center_xyz_um"]]
+        size = [float(value) for value in region["size_xyz_um"]]
+        for axis in range(3):
+            base_spans[axis] = max(base_spans[axis], 2 * abs(centre[axis]) + size[axis])
+    cell = [base_spans[i] + 2 * (pml + padding[i]) for i in range(3)]
     frequency = 1000.0 / wavelength_nm
     bandwidth = frequency * float(s["fractional_source_bandwidth"])
     span_y = float(g["mode_span_y_um"])
@@ -328,12 +365,20 @@ def run_one(
     # Reference run: a straight diamond guide with the same source and input plane.
     diamond = mp.Medium(index=float(cfg["materials"]["diamond_n_real"]))
     background = mp.Medium(index=float(cfg["materials"]["background_n_real"]))
-    ref_geometry = [mp.Block(
+    ref_geometry = []
+    for region in g.get("background_regions") or []:
+        region_material = mp.Medium(index=float(region["n_real"]))
+        ref_geometry.append(mp.Block(
+            size=mp.Vector3(*[float(value) for value in region["size_xyz_um"]]),
+            center=mp.Vector3(*[float(value) for value in region["center_xyz_um"]]),
+            material=region_material,
+        ))
+    ref_geometry.append(mp.Block(
         size=mp.Vector3(cell[0] - 2 * pml, float(g["diamond_width_start_um"]),
                         float(g["diamond_height_um"])),
         center=mp.Vector3(0, 0, diamond_z),
         material=diamond,
-    )]
+    ))
     ref_source = mode_source(frequency, bandwidth, source_center, span_y, span_z, resolution)
     ref_sim = mp.Simulation(
         cell_size=mp.Vector3(*cell),
@@ -466,13 +511,16 @@ def main() -> int:
     report = {
         "status": "DIAMOND_SIN_TRANSFER_FDTD_COMPLETED",
         "model_scope": cfg["model_scope"],
+        "background_stack_model": cfg["background_stack_model"],
+        "background_regions": cfg.get("geometry_um", {}).get("background_regions") or [],
         "configuration_sha256": digest,
         "shared_configuration_sha256": shared_digest,
         "wavelengths_nm": wavelengths,
         "results": results,
         "mesh_convergence_comparisons": convergence,
         "caveats": [
-            "The waveguides are modeled as vertically stacked counter-tapers in a homogeneous background; no substrate or bond-layer dispersion is included.",
+            "Background regions, when supplied, are finite isotropic lossless blocks with constant real indices; no dispersion, absorption, anisotropy or roughness is included.",
+            "The complete oxide-window/socket/contact geometry must be represented by reviewed background regions and compared against device CAD/SEM; otherwise the model is only a homogeneous-background approximation.",
             "Material indices are constant and real; this model omits absorption and material dispersion.",
             "S parameters are for the first propagating eigenmode at the specified port planes; uncollected power includes radiation and other modes.",
             "The input geometry and optical constants must match a reviewed physical stack before these outputs are interpreted as device predictions.",
