@@ -90,9 +90,9 @@
       },
       "geometry_limits": [
         "The single-sided cavity contains a strong mirror, a 2N-cell defect region, a weak mirror, seven tapered-mirror unit cells and an adiabatically narrowed diamond output waveguide.",
-        "The published layout table specifies a 50 nm taper-end width, an approximately 8–15 um coupling taper, and 60 um taper-end-to-substrate clearance; detailed process-specific 3-D sidewall/profile geometry must still be taken from device SEM/CAD.",
+        "Published Table II specifies a 50 nm taper-end width, an approximately 8–15 um coupling taper, an optional 200 nm holding bar, 3 um centre-to-centre device spacing, and 60 um taper-end-to-substrate clearance.",
         "The complete cavity thickness requires reconciliation: the design table lists 230 nm, while the fabrication narrative reports thinning devices to approximately 180 nm.",
-        "The published cavity reference was characterized at 9 K, not the TRIFLECT target range of 2–4 K.",
+        "The reference cavity was characterized at 9 K, not the TRIFLECT target range of 2–4 K.",
         "The reference device is not the TRIFLECT device; its measured Q, cooperativity and contrast must not be assigned to TRIFLECT."
       ],
       "reported_device_layout_table_II": {
