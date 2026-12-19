@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,19 +22,31 @@ from simulations.diamond_sin_transfer_3d import (
 
 
 def run_geometry_preview(script: str, config: str) -> dict:
-    result = subprocess.run(
-        [sys.executable, script, "--config", config, "--geometry-only"],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(
-            f"{script} geometry-only preview failed.\n"
-            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+    # Meep's MPI runtime may redirect or decorate child-process stdout. Read the
+    # report file written by the real CLI instead of assuming stdout is JSON.
+    with tempfile.TemporaryDirectory(prefix="triflect-geometry-preview-") as temp_dir:
+        output_path = Path(temp_dir) / "preview.json"
+        result = subprocess.run(
+            [
+                sys.executable, script, "--config", config,
+                "--geometry-only", "--output", str(output_path),
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
         )
-    report = json.loads(result.stdout)
+        if result.returncode != 0:
+            raise RuntimeError(
+                f"{script} geometry-only preview failed.\n"
+                f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+            )
+        if not output_path.is_file():
+            raise RuntimeError(
+                f"{script} did not write its geometry-only JSON report.\n"
+                f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+            )
+        report = json.loads(output_path.read_text(encoding="utf-8"))
     if report.get("simulation_executed") is not False:
         raise AssertionError(f"{script} geometry preview must not run FDTD.")
     if report.get("solver_authorized") is not False or report.get("fabrication_authorized") is not False:
