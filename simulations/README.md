@@ -10,7 +10,7 @@ A component-specific input file may add parameters that do not yet belong in the
 
 - `triflect_v7_simulations.py`: ideal planar DBR transfer matrix, scalar 1-D slab/EIM waveguide approximation and link-budget arithmetic audit.
 - `triflect_v8_sensitivity_studies.py`: DBR oblique-incidence TE/TM response, seeded independent layer-thickness Monte Carlo, scalar 2-D transverse Helmholtz mesh and width sweeps.
-- `mpb_sin_waveguide.py`: full-vector Maxwell eigenmode screen for the configured straight SiN waveguide using MPB via PyMeep. Includes mesh and transverse-supercell sensitivity, vector electric-field export, effective-index/group-index estimates and core-energy confinement.
+- `mpb_sin_waveguide.py`: full-vector Maxwell eigenmode screen for the configured straight SiN waveguide using MPB via PyMeep. Resolves the two lowest band branches in the baseline; includes mesh and transverse-supercell sensitivity, vector electric-field export, effective-index/group-index estimates and core-energy confinement. It is not an exhaustive higher-order mode-count scan.
 - `aln_actuator_first_order.py`: parameter-gated linear piezoelectric free-strain/displacement screen; it refuses to run with unknown inputs and is not a finite-element or optical-tuning simulation.
 
 ## Model boundaries

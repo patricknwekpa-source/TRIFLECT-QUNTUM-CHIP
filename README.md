@@ -52,7 +52,7 @@ python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
 ```
 
-The solver outputs guided-mode candidates, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. GitHub Actions uploads this folder as a workflow artifact.
+The solver outputs the two lowest vectorial band branches, vector E-field components, effective-index and group-index estimates, core electric-energy confinement, and mesh/supercell sensitivity under `results/mpb_full_vector_waveguide/`. GitHub Actions uploads this folder as a workflow artifact.
 
 **Model boundary:** MPB is fully vectorial but uses real, wavelength-independent material indices in this run. The initial cross-section is a rectangular Si3N4 core embedded in homogeneous SiO2, with no substrate asymmetry, top-air cladding, sidewall angle, dispersion or absorption. It is an assumed baseline to be replaced by the confirmed physical cross-section.
 

@@ -4,7 +4,7 @@
 
 - Made `config/design_assumptions.json` the shared input source for the v7 and v8 simulation scripts.
 - Added configuration SHA-256 provenance to v7/v8 result summaries and run manifests.
-- Added a full-vector MPB SiN eigenmode study using the official PyMeep 1.36.0 package.
+- Added a full-vector MPB SiN eigenmode study of the two lowest branches using the official PyMeep 1.36.0 package.
 - Added mesh-resolution and transverse-supercell sweeps, vector electric-field output, effective/group-index estimates and core-energy confinement reporting.
 - Added a separate GitHub Actions job for full-vector execution and artifact upload.
 - Kept the current 300 nm x 120 nm waveguide cross-section explicitly labelled as a legacy assumption, not confirmed device geometry.

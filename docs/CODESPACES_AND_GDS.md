@@ -35,7 +35,7 @@ python simulations/mpb_sin_waveguide.py
 python tests/verify_mpb_waveguide.py
 ```
 
-The MPB script solves fully-vectorial eigenmodes at the configured design wavelength, repeats the solve across configured mesh resolutions and transverse supercell sizes, and writes mode CSV, summary JSON, run manifest, electric-field NPZ and vector-field plots to `results/mpb_full_vector_waveguide/`.
+The MPB script solves the two lowest fully-vectorial band branches at the configured design wavelength, repeats the solve across configured mesh resolutions and transverse supercell sizes, and writes mode CSV, summary JSON, run manifest, electric-field NPZ and vector-field plots. The initial two-band solve is not an exhaustive higher-order mode count to `results/mpb_full_vector_waveguide/`.
 
 The current configuration deliberately labels the 300 nm x 120 nm rectangular core and constant Si3N4/SiO2 indices as legacy assumptions. The solver uses a symmetric homogeneous SiO2 background and does not include a real substrate, top-air interface, sidewall angle, material dispersion or absorption. This is a full-vector solution of that assumed cross-section, not a verified result for the eventual device.
 
