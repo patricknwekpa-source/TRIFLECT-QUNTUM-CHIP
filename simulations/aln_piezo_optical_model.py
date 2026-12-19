@@ -234,6 +234,10 @@ def main() -> int:
     digest = hashlib.sha256(raw).hexdigest()
     shared_digest = hashlib.sha256(shared_raw).hexdigest()
     try:
+        temperature = float((cfg.get("material_tensors") or {}).get("temperature_K"))
+        temp_range = shared.get("temperature_K_range", [])
+        if len(temp_range) != 2 or not float(temp_range[0]) <= temperature <= float(temp_range[1]):
+            raise AlNInputError("AlN material temperature must lie within the shared configured temperature range.")
         result = simulate(cfg, float(shared["wavelength_nm"]))
     except (AlNInputError, TypeError, KeyError, ValueError, np.linalg.LinAlgError) as exc:
         if args.expect_blocked:
