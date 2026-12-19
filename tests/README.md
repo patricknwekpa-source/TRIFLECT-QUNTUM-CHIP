@@ -39,3 +39,16 @@ The material audit checks intake completeness and status discipline. It does not
 ## Next-stage transfer and protocol gates
 
 Run `python tools/validate_next_stage_inputs.py --expect-template` and `python tests/verify_next_stage_input_gates.py` to verify that the diamond-to-SiN transfer and two-node spin-photon protocol input templates remain incomplete and unauthorized for simulation. These are template-integrity checks only; they do not calculate coupling, back-reflection, heralding probability or entanglement fidelity.
+
+
+## Advanced simulation engines
+
+Run the numeric algebra benchmarks and fail-closed checks:
+
+```bash
+python tests/verify_advanced_numeric_models.py
+python tests/verify_3d_em_input_gates.py
+python tests/verify_next_stage_input_gates.py
+```
+
+The tests use synthetic density matrices and synthetic elastic/piezoelectric coefficients solely to check mathematical implementation. They are not TRIFLECT material measurements or predicted chip performance. The 3-D cavity and transfer solvers are compiled and their incomplete templates are checked in CI; no physical 3-D run is claimed until separate reviewed inputs are supplied.
