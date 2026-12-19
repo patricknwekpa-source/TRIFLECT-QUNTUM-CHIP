@@ -103,7 +103,7 @@ def simulate(config: dict[str, Any], wavelength_nm: float) -> dict[str, Any]:
     optical = config.get("optical_mode") or {}
     required_actuator = ("crystal_orientation_and_cut", "film_thickness_um",
                          "active_length_um", "electrode_gap_um", "applied_voltage_V",
-                         "electric_field_axis_unit_vector", "maximum_field_V_per_m",
+                         "electric_field_axis_unit_vector", "actuation_axis_unit_vector", "maximum_field_V_per_m",
                          "mechanical_clamped_strain_components")
     required_material = ("piezoelectric_stress_tensor_C_per_m2_3x6",
                          "elastic_stiffness_C_E_Pa_6x6",
