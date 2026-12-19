@@ -42,9 +42,9 @@ jobs:
         run: |
           python -m py_compile simulations/spin_photon_heralding.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
           python tests/verify_advanced_numeric_models.py
-      - name: Verify gate fidelity, system robustness, dispersive DBR and fabrication-release gates
+      - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
         run: |
-          python -m py_compile simulations/quantum_gate_fidelity.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
+          python -m py_compile simulations/quantum_gate_fidelity.py simulations/gate_realism_scaling.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
           python tests/verify_remaining_upgrades.py
       - name: Verify physical cross-section input remains fail-closed
         run: python tests/verify_device_cross_section_gate.py
