@@ -8,12 +8,14 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Any
+import sys
 
 import numpy as np
 
-from simulations.gate_realism_scaling import analyse_gate, analyse_network_scenario
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from simulations.gate_realism_scaling import analyse_gate, analyse_network_scenario  # noqa: E402
 DEFAULT_CONFIG = ROOT / "config" / "virtual_gate_benchmark_assumptions.json"
 DEFAULT_OUTPUT = ROOT / "results" / "virtual_gate_benchmark" / "summary.json"
 
