@@ -139,13 +139,13 @@ python tests/verify_next_stage_input_gates.py
 
 ## Research priorities
 
-1. Replace the provisional waveguide geometry with a reviewed, dimensioned cross-section and sourced optical material data.
-2. Repeat MPB with the actual top/bottom claddings, substrate, sidewall profile and confirmed dimensions; compare with a second solver or benchmark.
-3. Rebuild the DBR model with wavelength-dependent complex refractive indices and measured thickness statistics.
-4. Complete SnV nanobeam geometry before starting a 3-D cavity calculation.
-5. Model the diamond-to-SiN interface and AlN actuator independently.
-6. Specify the spin-photon protocol before calculating heralding probability or entanglement fidelity.
-7. Select a process/PDK before preparing a physical mask layout.
+1. Supply reviewed dimensioned geometry and sample/process-specific optical data for the SiN and diamond structures at the operating temperature.
+2. Populate and run the 3-D cavity solver, including substrate/bonding effects and independent Q/mode-volume convergence when those stack inputs exist.
+3. Populate and run the diamond-to-SiN transfer solver with the actual gap/bond stack, port reference planes and alignment tolerances.
+4. Complete the AlN input tensor/geometry package and compare the reduced-order constitutive model against a device-specific finite-element model.
+5. Freeze the SnV spin-photon protocol, derive physically valid detector POVMs and connect the cavity-QED parameters to the two-node density-matrix engine.
+6. Replace ideal DBR constants with traceable dispersive complex optical data and measured coating thicknesses.
+7. Select a process/PDK and complete a real mask layout, official DRC/LVS and packaging/cryogenic engineering review.
 
 The detailed status is in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md), [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md), and [evidence register](docs/EVIDENCE_REGISTER.md).
 
