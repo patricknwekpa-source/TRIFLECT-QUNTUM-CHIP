@@ -1,5 +1,11 @@
 # Change log
 
+## v8.4.1 — 2026-12-19
+
+- Published a consolidated implementation and validation register covering full-vector SiN modes, dispersive DBR optics, 3-D SnV cavity/Purcell analysis, diamond-to-SiN transfer, AlN actuation, spin-photon modelling, two-node conditional simulation and end-to-end sensitivity analysis.
+- Explicitly separated implemented software from physical-input completion, numerical convergence, subsystem calibration and experimental validation.
+- Documented the evidence required for conditional heralded gate fidelity and prohibited conflating it with Bell-state fidelity, mirror reflectance or ideal virtual-gate benchmarks.
+
 ## v8.4.0 — 2026-12-19
 
 - Added a direct Layer 2-to-Layer 1 controlled-reflection gate model: coherent Layer 2 logical trajectories are transferred through a calibrated interlayer response, then converted into spin-conditioned SnV cavity-reflection amplitudes and a two-qubit controlled operation.
