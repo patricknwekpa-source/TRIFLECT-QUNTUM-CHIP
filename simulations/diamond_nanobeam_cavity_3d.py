@@ -112,6 +112,9 @@ def validate_inputs(cfg: dict[str, Any], wavelength_nm: float) -> None:
                     f"{location_name} position falls inside a through-hole; place it in diamond material outside all etched holes."
                 )
     simulation = cfg.get("simulation") or {}
+    fractional_window = simulation.get("fractional_frequency_window")
+    if fractional_window is None or not math.isfinite(float(fractional_window)) or not 0 < float(fractional_window) < 0.2:
+        raise CavityInputError("simulation.fractional_frequency_window must lie in (0, 0.2).")
     cases = simulation.get("convergence_cases")
     if not isinstance(cases, list) or len(cases) < 2:
         raise CavityInputError("At least two resolution/PML convergence_cases are required.")
