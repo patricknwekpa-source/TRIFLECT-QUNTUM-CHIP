@@ -45,6 +45,13 @@ def validate() -> list[str]:
         errors.append("primary cavity reference dimensions changed unexpectedly")
     if geom["strong_mirror_unit_cells"] != 13 or geom["defect_half_cells_N"] != 7:
         errors.append("primary cavity mirror/defect counts changed unexpectedly")
+    if cavity["measurement_context"]["purcell_reduced_lifetime_cooperativity"] != 20.3:
+        errors.append("final journal cooperativity value should be 20.3, not preprint value")
+    taper = cavity["reported_device_layout_table_II"]
+    if taper["tapered_mirror_unit_cells"] != 7 or taper["coupling_taper_end_width_nm"] != 50:
+        errors.append("published output-taper design values changed unexpectedly")
+    if taper["coupling_taper_length_um_range"] != [8, 15] or taper["taper_end_to_substrate_distance_um"] != 60:
+        errors.append("published output-taper length/clearance values changed unexpectedly")
     if not cavity["reported_fabrication_note"]["thickness_reconciliation_required"]:
         errors.append("230 nm / approximately 180 nm thickness conflict must remain visible")
 
@@ -98,6 +105,11 @@ def validate() -> list[str]:
     actuator = cfg["aln_strain_actuator_reference"]
     if actuator["geometry_not_reported_in_main_text"] == []:
         errors.append("missing actuator geometry gate must remain explicit")
+    if "reported_device_footprint_um2_approx" in actuator:
+        errors.append("unsupported AlN footprint estimate must not be published")
+    perf = actuator["reported_performance"]
+    if perf["off_resonance_ac_transition_modulation_GHz_approx"] != 0.1 or perf["ac_transition_modulation_GHz_approx"] != 1.9:
+        errors.append("AlN resonant and off-resonant response context must remain separate")
     if actuator["reported_performance"]["dc_optical_transition_tuning_GHz_lower_bound"] != 20:
         errors.append("published AlN/SnV tuning benchmark mismatch")
 
