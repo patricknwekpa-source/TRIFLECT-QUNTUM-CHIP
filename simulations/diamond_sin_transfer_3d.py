@@ -139,6 +139,29 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
                 raise TransferInputError("Taper sections must lie inside the declared coupler_length_um interval.")
         if seen_materials != {"diamond", "sin"}:
             raise TransferInputError("Explicit taper_sections must include both diamond and SiN.")
+        # Each material's sections must form a continuous guide across the declared
+        # coupler interval and join the straight access sections without a width step.
+        for material_name, start_key, end_key in (
+            ("diamond", "diamond_width_start_um", "diamond_width_end_um"),
+            ("sin", "sin_width_start_um", "sin_width_end_um"),
+        ):
+            material_sections = sorted(
+                (section for section in sections if section["material"] == material_name),
+                key=lambda item: float(item["x_start_um"]),
+            )
+            if abs(float(material_sections[0]["x_start_um"]) + float(g["coupler_length_um"]) / 2) > 1e-9:
+                raise TransferInputError(f"{material_name} taper sections must begin at the left coupler plane.")
+            if abs(float(material_sections[-1]["x_end_um"]) - float(g["coupler_length_um"]) / 2) > 1e-9:
+                raise TransferInputError(f"{material_name} taper sections must end at the right coupler plane.")
+            if not math.isclose(float(material_sections[0]["width_start_um"]), float(g[start_key]), rel_tol=0, abs_tol=1e-9):
+                raise TransferInputError(f"{material_name} first taper width must match geometry_um.{start_key}.")
+            if not math.isclose(float(material_sections[-1]["width_end_um"]), float(g[end_key]), rel_tol=0, abs_tol=1e-9):
+                raise TransferInputError(f"{material_name} last taper width must match geometry_um.{end_key}.")
+            for previous, current in zip(material_sections, material_sections[1:]):
+                if abs(float(previous["x_end_um"]) - float(current["x_start_um"])) > 1e-9:
+                    raise TransferInputError(f"{material_name} taper sections must be contiguous with no x-gap or overlap.")
+                if not math.isclose(float(previous["width_end_um"]), float(current["width_start_um"]), rel_tol=0, abs_tol=1e-9):
+                    raise TransferInputError(f"{material_name} adjacent taper sections must join continuously in width.")
     materials = cfg.get("materials") or {}
     for key in ("diamond_n_real", "diamond_k_imag", "sin_n_real", "sin_k_imag",
                 "background_n_real", "background_k_imag", "diamond_source_or_sample_id",
@@ -386,9 +409,11 @@ def main() -> int:
     if args.geometry_only:
         report = reference_geometry_preview(cfg)
         text = json.dumps(report, indent=2)
-        if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(text + "\n", encoding="utf-8")
+        preview_output = args.output
+        if preview_output == DEFAULT_OUTPUT:
+            preview_output = ROOT / "results" / "reference_geometry" / "diamond_sin_preview.json"
+        preview_output.parent.mkdir(parents=True, exist_ok=True)
+        preview_output.write_text(text + "\n", encoding="utf-8")
         print(text)
         return 0
     shared_raw = args.shared_config.read_bytes()
