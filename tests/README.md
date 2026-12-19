@@ -36,3 +36,6 @@ MPB component energy fractions obtained after loading D = epsilon E are document
 The analytic slab cross-check independently solves the symmetric 1-D TE0 dispersion equation for the configured vertical film and checks that the 2-D strip MPB effective indices lie between the cladding index and the 1-D slab effective index. It is a scalar plausibility bound, not a second full-vector solver or device validation.
 
 The material audit checks intake completeness and status discipline. It does not decide whether a cited paper matches the actual film or cryogenic operating point.
+## Next-stage transfer and protocol gates
+
+Run `python tools/validate_next_stage_inputs.py --expect-template` and `python tests/verify_next_stage_input_gates.py` to verify that the diamond-to-SiN transfer and two-node spin-photon protocol input templates remain incomplete and unauthorized for simulation. These are template-integrity checks only; they do not calculate coupling, back-reflection, heralding probability or entanglement fidelity.
