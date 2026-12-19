@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "status": "INCOMPLETE_PROTOCOL_NOT_FROZEN",
+  "model_authorized": false,
+  "candidate_route": {
+    "value": "two_photon_interference",
+    "classification": "proposal_only",
+    "note": "The route is identified in the project README; the concrete TRIFLECT protocol is not yet derived or reviewed."
+  },
+  "spin_nodes": {
+    "qubit_definition": null,
+    "basis_state_labels": null,
+    "state_initialisation_map": null,
+    "selected_sn_v_optical_transition": null,
+    "spin_transition_frequencies_hz": null,
+    "optical_transition_frequencies_hz": null,
+    "magnetic_field_vector_and_units": null,
+    "selection_rules_source": null,
+    "readout_model": null
+  },
+  "photon_states": {
+    "encoding": null,
+    "polarisation_basis": null,
+    "temporal_wavepacket_definition": null,
+    "spectral_wavepacket_definition": null,
+    "spatial_mode_definition": null,
+    "normalisation_convention": null,
+    "emission_model_and_source": null
+  },
+  "excitation_and_timing": {
+    "pulse_sequence": null,
+    "pulse_areas": null,
+    "pulse_durations_and_units": null,
+    "inter_node_timing_reference": null,
+    "repetition_and_reset_sequence": null
+  },
+  "interferometer": {
+    "beamsplitter_unitary_and_source": null,
+    "input_port_assignment": null,
+    "phase_reference": null,
+    "path_length_difference_and_units": null,
+    "polarisation_compensation": null,
+    "optical_loss_model": null
+  },
+  "detection": {
+    "detector_model": null,
+    "detector_efficiency_and_source": null,
+    "dark_count_rate_and_units": null,
+    "timing_resolution_and_units": null,
+    "accepted_detection_patterns": null,
+    "coincidence_window_and_units": null
+  },
+  "heralding_and_feed_forward": {
+    "success_condition": null,
+    "conditional_two_spin_state_derivation": null,
+    "local_correction_by_detection_outcome": null,
+    "discarded_outcomes_and_reason": null,
+    "tomography_or_entanglement_witness": null
+  },
+  "noise_and_uncertainty": {
+    "spin_dephasing_model_and_parameters": null,
+    "spin_relaxation_model_and_parameters": null,
+    "spectral_diffusion_model_and_parameters": null,
+    "photon_indistinguishability_model": null,
+    "dark_count_and_false_herald_model": null,
+    "parameter_uncertainty_sources": null
+  },
+  "simulation": {
+    "framework_and_version": null,
+    "state_or_density_matrix_convention": null,
+    "solver_method": null,
+    "monte_carlo_trial_count": null,
+    "random_seed": null,
+    "convergence_criteria": null
+  },
+  "required_reported_metrics": [
+    "conditional two-spin density matrix for every accepted detector pattern",
+    "density-matrix trace and positivity checks",
+    "heralding probability with its conditioning convention",
+    "Bell-state fidelity with target-state definition",
+    "an entanglement witness or concurrence where applicable",
+    "photon indistinguishability and detector false-herald contributions",
+    "spin-coherence and parameter-sensitivity error budget"
+  ],
+  "review": {
+    "protocol_reviewed": false,
+    "physics_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Protocol specification only. No spin basis, transition, pulse sequence, detector pattern, conditional state, heralding probability or Bell fidelity has been selected or calculated. Do not infer these values from the ideal two-photon-interference concept."
+}
