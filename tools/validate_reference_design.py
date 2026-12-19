@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "design" / "reference_design_v0_1.json"
@@ -112,6 +113,30 @@ def validate() -> list[str]:
         errors.append("AlN resonant and off-resonant response context must remain separate")
     if actuator["reported_performance"]["dc_optical_transition_tuning_GHz_lower_bound"] != 20:
         errors.append("published AlN/SnV tuning benchmark mismatch")
+
+
+    # Parse every original reference drawing so malformed XML cannot silently enter the repo.
+    drawing_paths = [
+        "snv_single_sided_cavity_reference.svg",
+        "diamond_sin_taper_reference.svg",
+        "triflect_hybrid_cross_section_reference.svg",
+        "dbr_quarter_wave_reference.svg",
+        "aln_cantilever_strain_control_reference.svg",
+    ]
+    for filename in drawing_paths:
+        drawing = ROOT / "docs" / "drawings" / filename
+        if not drawing.is_file():
+            errors.append(f"missing reference drawing: {filename}")
+            continue
+        try:
+            ET.parse(drawing)
+        except ET.ParseError as exc:
+            errors.append(f"invalid SVG XML in {filename}: {exc}")
+    cavity_drawing = ROOT / "docs" / "drawings" / "snv_single_sided_cavity_reference.svg"
+    if cavity_drawing.is_file():
+        drawing_text = cavity_drawing.read_text(encoding="utf-8")
+        if '<circle cx="1500" cy="297" r="23" class="hole"/>' in drawing_text:
+            errors.append("SnV marker must be in the central diamond bridge, not inside a drawn air hole")
 
     if not cfg["integration_boundaries"]:
         errors.append("integration boundaries must be explicit")
