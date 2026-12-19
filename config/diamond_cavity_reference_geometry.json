@@ -33,7 +33,7 @@
     "taper_end_to_substrate_clearance_um": 60,
     "device_pitch_um": 3,
     "optional_holding_bar_width_nm": 200,
-    "centre_pitch_profile_method": "Published defect-pitch equation reconstructed from a_n, d, eta and N. Hole centres start at +/-a0/2 and then accumulate the reported centre-to-centre pitch sequence.",
+    "centre_pitch_profile_method": "For the published 2N-cell defect with N=7, place N=7 holes on each side (14 defect holes total). a0 sets the central pair separation; a1 through a(N-1) set subsequent within-defect hole spacings; aN is the interface pitch to the first mirror hole. The other side is mirrored.",
     "taper_radius_method": "Linear interpolation from 71 nm to 25 nm as an explicit engineering approximation, not a reported exact per-hole radius table.",
     "beam_length_um": null,
     "substrate_support_geometry": null,
@@ -628,6 +628,7 @@
     "This preset does not authorize the solver. The complete cavity has not been reconstructed from the paper's exact SEM/CAD data.",
     "The linear tapered-hole radius interpolation is an engineering approximation.",
     "The paper's 9 K performance data are not assigned to the TRIFLECT device.",
-    "Each weak-mirror count is preserved as a separate design variant."
+    "Each weak-mirror count is preserved as a separate design variant.",
+    "The explicit position reconstruction is a geometry interpretation of the published 2N-cell description and pitch law; validate against the source SEM/supplement before treating exact hole centres as device dimensions."
   ]
 }
