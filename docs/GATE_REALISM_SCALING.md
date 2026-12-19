@@ -16,7 +16,7 @@ The model decomposes pure dephasing using
 
 and requires \(T_2\leq 2T_1\). During gate duration \(t_g\), amplitude damping uses \(\gamma=1-e^{-t_g/T_1}\); pure dephasing applies the corresponding exponential coherence decay. The duration exposure ratios \(t_g/T_1\) and \(t_g/T_2\) are also reported per participant and at the worst participant.
 
-Control distortion is a coherent local rotation applied after the target gate. The accumulated angle combines a supplied pulse/control overrotation with \(2\pi\Delta f\,t_g\) from the supplied detuning. Crosstalk is a reduced-order independent local Z-phase-flip channel, with effective probability \(1-(1-p_{\mathrm{xt}})^m\) for \(m\) active spectators. Leakage is an externally supplied probability, assumed orthogonal to the computational target output for the adjusted metric.
+Control distortion is a coherent local rotation applied after the target gate. The accumulated angle combines a supplied pulse/control overrotation with \(2\pi\Delta f\,t_g\) from the supplied detuning. Crosstalk is a reduced-order independent local Z-phase-flip channel, with effective odd-parity probability \(\tfrac{1}{2}[1-(1-2p_{\mathrm{xt}})^m]\) for \(m\) active spectators. Leakage is an externally supplied probability, assumed orthogonal to the computational target output for the adjusted metric.
 
 The engine composes these channels as Kraus operators and calculates normalized-Choi process fidelity and average gate fidelity. It does not infer \(T_1\), \(T_2\), detuning, pulse distortion, leakage or crosstalk from a layout. The simplified channel is not a pulse-level Hamiltonian simulation, randomized-benchmarking measurement, full correlated-noise model or device-specific quantum process tomography.
 
