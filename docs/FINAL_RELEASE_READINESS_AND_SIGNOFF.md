@@ -103,3 +103,10 @@ The branch now includes:
 - a fail-closed process release evidence validator that checks the hashes of supplied PDK/GDS/layer-map and official report files.
 
 These additions have synthetic numerical tests only. No real TRIFLECT gate process matrix, DBR n,k table, measured system probability distribution, foundry PDK, physical mask layout or official DRC/LVS report has been supplied. As a result, the software has advanced, but the actual physical device, gate performance and fabrication release remain blocked.
+
+
+## v8.7 gate realism and scalability status
+
+A reduced-order gate-noise and manufacturing-sensitivity engine has been added. It models T1/T2 decoherence over the declared gate duration, coherent control rotation/detuning, spectator-induced phase crosstalk and leakage; it reports a Shapley error budget, topology/frequency/control-resource screens for 10/50/100 qubits, and conditional fabrication Monte Carlo yield from reviewed parameter sensitivities.
+
+The implementation is software-complete enough for synthetic CI checks, but its default input template is intentionally incomplete. No measured TRIFLECT T1/T2, calibrated pulse distortion, crosstalk matrix, leakage rate, 10/50/100-qubit frequency plan, foundry process distributions or physical sensitivity coefficients have been supplied. Therefore no numeric TRIFLECT gate fidelity, 80–90% yield, scalable-qubit capacity or fabrication readiness is established. Continue to mark the project **NOT RELEASED FOR FABRICATION** until the physical and foundry evidence gates are satisfied.
