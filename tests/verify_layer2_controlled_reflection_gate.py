@@ -139,6 +139,8 @@ def test_zero_structural_coherence_removes_control_entangling_action() -> None:
     f_coherent = coherent["metrics"]["conditional_choi_process_fidelity_given_accepted_reflection"]
     f_dephased = dephased["metrics"]["conditional_choi_process_fidelity_given_accepted_reflection"]
     assert f_dephased < f_coherent
+    assert dephased["metrics"]["structural_control_coherence_preserved"] is False
+    assert dephased["metrics"]["entangling_controlled_reflection_with_measured_coherence"] is False
     assert len(dephased["kraus_operators_after_structural_branch_dephasing"]) == 2
 
 
