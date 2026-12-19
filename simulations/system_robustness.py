@@ -31,6 +31,9 @@ def validate_review(config: dict[str, Any]) -> None:
         raise RobustnessInputError("status must be REVIEWED_SYSTEM_ROBUSTNESS_INPUT.")
     if config.get("model_authorized") is not True:
         raise RobustnessInputError("model_authorized must be true after architecture/input review.")
+    require_assumption = config.get("independence_assumption")
+    if not isinstance(require_assumption, str) or not require_assumption.strip():
+        raise RobustnessInputError("independence_assumption must document the factor-correlation assumption.")
     review = config.get("review") or {}
     for key in ("architecture_reviewed", "distribution_sources_reviewed"):
         if review.get(key) is not True:
@@ -48,21 +51,21 @@ def validate_factor(factor: Any, index: int, group: str) -> None:
     kind = factor.get("distribution")
     if kind == "uniform":
         low, high = float(factor["low"]), float(factor["high"])
-        if not 0 <= low <= high <= 1:
+        if not math.isfinite(low) or not math.isfinite(high) or not 0 <= low <= high <= 1:
             raise RobustnessInputError(f"{group}[{index}] uniform bounds must satisfy 0 <= low <= high <= 1.")
     elif kind == "normal_bounded":
         mean, std = float(factor["mean"]), float(factor["standard_deviation"])
         low, high = float(factor["low"]), float(factor["high"])
-        if not 0 <= low <= high <= 1 or not low <= mean <= high or std < 0:
+        if not all(math.isfinite(value) for value in (mean, std, low, high)) or not 0 <= low <= high <= 1 or not low <= mean <= high or std < 0:
             raise RobustnessInputError(f"{group}[{index}] has invalid bounded-normal parameters.")
     elif kind == "beta_scaled":
         alpha, beta = float(factor["alpha"]), float(factor["beta"])
         low, high = float(factor["low"]), float(factor["high"])
-        if alpha <= 0 or beta <= 0 or not 0 <= low < high <= 1:
+        if not all(math.isfinite(value) for value in (alpha, beta, low, high)) or alpha <= 0 or beta <= 0 or not 0 <= low < high <= 1:
             raise RobustnessInputError(f"{group}[{index}] has invalid scaled-beta parameters.")
     elif kind == "constant":
         value = float(factor["value"])
-        if not 0 <= value <= 1:
+        if not math.isfinite(value) or not 0 <= value <= 1:
             raise RobustnessInputError(f"{group}[{index}] constant value must lie in [0,1].")
     else:
         raise RobustnessInputError(
