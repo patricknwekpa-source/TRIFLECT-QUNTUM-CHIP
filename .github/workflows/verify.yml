@@ -67,6 +67,18 @@ jobs:
           path: results/virtual_gate_benchmark/summary.json
           if-no-files-found: error
           retention-days: 30
+      - name: Generate and verify Layer 2 virtual controlled-reflection CZ benchmark
+        run: |
+          python -m py_compile simulations/layer2_virtual_gate_benchmark.py tests/verify_layer2_virtual_gate_benchmark.py
+          python simulations/layer2_virtual_gate_benchmark.py
+          python tests/verify_layer2_virtual_gate_benchmark.py
+      - name: Upload Layer 2 virtual gate benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-layer2-virtual-gate-${{ github.sha }}
+          path: results/layer2_virtual_gate/
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify physical cross-section input remains fail-closed
         run: python tests/verify_device_cross_section_gate.py
       - name: Compile device-specific solver and validator entry points
