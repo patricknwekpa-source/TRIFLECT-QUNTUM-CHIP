@@ -1,0 +1,98 @@
+# TRIFLECT advanced simulation methods
+
+**Scope: reproducible model implementations and input contracts. These are not fabricated-device results or independent validation.**
+
+This document records the next simulation layer added after the v8.4 input contracts. The default templates remain incomplete and model authorization remains false. Each solver refuses the template rather than inventing missing geometry, optical constants, material tensors or protocol choices.
+
+## 1. SiN waveguide: device-specific full-vector path
+
+The existing device-specific MPB entry point is `simulations/mpb_sin_device_waveguide.py`. It consumes a reviewed cross-section, traceable real lossless indices at the configured operating point, and at least two mesh resolutions and two substrate/cladding buffer scales. It reports mode branches, field arrays, and per-band effective-index mesh/domain changes.
+
+The current solver still has a model boundary: MPB uses real, nondispersive, lossless indices in this project configuration, and the vertical substrate boundary is periodic rather than an open radiation boundary. It is therefore not a final substrate-leakage or absorption model. Nonzero extinction or relevant anisotropy requires a different material representation/solver.
+
+Run only with a separate reviewed physical input file:
+
+```bash
+python tools/validate_device_cross_section.py --config config/device_cross_section_reviewed.json
+python simulations/mpb_sin_device_waveguide.py --device-config config/device_cross_section_reviewed.json
+```
+
+## 2. SnV diamond nanobeam cavity: 3-D FDTD
+
+Files:
+- `config/diamond_cavity_fdtd_template.json`
+- `simulations/diamond_nanobeam_cavity_3d.py`
+
+The implementation uses a finite rectangular diamond nanobeam, circular through-holes with a supplied symmetric period-scaling sequence, a point dipole at the supplied SnV position/orientation, PML boundaries, and Meep's Harminv resonance analysis. A second on-resonance DFT run obtains the vector electric field. The solver estimates the electric mode volume at the emitter position and dipole orientation by integrating `epsilon*|E|^2` over the non-PML volume and dividing by the local dipole-projected energy density. It then calculates an ideal on-resonance Purcell estimate from the simulated Q and local mode volume.
+
+The input schema deliberately limits this first version to a suspended nanobeam in a homogeneous, lossless, nondispersive background. It does not include a substrate, bonding layer, absorption, dispersion, anisotropy, strain disorder or spectral diffusion. The reported Purcell value is an idealized cavity-emitter estimate, not measured emission enhancement. The user-supplied cavity and emitter geometry must be dimensioned and reviewed before a physical interpretation is possible.
+
+Run with a separate reviewed input file:
+
+```bash
+python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
+```
+
+At least two mesh/PML convergence cases are required. The summary compares the last two cases for resonance wavelength, Q and mode volume; it marks the convergence tolerance result explicitly.
+
+## 3. Diamond-to-SiN transfer: 3-D modal S parameters
+
+Files:
+- `config/diamond_sin_transfer_fdtd_template.json`
+- `simulations/diamond_sin_transfer_3d.py`
+
+The first implemented transfer geometry is a vertically stacked, counter-tapered diamond/SiN waveguide pair in a homogeneous background. A straight diamond reference simulation normalizes the incident guided mode. Meep's mode decomposition at the input and output planes yields complex S11/S21 coefficients; the solver reports modal reflection, modal transmission and residual uncollected/radiated fraction. Alignment and wavelength cases are swept across the provided input list, and resolution/PML comparisons are recorded.
+
+This version is intentionally not a general substrate/bond-stack solver. It assumes real, constant, lossless indices and omits substrate and bonding-layer dispersion. The chosen geometry must match an approved physical layout before S parameters are treated as predictions for TRIFLECT. Complex S parameters also depend on the documented port reference planes.
+
+Run with a separate reviewed input file:
+
+```bash
+python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
+```
+
+## 4. AlN actuator: tensor-based quasi-static and photoelastic screen
+
+Files:
+- `config/aln_piezo_optical_template.json`
+- `simulations/aln_piezo_optical_model.py`
+
+The reduced-order constitutive solve uses the stress-form relation `T = C^E S - e^T E`. A uniform field is formed from the supplied voltage/electrode gap and direction. The strain solution supports an explicit list of zero-strain Voigt components, using a constrained linear solve. A supplied photoelastic tensor and optical polarization produce a first-order inverse-impermeability/index perturbation; a supplied optical-mode overlap converts that to a first-order resonance wavelength/frequency shift.
+
+All tensor records must already be transformed to the device coordinate system. The documented Voigt order is xx, yy, zz, yz, xz, xy, with engineering shear strains. This is not a 3-D piezoelectric finite-element model: it omits electrode fringing, real substrate clamping, actuator bending, nonlinear response, hysteresis, thermal effects and mechanical dynamics. The uniform-field and prescribed constraints are assumptions, not extracted device mechanics.
+
+Run with a separate reviewed tensor input file:
+
+```bash
+python simulations/aln_piezo_optical_model.py --config config/aln_piezo_optical_reviewed.json
+```
+
+## 5. Two-node spin-photon protocol: density-matrix engine
+
+Files:
+- `config/spin_photon_density_matrix_template.json`
+- `simulations/spin_photon_heralding.py`
+
+This general engine accepts two spin-photon pair density matrices, a 4x4 photon optical unitary, a complete detector POVM with an accepted flag per outcome, outcome-dependent two-spin corrections, a target Bell vector and explicitly supplied simple spin-noise/false-herald parameters. It tensors the pair states, applies the optical unitary and detector effects, traces out the photons, applies the corrections/noise, and calculates per-outcome/aggregate herald probability, Bell-state fidelity, concurrence and negativity. It checks Hermiticity, trace, positivity, unitarity and POVM completeness.
+
+The simulator does **not** define the TRIFLECT SnV basis, optical selection rules, photon encoding, beamsplitter transformation, detector click patterns or feed-forward. Those entries must be derived from the selected experiment and written to a reviewed configuration. A mathematical input file that is merely normalized is not automatically a physically realizable photonic Bell measurement. A synthetic ideal Bell-projection test is included solely to verify the tensor algebra.
+
+Run only after a complete protocol is reviewed:
+
+```bash
+python simulations/spin_photon_heralding.py --config config/spin_photon_protocol_reviewed.json
+```
+
+## 6. Automated checks and acceptance
+
+Run the model-gate and algebraic checks:
+
+```bash
+python tests/verify_advanced_numeric_models.py
+python tests/verify_3d_em_input_gates.py
+python tests/verify_next_stage_input_gates.py
+```
+
+CI compiles the two Meep 3-D solvers and verifies their default templates are blocked; the expensive 3-D physical runs require reviewed input data and are not fabricated as CI fixtures. The numeric-only tests use synthetic coefficients to verify linear algebra and ideal quantum-state transformations. Those fixtures are labelled synthetic and are not AlN measurements or TRIFLECT performance claims.
+
+The fabrication GDS remains conceptual/parameter-gated because the repository has no selected foundry/PDK, official layer map or DRC/LVS rule deck. No physical mask or fabrication release is produced by this simulation upgrade.
