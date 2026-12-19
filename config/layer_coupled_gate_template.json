@@ -1,0 +1,45 @@
+{
+  "schema_version": "TRIFLECT_LAYER_COUPLED_GATE_V1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "model_authorized": false,
+  "gate_name": null,
+  "target_unitary_4x4": null,
+  "layer2_control": {
+    "coordinate_definition": "One reviewed generalized structural/motional coordinate of Layer 2, sampled at the ordered interaction slots.",
+    "structural_coordinate_positions_nm": null
+  },
+  "interlayer_transfer": {
+    "mapping": "layer1_deformation_nm = gain_layer2_to_layer1 * layer2_coordinate_nm + offset_layer1_nm",
+    "gain_layer2_to_layer1": null,
+    "offset_layer1_nm": null,
+    "calibration_record": null,
+    "mediating_path": "State whether the calibrated response is mediated through Layer 3 photonics, an actuator/control signal, or another reviewed coupling path."
+  },
+  "layer1_reflection_response": {
+    "response_coordinate": "Layer 1 deformation coordinate in nm.",
+    "layer1_deformation_grid_nm": null,
+    "effective_reflection_kraus_operators": null,
+    "operator_definition": "For each response-grid coordinate, provide a complex 4x4 computational-spin Kraus operator for the accepted reflected optical branch. This is not a bare DBR reflectance. Include optical preparation, spin-conditioned Layer 1 scattering, output-mode selection/detection and feed-forward into a common logical frame."
+  },
+  "provenance": {
+    "layer2_motion_source": null,
+    "interlayer_transfer_calibration": null,
+    "layer1_reflection_characterization": null,
+    "optical_protocol_and_feedforward": null,
+    "logical_gate_specification": null,
+    "device_or_sample_id": null,
+    "operating_point": null,
+    "uncertainty_record": null
+  },
+  "review": {
+    "layer2_motion_reviewed": false,
+    "interlayer_transfer_reviewed": false,
+    "layer1_reflection_response_reviewed": false,
+    "logical_gate_reviewed": false,
+    "operator_composition_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "The model computes Layer 2 structural-control positions -> calibrated Layer 1 deformation -> interpolated spin-conditioned accepted-reflection Kraus operators -> time-ordered composite logical operation. Supply measured or independently validated transfer and reflection data. Bare reflectance, synthetic coordinates, or assumed mechanical coupling do not authorize a physical gate-fidelity claim. The current model supports one accepted reflection branch and does not separately resolve leakage or multiple detector outcomes."
+}
