@@ -46,7 +46,11 @@
   },
   "release_authorization": {
     "project_owner_approval_record": null,
+    "project_owner_approval_record_path": null,
+    "project_owner_approval_record_sha256": null,
     "foundry_or_process_owner_acceptance_record": null,
+    "foundry_acceptance_record_path": null,
+    "foundry_acceptance_record_sha256": null,
     "authorized_release_identifier": null
   },
   "notes": "Template only. The validator checks local evidence-file hashes and fail-closed status fields; it does not execute foundry DRC/LVS, certify a PDK, or authorize tape-out. Reports must be genuine outputs from the selected process/foundry and reviewed by qualified responsible parties. The existing conceptual GDS must not be used as a fabrication layout."
