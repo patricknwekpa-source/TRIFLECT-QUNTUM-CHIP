@@ -222,6 +222,9 @@ def validate_system_effects(effects: dict[str, Any]) -> dict[str, Any]:
     indistinguishability = _finite_probability(
         effects.get("photon_indistinguishability"), "photon_indistinguishability"
     )
+    _require_record(effects.get("photon_indistinguishability_evidence_record"), "photon_indistinguishability_evidence_record")
+    _require_record(effects.get("path_polarization_evidence_record"), "path_polarization_evidence_record")
+    _require_record(effects.get("spin_coherence_evidence_record"), "spin_coherence_evidence_record")
     spin = effects.get("spin_coherence")
     if not isinstance(spin, dict):
         raise ProtocolInputError("system_effects.spin_coherence is required.")
