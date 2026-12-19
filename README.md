@@ -51,7 +51,7 @@ The new integrated screen connects the available subsystem models into a candida
 
 A new literature-backed 619 nm reference concept records a single-sided SnV photonic-crystal cavity, diamond-to-SiN inverse-taper interface, AlN strain-actuator architecture and a 12-pair DBR starting stack. The component benchmarks come from separate research devices; their combination is a new integration hypothesis, not an already demonstrated device.
 
-The reference package keeps the 230 nm cavity design-table thickness versus approximately 180 nm post-etch thickness discrepancy visible, leaves unreported AlN cantilever dimensions unassigned, and does not authorize the physical solvers or fabrication. All numbers have source IDs and data classifications.
+The reference package keeps the 230 nm cavity design-table thickness versus approximately 180 nm post-etch thickness discrepancy visible, records the 7-cell/50 nm/8–15 µm/60 µm taper geometry from the cavity paper's Table II, leaves unreported AlN cantilever dimensions unassigned, and does not authorize the physical solvers or fabrication. All numbers have source IDs and data classifications.
 
 [Reference design report](docs/RESEARCH_BENCHMARKED_REFERENCE_DESIGN_V0_1.md) · [Machine-readable reference data](design/reference_design_v0_1.json) · [Reference validation script](tools/validate_reference_design.py)
 
