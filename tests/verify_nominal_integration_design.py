@@ -140,7 +140,7 @@ def main() -> int:
         "fit_method": "synthetic Lorentz pole for API validation only",
         "poles": [{"frequency_per_um": 3.0, "gamma_per_um": 0.02, "sigma": 0.01}],
     }
-    validate_lorentzian_material_model(synthetic_fit, [617, 619, 621], "synthetic")
+    validate_lorentzian_material_model(synthetic_fit, [617, 619, 621], "synthetic", 3.0)
     dispersion_medium = make_meep_medium(1.91, synthetic_fit)
     if dispersion_medium is None:
         raise AssertionError("Meep Lorentzian medium builder returned no medium.")
@@ -154,7 +154,7 @@ def main() -> int:
     bad_range = copy.deepcopy(synthetic_fit)
     bad_range["valid_wavelength_range_nm"] = [620, 630]
     try:
-        validate_lorentzian_material_model(bad_range, [617, 619, 621], "synthetic")
+        validate_lorentzian_material_model(bad_range, [617, 619, 621], "synthetic", 3.0)
     except TransferInputError:
         pass
     else:
