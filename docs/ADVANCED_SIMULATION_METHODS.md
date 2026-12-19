@@ -23,11 +23,11 @@ Files:
 - `config/diamond_cavity_fdtd_template.json`
 - `simulations/diamond_nanobeam_cavity_3d.py`
 
-The implementation uses a finite rectangular diamond nanobeam, circular through-holes with a supplied symmetric period-scaling sequence, a point dipole at the supplied SnV position/orientation, PML boundaries, and Meep's Harminv resonance analysis. A second on-resonance DFT run excites the resonator from a separately supplied mode-excitation point, spatially distinct from the SnV emitter location, to avoid placing the DFT excitation source at the evaluation point. The solver obtains the vector electric field and estimates the electric mode volume at the emitter position and dipole orientation by integrating `epsilon*|E|^2` over the non-PML volume and dividing by the local dipole-projected energy density. It then calculates an ideal on-resonance Purcell estimate from the simulated Q and local mode volume.
+The implementation uses a finite diamond nanobeam with either the legacy symmetric period-scaling sequence or explicit `hole_centres_x_um` / `hole_radii_um` arrays. This preserves nonuniform published defect pitches and a separately tapered hole-radius sequence. It uses a point dipole at the supplied SnV position/orientation, PML boundaries, and Meep's Harminv resonance analysis. A second on-resonance DFT run excites the resonator from a separately supplied mode-excitation point, spatially distinct from the SnV emitter location, to avoid placing the DFT excitation source at the evaluation point. The solver obtains the vector electric field and estimates the electric mode volume at the emitter position and dipole orientation by integrating `epsilon*|E|^2` over the non-PML volume and dividing by the local dipole-projected energy density. It then calculates an ideal on-resonance Purcell estimate from the simulated Q and local mode volume.
 
 The input schema deliberately limits this first version to a suspended nanobeam in a homogeneous, lossless, nondispersive background. It does not include a substrate, bonding layer, absorption, dispersion, anisotropy, strain disorder or spectral diffusion. The reported Purcell value is an idealized cavity-emitter estimate, not measured emission enhancement. The user-supplied cavity and emitter geometry must be dimensioned and reviewed before a physical interpretation is possible.
 
-Run with a separate reviewed input file:
+Run a reference-only geometry preview (no FDTD and no Q/Purcell calculation) with:\n\n```bash\npython simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reference_geometry.json --geometry-only\n```\n\nThe preset emits six weak-mirror variants, with explicit hole centres and radii. The 2N defect positions are reconstructed from the published pitch law; the tapered-mirror radius interpolation from the 71 nm mirror radius to the 25 nm minimum is an explicitly labelled engineering approximation. Beam length, support/anchor geometry, actual thickness, SnV coordinate/orientation and sample optical constants remain unassigned.\n\nRun a physical model only with a separate reviewed input file:
 
 ```bash
 python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
@@ -41,11 +41,11 @@ Files:
 - `config/diamond_sin_transfer_fdtd_template.json`
 - `simulations/diamond_sin_transfer_3d.py`
 
-The first implemented transfer geometry is a vertically stacked, counter-tapered diamond/SiN waveguide pair in a homogeneous background. A straight diamond reference simulation normalizes the incident guided mode. Meep's mode decomposition at the input and output planes yields complex S11/S21 coefficients; the solver reports modal reflection, modal transmission and residual uncollected/radiated fraction. Alignment and wavelength cases are swept across the provided input list, and resolution/PML comparisons are recorded.
+The legacy transfer geometry is a vertically stacked, counter-tapered diamond/SiN waveguide pair in a homogeneous background. The builder now also accepts a `geometry_um.taper_sections` list, allowing separate diamond and SiN taper sections with independently placed x-start/x-end coordinates and finite start/end widths. A straight diamond reference simulation normalizes the incident guided mode. Meep's mode decomposition at the input and output planes yields complex S11/S21 coefficients; the solver reports modal reflection, modal transmission and residual uncollected/radiated fraction. Alignment and wavelength cases are swept across the provided input list, and resolution/PML comparisons are recorded.
 
 This version is intentionally not a general substrate/bond-stack solver. It assumes real, constant, lossless indices and omits substrate and bonding-layer dispersion. The chosen geometry must match an approved physical layout before S parameters are treated as predictions for TRIFLECT. Complex S parameters also depend on the documented port reference planes.
 
-Run with a separate reviewed input file:
+Run a literature-reference geometry preview (no FDTD and no S-parameters) with:\n\n```bash\npython simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_reference_geometry.json --geometry-only\n```\n\nThe preview imports the published 260-to-50 nm diamond taper over 9 µm, 1 µm-to-nominal-zero SiN taper over 4 µm, 100 nm SiN thickness, 201 nm diamond reference thickness and approximately 21 µm overlap. The x placement of the tapers, vertical surface gap, substrate/oxide window/bond stack and port planes remain null. A physical run rejects zero-width taper tips and requires finite, reviewed taper positions.\n\nRun a physical model only with a separate reviewed input file:
 
 ```bash
 python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
@@ -116,7 +116,7 @@ python tests/verify_3d_em_input_gates.py
 python tests/verify_next_stage_input_gates.py
 ```
 
-CI compiles the two Meep 3-D solvers and verifies their default templates are blocked; the expensive 3-D physical runs require reviewed input data and are not fabricated as CI fixtures. The numeric-only tests use synthetic coefficients to verify linear algebra and ideal quantum-state transformations. Those fixtures are labelled synthetic and are not AlN measurements or TRIFLECT performance claims.
+CI compiles the two Meep 3-D solvers, checks both reference-geometry preview modes and verifies their default templates are blocked; the expensive 3-D physical runs require reviewed input data and are not fabricated as CI fixtures. The numeric-only tests use synthetic coefficients to verify linear algebra and ideal quantum-state transformations. Those fixtures are labelled synthetic and are not AlN measurements or TRIFLECT performance claims.
 
 The fabrication GDS remains conceptual/parameter-gated because the repository has no selected foundry/PDK, official layer map or DRC/LVS rule deck. No physical mask or fabrication release is produced by this simulation upgrade.
 
@@ -156,3 +156,11 @@ The input template is `config/gate_realism_scaling_template.json`; it is intenti
 `simulations/virtual_gate_benchmark.py` reads the explicit assumption set in `config/virtual_gate_benchmark_assumptions.json` and evaluates a generic two-qubit CNOT channel with T1/T2, control distortion/detuning, spectator phase crosstalk and leakage. It produces favourable, nominal and stress profiles, a Shapley error budget and synthetic 10/50/100-node network screens. The JSON report is written to `results/virtual_gate_benchmark/summary.json` and uploaded from CI.
 
 The current nominal values are 99.7982% normalized-Choi process fidelity, 99.8386% computational average gate fidelity and 99.7188% leakage-adjusted average gate fidelity. This is an **illustrative virtual benchmark only**: its gate, rates, duration, noise parameters, frequencies and threshold are analyst-selected. It is useful as a reproducible model demonstration and code-path benchmark, but it must not be reported as measured or validated TRIFLECT performance. See [VIRTUAL_GATE_BENCHMARK.md](VIRTUAL_GATE_BENCHMARK.md).
+
+## 14. Literature reference geometry import and fail-closed execution
+
+`config/diamond_cavity_reference_geometry.json` and `config/diamond_sin_reference_geometry.json` are geometry-reference presets, not physical solver inputs. Both carry `model_authorized=false`, `solver_authorized=false` and `fabrication_authorized=false`. Use `--geometry-only` to inspect imported geometry without running a Meep simulation. The cavity preview preserves explicit hole arrays for six weak-mirror variants. The transfer preview preserves published taper dimensions but leaves coordinate placement and stack separation unresolved.
+
+The physical cavity validator accepts either the legacy uniform-hole pitch representation or explicit per-hole centre/radius arrays. The physical transfer validator accepts the legacy single counter-taper profile or explicit per-section taper coordinates and widths. Both still require the normal reviewed status, material provenance, emitter/port geometry, review record, and numerical convergence. The transfer solver remains a homogeneous-background approximation and is not yet an exact model of the source paper's oxide-window PIC stack.
+
+Automated preview, Meep geometry-construction, invalid-tip and fail-closed tests are in `tests/verify_reference_solver_geometry.py`. These tests construct geometry objects only; they do not run physical FDTD, and test-fixture dimensions must not be copied into device configurations.
