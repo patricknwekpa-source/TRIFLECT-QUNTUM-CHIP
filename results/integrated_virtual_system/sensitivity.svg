@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="470" viewBox="0 0 1320 470">
+<rect width="1320" height="470" fill="#f4f7fb"/>
+<text x="42" y="40" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#17283f">TRIFLECT · Integrated virtual-system sensitivity</text>
+<text x="42" y="65" font-family="Inter,Arial,sans-serif" font-size="12" fill="#637087">Two-node conditional screen · synthetic AlN/cavity/link inputs · inherited MPB and legacy DBR results</text>
+<rect x="38" y="92" width="400" height="332" rx="12" fill="#fff" stroke="#d9e1ed"/>
+<text x="58" y="121" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#25364f">Photon indistinguishability</text>
+<g stroke="#e8edf4" stroke-width="1"><line x1="90" y1="168" x2="400" y2="168"/><line x1="90" y1="220" x2="400" y2="220"/><line x1="90" y1="272" x2="400" y2="272"/><line x1="90" y1="324" x2="400" y2="324"/><line x1="90" y1="376" x2="400" y2="376"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#65738a" text-anchor="end"><text x="82" y="172">99</text><text x="82" y="224">97</text><text x="82" y="276">95</text><text x="82" y="328">93</text><text x="82" y="380">91</text></g>
+<polyline points="90,313.5 167.5,250.6 245,213.0 322.5,200.4 400,187.8" fill="none" stroke="#2878bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#2878bd" stroke-width="2"><circle cx="90" cy="313.5" r="4"/><circle cx="167.5" cy="250.6" r="4"/><circle cx="245" cy="213" r="4"/><circle cx="322.5" cy="200.4" r="4"/><circle cx="400" cy="187.8" r="4"/></g>
+<text x="245" y="405" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">Indistinguishability (%)</text>
+<rect x="460" y="92" width="400" height="332" rx="12" fill="#fff" stroke="#d9e1ed"/>
+<text x="480" y="121" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#25364f">Diamond-to-SiN transfer</text>
+<g stroke="#e8edf4" stroke-width="1"><line x1="512" y1="168" x2="822" y2="168"/><line x1="512" y1="220" x2="822" y2="220"/><line x1="512" y1="272" x2="822" y2="272"/><line x1="512" y1="324" x2="822" y2="324"/><line x1="512" y1="376" x2="822" y2="376"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#65738a" text-anchor="end"><text x="504" y="172">0.40</text><text x="504" y="224">0.30</text><text x="504" y="276">0.20</text><text x="504" y="328">0.10</text><text x="504" y="380">0.00</text></g>
+<polyline points="512,330.3 615.3,289.4 718.7,238.8 822,172.4" fill="none" stroke="#2878bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#2878bd" stroke-width="2"><circle cx="512" cy="330.3" r="4"/><circle cx="615.3" cy="289.4" r="4"/><circle cx="718.7" cy="238.8" r="4"/><circle cx="822" cy="172.4" r="4"/></g>
+<text x="667" y="405" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">Transfer efficiency (%) · pair probability (%)</text>
+<rect x="882" y="92" width="400" height="332" rx="12" fill="#fff" stroke="#d9e1ed"/>
+<text x="902" y="121" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#25364f">AlN actuator voltage calibration</text>
+<g stroke="#e8edf4" stroke-width="1"><line x1="934" y1="168" x2="1244" y2="168"/><line x1="934" y1="220" x2="1244" y2="220"/><line x1="934" y1="272" x2="1244" y2="272"/><line x1="934" y1="324" x2="1244" y2="324"/><line x1="934" y1="376" x2="1244" y2="376"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="10" fill="#65738a" text-anchor="end"><text x="926" y="172">99.62</text><text x="926" y="224">99.56</text><text x="926" y="276">99.50</text><text x="926" y="328">99.44</text><text x="926" y="380">99.38</text></g>
+<polyline points="934,344.6 1027,230.0 1089,208.8 1151,230.8 1244,332.3" fill="none" stroke="#2878bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#2878bd" stroke-width="2"><circle cx="934" cy="344.6" r="4"/><circle cx="1027" cy="230" r="4"/><circle cx="1089" cy="208.8" r="4"/><circle cx="1151" cy="230.8" r="4"/><circle cx="1244" cy="332.3" r="4"/></g>
+<text x="1089" y="405" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#415168">Drive calibration error (%) · gate fidelity (%)</text>
+<text x="42" y="454" font-family="Inter,Arial,sans-serif" font-size="11" fill="#69778d">Scenario sweeps only. Transfer and actuator inputs are synthetic; the chart is not an uncertainty band or a device-performance forecast.</text>
+</svg>
