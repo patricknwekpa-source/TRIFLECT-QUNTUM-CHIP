@@ -53,3 +53,6 @@ The repository contains new source implementations for the SnV cavity FDTD scree
 
 
 **v8.6 implementation status:** the DBR complex-index TMM, process/average gate-fidelity engine, system robustness Monte Carlo and fabrication-release evidence validator are present on the review branch. Their templates remain incomplete. Synthetic tests do not constitute optical material data, a process-tomography result, actual system yield, or foundry approval.
+
+
+**v8.7 gate realism status:** the T1/T2, gate-duration, coherent-control, spectator-crosstalk and leakage channel engine is implemented with Shapley error attribution. The 10/50/100 network screen and fabrication-sensitivity Monte Carlo are present with synthetic tests. The gate-realism template remains incomplete; no physical coherence/control data, reviewed qubit-frequency graph, process distributions or validated sensitivity coefficients have been entered. These software additions do not establish gate fidelity, chip scalability, 80–90% process yield or foundry acceptance.
