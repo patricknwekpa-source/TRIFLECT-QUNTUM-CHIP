@@ -1,0 +1,183 @@
+{
+  "schema_version": "TRIFLECT_DIAMOND_CAVITY_NOMINAL_V0_2",
+  "status": "NOMINAL_RESEARCH_INPUT_NOT_AUTHORIZED",
+  "model_authorized": false,
+  "solver_authorized": false,
+  "fabrication_authorized": false,
+  "source_id": "CODREANU_PRX_2026",
+  "wavelength_nm": 619,
+  "design_reference": "design/nominal_integration_design_v0_2.json#/cavity",
+  "model_scope": "Candidate cavity geometry derived from the paper's 95 percent in-plane geometry scale and 188 nm cross-section. Not a complete substrate-supported model: the current cavity solver does not implement anchor/support blocks or the longitudinal output taper.",
+  "geometry_um": {
+    "beam_width_um": 0.26125,
+    "beam_thickness_um": 0.188,
+    "beam_length_um": 16.61681,
+    "hole_centres_x_um": [
+      -7.458405,
+      -7.262705,
+      -7.067005,
+      -6.871305,
+      -6.675605,
+      -6.479905,
+      -6.284205,
+      -6.088505,
+      -5.892805,
+      -5.697105,
+      -5.501405,
+      -5.305705,
+      -5.110005,
+      -4.914305,
+      -4.71956754,
+      -4.52756,
+      -4.33946798,
+      -4.15573,
+      -3.97590754,
+      -3.798815,
+      -3.622685,
+      -3.44559246,
+      -3.26577,
+      -3.08203202,
+      -2.89394,
+      -2.70193246,
+      -2.507195,
+      -2.311495,
+      -2.115795,
+      -1.920095,
+      -1.724395,
+      -1.528695,
+      -1.332995,
+      -1.137295,
+      -0.941595
+    ],
+    "hole_radii_um": [
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06745,
+      0.06120714245,
+      0.054964285849999996,
+      0.0487214283,
+      0.042478571699999995,
+      0.03623571415,
+      0.029992857549999998,
+      0.02375
+    ],
+    "emitter_position_xyz_um": [
+      -3.71075,
+      0,
+      0.006
+    ],
+    "emitter_dipole_orientation_xyz": [
+      0,
+      0.816496580927726,
+      0.5773502691896258
+    ],
+    "mode_excitation_position_xyz_um": [
+      -3.69575,
+      0,
+      0.006
+    ],
+    "suspended_nanobeam_in_uniform_background": false,
+    "output_taper": {
+      "x_start_um": -0.691595,
+      "x_end_um": 8.308405,
+      "width_start_um": 0.26125,
+      "width_end_um": 0.05,
+      "height_um": 0.188
+    },
+    "support": {
+      "type": "single-sided strong-mirror-side diamond anchor",
+      "offset_from_strong_mirror_um": 0.85,
+      "anchor_neck_width_um": 0.2,
+      "anchor_neck_length_um": 0.85,
+      "anchor_pad_xy_um": [
+        2,
+        2
+      ],
+      "anchor_pad_thickness_um": 0.188
+    }
+  },
+  "materials": {
+    "diamond_n_real": 2.4118695783354185,
+    "diamond_k_imag": 0,
+    "background_n_real": 1,
+    "background_k_imag": 0,
+    "diamond_source_or_sample_id": "ROOM_TEMPERATURE_TURRI_DISPERSION_PROXY_NOT_SAMPLE_DATA",
+    "background_source_or_sample_id": "IDEAL_AIR_BACKGROUND"
+  },
+  "simulation": {
+    "fractional_frequency_window": 0.02,
+    "convergence_cases": [
+      {
+        "resolution_pixels_per_um": 30,
+        "pml_thickness_um": 1,
+        "padding_um": [
+          1,
+          1,
+          1
+        ],
+        "run_time_after_sources": 200
+      },
+      {
+        "resolution_pixels_per_um": 40,
+        "pml_thickness_um": 1.2,
+        "padding_um": [
+          1.2,
+          1.2,
+          1.2
+        ],
+        "run_time_after_sources": 300
+      },
+      {
+        "resolution_pixels_per_um": 50,
+        "pml_thickness_um": 1.5,
+        "padding_um": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "run_time_after_sources": 400
+      }
+    ],
+    "relative_resonance_tolerance": 0.01,
+    "relative_q_tolerance": 0.05,
+    "relative_mode_volume_tolerance": 0.05
+  },
+  "review": {
+    "geometry_reviewed": false,
+    "materials_reviewed": false,
+    "boundary_conditions_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": [
+    "This config is intentionally blocked by status and authorization flags.",
+    "The current cavity solver cannot consume output_taper/support geometry; setting the review flags is insufficient until the solver is extended and the actual support geometry is reviewed.",
+    "Nominal SnV depth/orientation are candidate values; actual emitter class/location is sample-specific."
+  ]
+}

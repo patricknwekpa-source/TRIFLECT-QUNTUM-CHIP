@@ -55,6 +55,14 @@ The reference package keeps the 230 nm cavity design-table thickness versus appr
 
 [Reference design report](docs/RESEARCH_BENCHMARKED_REFERENCE_DESIGN_V0_1.md) · [Machine-readable reference data](design/reference_design_v0_1.json) · [Reference validation script](tools/validate_reference_design.py)
 
+## Nominal integrated design v0.2
+
+The follow-on nominal reference now fills the previous engineering input gaps with explicit, traceable starting values: a matched 95%-scale/188 nm SnV cavity candidate and emitter coordinate/dipole candidate; a positioned 21 µm diamond/SiN counter-taper with finite SiN tip; a 25 × 8 µm oxide-window baseline, direct-contact gap assumption and port planes; room-temperature optical-index proxies; 12-pair DBR layer thicknesses; and a first-mask AlN actuator geometry. Literature values, derived quantities and engineering choices are identified separately.
+
+**Important:** v0.2 is a complete nominal design scenario, not as-built device data. The two new solver configs remain unauthorized. The transfer model now accepts an ideal zero-gap interface and air as the external medium, but it remains lossless/nondispersive and needs sample-specific metrology/material data and human review. The cavity solver still lacks the support/substrate/output-taper model. No physical FDTD result is claimed.
+
+[Nominal design report](docs/NOMINAL_INTEGRATION_DESIGN_V0_2.md) · [Canonical design JSON](design/nominal_integration_design_v0_2.json) · [Nominal cavity input](config/diamond_cavity_nominal_v0_2.json) · [Nominal transfer input](config/diamond_sin_transfer_nominal_v0_2.json) · [Nominal design validator](tools/validate_nominal_integration_design.py)
+
 **Original dimensioned reference redraws:**
 
 ![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)

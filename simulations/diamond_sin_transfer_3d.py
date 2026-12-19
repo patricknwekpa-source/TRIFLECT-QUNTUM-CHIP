@@ -113,7 +113,11 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
         if g.get(key) in (None, "", [], {}):
             raise TransferInputError(f"geometry_um.{key} is required.")
     for key in required_geometry[:-1]:
-        if float(g[key]) <= 0:
+        value = float(g[key])
+        if key == "vertical_surface_gap_nm":
+            if value < 0:
+                raise TransferInputError("geometry_um.vertical_surface_gap_nm must be nonnegative.")
+        elif value <= 0:
             raise TransferInputError(f"geometry_um.{key} must be positive.")
     if not isinstance(g["alignment_cases"], list) or not g["alignment_cases"]:
         raise TransferInputError("alignment_cases must be a non-empty list.")
@@ -176,8 +180,8 @@ def validate_inputs(cfg: dict[str, Any]) -> None:
     for key in ("diamond_k_imag", "sin_k_imag", "background_k_imag"):
         if abs(float(materials[key])) > 1e-12:
             raise TransferInputError("This initial transfer model is lossless/nondispersive; nonzero k requires another solver setup.")
-    if not (float(materials["diamond_n_real"]) > float(materials["sin_n_real"]) > float(materials["background_n_real"]) > 1):
-        raise TransferInputError("Expected real-index ordering: diamond > SiN > background > 1 for this modal-port implementation.")
+    if not (float(materials["diamond_n_real"]) > float(materials["sin_n_real"]) > float(materials["background_n_real"]) >= 1):
+        raise TransferInputError("Expected real-index ordering: diamond > SiN > background >= 1 for this modal-port implementation.")
     background_regions = g.get("background_regions")
     if cfg["background_stack_model"] == "explicit_regions":
         if not isinstance(background_regions, list) or not background_regions:
@@ -246,8 +250,8 @@ def build_geometry(cfg: dict[str, Any], alignment: dict[str, Any], cell_x: float
     dh = float(g["diamond_height_um"])
     sh = float(g["sin_height_um"])
     gap = (float(g["vertical_surface_gap_nm"]) + float(alignment["vertical_gap_offset_nm"])) * 1e-3
-    if gap <= 0:
-        raise TransferInputError("Alignment case creates a nonpositive vertical gap.")
+    if gap < 0:
+        raise TransferInputError("Alignment case creates a negative vertical gap; zero-gap direct contact is permitted.")
     dy = float(alignment["lateral_offset_nm"]) * 1e-3
     diamond_z = gap / 2 + dh / 2
     sin_z = -gap / 2 - sh / 2
