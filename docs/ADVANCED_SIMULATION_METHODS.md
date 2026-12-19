@@ -119,3 +119,22 @@ python tests/verify_next_stage_input_gates.py
 CI compiles the two Meep 3-D solvers and verifies their default templates are blocked; the expensive 3-D physical runs require reviewed input data and are not fabricated as CI fixtures. The numeric-only tests use synthetic coefficients to verify linear algebra and ideal quantum-state transformations. Those fixtures are labelled synthetic and are not AlN measurements or TRIFLECT performance claims.
 
 The fabrication GDS remains conceptual/parameter-gated because the repository has no selected foundry/PDK, official layer map or DRC/LVS rule deck. No physical mask or fabrication release is produced by this simulation upgrade.
+
+
+## 8. Quantum gate fidelity
+
+The separate gate-channel analysis is in `simulations/quantum_gate_fidelity.py`, documented in [QUANTUM_GATE_FIDELITY.md](QUANTUM_GATE_FIDELITY.md). It uses a reviewed target unitary and a complete computational-space Kraus channel to compute normalized-Choi process fidelity and average gate fidelity. It also samples Haar-random input states and accepts separate leakage and channel-uncertainty inputs.
+
+The remote spin-photon engine's Bell-state fidelity is a state-overlap metric; it must not be substituted for an average gate fidelity. The default gate-characterization template is intentionally blocked.
+
+## 9. Complex-index DBR transfer matrix
+
+`simulations/dbr_dispersive_tmm.py` accepts a reviewed physical layer sequence and a CSV of wavelength- and temperature-specific complex refractive indices. It computes planar TE/TM reflectance, transmittance and absorptance. The data CSV is blank by default, and CI checks only synthetic Fresnel, quarter-wave and lossy-layer limits. The planar model does not include roughness, scattering, patterning or finite-size effects.
+
+## 10. System-level robustness
+
+`simulations/system_robustness.py` propagates supplied probability distributions for stage success factors and separately reports gate-fidelity distributions. It does not multiply gate fidelities into event success probability. Its independent sampling assumption means correlated wafer/process/spectral errors remain an open model upgrade.
+
+## 11. Fabrication release evidence gate
+
+`tools/validate_fabrication_release.py` validates SHA-256 values for a supplied PDK archive, physical GDS, layer map and sign-off reports, together with declared DRC/LVS/reliability and review fields. It does not execute foundry DRC/LVS, authenticate report authorship or authorize tape-out. The default template must remain blocked until genuine process-specific evidence exists.
