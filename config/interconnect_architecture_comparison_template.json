@@ -1,0 +1,42 @@
+{
+  "schema_version": "TRIFLECT_INTERCONNECT_COMPARISON_V1",
+  "status": "INCOMPLETE_NOT_AN_AUTHORIZED_ARCHITECTURE_COMPARISON",
+  "model_authorized": false,
+  "common_conditions": {
+    "spin_species": null,
+    "host_material": null,
+    "operating_wavelength_nm": null,
+    "operating_temperature_K": null,
+    "node_separation_m": null,
+    "source_quality_record": null,
+    "detector_configuration_id": null,
+    "detector_calibration_record": null,
+    "target_bell_state": null
+  },
+  "architectures": {
+    "triflect": {
+      "architecture_name": "TRIFLECT three-functional-layer interconnect",
+      "model_version": null,
+      "result_source": null,
+      "provenance_record": null,
+      "uncertainty_ensemble": null
+    },
+    "conventional": {
+      "architecture_name": "Conventional spin-photon interconnect baseline",
+      "model_version": null,
+      "result_source": null,
+      "provenance_record": null,
+      "uncertainty_ensemble": null
+    }
+  },
+  "review": {
+    "conditions_matched": false,
+    "baseline_reviewed": false,
+    "models_reviewed": false,
+    "uncertainty_method_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Both architectures must use identical paired scenario IDs and matched source/detector/wavelength/temperature/node-separation conditions. Each scenario requires herald probability per attempt, conditional Bell-state fidelity and attempt repetition rate. Generation rate is calculated as probability times repetition rate. Percentiles are not confidence intervals unless the scenario ensemble has a justified probability model. Do not fill with speculative numbers."
+}
