@@ -85,5 +85,21 @@ The branch now includes:
 - a generic spin-photon density-matrix and detector-POVM engine;
 - a single-sided SnV cavity-QED input-output reflection model with an explicit weak-excitation/one-port scope;
 - automated template gates and synthetic mathematical tests, wired into CI.
+- a normalized-Choi process/average gate-fidelity analysis engine with sampled state fidelities, leakage treatment and channel uncertainty ensembles;
+- a dispersive complex-index planar DBR TMM and blank sample-specific optical-constants intake table;
+- a system Monte Carlo engine for stage-success uncertainty and separate gate-fidelity distributions;
+- a fabrication-release evidence validator for PDK/GDS/layer-map/DRC/LVS/reliability report hashes and formal approval records.
 
 These additions improve the computational workflow but do not close any external evidence gate by themselves. No measured sample-specific n/k, dimensioned device drawings, AlN device-frame tensor package, reviewed SnV selection rules/cavity rates, frozen spin-photon protocol, physical prototype measurements or foundry process records were supplied. The existing GDS remains conceptual and must not be submitted for fabrication.
+
+
+## 8. v8.6 additional software and evidence gates
+
+The branch now includes:
+- quantum process fidelity and average gate fidelity analysis using a reviewed target unitary and complete CPTP Kraus channel;
+- separate Bell-state fidelity and gate-fidelity documentation to prevent metric conflation;
+- a complex n,k planar DBR transfer-matrix implementation with temperature/wavelength/sample provenance checks;
+- Monte Carlo propagation of supplied stage-success distributions, with gate-fidelity factors reported separately;
+- a fail-closed process release evidence validator that checks the hashes of supplied PDK/GDS/layer-map and official report files.
+
+These additions have synthetic numerical tests only. No real TRIFLECT gate process matrix, DBR n,k table, measured system probability distribution, foundry PDK, physical mask layout or official DRC/LVS report has been supplied. As a result, the software has advanced, but the actual physical device, gate performance and fabrication release remain blocked.
