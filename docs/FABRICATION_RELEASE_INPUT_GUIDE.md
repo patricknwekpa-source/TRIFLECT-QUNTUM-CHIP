@@ -19,3 +19,5 @@ python tools/validate_fabrication_release.py --config config/fabrication_release
 The checker does not run KLayout DRC, a foundry's proprietary rule deck, LVS, packaging simulation or cryogenic qualification. It verifies that the referenced files exist and their hashes match the supplied records. The issuing foundry and qualified responsible reviewers must still authenticate the reports and approve the release.
 
 A successful local hash check must not be described as independent foundry approval. No release status changes on the basis of the current conceptual GDS.
+
+The release contract requires local, hashed project-owner approval and foundry/process-owner acceptance records. The validator checks file presence and hashes only; it does not authenticate signatures or the issuing organizations.
