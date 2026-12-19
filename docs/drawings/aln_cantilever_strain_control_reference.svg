@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">AlN cantilever strain-control reference redraw</title>
+<desc id="desc">Original schematic redraw of the AlN piezoelectric cantilever and diamond quantum microchiplet experiment reported by Clark et al. in 2024. No cantilever dimensions are assigned because the source article does not report a complete dimensioned geometry.</desc>
+<defs>
+<style>
+.title{font:700 30px Arial,sans-serif;fill:#132238}.sub{font:16px Arial,sans-serif;fill:#4b5b70}
+.section{font:700 19px Arial,sans-serif;fill:#132238}.label{font:15px Arial,sans-serif;fill:#172b45}
+.small{font:13px Arial,sans-serif;fill:#42546a}.tiny{font:11px Arial,sans-serif;fill:#42546a}
+.dim{stroke:#34495e;stroke-width:1.5;fill:none}.guide{stroke:#72859b;stroke-width:1.2;stroke-dasharray:5 5}
+.aln{fill:#efc27d;stroke:#8d5c19;stroke-width:2}.diamond{fill:#aab6c5;stroke:#26384d;stroke-width:2}
+.sin{fill:#5b9bd5;stroke:#174a74;stroke-width:2}.oxide{fill:#e7edf4;stroke:#8796a8;stroke-width:1.5}
+.metal{fill:#b7bdc7;stroke:#3e4956;stroke-width:1.5}.note{fill:#fff8e9;stroke:#b98526;stroke-width:1.4}
+.callout{fill:#fff;stroke:#b5c1cf;stroke-width:1.3}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2878a8"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#fff"/>
+<text x="45" y="48" class="title">AlN cantilever strain-control interface — literature reference</text>
+<text x="45" y="76" class="sub">Clark et al., Nano Letters 24, 1316–1323 (2024), DOI 10.1021/acs.nanolett.3c04301</text>
+<text x="55" y="135" class="section">Schematic device concept (not to scale)</text>
+<!-- substrate -->
+<rect x="75" y="625" width="930" height="100" class="oxide"/>
+<text x="100" y="685" class="label">Carrier / photonic-chip support (exact stack not inferred)</text>
+<!-- SiN routing -->
+<rect x="235" y="590" width="660" height="28" class="sin"/>
+<text x="250" y="575" class="small">SiN optical routing / inverse taper access</text>
+<!-- actuator support -->
+<rect x="135" y="390" width="190" height="38" class="metal"/>
+<rect x="135" y="428" width="190" height="155" fill="#d5dde6" stroke="#63768a" stroke-width="2"/>
+<text x="145" y="480" class="label">Actuator anchor</text>
+<text x="145" y="505" class="small">Trench/undercut</text>
+<text x="145" y="525" class="small">region is shown</text>
+<!-- AlN cantilever -->
+<path d="M285 390 L810 390 L810 430 L285 430 Z" class="aln"/>
+<text x="440" y="375" class="label">AlN piezoelectric cantilever</text>
+<!-- trenches -->
+<path d="M325 430 L325 550 M780 430 L780 550" stroke="#8d5c19" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="335" y="555" class="small">Trenches confine motion and reduce actuator crosstalk</text>
+<!-- electrodes -->
+<rect x="350" y="350" width="300" height="18" class="metal"/>
+<rect x="350" y="452" width="300" height="18" class="metal"/>
+<text x="365" y="338" class="small">Electrodes (symbolic only)</text>
+<!-- QMC -->
+<rect x="590" y="280" width="365" height="95" rx="5" class="diamond"/>
+<text x="615" y="316" class="label">Diamond quantum microchiplet (QMC)</text>
+<text x="615" y="341" class="small">SnV nanostructure / optical interface</text>
+<circle cx="760" cy="321" r="7" fill="#be3b49" stroke="#fff" stroke-width="2"/>
+<text x="775" y="302" class="small">SnV position</text>
+<!-- arrows -->
+<path d="M720 250 L720 280" stroke="#2878a8" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="740" y="255" class="label">Cantilever deflection</text>
+<path d="M990 320 L1100 320" stroke="#2878a8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1110" y="325" class="label">Uniaxial strain in QMC</text>
+<!-- unknown dimension note -->
+<rect x="75" y="760" width="930" height="90" rx="12" class="note"/>
+<text x="100" y="792" class="label">Dimensions deliberately not assigned</text>
+<text x="100" y="819" class="small">Cantilever L/W, AlN thickness, electrode gap, anchor and trench sizes are not specified in the accessible main article.</text>
+<text x="100" y="840" class="small">Use the paper's SI/SEM/CAD data for metrology; do not scale dimensions from a schematic image.</text>
+<!-- performance -->
+<rect x="1040" y="130" width="500" height="720" rx="12" class="callout"/>
+<text x="1070" y="175" class="section">Reported reference measurements</text>
+<text x="1070" y="230" class="label">DC optical tuning</text>
+<text x="1070" y="260" class="title" style="font-size:30px">&gt;20 GHz</text>
+<text x="1070" y="288" class="small">with 60 V DC; on-chip hold power below 1 nW</text>
+<line x1="1070" y1="315" x2="1510" y2="315" class="guide"/>
+<text x="1070" y="355" class="label">AC resonant modulation</text>
+<text x="1070" y="385" class="title" style="font-size:30px">≈1.9 GHz</text>
+<text x="1070" y="413" class="small">0.25 V AC at 10 MHz mechanical resonance</text>
+<text x="1070" y="444" class="small">Off-resonance comparison: ≈0.1 GHz</text>
+<line x1="1070" y1="470" x2="1510" y2="470" class="guide"/>
+<text x="1070" y="510" class="label">Electrical / strain data</text>
+<text x="1070" y="540" class="small">Device capacitance ≈1 pF</text>
+<text x="1070" y="568" class="small">Strain susceptibility: −0.490±0.075 PHz/strain</text>
+<text x="1070" y="596" class="small">Second emitter: −0.436±0.071 PHz/strain</text>
+<text x="1070" y="624" class="small">SnV depth estimate: 75±5 nm (SRIM)</text>
+<line x1="1070" y1="650" x2="1510" y2="650" class="guide"/>
+<text x="1070" y="690" class="label">Interpretation boundary</text>
+<text x="1070" y="720" class="small">Published measurements/FEM for the cited device,</text>
+<text x="1070" y="745" class="small">not a calibrated TRIFLECT actuator response.</text>
+<text x="1070" y="775" class="small">Resonantly enhanced AC shift is not a DC tuning gain.</text>
+<text x="45" y="885" class="tiny">Original schematic redraw from the published architecture and reported measurements; not a copied paper figure, device CAD or fabrication drawing.</text>
+</svg>
