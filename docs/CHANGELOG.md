@@ -1,5 +1,19 @@
 # Change log
 
+## v8.4.0 — 2026-12-19
+
+- Added a direct Layer 2-to-Layer 1 controlled-reflection gate model: coherent Layer 2 logical trajectories are transferred through a calibrated interlayer response, then converted into spin-conditioned SnV cavity-reflection amplitudes and a two-qubit controlled operation.
+- Added explicit structural-branch coherence visibility, nonlocal controlled-phase analysis, accepted-reflection probability, conditional process metrics and input-dependence checks. The physical input template remains fail-closed.
+- Added a Layer 2 motion-to-Layer 1 cavity-response component model and retained the more general calibrated layer-coupled Kraus-operator composition path for higher-fidelity response data.
+- Added outcome-resolved heralded gate characterization with accepted detector outcomes, feed-forward, leakage effects and rules for when standard CPTP average gate fidelity is valid.
+- Added a matched TRIFLECT-versus-baseline architecture benchmark that keeps herald probability, conditional Bell-state fidelity and entanglement generation rate distinct.
+- Updated architecture documentation, model guides, input templates, regression tests and CI verification.
+- Merged as PR [#5](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/5), commit [f25d443](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/commit/f25d443b1d02e3a2d0a05bd71faad57c40eda45b).
+- Post-merge `main` workflow [50532581368](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50532581368) completed successfully: full-vector-waveguide, scientific-models and conceptual-gds all passed.
+
+**Evidence boundary:** these additions implement and test reduced-order models. Synthetic fixtures verify mathematical behavior only; they do not establish a fabricated device, measured coherence, calibrated interlayer transfer, experimental two-qubit gate operation or TRIFLECT hardware fidelity.
+
+
 ## v8.3.2 — 2026-12-19
 
 - Completed the direct frequency-versus-k higher-order survey and committed a compact result table/report.
