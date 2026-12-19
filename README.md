@@ -127,6 +127,19 @@ python tests/verify_remaining_upgrades.py
 
 The process-specific [fabrication release validator](tools/validate_fabrication_release.py) checks evidence-file hashes and declared sign-off fields; it does not run foundry DRC/LVS or authenticate a foundry report. See [the fabrication release input guide](docs/FABRICATION_RELEASE_INPUT_GUIDE.md).
 
+### Gate realism, 10/50/100-qubit scaling and fabrication yield
+
+The [gate realism and scale guide](docs/GATE_REALISM_SCALING.md) adds a review-gated channel model for T1/T2 decoherence, gate duration, control overrotation/detuning, spectator crosstalk and leakage. It reports a four-factor Shapley error budget, checks supplied 10-, 50- and 100-qubit frequency/connectivity/control-resource scenarios, and propagates reviewed fabrication sensitivities into Monte Carlo gate-yield estimates.
+
+The model is deliberately reduced-order. It requires traceable gate, coherence, frequency, topology, process-distribution and parameter-sensitivity inputs. The default [gate-realism template](config/gate_realism_scaling_template.json) is incomplete and blocked. Synthetic CI tests are not measured gate fidelity, 80–90% foundry yield or proof of scalable hardware.
+
+Run after preparing a separate reviewed input file:
+
+```bash
+python simulations/gate_realism_scaling.py --config config/gate_realism_scaling_reviewed.json
+python tests/verify_gate_realism_scaling.py
+```
+
 ## Advanced simulation methods
 
 The next-stage solver implementations and their model boundaries are documented in [ADVANCED_SIMULATION_METHODS.md](docs/ADVANCED_SIMULATION_METHODS.md).
