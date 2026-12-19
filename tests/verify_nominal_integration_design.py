@@ -16,12 +16,57 @@ from simulations.diamond_sin_transfer_3d import (
     build_geometry,
     validate_inputs as validate_transfer,
 )
+from simulations.diamond_nanobeam_cavity_3d import (
+    CavityInputError,
+    make_geometry as make_cavity_geometry,
+    validate_inputs as validate_cavity,
+)
 
 
 def main() -> int:
     errors = validate_nominal()
     if errors:
         raise AssertionError("Nominal design validator errors: " + "; ".join(errors))
+
+    cavity_path = ROOT / "config" / "diamond_cavity_nominal_v0_2.json"
+    cavity = json.loads(cavity_path.read_text(encoding="utf-8"))
+    cavity_shapes, _ = make_cavity_geometry(cavity)
+    expected_cavity_shapes = (
+        len(cavity["geometry_um"]["additional_blocks"])
+        + len(cavity["geometry_um"]["beam_segments"])
+        + 1
+        + len(cavity["geometry_um"]["hole_centres_x_um"])
+    )
+    if len(cavity_shapes) != expected_cavity_shapes:
+        raise AssertionError("Cavity geometry builder omitted support solids, beam taper segments or etched holes.")
+    # The nominal cavity must still reject a simulation until an independently
+    # reviewed input package is supplied.
+    try:
+        validate_cavity(cavity, float(cavity["wavelength_nm"]))
+    except CavityInputError:
+        pass
+    else:
+        raise AssertionError("Cavity solver accepted the unauthorized nominal v0.2 config.")
+    reviewed_cavity = copy.deepcopy(cavity)
+    reviewed_cavity["status"] = "REVIEWED_CAVITY_FDTD_INPUT"
+    reviewed_cavity["model_authorized"] = True
+    reviewed_cavity["review"] = {
+        "geometry_reviewed": True,
+        "materials_reviewed": True,
+        "boundary_conditions_reviewed": True,
+        "reviewer_role": "automated-unit-test-only",
+        "review_date": "2099-01-01",
+        "review_record": "synthetic test fixture; not a real engineering review",
+    }
+    validate_cavity(reviewed_cavity, float(cavity["wavelength_nm"]))
+    missing_support = copy.deepcopy(reviewed_cavity)
+    missing_support["geometry_um"]["additional_blocks"] = []
+    try:
+        validate_cavity(missing_support, float(cavity["wavelength_nm"]))
+    except CavityInputError:
+        pass
+    else:
+        raise AssertionError("Non-suspended cavity accepted missing support geometry.")
 
     nominal_path = ROOT / "config" / "diamond_sin_transfer_nominal_v0_2.json"
     nominal = json.loads(nominal_path.read_text(encoding="utf-8"))
