@@ -1,0 +1,584 @@
+{
+  "schema_version": "TRIFLECT_NOMINAL_INTEGRATION_DESIGN_V0_2",
+  "revision": "0.2",
+  "status": "NOMINAL_ENGINEERING_REFERENCE_NOT_AS_BUILT_DEVICE_DATA",
+  "classification": "Complete nominal engineering reference; assumptions are explicit and do not authorize physical fabrication or claim sample-specific measurement.",
+  "design_intent": "Freeze a single coherent 619 nm SnV / diamond nanobeam / exposed-SiN / AlN strain-control / DBR reference architecture so numerical design studies can proceed with no hidden null-valued parameters.",
+  "authorizations": {
+    "solver_authorized": false,
+    "fabrication_authorized": false,
+    "physical_measurement_claim": false
+  },
+  "operating_point": {
+    "target_wavelength_nm": 619,
+    "target_temperature_K": [
+      2,
+      4
+    ],
+    "temperature_basis": "Project requirement. Material constants below are a room-temperature/reference baseline unless explicitly stated. No validated 2-4 K correction is asserted.",
+    "optical_frequency_THz": 484.31738
+  },
+  "coordinate_frames": {
+    "common_frame": {
+      "x": "nanobeam and optical propagation axis",
+      "y": "in-plane transverse direction",
+      "z": "surface-normal direction",
+      "origin": "SnV defect-cavity center; nanobeam mid-plane z=0"
+    },
+    "crystal_alignment": {
+      "nanobeam_axis": "diamond <110>",
+      "surface": "(001) reference plane",
+      "basis_note": "Use the Codreanu et al. <110>-aligned nanobeam frame for the transition dipole candidates; verify actual crystal orientation from wafer X-ray / Laue / vendor orientation data."
+    }
+  },
+  "cavity": {
+    "source": "Codreanu et al., Physical Review X 16, 021060 (2026), DOI 10.1103/z514-v4n6",
+    "source_url": "https://doi.org/10.1103/z514-v4n6",
+    "design_variant": "95 percent in-plane geometric scale; measured source-paper cross-section thickness 188 nm; weak-mirror count 1 selected as nominal first candidate, with all counts 1-6 retained for optimisation.",
+    "geometry_nm": {
+      "scale_factor_in_plane": 0.95,
+      "lattice_constant": 195.7,
+      "main_hole_radius": 67.45,
+      "beam_width": 261.25,
+      "diamond_thickness": 188,
+      "minimum_taper_hole_radius": 23.75,
+      "output_waveguide_end_width": 50,
+      "output_taper_length_um": 9,
+      "taper_to_bulk_substrate_clearance_um": 60,
+      "optional_holding_bar_width": 200,
+      "holding_bar_pitch_um": 3
+    },
+    "selected_cavity_hole_layout": {
+      "weak_mirror_cells": 1,
+      "hole_count": 35,
+      "hole_centres_x_um": [
+        -7.458405,
+        -7.262705,
+        -7.067005,
+        -6.871305,
+        -6.675605,
+        -6.479905,
+        -6.284205,
+        -6.088505,
+        -5.892805,
+        -5.697105,
+        -5.501405,
+        -5.305705,
+        -5.110005,
+        -4.914305,
+        -4.71956754,
+        -4.52756,
+        -4.33946798,
+        -4.15573,
+        -3.97590754,
+        -3.798815,
+        -3.622685,
+        -3.44559246,
+        -3.26577,
+        -3.08203202,
+        -2.89394,
+        -2.70193246,
+        -2.507195,
+        -2.311495,
+        -2.115795,
+        -1.920095,
+        -1.724395,
+        -1.528695,
+        -1.332995,
+        -1.137295,
+        -0.941595
+      ],
+      "hole_radii_um": [
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06745,
+        0.06120714245,
+        0.054964285849999996,
+        0.0487214283,
+        0.042478571699999995,
+        0.03623571415,
+        0.029992857549999998,
+        0.02375
+      ],
+      "geometry_origin_shift_from_defect_centre_um": 3.71075,
+      "beam_length_um": 16.61681,
+      "derivation": "The source's nominal hole positions/radii in the repository reference preset are uniformly scaled by 0.95 in-plane; x is recentered on the nominal beam envelope. The source's taper-hole radii use an explicitly labelled linear interpolation assumption.",
+      "radius_profile_status": "Engineering reconstruction; not a per-hole measured SEM profile."
+    },
+    "cavity_output_taper": {
+      "x_start_um": -0.691595,
+      "x_end_um": 8.308405,
+      "width_start_um": 0.26125,
+      "width_end_um": 0.05,
+      "length_um": 9,
+      "status": "Design choice within the published 8-15 um taper range; linear width interpolation is an engineering geometry, to be optimised."
+    },
+    "support_and_anchor": {
+      "topology": "Single-sided nanobeam; strong-mirror side attaches to bulk diamond substrate; output side remains released above substrate.",
+      "source_reported_anchor_offset_from_strong_mirror_um": 0.85,
+      "source_reported_substrate_clearance_at_taper_end_um": 60,
+      "source_reported_optional_holding_bar_width_um": 0.2,
+      "source_reported_holding_bar_pitch_um": 3,
+      "nominal_anchor_neck_width_um": 0.2,
+      "nominal_anchor_neck_length_um": 0.85,
+      "nominal_anchor_pad_xy_um": [
+        2,
+        2
+      ],
+      "nominal_anchor_pad_thickness_um": 0.188,
+      "pad_and_neck_status": "Proposed layout assumptions, not reported dimensions; require mechanical FEA and mask-rule review.",
+      "support_simulation_status": "Current cavity Meep solver does not yet include the bulk substrate, anchor, holding bar or longitudinal output taper. Do not interpret its suspended uniform-background result as a full supported-device simulation."
+    },
+    "source_measured_context": {
+      "thickness_nm": 188,
+      "thickness_context": "Measured SEM vertical thickness for the paper's 95%-scaled device geometry; distinct from the 230 nm nominal design-table thickness.",
+      "characterization_temperature_K": 9,
+      "max_quality_factor": 25400,
+      "quality_factor_uncertainty": 400,
+      "reduced_lifetime_cooperativity": 20.3,
+      "cooperativity_uncertainty": 1.1,
+      "coherent_cooperativity": 8.3,
+      "coherent_cooperativity_uncertainty": 1.2,
+      "data_classification": "Measurements on Codreanu et al. devices only; not TRIFLECT."
+    },
+    "optimisation_sweep": {
+      "weak_mirror_cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "in_plane_scale_factors": [
+        0.93,
+        0.95,
+        0.97,
+        1
+      ],
+      "output_taper_lengths_um": [
+        8,
+        9,
+        12,
+        15
+      ],
+      "notes": "Run mesh/domain convergence for each candidate before ranking; no optimum is asserted here."
+    }
+  },
+  "snv_emitter": {
+    "nominal_position_xyz_um": [
+      -3.71075,
+      0,
+      0.006
+    ],
+    "depth_below_top_surface_nm": 88,
+    "depth_uncertainty_nm": 16,
+    "coordinate_derivation": "For 188 nm membrane, top surface is z=+94 nm; an 88 nm implant depth gives z=+6 nm from the membrane mid-plane. x=0 is the defect-cavity centre before the beam-origin shift; y=0 is the centreline.",
+    "selected_transition_candidate": "transversal",
+    "dipole_orientation_candidates": {
+      "transversal_unit_vector_xyz": [
+        0,
+        0.816496580927726,
+        0.5773502691896258
+      ],
+      "axial_unit_vector_xyz": [
+        0.816496580927726,
+        0,
+        0.5773502691896258
+      ]
+    },
+    "selected_nominal_dipole_orientation_xyz": [
+      0,
+      0.816496580927726,
+      0.5773502691896258
+    ],
+    "mode_polarisation_reference": "Codreanu et al. model the transversal transition with y-polarised dipole in their defined <110> nanobeam frame.",
+    "assignment_status": "Candidate transition class selected for nominal simulation, not emitter-specific measurement. SnV site class / dipole must be confirmed by cryogenic polarisation-resolved spectroscopy.",
+    "mode_excitation_position_xyz_um": [
+      -3.69575,
+      0,
+      0.006
+    ],
+    "implantation_reference": "120Sn, 350 keV, 7 degree tilt; 88 +/- 16 nm projected depth. Implant dose in the cited work is process/sample-specific and is not prescribed as a TRIFLECT process."
+  },
+  "diamond_sin_transfer": {
+    "source": "Chen et al., Optica Quantum 2 (2024), DOI 10.1364/OPTICAQ.509233",
+    "source_url": "https://doi.org/10.1364/OPTICAQ.509233",
+    "coupler_length_um": 21,
+    "access_length_um": 2,
+    "diamond_waveguide_height_nm": 201,
+    "diamond_taper": {
+      "input_width_nm": 260,
+      "tip_width_nm": 50,
+      "length_um": 9,
+      "start_x_um": 1.5,
+      "end_x_um": 10.5
+    },
+    "sin_waveguide_thickness_nm": 100,
+    "sin_taper": {
+      "mathematical_reference_tip_nm": 0,
+      "finite_nominal_tip_nm": 10,
+      "wide_width_nm": 1000,
+      "length_um": 4,
+      "start_x_um": -10.5,
+      "end_x_um": -6.5
+    },
+    "overlap_length_um": 21,
+    "orientation": "Counter-taper: diamond narrows toward +x; SiN widens toward +x.",
+    "vertical_surface_gap_nm": 0,
+    "vertical_gap_definition": "Ideal direct-contact interface between diamond lower surface and exposed SiN upper surface after transfer printing; no permanent adhesive/bond layer is included in the nominal optical model.",
+    "lateral_offset_nm": 0,
+    "finite_tip_choice": "10 nm SiN tip selected as a finite manufacturable numerical starting point because the source's zero-width tip is a mathematical design limit, not a fabricated cross-section. Sweep 5, 10, 15 and 20 nm.",
+    "oxide_window": {
+      "length_um": 25,
+      "width_um": 8,
+      "etch_stop": "top surface of 100 nm SiN guide",
+      "window_margins_um": {
+        "longitudinal_each_end": 2,
+        "transverse_each_side": 3.5
+      },
+      "status": "Engineering dimensions selected to enclose the 21 um coupler plus 2 um access at each end; source describes an oxide window/socket but does not provide these exact dimensions."
+    },
+    "bonding_and_contact": {
+      "permanent_bond_layer": "none in nominal model",
+      "temporary_transfer_tool": "PDMS transfer stamp, removed after placement (source process)",
+      "residual_contamination_layer_thickness_nm": 0,
+      "residual_layer_note": "Zero is a model idealisation only. Actual residue, adsorbates and local standoff must be measured by cross-sectional imaging / AFM."
+    },
+    "background_stack": {
+      "default_background": "air",
+      "air_index": 1,
+      "buried_oxide_material": "SiO2",
+      "buried_oxide_thickness_um": 3,
+      "buried_oxide_index_at_619nm": 1.45743002432952,
+      "buried_oxide_note": "3 um BOX is an engineering baseline, not the exact Chen process dimension; sweep 1, 2, 3 and 4 um. Silicon handle wafer and top-cladding banks are approximated, not fully represented by the current block-stack Meep model.",
+      "top_cladding": "SiO2 banks outside the nominal 25 x 8 um window",
+      "window_region": "air above the exposed SiN guide, with the transferred diamond chiplet above it"
+    },
+    "optical_ports": {
+      "input": {
+        "medium": "diamond guide",
+        "x_um": -11,
+        "y_um": 0,
+        "z_um": 0.1005,
+        "plane_normal": "+x",
+        "mode": "fundamental TE-like eigenmode",
+        "deembedding_access_um": 0.5
+      },
+      "output": {
+        "medium": "SiN guide",
+        "x_um": 11.5,
+        "y_um": 0,
+        "z_um": -0.05,
+        "plane_normal": "+x",
+        "mode": "fundamental TE-like eigenmode",
+        "deembedding_access_um": 1
+      },
+      "source_plane": {
+        "x_um": -11.9,
+        "y_um": 0,
+        "z_um": 0.1005
+      },
+      "mode_span_y_um": 2.5,
+      "mode_span_z_um": 2.5,
+      "calibration_method": "Eigenmode decomposition with a straight-diamond reference run; save complex mode coefficients and power-normalisation metadata. De-embed measured connector/fibre/grating response separately.",
+      "port_plane_status": "Defined nominal coordinates; must be updated to the actual fabricated straight-guide sections and experimental reference planes."
+    },
+    "source_performance_reference": {
+      "aligned_transfer": 0.944,
+      "estimated_transfer_at_0p5deg": 0.91,
+      "classification": "Source-paper FDTD/alignment estimate, not a TRIFLECT simulation or measured device result."
+    },
+    "numerical_sensitivity": {
+      "wavelengths_nm": [
+        617,
+        619,
+        621
+      ],
+      "alignment_cases": [
+        {
+          "lateral_offset_nm": -100,
+          "vertical_gap_offset_nm": 0
+        },
+        {
+          "lateral_offset_nm": -100,
+          "vertical_gap_offset_nm": 25
+        },
+        {
+          "lateral_offset_nm": -100,
+          "vertical_gap_offset_nm": 50
+        },
+        {
+          "lateral_offset_nm": -50,
+          "vertical_gap_offset_nm": 0
+        },
+        {
+          "lateral_offset_nm": -50,
+          "vertical_gap_offset_nm": 25
+        },
+        {
+          "lateral_offset_nm": -50,
+          "vertical_gap_offset_nm": 50
+        },
+        {
+          "lateral_offset_nm": 0,
+          "vertical_gap_offset_nm": 0
+        },
+        {
+          "lateral_offset_nm": 0,
+          "vertical_gap_offset_nm": 25
+        },
+        {
+          "lateral_offset_nm": 0,
+          "vertical_gap_offset_nm": 50
+        },
+        {
+          "lateral_offset_nm": 50,
+          "vertical_gap_offset_nm": 0
+        },
+        {
+          "lateral_offset_nm": 50,
+          "vertical_gap_offset_nm": 25
+        },
+        {
+          "lateral_offset_nm": 50,
+          "vertical_gap_offset_nm": 50
+        },
+        {
+          "lateral_offset_nm": 100,
+          "vertical_gap_offset_nm": 0
+        },
+        {
+          "lateral_offset_nm": 100,
+          "vertical_gap_offset_nm": 25
+        },
+        {
+          "lateral_offset_nm": 100,
+          "vertical_gap_offset_nm": 50
+        }
+      ],
+      "finite_sin_tip_nm": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "contact_gap_nm": [
+        0,
+        5,
+        10,
+        20,
+        30
+      ],
+      "diamond_width_scale": [
+        0.95,
+        1,
+        1.05
+      ]
+    }
+  },
+  "material_baseline": {
+    "classification": "Room-temperature literature proxy / ideal lossless numerical baseline; not 2-4 K same-process characterization.",
+    "wavelength_nm": 619,
+    "diamond": {
+      "n_real": 2.4118695783354185,
+      "k_imag": 0,
+      "source": "Turri et al. dispersion equation as reproduced in CVD diamond handbook; calculated at 619 nm",
+      "temperature_status": "room-temperature dispersion proxy",
+      "formula": "n^2=1+4.658 lambda^2/(lambda^2-112.5^2), lambda in nm"
+    },
+    "silicon_nitride": {
+      "n_real": 1.91,
+      "k_imag": 0,
+      "source": "Vogt et al. thin-film SiNx optical constant at 633 nm for approximately 105 nm film; used as nearby-wavelength process proxy at 619 nm",
+      "temperature_status": "room-temperature, film-composition-dependent proxy",
+      "uncertainty_note": "Not the Chen sample's measured film index; repeat ellipsometry on actual 100 nm waveguide film."
+    },
+    "silica": {
+      "n_real": 1.45743002432952,
+      "k_imag": 0,
+      "source": "Malitson fused-silica Sellmeier equation, evaluated at 619 nm",
+      "temperature_status": "room-temperature fused-silica proxy"
+    },
+    "tantalum_pentoxide": {
+      "n_real": 2.12,
+      "k_imag": 0,
+      "source": "Legacy project assumption only; not a verified coating value"
+    },
+    "cryogenic_model": "Do not apply guessed thermal corrections. For 2-4 K runs, use measured cryogenic n(lambda,T)+i k(lambda,T) or a sourced cryogenic dispersion model for the exact films."
+  },
+  "dbr": {
+    "wavelength_nm": 619,
+    "pair_count": 12,
+    "stack_from_incident_diamond": [
+      "SiO2",
+      "Ta2O5"
+    ],
+    "assumed_indices": {
+      "SiO2": 1.45743002432952,
+      "Ta2O5": 2.12
+    },
+    "quarter_wave_layer_thickness_nm": {
+      "SiO2": 106.18005490259583,
+      "Ta2O5": 72.99528301886792
+    },
+    "total_thickness_um": 2.150104055057565,
+    "design_method": "Normal-incidence quarter-wave stack d=lambda/(4n), 12 pairs.",
+    "coating_model": "Ideal, lossless, isotropic and non-dispersive. Include angle/polarisation sweeps and thickness-error sweeps.",
+    "measurement_substitute": "Replace assumed Ta2O5/SiO2 n,k and nominal thicknesses by witness-coupon spectroscopic ellipsometry / reflectometry and cross-sectional thickness metrology before final device performance claims."
+  },
+  "aln_strain_actuator": {
+    "source": "Clark et al., Nano Letters 24, 1316-1323 (2024), DOI 10.1021/acs.nanolett.3c04301",
+    "architecture": "c-axis AlN piezoelectric cantilever mechanically coupled to diamond QMC; trenches confine motion.",
+    "reference_response": {
+      "dc_tuning_GHz_lower_bound": 20,
+      "hold_voltage_V": 60,
+      "hold_power_nW_upper_bound": 1,
+      "ac_voltage_V": 0.25,
+      "resonance_MHz": 10,
+      "resonant_modulation_GHz_approx": 1.9,
+      "off_resonance_modulation_GHz_approx": 0.1,
+      "capacitance_pF_approx": 1,
+      "strain_susceptibility_PHz_per_strain": -0.49,
+      "strain_susceptibility_uncertainty_PHz_per_strain": 0.075
+    },
+    "nominal_mask_starting_geometry": {
+      "cantilever_length_um": 30,
+      "cantilever_width_um": 5,
+      "aln_thickness_um": 0.5,
+      "electrode_material": "Ti/Au",
+      "adhesion_layer_nm": 10,
+      "metal_thickness_nm": 100,
+      "electrode_gap_um": 2,
+      "side_trench_width_um": 2,
+      "anchor_pad_xy_um": [
+        3,
+        3
+      ]
+    },
+    "geometry_status": "Explicit engineering starting assumptions only; source paper does not disclose a complete dimensioned cantilever/electrode CAD set. Not a FEM-optimised actuator and not a performance prediction.",
+    "material_model": "Use repository c-axis AlN elastic, piezoelectric, dielectric and photoelastic references; exact film constants, residual stress, crystal polarity and cryogenic coefficients require same-process characterisation.",
+    "design_sweeps": {
+      "cantilever_length_um": [
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "cantilever_width_um": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "aln_thickness_um": [
+        0.3,
+        0.5,
+        0.7
+      ],
+      "electrode_gap_um": [
+        1,
+        2,
+        3
+      ],
+      "target_mechanical_frequency_MHz": 10
+    }
+  },
+  "remaining_physical_verification": {
+    "status": "No missing numerical entry in the nominal reference package. The following are as-built measurements / process-specific verification and cannot be inferred from reasoning.",
+    "required_before_claiming_device_prediction": [
+      "Confirm actual diamond crystal cut/orientation, SnV site class, emitter lateral position and dipole polarisation by cryogenic spectroscopy.",
+      "Measure released cavity thickness, taper/sidewall profiles, support/anchor geometry and local strain by SEM/AFM/FIB cross-section and dimensional metrology.",
+      "Measure diamond-to-SiN standoff, residual interface contamination, oxide-window etch profile, BOX/handle wafer and local top-cladding geometry by cross-section and wafer/process records.",
+      "Measure actual SiN, diamond, SiO2, Ta2O5 and AlN n(lambda,T)+i k(lambda,T) for the same process stack, including 2-4 K data where performance is claimed.",
+      "Measure DBR layer thicknesses, roughness and spectral reflectance on a same-run witness coupon.",
+      "Calibrate experimental optical ports, grating/fibre/connector insertion losses, polarization basis and reference planes against a traceable optical power standard.",
+      "Measure AlN film thickness/polarity, electrode sheet resistance, residual stress and actuator frequency/strain transfer on test structures."
+    ],
+    "no_longer_unassigned_in_nominal_design": [
+      "nominal SnV position and candidate dipole vector",
+      "nominal diamond cavity thickness and selected 95 percent scaled reference layout",
+      "nominal support and anchor concept dimensions",
+      "nominal diamond/SiN taper positions, taper lengths and overlap",
+      "nominal oxide window, direct-contact gap and oxide stack",
+      "room-temperature proxy n,k baseline and cryogenic correction policy",
+      "nominal 12-pair DBR layer sequence and calculated thicknesses",
+      "nominal optical port planes and eigenmode normalisation method",
+      "nominal AlN cantilever/electrode mask starting dimensions"
+    ]
+  },
+  "sources": [
+    {
+      "id": "CODREANU_PRX_2026",
+      "doi": "10.1103/z514-v4n6",
+      "url": "https://doi.org/10.1103/z514-v4n6",
+      "role": "single-sided SnV cavity, 95 percent scaled geometry, measured 188 nm thickness, emitter orientation, output taper and support architecture"
+    },
+    {
+      "id": "CHEN_OPTICA_QUANTUM_2024",
+      "doi": "10.1364/OPTICAQ.509233",
+      "url": "https://doi.org/10.1364/OPTICAQ.509233",
+      "role": "diamond-to-SiN taper, 100 nm SiN, 21 um overlap, oxide window and transfer-print process"
+    },
+    {
+      "id": "CLARK_NANOLETT_2024",
+      "doi": "10.1021/acs.nanolett.3c04301",
+      "url": "https://doi.org/10.1021/acs.nanolett.3c04301",
+      "role": "AlN actuator architecture and measured SnV strain tuning response"
+    },
+    {
+      "id": "TURRI_DIAMOND_DISPERSION",
+      "url": "https://www.diamondmaterials.com/",
+      "role": "diamond refractive-index dispersion reference; evaluated for room-temperature proxy"
+    },
+    {
+      "id": "VOGT_SIN_2015",
+      "url": "https://refractiveindex.info/",
+      "role": "thin-film SiNx optical-constant proxy near 633 nm"
+    },
+    {
+      "id": "MALITSON_SILICA_1965",
+      "doi": "10.1364/JOSA.55.001205",
+      "url": "https://doi.org/10.1364/JOSA.55.001205",
+      "role": "fused-silica Sellmeier reference evaluated at 619 nm"
+    },
+    {
+      "id": "WANG_MICROMACHINES_2022",
+      "doi": "10.3390/mi13040513",
+      "url": "https://doi.org/10.3390/mi13040513",
+      "role": "c-axis AlN elastic, piezoelectric and dielectric reference coefficients"
+    },
+    {
+      "id": "LIU_BRUCH_TANG_AOP_2023",
+      "doi": "10.1364/AOP.479017",
+      "url": "https://doi.org/10.1364/AOP.479017",
+      "role": "AlN photoelastic reference compilation"
+    }
+  ]
+}
