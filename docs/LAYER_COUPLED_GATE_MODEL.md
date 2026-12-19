@@ -8,18 +8,17 @@ The current architecture note identifies Layer 2 as the source SnV spin node, La
 
 ## Implemented control chain
 
-For each ordered interaction slot (j):
+For each ordered interaction slot j:
 
-1. **Layer 2 control:** supply the generalized structural/motional coordinate (q_{2,j}) (the current implementation uses one coordinate in nm).
+1. **Layer 2 control:** supply the generalized structural/motional coordinate q2[j] (the current implementation uses one coordinate in nm).
 2. **Interlayer transfer:** map that coordinate onto the Layer 1 deformation coordinate using the reviewed calibration:
-   [
-   q_{1,j}=g_{21}q_{2,j}+b_{1}.
-   ]
-3. **Layer 1 reflection:** interpolate the measured or independently validated spin-conditioned accepted-reflection Kraus operator (K_1(q_{1,j})) from the Layer 1 response table.
+
+   q1[j] = gain_21 * q2[j] + offset_1
+
+3. **Layer 1 reflection:** interpolate the measured or independently validated spin-conditioned accepted-reflection Kraus operator K1(q1[j]) from the Layer 1 response table.
 4. **Logical operation:** compose the accepted reflected interactions in their physical order:
-   [
-   K_{\mathrm{gate}}=K_1(q_{1,N})\cdots K_1(q_{1,2})K_1(q_{1,1}).
-   ]
+
+   K_gate = K1(q1[N]) ... K1(q1[2]) K1(q1[1])
 
 Because the matrices need not commute, changing the Layer 2 movement sequence can change the logical operation even when the same set of structural positions is visited in a different order.
 
@@ -29,23 +28,23 @@ Each tabulated 4x4 complex matrix is the computational-spin Kraus operator for t
 
 **A bare DBR reflectance, mirror phase, or scalar optical transmission is not enough.** Those are component responses; they do not by themselves establish a logical two-qubit operation. The matrix must describe how the selected optical interaction acts on the logical spin basis.
 
-Each accepted-branch operator must be a contraction, (K^\dagger K\le I). The residual effect (I-K_{\mathrm{gate}}^\dagger K_{\mathrm{gate}}) is the combined rejected/no-herald branch in this first reduced model.
+Each accepted-branch operator must be a contraction: K†K <= I. The residual effect I - K_gate†K_gate is the combined rejected/no-herald branch in this first reduced model.
 
 ## Fidelity and success metrics
 
-For the composed operation (K=K_{\mathrm{gate}}), target logical unitary (U\), and computational dimension (d=4), the accepted-reflection effect is (E=K^\dagger K). The report gives:
+For the composed operation K = K_gate, target logical unitary U, and computational dimension d = 4, the accepted-reflection effect is E = K†K. The report gives:
 
-- accepted-reflection probability for a maximally mixed logical input, (\mathrm{Tr}(E)/4);
-- exact eigenvalue range of (E), which gives the minimum and maximum success probability over pure logical inputs;
+- accepted-reflection probability for a maximally mixed logical input: Tr(E)/4;
+- exact eigenvalue range of E, which gives the minimum and maximum success probability over pure logical inputs;
 - conditional normalized-Choi process overlap against the reviewed target;
 - success-weighted average gate fidelity among accepted reflected events;
-- standard CPTP average gate fidelity **only when** (E=pI), so the success probability is input-state independent.
+- standard CPTP average gate fidelity **only when** E = pI, so the success probability is input-state independent.
 
 If success depends on the input state, the model leaves the standard CPTP average-gate-fidelity field null and reports the success-weighted metric instead. It does not disguise a postselected, input-dependent operation as a deterministic gate.
 
 ## Required physical inputs
 
-The blank config/layer_coupled_gate_template.json is intentionally blocked. A separate reviewed input package needs:
+The blank [layer-coupled gate template](../config/layer_coupled_gate_template.json) is intentionally blocked. A separate reviewed input package needs:
 
 - the Layer 2 structural/motional coordinate sequence and its physical definition;
 - the calibrated transfer from that Layer 2 coordinate to the Layer 1 deformation coordinate, including the actual mediating path (for example, an actuator/control path or Layer 3 photonic response);
@@ -54,7 +53,7 @@ The blank config/layer_coupled_gate_template.json is intentionally blocked. A se
 - optical preparation, accepted output/detection branch and feed-forward definition;
 - device/sample identifiers, wavelength, temperature, magnetic/drive operating point, calibration provenance, uncertainty and independent review.
 
-The Layer 1 response grid is interpolated only inside its supplied range. Extrapolation is rejected. Every interpolated operator is rechecked for (K^\dagger K\le I).
+The Layer 1 response grid is interpolated only inside its supplied range. Extrapolation is rejected. Every interpolated operator is rechecked for K†K <= I.
 
 ## Scope and limitations of this first implementation
 
