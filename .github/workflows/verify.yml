@@ -45,7 +45,18 @@ jobs:
       - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
         run: |
           python -m py_compile simulations/quantum_gate_fidelity.py simulations/gate_realism_scaling.py simulations/system_robustness.py simulations/dbr_dispersive_tmm.py tools/validate_fabrication_release.py
-          python tests/verify_remaining_upgrades.py
+          python tests/verify_remaining_upgrades.py      - name: Generate and verify reproducible virtual gate-fidelity benchmark
+        run: |
+          python -m py_compile simulations/virtual_gate_benchmark.py tests/verify_virtual_gate_benchmark.py
+          python simulations/virtual_gate_benchmark.py
+          python tests/verify_virtual_gate_benchmark.py
+      - name: Upload virtual gate benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-virtual-gate-benchmark-${{ github.sha }}
+          path: results/virtual_gate_benchmark/summary.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify physical cross-section input remains fail-closed
         run: python tests/verify_device_cross_section_gate.py
       - name: Compile device-specific solver and validator entry points
