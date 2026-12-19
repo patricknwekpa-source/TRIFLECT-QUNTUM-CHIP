@@ -32,6 +32,7 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Cryogenic/loss/polarization system model | Partial photon distinguishability, stage-resolved efficiency, static Jones drift and T1/T2 thermal spin channels implemented | Blank input remains blocked; requires reviewed stage efficiencies, polarization data and cryogenic spin measurements; no device prediction yet |
 | Quantum gate fidelity | Kraus/Choi process and average gate-fidelity analysis implemented; physical run blocked | Requires a reviewed target unitary and complete process-characterized CPTP channel; Bell-state fidelity is not gate fidelity |
 | Heralded two-qubit gate characterization | Outcome-resolved trace-nonincreasing process, input-dependent herald probability and leakage-effect analysis implemented | No logical TRIFLECT gate is currently specified or measured; target unitary and reviewed process data remain required |
+| Layer-coupled reflected gate | Layer 2 structural motion mapped through a reviewed interlayer transfer to Layer 1 spin-conditioned reflection operators, composed into a logical operation | Reduced-order control-to-gate chain implemented; no physical transfer calibration or Layer 1 spin-conditioned reflection dataset supplied |
 | System robustness | Monte Carlo stage-success and gate-fidelity uncertainty engine implemented | Physical output requires sourced distributions; current tests use synthetic distributions |
 | Fabrication release | Evidence validator implemented; release blocked | No selected process/PDK, physical mask GDS, official DRC/LVS/reliability reports or signed release approval |
 
@@ -154,6 +155,7 @@ The next-stage solver implementations and their model boundaries are documented 
 - **Bosonic interference:** `simulations/bosonic_spin_photon_interference.py` models a four-mode single-photon optical network and the corresponding ten-dimensional two-photon Fock basis, including bosonic exchange amplitudes, exact output occupation patterns, conditional spin states and herald probability. Its assumptions and input contract are documented in [BOSONIC_SPIN_PHOTON_INTERFERENCE.md](docs/BOSONIC_SPIN_PHOTON_INTERFERENCE.md).
 - **System-level two-node model:** `simulations/triflect_system_performance.py` extends the bosonic model with partial distinguishability, path polarization Jones matrices, stage-resolved cavity/diamond-to-SiN/link losses, output path/detector efficiencies, and temperature/T1/T2-dependent spin noise. The model and evidence requirements are documented in [TRIFLECT_SYSTEM_LEVEL_QUANTUM_MODEL.md](docs/TRIFLECT_SYSTEM_LEVEL_QUANTUM_MODEL.md).
 - **Heralded logical-gate fidelity:** `simulations/triflect_heralded_gate_fidelity.py` analyses accepted detector outcomes, per-outcome computational Kraus maps, leakage effects, feed-forward into a common logical frame, input-dependent success probability and success-weighted conditional gate fidelity. It intentionally does not infer a logical gate from Bell-pair generation. See [TRIFLECT_HERALDED_GATE_FIDELITY.md](docs/TRIFLECT_HERALDED_GATE_FIDELITY.md).
+- **Layer-coupled reflected gate:** `simulations/layer_coupled_gate.py` maps a Layer 2 structural/motional control sequence through a calibrated interlayer transfer to a Layer 1 spin-conditioned reflected-branch Kraus response, then composes the resulting logical operation in time order. This is the architecture-specific control path; its blank input remains blocked until calibrated displacement transfer, Layer 1 response operators and target-gate evidence are reviewed. See [LAYER_COUPLED_GATE_MODEL.md](docs/LAYER_COUPLED_GATE_MODEL.md).
 - **Architecture benchmark:** `simulations/interconnect_architecture_comparison.py` compares TRIFLECT and a conventional spin-photon baseline using paired scenario IDs and matched source, detector, wavelength, temperature and node-separation conditions. It keeps herald probability, conditional Bell fidelity and entanglement generation rate separate. See [INTERCONNECT_ARCHITECTURE_COMPARISON.md](docs/INTERCONNECT_ARCHITECTURE_COMPARISON.md).
 - **Device-specific SiN:** `simulations/mpb_sin_device_waveguide.py` remains the reviewed-cross-section MPB path and requires actual dimensioned geometry and traceable n/k data.
 
@@ -183,6 +185,8 @@ python simulations/triflect_system_performance.py --expect-blocked
 python tests/verify_triflect_system_performance.py
 python simulations/triflect_heralded_gate_fidelity.py --expect-blocked
 python tests/verify_triflect_heralded_gate_fidelity.py
+python simulations/layer_coupled_gate.py --expect-blocked
+python tests/verify_layer_coupled_gate.py
 python simulations/interconnect_architecture_comparison.py --expect-blocked
 python tests/verify_interconnect_architecture_comparison.py
 python tests/verify_3d_em_input_gates.py
