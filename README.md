@@ -23,6 +23,7 @@ The three "layers" currently describe functional subsystems, not a signed-off ve
 | Material-source audit | Five material rows remain UNKNOWN; six literature references audited | No actual-device n/k data at 619 nm and 2–4 K; references remain literature-only |
 | Link budget | v6 stage-product arithmetic audit | Not a protocol-derived heralding probability or fidelity |
 | SnV cavity/Purcell | 3-D Meep FDTD solver implemented; physical run blocked | Requires reviewed nanobeam geometry, emitter position/orientation and sourced optical indices; no TRIFLECT Q/Purcell result yet |
+| SnV cavity-QED reflection | Single-sided input-output model implemented; physical run blocked | Requires sourced cavity/emitter rates and reviewed spin selection rules; no TRIFLECT spin-selective reflection result yet |
 | Diamond-to-SiN transfer | 3-D Meep modal S-parameter solver implemented; physical run blocked | Current solver assumes stacked counter-tapers in a homogeneous lossless background; reviewed geometry/materials and stack-specific extension may be needed |
 | AlN tuning | Tensor-based quasi-static/photoelastic model implemented; input blocked | Requires device-frame piezoelectric, elastic, dielectric and photoelastic tensors plus reviewed actuator/mode geometry; no TRIFLECT tuning result yet |
 | Two-node spin protocol | Generic density-matrix heralding engine implemented; TRIFLECT protocol not frozen | Requires reviewed spin-photon states, optical unitary, detector POVM, click patterns, corrections and noise data |
@@ -109,6 +110,7 @@ The integrated GDS is a **schematic hierarchy**, not physical layout geometry. P
 The next-stage solver implementations and their model boundaries are documented in [ADVANCED_SIMULATION_METHODS.md](docs/ADVANCED_SIMULATION_METHODS.md).
 
 - **3-D SnV cavity:** `simulations/diamond_nanobeam_cavity_3d.py` uses Meep FDTD/Harminv for resonance and Q, then DFT fields for an emitter-position/orientation-dependent mode-volume and ideal Purcell estimate. The default template remains blocked.
+- **SnV cavity-QED interface:** `simulations/sn_v_cavity_qed_input_output.py` computes one-port, weak-excitation spin-branch reflection amplitudes/phases and cooperativity from reviewed cavity/emitter rates and selection-rule flags. It does not derive those physical inputs.
 - **3-D diamond-to-SiN transfer:** `simulations/diamond_sin_transfer_3d.py` uses eigenmode-source and eigenmode-monitor decomposition for complex S11/S21, modal power balance, wavelength/alignment sweeps and resolution/PML comparisons. Its first geometry is a vertically stacked counter-taper pair in a homogeneous background, not a general substrate/bonding-stack model.
 - **AlN actuator:** `simulations/aln_piezo_optical_model.py` implements a uniform-field, linear tensor constitutive solve and optional first-order photoelastic resonance perturbation. It is not a finite-element actuator model.
 - **Two-node protocol:** `simulations/spin_photon_heralding.py` computes conditional spin density matrices, accepted-outcome herald probability, Bell fidelity, concurrence and negativity from explicit reviewed states, a photon unitary, a detector POVM and corrections. It does not invent the TRIFLECT protocol.
@@ -120,6 +122,7 @@ Typical commands after the corresponding reviewed input copies exist:
 
 ```bash
 python simulations/diamond_nanobeam_cavity_3d.py --config config/diamond_cavity_reviewed.json
+python simulations/sn_v_cavity_qed_input_output.py --config config/sn_v_cavity_qed_reviewed.json
 python simulations/diamond_sin_transfer_3d.py --config config/diamond_sin_transfer_reviewed.json
 python simulations/aln_piezo_optical_model.py --config config/aln_piezo_optical_reviewed.json
 python simulations/spin_photon_heralding.py --config config/spin_photon_protocol_reviewed.json
