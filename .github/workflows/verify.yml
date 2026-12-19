@@ -2,7 +2,7 @@ name: Verify TRIFLECT models and layout tools
 
 on:
   push:
-    branches: [main, repository-audit-hardening, prefabrication-virtual-platform, two-node-bosonic-interference, cryogenic-loss-polarization-model]
+    branches: [main, repository-audit-hardening, prefabrication-virtual-platform, two-node-bosonic-interference, cryogenic-loss-polarization-model, heralded-gate-fidelity-characterization]
   pull_request:
   workflow_dispatch:
 
@@ -40,7 +40,7 @@ jobs:
         run: python -m py_compile tools/audit_material_inputs.py simulations/analytic_slab_crosscheck.py
       - name: Verify quantum, AlN tensor and cavity-QED model checks
         run: |
-          python -m py_compile simulations/spin_photon_heralding.py simulations/bosonic_spin_photon_interference.py tests/verify_bosonic_spin_photon_interference.py simulations/triflect_system_performance.py tests/verify_triflect_system_performance.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
+          python -m py_compile simulations/spin_photon_heralding.py simulations/bosonic_spin_photon_interference.py tests/verify_bosonic_spin_photon_interference.py simulations/triflect_system_performance.py tests/verify_triflect_system_performance.py simulations/triflect_heralded_gate_fidelity.py tests/verify_triflect_heralded_gate_fidelity.py simulations/aln_piezo_optical_model.py simulations/sn_v_cavity_qed_input_output.py
           python tests/verify_advanced_numeric_models.py
       - name: Verify gate fidelity realism, network scaling, fabrication yield, system robustness, DBR and release gates
         run: |
