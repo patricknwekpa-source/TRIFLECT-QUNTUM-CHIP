@@ -165,7 +165,7 @@ def run_protocol(config: dict[str, Any]) -> dict[str, Any]:
         raise ProtocolInputError("All detector effects must form a complete POVM summing to identity.")
 
     noise = config.get("noise") or {}
-    depolarizing = float(noise.get("single_spin_depolarizing_probability"))
+    depolarizing = float(noise.get("single_spin_depolarizing_probability_per_node"))
     false_probability = float(noise.get("false_herald_probability_given_accepted"))
     if not 0 <= depolarizing <= 1 or not 0 <= false_probability <= 1:
         raise ProtocolInputError("Noise probabilities must lie in [0,1].")
