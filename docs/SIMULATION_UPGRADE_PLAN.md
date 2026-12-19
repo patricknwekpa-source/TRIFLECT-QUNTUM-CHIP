@@ -1,0 +1,98 @@
+# TRIFLECT simulation upgrade programme
+
+**Version:** v8 programme, 19 December 2026  
+**Purpose:** move the proposal from first-order component estimates toward defensible, reproducible component and system models.
+
+## Current v8 work completed
+
+The repository now has a second simulation layer in `simulations/triflect_v8_sensitivity_studies.py`. It runs:
+
+1. Oblique-incidence TE/TM reflectance for the ideal 12-pair planar DBR.
+2. A seeded Monte Carlo study of independent layer-thickness errors at analyst-selected standard deviations of 0.5, 1.0 and 2.0 nm.
+3. A scalar 2-D transverse Helmholtz waveguide estimate, with a mesh sweep and a width sweep.
+
+The outputs go under `results/v8_sensitivity/`. They are computational screening studies with assumed constant material indices, not measured device performance.
+
+### First feedback from those runs
+
+- **DBR angle dependence:** the ideal model gives 99.9702% at normal incidence and 619 nm. At an internal incidence angle of 20 degrees in diamond it gives about 99.87% for TE but only about 24.34% for TM at the same fixed wavelength. This is an angular/polarisation warning, not a finished coating design: the stopband shifts with angle, and the model omits material dispersion and absorption.
+- **DBR thickness screening:** with the chosen independent Gaussian layer-error scenarios, the 5th-percentile reflectance is about 99.9701%, 99.9697% and 99.9684% at sigma = 0.5, 1.0 and 2.0 nm. These sigma values are hypothetical sensitivity inputs, not a measured deposition process capability.
+- **Waveguide width screening:** the scalar 2-D model finds one bound mode for widths 220–420 nm and two for 460 and 500 nm, at 120 nm height. This is not a full-vector mode-count certification. The 300 nm result is an approximate effective index of about 1.5983 at a 20 nm mesh.
+- **Mesh behaviour:** at 300 nm width, the scalar estimate changes from about 1.6016 (30 nm grid) to 1.5964 (10 nm grid). Mesh convergence needs a finer grid and boundary/domain checks before this is used as a design value.
+
+## Priority order for the next simulations
+
+| Priority | Work package | Tool class | Required output | Current status |
+|---|---|---|---|---|
+| P0 | Freeze architecture and inputs | Geometry/material register | A single signed-off stack and parameter set | **Required before more detailed runs** |
+| P1 | Full-vector SiN mode solver | FDE/eigenmode solver | TE/TM fields, n_eff, n_g, confinement, mode count, loss estimate | Not run |
+| P2 | Dispersive DBR | Transfer matrix with complex n + measured witness | R/T vs wavelength, angle, TE/TM, thickness tolerance | First-order model only |
+| P3 | SnV nanobeam cavity | 3-D FDTD/FEM eigenmode | Resonance, Q, V_eff, local field, dipole overlap, Purcell estimate | Not run |
+| P4 | Diamond-to-SiN transfer | 3-D FDTD/EME | Coupling efficiency and reflection vs gap/alignment/taper geometry | Not run |
+| P5 | AlN actuator | Piezoelectric + structural + optical perturbation model | Displacement/strain vs voltage, resonance tuning, hysteresis and optical loss | Not run |
+| P6 | Spin-photon interface | Input-output/cavity-QED model | Spin-dependent scattering, cooperativity, branching, photon wavepacket | Not run |
+| P7 | Two-node protocol | Density-matrix / quantum trajectory model | Conditional spin state, heralding probability, Bell-state fidelity and error budget | Not run; protocol must be specified first |
+| P8 | System robustness | Monte Carlo / uncertainty propagation | Sensitivity of fidelity/rate to fabrication, spectral and detector errors | Not run |
+| P9 | Layout and fabrication review | Process-specific CAD + DRC/LVS | Foundry-compatible layout and sign-off report | Not started |
+
+## P1 — Full-vector waveguide model
+
+Use the actual cross-section, not just nominal width and height. Required geometry: SiN width/height, sidewall angle, top and bottom cladding, substrate, undercladding thickness, roughness assumptions and bend radius. Required optical inputs: wavelength-dependent complex refractive index for each layer and the intended polarisation.
+
+Outputs: vector E/H fields, effective index, group index, confinement fraction, polarisation fraction, higher-order modes, bend loss and parameter sweeps. Run at least three mesh resolutions and document convergence.
+
+Suitable routes:
+- Open-source MPB for fully vectorial eigenmodes and photonic-crystal problems; confirm the particular material/geometry assumptions fit its frequency-domain model.
+- Meep for FDTD, dispersive/anisotropic material modelling and transmission/reflection studies.
+- A commercial FDE/EME package such as Ansys Lumerical MODE or an equivalent solver if accessible.
+
+Do not treat the present scalar Helmholtz result as a substitute for P1.
+
+## P2 — DBR with realistic materials
+
+Replace single real refractive-index constants with sourced wavelength-dependent complex values n(lambda) + i k(lambda) for the actual SiO2 and Ta2O5 deposition processes. Include the substrate, real layer sequence, measured thicknesses, angle range inside the incident medium, TE/TM response, and any protective or bonding layers.
+
+First run a deterministic design sweep. Then propagate measured or vendor-specified thickness/index uncertainty. Do not assign a standard deviation based on guesswork and call it a process tolerance.
+
+## P3 — SnV nanobeam cavity
+
+The current cavity geometry is incomplete. Before a 3-D solve, provide the complete unit cell: beam width/thickness, hole shape/radii, pitch, taper/apodisation, termination, membrane/support geometry, substrate and boundary conditions. Provide SnV position, crystallographic orientation and dipole axis.
+
+Required outputs: resonance wavelength, Q (with radiative and absorptive contributions separated), mode volume, local field at the emitter, dipole/polarisation overlap, Purcell factor and tolerance sensitivity. Validate mesh and simulation-domain convergence. A published cavity Q or Purcell factor from another group's device is a benchmark, not a value to copy into TRIFLECT.
+
+## P4 — Diamond-to-SiN optical transfer
+
+Model the actual diamond membrane/nanobeam, taper or transfer region, bonding/air gap, SiN cross-section and alignment tolerances. Sweep wavelength, polarisation, lateral/vertical offset and gap. Report S-parameters and power balance, not just one coupling number.
+
+## P5 — AlN tuning and switching
+
+A credible AlN model needs crystal cut/orientation, piezoelectric tensor, dielectric and elastic tensors, electrode geometry, mechanical constraints, voltage limits, thermal boundary conditions and cryogenic material data. Couple the resulting strain/displacement to optical-frequency shifts using the appropriate strain-optic/photoelastic model. Record whether a predicted shift is accompanied by linewidth broadening, mode distortion or mechanical hysteresis.
+
+The 100 GHz tuning target remains a stretch target, not an established capability of the proposed device. A 2026 remote-SnV study reports local Stark tuning up to 4 GHz while maintaining optical coherence; this is a relevant benchmark but uses a different mechanism and does not set a universal upper bound for AlN strain tuning.
+
+## P6/P7 — Spin-photon and two-node quantum models
+
+Do not write a quantum simulation until the exact protocol is frozen. Required inputs are spin basis and transition frequencies, optical selection rules, photon encoding, pulse sequence, cavity input-output parameters, photon temporal/spectral/polarisation envelopes, beamsplitter/detector model, accepted herald patterns, feed-forward/local corrections, dark counts and spin decoherence channels.
+
+Then model the conditional two-spin density matrix. Report trace, positivity, success probability, Bell-state fidelity, an entanglement witness or concurrence, and sensitivity to imperfections. Include false-herald and detector-dark-count cases. A Hong-Ou-Mandel visibility value by itself is not a remote-spin-entanglement fidelity.
+
+QuTiP's open-system solvers (for example `mesolve` and `mcsolve`) are suitable after the Hamiltonian, collapse operators and measurement protocol are explicitly defined.
+
+## What to provide before the next modelling pass
+
+Fill in the templates under `config/` and `experiments/`, or provide equivalent source documents:
+
+1. **Architecture drawing:** identify whether "three layers" are vertically stacked physical layers or three functional subsystems connected optically. Mark the optical path and interfaces.
+2. **Geometry:** dimensioned cross-section and plan view for the SiN guide, diamond cavity, DBR, AlN actuator/electrodes, taper/gap and detector port.
+3. **Materials:** source DOI/URL or measured n, k, elastic, piezoelectric and photoelastic parameters at the target wavelength and temperature, including uncertainty.
+4. **SnV specification:** selected optical transition, crystal orientation, dipole/polarisation, magnetic field, temperature, spin initialisation/readout assumptions.
+5. **Process assumptions:** fabrication route, film deposition, etch geometry, alignment budget, bonding method, surface/sidewall roughness and available design rules.
+6. **Protocol:** spin and photon states, pulse sequence, beamsplitter/detector outcomes, herald condition and target observable.
+
+If a value is unknown, leave it blank and mark it unknown. Do not invent data to fill the table.
+
+## Acceptance rules
+
+A simulation is accepted into the repository only if it has: (a) source code and exact version/dependencies, (b) input file with provenance, (c) model equations and boundary conditions, (d) raw solver output or a reproducible export, (e) mesh/time/domain convergence, (f) validation against an analytic or published benchmark where possible, (g) uncertainty/sensitivity analysis, and (h) a feedback-log entry.
+
+A passing software test means the script runs. It does not mean the physics or device is experimentally validated.

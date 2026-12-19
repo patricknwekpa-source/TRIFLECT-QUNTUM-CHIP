@@ -1,0 +1,5 @@
+grid_step_nm,fundamental_neff,scalar_bound_mode_count,higher_order_neff,model_scope
+30.0,1.6015636121404548,1,,scalar 2-D transverse Helmholtz; rectangular isotropic cross-section; Dirichlet boundary
+20.0,1.5983493674948137,1,,scalar 2-D transverse Helmholtz; rectangular isotropic cross-section; Dirichlet boundary
+15.0,1.5972280563611945,1,,scalar 2-D transverse Helmholtz; rectangular isotropic cross-section; Dirichlet boundary
+10.0,1.5964281865592937,1,,scalar 2-D transverse Helmholtz; rectangular isotropic cross-section; Dirichlet boundary

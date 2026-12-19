@@ -1,0 +1,9 @@
+core_width_nm,core_height_nm,fundamental_neff,scalar_bound_mode_count,higher_order_neff,model_scope
+220,120.0,1.5557275392874244,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+260,120.0,1.5791513731243256,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+300,120.0,1.5983493674948062,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+340,120.0,1.6140067247853824,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+380,120.0,1.6268211864360573,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+420,120.0,1.637382468792944,1,,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+460,120.0,1.6461590360351197,2,1.468827487061702,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell
+500,120.0,1.6535149915867635,2,1.4892830925367238,scalar 2-D transverse Helmholtz at 20 nm grid; not full-vector Maxwell

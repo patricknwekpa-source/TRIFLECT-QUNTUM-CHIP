@@ -1,0 +1,183 @@
+{
+  "version": "TRIFLECT v8 sensitivity studies",
+  "provenance": "All model inputs are stated design assumptions; not project-device measurements.",
+  "dbr_angle_polarization": [
+    {
+      "incidence_angle_deg": 0,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 99.97018695502378
+    },
+    {
+      "incidence_angle_deg": 0,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 99.97018695502378
+    },
+    {
+      "incidence_angle_deg": 5,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 99.97368462594437
+    },
+    {
+      "incidence_angle_deg": 5,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 99.96514810911495
+    },
+    {
+      "incidence_angle_deg": 10,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 99.97874028562636
+    },
+    {
+      "incidence_angle_deg": 10,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 99.93004483081845
+    },
+    {
+      "incidence_angle_deg": 15,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 99.97444811425015
+    },
+    {
+      "incidence_angle_deg": 15,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 99.39011280098356
+    },
+    {
+      "incidence_angle_deg": 20,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 99.86817248651143
+    },
+    {
+      "incidence_angle_deg": 20,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 24.337438401109992
+    },
+    {
+      "incidence_angle_deg": 25,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 61.505784192099966
+    },
+    {
+      "incidence_angle_deg": 25,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 8.059107930749441
+    },
+    {
+      "incidence_angle_deg": 30,
+      "polarization": "TE",
+      "reflectance_at_619_pct": 54.89966068421529
+    },
+    {
+      "incidence_angle_deg": 30,
+      "polarization": "TM",
+      "reflectance_at_619_pct": 0.16801695199782823
+    }
+  ],
+  "dbr_layer_error_monte_carlo": [
+    {
+      "independent_layer_thickness_sigma_nm": 0.5,
+      "samples": 2000,
+      "mean_reflectance_pct": 99.97012922924941,
+      "median_reflectance_pct": 99.97013444124521,
+      "p05_reflectance_pct": 99.97007551851452,
+      "p95_reflectance_pct": 99.97016290486455,
+      "fraction_above_99_9_pct": 100,
+      "random_seed": 20261219
+    },
+    {
+      "independent_layer_thickness_sigma_nm": 1,
+      "samples": 2000,
+      "mean_reflectance_pct": 99.96995720215337,
+      "median_reflectance_pct": 99.9699816930101,
+      "p05_reflectance_pct": 99.96974461614464,
+      "p95_reflectance_pct": 99.97009036820239,
+      "fraction_above_99_9_pct": 100,
+      "random_seed": 20261219
+    },
+    {
+      "independent_layer_thickness_sigma_nm": 2,
+      "samples": 2000,
+      "mean_reflectance_pct": 99.9692786011118,
+      "median_reflectance_pct": 99.9693728595434,
+      "p05_reflectance_pct": 99.9684339603028,
+      "p95_reflectance_pct": 99.96980394371296,
+      "fraction_above_99_9_pct": 100,
+      "random_seed": 20261219
+    }
+  ],
+  "waveguide_2d_mesh_convergence": [
+    {
+      "grid_step_nm": 30,
+      "fundamental_neff": 1.6015636121404548,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "grid_step_nm": 20,
+      "fundamental_neff": 1.5983493674948137,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "grid_step_nm": 15,
+      "fundamental_neff": 1.5972280563611945,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "grid_step_nm": 10,
+      "fundamental_neff": 1.5964281865592937,
+      "scalar_bound_mode_count": 1
+    }
+  ],
+  "waveguide_2d_cross_section_sweep": [
+    {
+      "core_width_nm": 220,
+      "fundamental_neff": 1.5557275392874244,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 260,
+      "fundamental_neff": 1.5791513731243256,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 300,
+      "fundamental_neff": 1.5983493674948062,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 340,
+      "fundamental_neff": 1.6140067247853824,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 380,
+      "fundamental_neff": 1.6268211864360573,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 420,
+      "fundamental_neff": 1.637382468792944,
+      "scalar_bound_mode_count": 1
+    },
+    {
+      "core_width_nm": 460,
+      "fundamental_neff": 1.6461590360351197,
+      "scalar_bound_mode_count": 2,
+      "higher_order_neff": 1.468827487061702
+    },
+    {
+      "core_width_nm": 500,
+      "fundamental_neff": 1.6535149915867635,
+      "scalar_bound_mode_count": 2,
+      "higher_order_neff": 1.4892830925367238
+    }
+  ],
+  "limitations": [
+    "DBR model uses constant real refractive indices; no dispersion or absorption.",
+    "DBR assumes flat, parallel interfaces and ideal incidence; no roughness or coating stress.",
+    "Monte Carlo thickness sigmas are analyst-selected scenarios, not foundry process statistics.",
+    "Waveguide solver is scalar 2-D Helmholtz, not full-vector anisotropic Maxwell.",
+    "No SnV cavity, Purcell factor, AlN electromechanics, quantum trajectory or entanglement fidelity is simulated."
+  ],
+  "random_seed": 20261219,
+  "mc_samples_per_sigma": 2000
+}

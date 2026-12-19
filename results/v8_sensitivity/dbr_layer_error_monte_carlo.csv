@@ -1,0 +1,4 @@
+independent_layer_thickness_sigma_nm,samples,mean_reflectance_pct,median_reflectance_pct,p05_reflectance_pct,p95_reflectance_pct,fraction_above_99_9_pct,random_seed,model_scope
+0.5,2000,99.97012922924941,99.97013444124521,99.97007551851452,99.97016290486455,100.0,20261219,independent Gaussian layer errors; sigma is a scenario not a process specification
+1.0,2000,99.96995720215337,99.9699816930101,99.96974461614464,99.97009036820239,100.0,20261219,independent Gaussian layer errors; sigma is a scenario not a process specification
+2.0,2000,99.9692786011118,99.9693728595434,99.9684339603028,99.96980394371296,100.0,20261219,independent Gaussian layer errors; sigma is a scenario not a process specification

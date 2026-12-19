@@ -1,10 +1,13 @@
 # Documentation index
 
-- TRIFLECT_Quantum_Chip_Project_v7.md: current full architecture and first-order simulation report.
-- ARCHITECTURE.md: functional layer descriptions and quantum objective.
-- RESEARCH_ROADMAP.md: staged technical and experimental evidence gates.
-- EVIDENCE_REGISTER.md: status of calculations and missing evidence.
-- REFERENCES.md: literature context cited in v7.
-- CHANGELOG.md: major version decisions.
-
-README.md and EVIDENCE_ANCHORS.md are the short project entry points.
+- [TRIFLECT v7 architecture report](TRIFLECT_Quantum_Chip_Project_v7.md): current physics-corrected architecture and initial component calculations.
+- [Simulation upgrade programme](SIMULATION_UPGRADE_PLAN.md): ordered component-to-system simulation plan and the inputs required.
+- [v8 technical feedback](TECHNICAL_FEEDBACK_v8.md): feedback from the first sensitivity campaign.
+- [Recent literature feedback](RECENT_LITERATURE_FEEDBACK.md): 2026 SnV cavity/network benchmarks and novelty implications.
+- [Architecture](ARCHITECTURE.md): functional layers and quantum objective.
+- [Research roadmap](RESEARCH_ROADMAP.md): staged technical and experimental evidence gates.
+- [Evidence register](EVIDENCE_REGISTER.md): status of calculations and missing evidence.
+- [Feedback log](FEEDBACK_LOG.md): review comments and actions.
+- [Decision log](DECISION_LOG.md): architecture and modelling decisions.
+- [References](REFERENCES.md): literature and software documentation.
+- [Change log](CHANGELOG.md): major version decisions.

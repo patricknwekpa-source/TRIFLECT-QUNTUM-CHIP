@@ -1,10 +1,21 @@
-# 04 - Spin-photon quantum protocol
+# 04 — Spin-photon quantum protocol
 
-## Baseline: two-photon interference
+## Baseline research route: two-photon interference
 
-The v7 baseline is a research proposal: two SnV spin nodes each emit a photon correlated with their local spin; the photons interfere at a common balanced beamsplitter; selected detector outcomes may herald a non-classical correlation between stationary spins.
+The v7/v8 baseline is a proposal: two SnV spin nodes each emit a photon correlated with their local spin; photons interfere at a common beamsplitter; selected detection outcomes may herald a non-classical correlation between stationary spins.
 
-This is a conceptual protocol choice, not a completed derivation or simulation. The document does not yet establish spin-photon encoding, pulse sequence, transition selection, beamsplitter/detector outcome map, accepted heralding patterns, conditional two-spin density matrix, local corrections or fidelity.
+Remote two-photon interference between separate SnV centres has already been reported in the literature cited in [docs/REFERENCES.md](../docs/REFERENCES.md). TRIFLECT must therefore identify what its particular hybrid integration adds; it should not claim remote SnV interference as a new primitive.
+
+This remains a protocol direction, not a completed derivation or simulation. The following are still required:
+
+- define the spin basis, selected optical transition and photonic encoding;
+- specify optical pulse sequence, timing and polarisation;
+- derive accepted detector patterns and the conditional two-spin density matrix;
+- determine local corrections and define the entanglement witness or tomography;
+- model photon distinguishability, detector dark counts, false heralds and spin decoherence;
+- calculate heralding probability and fidelity from the derived conditional state.
+
+Two-photon interference alone demonstrates photon indistinguishability, not spin-spin entanglement.
 
 ## Stretch route: spin-dependent cavity reflection
 
@@ -16,4 +27,4 @@ Entanglement is correlation, not duplication of an unknown quantum state. A sepa
 
 ## Required next deliverable
 
-Derive the conditional state for each accepted detection pattern and specify an entanglement witness or tomography procedure before estimating heralding fidelity.
+Freeze a protocol specification and derive the conditional state for each accepted detection pattern before estimating heralding fidelity or a quantum-network rate.

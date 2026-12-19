@@ -1,9 +1,17 @@
-# 02 - SiO2/Ta2O5 DBR mirror
+# 02 — SiO2/Ta2O5 DBR mirror
+
+## Current calculations
 
 A normal-incidence, lossless, planar transfer-matrix model evaluates 12 alternating quarter-wave SiO2/Ta2O5 pairs at a 619 nm design wavelength. The assumed incident medium is diamond (n = 2.41), the exit medium is silica (n = 1.457), and the first layer adjacent to diamond is SiO2.
 
-The model gives about 99.9702% reflectance at 619 nm with the stated constant refractive indices. This reproduces the idealised v6 arithmetic.
+The normal-incidence calculation gives about 99.9702% reflectance at 619 nm. The v8 sensitivity study adds TE/TM response for internal incidence angles from 0 to 30 degrees and a seeded independent-layer thickness-error Monte Carlo.
 
-The calculation omits dispersion, absorption, roughness, interfacial layers, individual layer errors, angular and polarisation spread, substrate details, coating stress and coupling to a diamond nanobeam cavity. It is not a measured DBR spectrum or a simulation of the integrated cavity assembly.
+At 20 degrees internal incidence, the ideal fixed-wavelength model gives about 99.87% TE reflectance and 24.34% TM reflectance. This is a warning about angle/polarisation sensitivity at the fixed 619 nm wavelength, not a final coating prediction.
 
-Next: use traceable dispersive n and k values, the actual substrate/coating process, thickness uncertainty distributions and angular/polarisation conditions; compare with a measured witness sample.
+## Limitations
+
+The model uses constant real indices. It omits dispersion, absorption, roughness, interfacial layers, real substrate details, coating stress, measured angle distribution and coupling to the diamond nanobeam cavity. The Monte Carlo sigma values (0.5, 1 and 2 nm) are analyst-selected scenarios, not deposition-process capability.
+
+## Next work
+
+Use traceable dispersive n and k values for the actual SiO2/Ta2O5 deposition processes, the exact substrate and layer sequence, incidence-angle distribution, polarisation and measured layer-thickness statistics. Compare the predicted spectrum with a measured witness sample.

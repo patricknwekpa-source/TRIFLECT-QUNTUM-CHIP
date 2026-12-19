@@ -1,0 +1,20 @@
+TRIFLECT v8 first-priority sensitivity run
+Local runtime: Python 3.13.5, NumPy/SciPy/Matplotlib
+Command: python simulations/triflect_v8_sensitivity_studies.py --output-dir results/v8_sensitivity --mc-samples 2000
+Seed: 20261219
+
+Studies:
+1. DBR TE/TM reflectance vs internal incidence angle at 619 nm.
+2. 2,000-trial independent layer-thickness-error Monte Carlo at sigma 0.5, 1.0 and 2.0 nm.
+3. Scalar 2-D transverse Helmholtz waveguide mesh study at 30, 20, 15 and 10 nm.
+4. Scalar 2-D waveguide width sweep at 20 nm grid.
+
+Main outputs:
+- DBR normal incidence at 619 nm: 99.97019%.
+- At 20 degrees internal incidence: TE 99.86817%, TM 24.33744% (ideal constant-index planar model).
+- At sigma 2.0 nm independent per-layer error: p05 reflectance 99.96843% (hypothetical error scenario).
+- Scalar 2-D waveguide neff at 300 nm width: 1.59835 at 20 nm grid; 1.59643 at 10 nm grid.
+- Scalar 2-D mode count: one at 300 nm width, two at 460/500 nm in this screening model.
+
+Interpretation:
+These are simplified numerical screening outputs based on v6/v7 assumed indices and geometry. The thickness sigmas are not foundry process statistics. The waveguide model is scalar and isotropic, not full-vector Maxwell. These outputs do not establish physical device performance.

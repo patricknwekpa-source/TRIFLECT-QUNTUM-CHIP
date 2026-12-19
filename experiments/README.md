@@ -1,3 +1,5 @@
 # Experiments
 
-This directory records planned staged experiments. No fabricated TRIFLECT test devices or project-device measurements are currently included. Raw future data should be immutable, traceable to sample and calibration metadata, and kept separate from processed data.
+This directory records proposed staged experiments. No fabricated TRIFLECT test devices or project-device measurements are currently included.
+
+Use `measurement_metadata_template.csv` to record sample identity, observable, units, uncertainty, temperature, wavelength, polarisation, calibration and raw/processed file paths. Preserve raw data unchanged and separate it from processed data.

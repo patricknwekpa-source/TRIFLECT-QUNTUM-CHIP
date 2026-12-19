@@ -1,0 +1,15 @@
+incidence_angle_deg,polarization,reflectance_at_619_pct,model_scope
+0,TE,99.97018695502378,lossless isotropic planar TMM; constant n; incidence from diamond
+0,TM,99.97018695502378,lossless isotropic planar TMM; constant n; incidence from diamond
+5,TE,99.97368462594437,lossless isotropic planar TMM; constant n; incidence from diamond
+5,TM,99.96514810911495,lossless isotropic planar TMM; constant n; incidence from diamond
+10,TE,99.97874028562636,lossless isotropic planar TMM; constant n; incidence from diamond
+10,TM,99.93004483081845,lossless isotropic planar TMM; constant n; incidence from diamond
+15,TE,99.97444811425015,lossless isotropic planar TMM; constant n; incidence from diamond
+15,TM,99.39011280098356,lossless isotropic planar TMM; constant n; incidence from diamond
+20,TE,99.86817248651143,lossless isotropic planar TMM; constant n; incidence from diamond
+20,TM,24.337438401109992,lossless isotropic planar TMM; constant n; incidence from diamond
+25,TE,61.505784192099966,lossless isotropic planar TMM; constant n; incidence from diamond
+25,TM,8.059107930749441,lossless isotropic planar TMM; constant n; incidence from diamond
+30,TE,54.89966068421529,lossless isotropic planar TMM; constant n; incidence from diamond
+30,TM,0.16801695199782823,lossless isotropic planar TMM; constant n; incidence from diamond

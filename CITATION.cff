@@ -4,7 +4,7 @@ title: "TRIFLECT: Three-Layer Mirror-Inspired Spin-Photon Quantum Interconnect"
 authors:
   - family-names: Nwekpa
     given-names: Patrick
-version: 7.0.0
+version: 8.0.0
 date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP"
@@ -14,4 +14,5 @@ keywords:
   - spin-photon interfaces
   - silicon nitride
   - heralded entanglement
-  - computational modelling
+  - cavity quantum electrodynamics
+  - reproducible simulations

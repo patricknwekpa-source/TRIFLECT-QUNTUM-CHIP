@@ -1,0 +1,6 @@
+material,role,lambda_nm,temperature_K,crystal_orientation_or_film_process,polarization_or_tensor_axis,n_real,k_imag,elastic_or_piezo_tensor_reference,photoelastic_tensor_reference,uncertainty,source_doi_or_url,status,notes
+Si3N4,core,,,,,,,,,,,,UNKNOWN - fill from source or measurement
+SiO2,cladding,,,,,,,,,,,,UNKNOWN - fill from source or measurement
+AlN,actuator,,,,,,,,,,,,UNKNOWN - fill from source or measurement
+Diamond,SnV host,,,,,,,,,,,,UNKNOWN - fill from source or measurement
+Ta2O5,DBR high-index layer,,,,,,,,,,,,UNKNOWN - fill from source or measurement

@@ -2,18 +2,26 @@
 
 | Item | Current evidence | Classification | Remaining validation |
 |---|---|---|---|
-| Three-layer system concept | v7 architecture report | Proposed architecture | Protocol and subsystem integration review |
-| DBR | 99.9702% at 619 nm | First-order ideal planar TMM calculation | Dispersive/absorptive multilayer model and measured witness sample |
-| SiN waveguide | neff about 1.6109 at nominal cross-section | Scalar effective-index estimate | Full-vector eigenmode solver and loss measurement |
-| Option A link budget | about 7.58% using v6 factors | Arithmetic product, assumptions only | Protocol-specific input-output model and measured components |
-| Option B link budget | about 0.80% using v6 factors and ideal projection | Product-only estimate | Re-derive per-node chain and model indistinguishability/heralding |
-| SnV cavity | no TRIFLECT cavity result | Not simulated | 3-D eigenmode/FDTD or FEM with complete geometry and material data |
-| AlN tuning | design hypothesis | Not simulated | Electromechanical, strain-optic model and cryogenic measurement |
-| Spin-spin entanglement | intended research outcome | Not demonstrated | Protocol derivation, tomography/witness and independent review |
-| Fabrication | no GDS/PDK sign-off | Not fabrication ready | Select process and complete design-rule and packaging reviews |
+| Three-layer system concept | v7/v8 architecture documents | Proposed functional architecture | Dimensioned physical stack and protocol review |
+| DBR at normal incidence | 99.9702% at 619 nm | First-order ideal planar TMM | Dispersive/absorptive n,k, real stack and witness measurement |
+| DBR angular/polarisation sweep | TE/TM calculation at 0–30 degrees internal incidence | Ideal isotropic planar TMM | Actual ray-angle distribution, material dispersion and measured coating |
+| DBR thickness Monte Carlo | 2,000 samples per analyst-selected sigma of 0.5, 1.0 and 2.0 nm | Hypothetical independent-error sensitivity study | Replace sigma values with process data; include correlated/index errors |
+| SiN EIM waveguide | n_eff about 1.6109 at nominal cross-section | Scalar 1-D effective-index estimate | Full-vector solver |
+| SiN scalar 2-D waveguide | n_eff about 1.5964 at 10 nm grid; one bound scalar mode at 300 nm width | Scalar 2-D transverse Helmholtz screening | Full-vector anisotropic mode solver, domain/mesh convergence and measured loss |
+| Waveguide width sweep | Scalar model shows a second bound mode at 460 and 500 nm width | Design-screening result only | Full-vector TE/TM mode count and process geometry |
+| Option A link budget | about 7.58% using rounded v6 factors | Product-only arithmetic | Protocol-specific photon and spin model with measured inputs |
+| Option B link budget | about 0.80% using v6 factors and idealised 50% projection | Product-only arithmetic | Re-derive per-node chain and include indistinguishability/heralding |
+| SnV nanobeam cavity | no TRIFLECT cavity result | Not simulated | 3-D eigenmode/FDTD or FEM with complete geometry and material data |
+| Diamond-SiN transfer interface | no TRIFLECT result | Not simulated | 3-D FDTD/EME with alignment and gap sweeps |
+| AlN tuning | design hypothesis | Not simulated | Piezoelectric/structural/optical model and cryogenic measurement |
+| Spin-spin entanglement | intended research outcome | Not demonstrated | Protocol derivation, conditional-state model, tomography/witness and independent review |
+| Fabrication | no process-specific layout or DRC/LVS sign-off | Not fabrication ready | Select process and complete design-rule and packaging reviews |
 
-## Rules for changing status
+## Status rules
 
-- Move an item from planned to modelled only when code, inputs, outputs and method are recorded.
-- Move an item from modelled to measured only with traceable project-device data, calibration and uncertainty.
-- Move an item to independently reviewed only when a qualified reviewer has completed a documented review and permits that status to be stated.
+- **Proposed:** documented concept without a corresponding model or measurement.
+- **Modelled:** reproducible code, input provenance, methods, solver settings, convergence and outputs are recorded.
+- **Measured:** traceable data from a physical sample/device, with calibration, uncertainty and raw files.
+- **Independently reviewed:** a qualified reviewer completed a documented review and the permitted scope of that review is recorded.
+
+A passing software test does not convert a modelled quantity into a measured one. An external paper is a literature benchmark, not a TRIFLECT measurement.

@@ -1,4 +1,4 @@
-# TRIFLECT — Three-Layer Mirror-Inspired Spin-Photon Quantum Interconnect
+# TRIFLECT — Three-Layer Mirror-Inspired Spin–Photon Quantum Interconnect
 
 [![Verify](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml/badge.svg)](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
@@ -12,27 +12,28 @@
 
 ## Research objective
 
-- **Layer 2 - Source spin node:** prepare and control an SnV spin qubit and generate a spin-correlated photon.
-- **Layer 3 - Photonic interconnect:** route photons, stabilise optical paths, and support two-photon interference and detector readout.
-- **Layer 1 - Partner spin node:** provide a second SnV spin interface and local readout, participating in heralded remote spin-spin entanglement.
+- **Layer 2 - Source spin node:** prepare/control an SnV spin qubit and generate a spin-correlated photon.
+- **Layer 3 - Photonic interconnect:** route photons and support two-photon interference and detector readout.
+- **Layer 1 - Partner spin node:** provide a second SnV spin interface and local readout for a heralded remote spin-spin entanglement protocol.
 
-The mirror is a design metaphor. Entanglement does not copy an arbitrary unknown quantum state; the no-cloning theorem remains in force. Quantum-state transfer or teleportation would require a separate, fully specified protocol.
+The three "layers" are functional subsystems, not a signed-off vertical fabrication stack. The mirror is a design metaphor. Entanglement does not copy an arbitrary unknown quantum state; the no-cloning theorem remains in force.
 
-## Current evidence and status
+## Current simulation status
 
-| Area | Status |
-|---|---|
-| Three-layer functional architecture | Proposed and documented |
-| 12-pair SiO2/Ta2O5 DBR | First-order planar transfer-matrix simulation |
-| 120 nm x 300 nm SiN waveguide | Scalar slab + effective-index estimate |
-| Link budget | Arithmetic consistency audit only |
-| SnV nanobeam cavity and Purcell factor | Not simulated |
-| Diamond-SiN transfer interface | Not simulated |
-| Two-photon spin-entanglement protocol | Conceptual baseline; full conditional-state derivation outstanding |
-| AlN tuning actuator and cryogenic performance | Not simulated or measured |
-| Full-stack fabrication and testing | Not undertaken |
+| Work | Result | Model boundary |
+|---|---|---|
+| DBR normal incidence | 99.9702% at 619 nm | Ideal planar TMM, constant real n |
+| DBR angle/polarisation | TE/TM sweep to 30 degrees inside diamond | Isotropic, lossless planar TMM; no dispersion |
+| DBR thickness error | 2,000 seeded samples at sigma 0.5/1/2 nm | Hypothetical independent errors, not process capability |
+| SiN scalar EIM | n_eff about 1.6109 at nominal section | Scalar 1-D effective-index method |
+| SiN scalar 2-D cross-section | n_eff about 1.5964 at 10 nm grid | Scalar Helmholtz, not full-vector Maxwell |
+| Link budget | v6 multiplication audit | Product-only arithmetic, not entanglement fidelity |
+| SnV cavity/Purcell | Not simulated | Requires full 3-D geometry and optical constants |
+| Diamond-to-SiN transfer | Not simulated | Requires complete taper/gap geometry |
+| AlN tuning | Not simulated | Requires piezoelectric/structural/optical properties |
+| Two-node spin protocol | Not simulated | Conditional protocol not yet fully specified |
 
-All numerical inputs are design assumptions or idealisations, not measurements of a TRIFLECT device. Read [EVIDENCE_ANCHORS.md](EVIDENCE_ANCHORS.md) and [docs/EVIDENCE_REGISTER.md](docs/EVIDENCE_REGISTER.md) before interpreting any result.
+All inputs are design assumptions or idealisations, not measurements of a TRIFLECT device. The current models are screening calculations only.
 
 ## Reproduce
 
@@ -41,42 +42,55 @@ Use Python 3.12:
 ```bash
 python -m pip install -r requirements.txt
 python simulations/triflect_v7_simulations.py
+python simulations/triflect_v8_sensitivity_studies.py
 python verify.py
 ```
 
-Generated outputs are written to `results/v7_first_order/`.
+Outputs go under `results/v7_first_order/` and `results/v8_sensitivity/`. To use another output folder, pass `--output-dir PATH`. The v8 Monte Carlo sample count can be changed with `--mc-samples N`.
 
 ## Repository structure
 
-- 01_mode_profile/ - SiN cross-section and mode-profile scope.
-- 02_dbr_mirror/ - SiO2/Ta2O5 dielectric mirror model.
-- 03_diamond_cavity/ - planned SnV nanobeam cavity modelling; no cavity simulation is claimed.
-- 04_quantum_protocol/ - two-photon interference baseline and cavity-reflection stretch route.
-- config/ - machine-readable design assumptions.
-- simulations/ - reproducible first-order simulation code.
-- results/ - generated CSV, JSON, SVG/PNG plots and run log.
-- experiments/test_devices/ - staged component test plan; no fabricated test devices are claimed.
-- gds/ and layouts/ - reserved for future process-specific layouts; no GDS mask is supplied.
-- docs/ - architecture, evidence register, roadmap, references and versioned report.
-- tests/ and tools/ - software verification and repository utilities.
+- `01_mode_profile/` - SiN mode modelling and full-vector follow-up.
+- `02_dbr_mirror/` - SiO2/Ta2O5 mirror model.
+- `03_diamond_cavity/` - planned SnV nanobeam cavity modelling.
+- `04_quantum_protocol/` - two-photon interference baseline and cavity-reflection stretch route.
+- `config/` - design assumptions and material/geometry input templates.
+- `simulations/` - reproducible first-order and sensitivity scripts.
+- `results/` - generated CSV, JSON, SVG/PNG plots and run logs.
+- `experiments/test_devices/` - staged component test plan and measurement metadata template.
+- `gds/` and `layouts/` - reserved for process-specific design files; no GDS mask is supplied.
+- `docs/` - architecture, simulation upgrade plan, recent literature feedback, evidence register, roadmap and logs.
+- `tests/` and `tools/` - software verification and repository utilities.
 
-## Main documents
+## What should be simulated next
 
-- [TRIFLECT v7 full research report](docs/TRIFLECT_Quantum_Chip_Project_v7.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Research roadmap](docs/RESEARCH_ROADMAP.md)
-- [Evidence register](docs/EVIDENCE_REGISTER.md)
-- [References](docs/REFERENCES.md)
-- [Change log](docs/CHANGELOG.md)
+The ordered campaign is in [docs/SIMULATION_UPGRADE_PLAN.md](docs/SIMULATION_UPGRADE_PLAN.md). The next highest-value step is a **full-vector SiN mode solution** using the actual stack and sourced material parameters. In parallel, freeze the exact SnV transition and complete diamond nanobeam geometry before starting a 3-D cavity model.
+
+Use the blank input templates before adding missing data:
+- [Material properties](config/material_properties_template.csv)
+- [Geometry parameters](config/geometry_parameters_template.csv)
+- [Measurement metadata](experiments/measurement_metadata_template.csv)
 
 ## Evidence and publication rules
 
 1. Keep raw experimental data immutable and separate from processed data.
-2. Label digitised figure data as digitised, not raw measurements.
+2. Label digitised literature figures as digitised, not raw measurements.
 3. Mark synthetic data and model-generated curves explicitly.
-4. Record transition, wavelength, temperature, polarisation, geometry, uncertainty and provenance for future calibration data.
-5. Do not describe software checks as physical validation, a planar DBR calculation as integrated cavity performance, or design targets as achieved results.
-6. Do not claim fabrication readiness, foundry DRC/LVS approval or demonstrated quantum entanglement until supported by evidence.
+4. Record transition, wavelength, temperature, polarisation, geometry, uncertainty and source provenance for future calibration datasets.
+5. Do not describe software tests as physical validation, a planar DBR result as integrated cavity performance, or a design target as an achieved result.
+6. Do not claim fabrication readiness, foundry DRC/LVS approval, independent review or demonstrated quantum entanglement without supporting evidence.
+
+## Main documents
+
+- [v7 architecture and initial component analysis](docs/TRIFLECT_Quantum_Chip_Project_v7.md)
+- [v8 simulation upgrade programme](docs/SIMULATION_UPGRADE_PLAN.md)
+- [Recent literature feedback](docs/RECENT_LITERATURE_FEEDBACK.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Research roadmap](docs/RESEARCH_ROADMAP.md)
+- [Evidence register](docs/EVIDENCE_REGISTER.md)
+- [Feedback log](docs/FEEDBACK_LOG.md)
+- [Decision log](docs/DECISION_LOG.md)
+- [References](docs/REFERENCES.md)
 
 ## Relationship to the companion project
 
