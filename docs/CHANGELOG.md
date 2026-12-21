@@ -1,5 +1,25 @@
 # Change log
 
+## Engineering milestone v0.5 — 2026-12-21
+
+- Added a layered 3-D Hex8 coupled piezoelectric finite-element solver for a bonded cantilever stack, including electric-potential/displacement coupling, ideal electrode-potential boundaries, stress/strain/field postprocessing, and an approximate mechanical first mode.
+- Added an as-built 3-D stack evidence contract and validator for sample/process identity, operating-point material n,k and uncertainties, substrate/oxide/SiN/diamond/AlN/DBR/electrode regions, nanobeam holes, taper sections, oxide window, DBR layer sequence, emitter registration and port planes.
+- Added a source-hashed multi-component response-surface optimiser with leave-one-out validation, bounded differential evolution and Pareto-front reporting.
+- Added uncertainty-aware model-to-experiment comparison with raw-file SHA-256 verification, combined standard uncertainty, normalized residual, RMSE, coverage and chi-square screening.
+- Added synthetic regression tests and fail-closed templates for all v0.5 inputs; documented model scope and external evidence requirements.
+- Merged PR [#13](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/13) into `main` at commit [e9069a7](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/commit/e9069a74762c239a3c38464e3be7d2972a722294).
+- All five PR CI jobs passed, including engineering-v05, engineering-v04, scientific-models, conceptual-gds and full-vector-waveguide.
+- Physical sample measurements, fully as-built wafer geometry, complete wafer/chip multiphysics, qualified experimental validation, foundry sign-off and fabrication remain outstanding. The v0.5 models are not fabrication authorization.
+
+## Engineering milestone v0.4 — 2026-12-21
+
+- Added Gaussian-copula correlated uncertainty propagation to the end-to-end success-factor Monte Carlo engine.
+- Added geometric fabrication-tolerance Monte Carlo screening, a reduced-order AlN cantilever FEM, robust DBR thickness optimisation with a tolerance ensemble, experimental CSV integrity/provenance intake, and independent permanent-based validation of the two-photon Fock-space map.
+- Documented full-stack 3-D EM readiness and missing sample-specific geometry/material inputs.
+- Merged PR [#12](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/12) at commit [3c8173e](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/commit/3c8173ebff72642fcb9e747044be79fe83053e9c); all four PR CI jobs passed.
+- The measurements and fabrication gates remained closed; all synthetic scenario outputs remain non-measurement evidence.
+
+
 ## v8.4.3 — 2026-12-19
 
 - Added an integrated virtual system screen connecting imported full-vector SiN mode data, a rerun legacy DBR TMM point, the AlN constitutive/photoelastic kernels, SnV cavity reflection, and two-node bosonic conditional spin-state simulation.
