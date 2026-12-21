@@ -43,6 +43,26 @@ def fixture() -> dict:
             {"region_id": "electrode", "role": "electrode", "material_id": "m",
              "center_xyz_um": [0,0,0.75], "size_xyz_um": [5,2,0.1], "source_dataset_id": "SYNTHETIC-GEOMETRY"}
         ],
+        "geometry_features": {
+            "nanobeam_holes": [
+                {"center_xyz_um": [-1.0,0,0.2], "radius_y_um": 0.08, "radius_z_um": 0.06, "source_dataset_id": "SYNTHETIC-SEM"},
+                {"center_xyz_um": [1.0,0,0.2], "radius_y_um": 0.08, "radius_z_um": 0.06, "source_dataset_id": "SYNTHETIC-SEM"}
+            ],
+            "diamond_taper_sections": [
+                {"x_start_um": -5.0, "x_end_um": -1.0, "width_start_um": 0.3, "width_end_um": 0.1,
+                 "thickness_um": 0.4, "center_y_um": 0, "center_z_um": 0.2, "source_dataset_id": "SYNTHETIC-SEM"}
+            ],
+            "sin_taper_sections": [
+                {"x_start_um": -4.0, "x_end_um": 4.0, "width_start_um": 0.1, "width_end_um": 1.0,
+                 "thickness_um": 0.2, "center_y_um": 0, "center_z_um": -0.5, "source_dataset_id": "SYNTHETIC-SEM"}
+            ],
+            "oxide_window": {"center_xyz_um": [0,0,-1.0], "size_xyz_um": [8,4,0.2],
+                             "etch_depth_um": 0.2, "source_dataset_id": "SYNTHETIC-CROSS-SECTION"},
+            "dbr_layer_sequence": [
+                {"layer_id": "dbr_1", "material_id": "m", "thickness_nm": 100, "source_dataset_id": "SYNTHETIC-DBR"},
+                {"layer_id": "dbr_2", "material_id": "m", "thickness_nm": 70, "source_dataset_id": "SYNTHETIC-DBR"}
+            ]
+        },
         "emitter": {"position_xyz_um": [0,0,0.2], "dipole_unit_vector_xyz": [0,0,1],
                     "source_dataset_id": "SYNTHETIC-EMITTER-MAP"},
         "port_planes": {"input_plane_x_um": -4, "output_plane_x_um": 4,
