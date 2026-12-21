@@ -45,6 +45,7 @@ def main() -> int:
     assert report["status"] == "GEOMETRY_TOLERANCE_MONTE_CARLO_COMPLETED"
     assert 0.99 < report["joint_geometric_conformance_fraction"] <= 1.0
     assert report["correlation_model"]["method"] == "gaussian_copula"
+    assert report["sample_pearson_correlation_matrix"][0][1] > 0.55
     assert len(report["dimension_statistics"]) == 2
     repeat = run(fixture())
     assert report["joint_geometric_conformance_fraction"] == repeat["joint_geometric_conformance_fraction"]
