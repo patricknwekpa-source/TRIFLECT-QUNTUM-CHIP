@@ -1,0 +1,34 @@
+{
+  "schema_version": "TRIFLECT_DBR_ROBUST_OPTIMIZATION_V0_1",
+  "status": "INCOMPLETE_DBR_OPTIMIZATION_INPUT",
+  "model_authorized": false,
+  "design": {
+    "center_wavelength_nm": null,
+    "bandwidth_nm": null,
+    "pair_count": null,
+    "incident_index": null,
+    "exit_index": null,
+    "first_layer": {"name": null, "n_real": null, "quarter_wave_thickness_nm": null},
+    "second_layer": {"name": null, "n_real": null, "quarter_wave_thickness_nm": null},
+    "incidence_angles_deg": null,
+    "wavelength_samples": 21
+  },
+  "optimizer": {
+    "scale_bounds": [0.95, 1.05],
+    "chirp_bounds": [-0.02, 0.02],
+    "robustness_weight": 0.25,
+    "max_iterations": 120,
+    "monte_carlo_samples": 2000,
+    "tolerance_sigma_nm": null,
+    "random_seed": 619
+  },
+  "review": {
+    "optical_indices_reviewed": false,
+    "layer_order_reviewed": false,
+    "objective_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Template only. Use measured or explicitly classified optical constants, a reviewed layer sequence, and a traceable coating-thickness tolerance. Constant real-index outputs are screening results, not a coating or chip prediction."
+}

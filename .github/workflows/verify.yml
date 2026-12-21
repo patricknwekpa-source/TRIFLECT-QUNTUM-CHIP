@@ -200,3 +200,37 @@ jobs:
             results/mpb_scalar_benchmark/
           if-no-files-found: error
           retention-days: 30
+
+  engineering-v04:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install scientific dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile v0.4 engineering modules and regression tests
+        run: |
+          python -m py_compile simulations/system_robustness.py simulations/fabrication_tolerance.py simulations/aln_cantilever_reduced_fem.py simulations/dbr_robust_optimization.py tools/validate_experimental_dataset.py
+          python -m py_compile tests/verify_correlated_system_robustness.py tests/verify_fabrication_tolerance.py tests/verify_aln_cantilever_reduced_fem.py tests/verify_dbr_robust_optimization.py tests/verify_experimental_dataset.py tests/verify_quantum_protocol_independent.py
+      - name: Verify fail-closed templates
+        run: |
+          python simulations/system_robustness.py --expect-blocked
+          python simulations/fabrication_tolerance.py --expect-blocked
+          python simulations/aln_cantilever_reduced_fem.py --expect-blocked
+          python simulations/dbr_robust_optimization.py --expect-blocked
+          python tools/validate_experimental_dataset.py --expect-blocked
+      - name: Run uncertainty, tolerance, FEM, optimisation and data-intake tests
+        run: |
+          python tests/verify_correlated_system_robustness.py
+          python tests/verify_fabrication_tolerance.py
+          python tests/verify_aln_cantilever_reduced_fem.py
+          python tests/verify_dbr_robust_optimization.py
+          python tests/verify_experimental_dataset.py
+      - name: Independently validate the two-photon quantum map
+        run: |
+          python tests/verify_quantum_protocol_independent.py
+          python tests/verify_bosonic_spin_photon_interference.py
