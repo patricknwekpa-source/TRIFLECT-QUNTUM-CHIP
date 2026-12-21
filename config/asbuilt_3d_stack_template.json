@@ -17,6 +17,13 @@
   },
   "materials": null,
   "regions": null,
+  "geometry_features": {
+    "nanobeam_holes": null,
+    "diamond_taper_sections": null,
+    "sin_taper_sections": null,
+    "oxide_window": null,
+    "dbr_layer_sequence": null
+  },
   "emitter": {
     "position_xyz_um": null,
     "dipole_unit_vector_xyz": null,
