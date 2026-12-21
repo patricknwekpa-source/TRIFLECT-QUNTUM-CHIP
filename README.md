@@ -115,6 +115,14 @@ flowchart LR
 
 **Evidence boundary:** this repository contains numerical models, synthetic virtual benchmarks and conceptual design tools. It is not a fabricated chip, demonstrated quantum processor, foundry-qualified layout or experimentally validated entanglement system. The three “layers” describe functional subsystems, not a signed-off vertical fabrication stack. The mirror is an architectural metaphor; quantum entanglement is not cloning an arbitrary unknown state.
 
+## Robustness, data and optimisation update v0.4
+
+The v0.4 engineering branch adds correlated Gaussian-copula uncertainty propagation, a dimensional geometry-tolerance Monte Carlo screen, a reduced-order AlN cantilever FEM, bounded robust DBR thickness optimisation, a traceable experimental CSV intake validator, and independent permanent-based checks of the two-photon Fock-space map.
+
+These are software and mathematical-model upgrades. They do not establish actual fabrication tolerances, measured optical constants, a complete as-built 3-D stack, a fully coupled AlN device FEM, or experimental quantum performance. Input templates remain fail-closed until reviewed, traceable data are supplied.
+
+[TRIFLECT v0.4 upgrade report](docs/TRIFLECT_V0_4_ROBUSTNESS_DATA_OPTIMISATION.md) · [Full-stack 3-D EM readiness](docs/FULL_STACK_3D_EM_READINESS.md) · [System robustness guide](docs/SYSTEM_ROBUSTNESS.md)
+
 ## Implementation and validation roadmap
 
 The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes implemented software from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. The [Layer 2 virtual CZ benchmark](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) and [integrated virtual system screen](docs/END_TO_END_VIRTUAL_SYSTEM_MODEL.md) provide reproducible gate and two-node scenario results.
