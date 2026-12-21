@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.special import betaincinv, ndtr, ndtri
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "system_robustness_template.json"
@@ -88,6 +89,71 @@ def draw_factor(rng: np.random.Generator, factor: dict[str, Any], count: int) ->
     raise RobustnessInputError(f"Unsupported distribution: {kind}")
 
 
+def validate_correlation_model(factors: list[dict[str, Any]], model: Any) -> dict[str, Any] | None:
+    """Validate a Gaussian-copula correlation model for success factors."""
+    if model is None:
+        return None
+    if not isinstance(model, dict) or model.get("method") != "gaussian_copula":
+        raise RobustnessInputError("correlation_model must be null or use method='gaussian_copula'.")
+    names = model.get("factor_names")
+    if not isinstance(names, list) or names != [factor["name"] for factor in factors]:
+        raise RobustnessInputError("correlation_model.factor_names must exactly match success_factors order.")
+    matrix = np.asarray(model.get("matrix"), dtype=float)
+    size = len(factors)
+    if matrix.shape != (size, size) or not np.all(np.isfinite(matrix)):
+        raise RobustnessInputError(f"correlation_model.matrix must be a finite {size}x{size} matrix.")
+    if not np.allclose(matrix, matrix.T, atol=1e-10, rtol=0):
+        raise RobustnessInputError("correlation_model.matrix must be symmetric.")
+    if not np.allclose(np.diag(matrix), np.ones(size), atol=1e-10, rtol=0):
+        raise RobustnessInputError("correlation_model.matrix must have a unit diagonal.")
+    if np.max(np.abs(matrix)) > 1.0 + 1e-10 or np.min(np.linalg.eigvalsh(matrix)) < -1e-10:
+        raise RobustnessInputError("correlation_model.matrix must be positive semidefinite with entries in [-1,1].")
+    return {"method": "gaussian_copula", "factor_names": list(names), "matrix": matrix.tolist()}
+
+
+def draw_success_factors(
+    rng: np.random.Generator,
+    factors: list[dict[str, Any]],
+    count: int,
+    correlation_model: dict[str, Any] | None,
+) -> dict[str, np.ndarray]:
+    """Draw marginal distributions independently or through a Gaussian copula.
+
+    The supplied matrix is the latent Gaussian correlation matrix. Nonlinear
+    marginal transforms need not preserve the same Pearson correlations.
+    """
+    if correlation_model is None:
+        return {factor["name"]: draw_factor(rng, factor, count) for factor in factors}
+    matrix = np.asarray(correlation_model["matrix"], dtype=float)
+    eigenvalues, eigenvectors = np.linalg.eigh(matrix)
+    root = eigenvectors @ np.diag(np.sqrt(np.clip(eigenvalues, 0.0, None)))
+    latent = rng.standard_normal((count, len(factors))) @ root.T
+    uniforms = np.clip(ndtr(latent), np.finfo(float).eps, 1.0 - np.finfo(float).eps)
+    draws: dict[str, np.ndarray] = {}
+    for index, factor in enumerate(factors):
+        u = uniforms[:, index]
+        kind = factor["distribution"]
+        if kind == "uniform":
+            low, high = float(factor["low"]), float(factor["high"])
+            values = low + (high - low) * u
+        elif kind == "normal_bounded":
+            values = np.clip(
+                float(factor["mean"]) + float(factor["standard_deviation"]) * ndtri(u),
+                float(factor["low"]), float(factor["high"]),
+            )
+        elif kind == "beta_scaled":
+            low, high = float(factor["low"]), float(factor["high"])
+            values = low + (high - low) * betaincinv(
+                float(factor["alpha"]), float(factor["beta"]), u
+            )
+        elif kind == "constant":
+            values = np.full(count, float(factor["value"]), dtype=float)
+        else:
+            raise RobustnessInputError(f"Unsupported distribution: {kind}")
+        draws[factor["name"]] = np.asarray(values, dtype=float)
+    return draws
+
+
 def stats(values: np.ndarray) -> dict[str, float]:
     return {
         "mean": float(np.mean(values)),
@@ -127,10 +193,9 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
                 raise RobustnessInputError(f"Factor names must be unique; duplicate: {factor['name']}")
             names.append(factor["name"])
 
+    correlation_model = validate_correlation_model(success_factors, config.get("correlation_model"))
     rng = np.random.default_rng(seed)
-    success_draws: dict[str, np.ndarray] = {
-        factor["name"]: draw_factor(rng, factor, count) for factor in success_factors
-    }
+    success_draws = draw_success_factors(rng, success_factors, count, correlation_model)
     total_success = np.ones(count, dtype=float)
     for values in success_draws.values():
         total_success *= values
@@ -160,12 +225,19 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
         "status": "SYSTEM_ROBUSTNESS_MONTE_CARLO_COMPLETED",
         "monte_carlo": {"sample_count": count, "random_seed": seed},
         "independence_assumption": config.get("independence_assumption"),
+        "correlation_model": correlation_model,
+        "correlation_interpretation": (
+            "Gaussian-copula latent correlation; transformed marginal Pearson correlations may differ."
+            if correlation_model is not None else
+            "Success factors sampled independently; this is only an explicit simplifying assumption."
+        ),
         "end_to_end_chain_success_probability_per_attempt": stats(total_success),
         "success_factors": success_rows,
         "gate_fidelity_factors_separate_from_chain_success": gate_rows,
         "limitations": [
             "Each input distribution is user-supplied; the tool does not estimate physical uncertainty from evidence.",
-            "All factors are independently sampled; correlated errors are not represented.",
+            "Correlated success factors are supported only through a user-supplied Gaussian copula; correlations are not inferred from data.",
+            "Gate-fidelity factors are sampled independently and are not included in the success-factor copula.",
             "Success probability is a simple product of the listed conditional stage probabilities.",
             "Gate fidelities are reported separately because average gate fidelities do not generally compose by scalar multiplication.",
             "Pearson correlations are screening sensitivities, not causal attribution or a global variance decomposition.",
