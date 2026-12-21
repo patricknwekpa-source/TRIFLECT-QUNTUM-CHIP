@@ -1,0 +1,35 @@
+{
+  "schema_version": "TRIFLECT_ALN_3D_PIEZOELECTRIC_FEM_V0_1",
+  "status": "INCOMPLETE_ALN_3D_PIEZOELECTRIC_INPUT",
+  "model_authorized": false,
+  "coordinate_frame": "DEVICE_XYZ_RIGHT_HANDED",
+  "beam": {
+    "length_um": null,
+    "width_um": null,
+    "elements_x": 4,
+    "elements_y": 2,
+    "elements_per_layer": 1
+  },
+  "layers": [
+    {"layer_id": "passive_support", "material_id": null, "thickness_um": null, "geometry_source_id": null},
+    {"layer_id": "active_aln", "material_id": null, "thickness_um": null, "geometry_source_id": null}
+  ],
+  "active_piezo_layer_id": "active_aln",
+  "materials": null,
+  "electrodes": {
+    "voltage_V": null,
+    "maximum_field_V_per_m": null,
+    "geometry_source_id": null,
+    "ideal_boundary_approximation_reviewed": false
+  },
+  "review": {
+    "geometry_reviewed": false,
+    "tensor_frame_reviewed": false,
+    "material_data_reviewed": false,
+    "electrode_boundary_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Template only. Supply sample-specific stack dimensions, device-frame elastic/piezoelectric/dielectric tensors and densities. This 3-D FEM is for a layered cantilever subsystem; it does not substitute for wafer-level multiphysics or experimental calibration."
+}

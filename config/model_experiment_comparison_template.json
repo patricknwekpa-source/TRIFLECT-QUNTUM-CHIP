@@ -1,0 +1,31 @@
+{
+  "schema_version": "TRIFLECT_MODEL_EXPERIMENT_COMPARISON_V0_1",
+  "status": "INCOMPLETE_MODEL_EXPERIMENT_COMPARISON",
+  "model_authorized": false,
+  "dataset_id": null,
+  "sample_id": null,
+  "quantity_name": null,
+  "unit": null,
+  "measurement_source_id": null,
+  "model_source_id": null,
+  "data_file": null,
+  "expected_sha256": null,
+  "columns": {
+    "observed": "observed",
+    "predicted": "predicted",
+    "measurement_standard_uncertainty": "measurement_sigma",
+    "model_standard_uncertainty": "model_sigma"
+  },
+  "acceptance": {
+    "maximum_absolute_mean_normalized_residual": null,
+    "minimum_fraction_within_two_sigma": null
+  },
+  "review": {
+    "data_provenance_reviewed": false,
+    "uncertainty_model_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Template only. Preserve raw measurement records; uncertainties must be standard uncertainties in the same quantity unit. A comparison report does not automatically validate an entire subsystem or authorize fabrication."
+}

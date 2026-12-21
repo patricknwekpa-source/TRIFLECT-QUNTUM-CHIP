@@ -123,6 +123,14 @@ These are software and mathematical-model upgrades. They do not establish actual
 
 [TRIFLECT v0.4 upgrade report](docs/TRIFLECT_V0_4_ROBUSTNESS_DATA_OPTIMISATION.md) · [Full-stack 3-D EM readiness](docs/FULL_STACK_3D_EM_READINESS.md) · [System robustness guide](docs/SYSTEM_ROBUSTNESS.md)
 
+## Full-stack, multiphysics and optimisation update v0.5
+
+The v0.5 engineering branch adds a layered 3-D coupled piezoelectric FEM, an as-built 3-D stack evidence validator, a source-hashed multi-component design optimiser with leave-one-out surrogate validation, and a model-to-experiment uncertainty comparison pipeline.
+
+These features have intentionally incomplete input templates and synthetic unit tests. The 3-D FEM is a layered cantilever subsystem model, not the full wafer/chip. The as-built validator requires sample-specific geometry/material evidence. The optimiser requires a traceable multi-component sweep CSV and does not launch the underlying full-wave solvers for each candidate. The experiment comparison requires actual calibrated data and qualified review.
+
+[v0.5 upgrade report](docs/TRIFLECT_V0_5_FULL_STACK_MULTIPHYSICS_OPTIMISATION.md) · [3-D AlN FEM](docs/ALN_3D_COUPLED_PIEZOELECTRIC_FEM.md) · [As-built stack guide](docs/ASBUILT_3D_STACK_INPUT_GUIDE.md) · [Multi-component optimisation](docs/MULTICOMPONENT_DESIGN_OPTIMISATION.md) · [Model/experiment comparison](docs/MODEL_EXPERIMENT_COMPARISON.md)
+
 ## Implementation and validation roadmap
 
 The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md) distinguishes implemented software from device-level work still requiring reviewed geometry, physical parameters, convergence studies and experimental validation. The [Layer 2 virtual CZ benchmark](docs/LAYER2_VIRTUAL_GATE_BENCHMARK.md) and [integrated virtual system screen](docs/END_TO_END_VIRTUAL_SYSTEM_MODEL.md) provide reproducible gate and two-node scenario results.
