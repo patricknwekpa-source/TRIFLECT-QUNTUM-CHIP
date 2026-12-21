@@ -129,11 +129,16 @@ def _validate_manifest(
         expected = _text(record.get("sha256"), f"datasets.{name}.sha256").lower()
         if len(expected) != 64 or any(ch not in "0123456789abcdef" for ch in expected):
             raise SingleNodeValidationError(f"datasets.{name}.sha256 must be a 64-character SHA-256 hex digest.")
-        if record.get("raw_data") is not True:
-            raise SingleNodeValidationError(f"datasets.{name}.raw_data must be true.")
-        if record.get("evidence_class") != "MEASURED_TRIFLECT_SAMPLE":
+        is_bootstrap = name == "process_tomography_bootstrap"
+        expected_class = ("DERIVED_FROM_MEASURED_TRIFLECT_SAMPLE" if is_bootstrap
+                          else "MEASURED_TRIFLECT_SAMPLE")
+        if record.get("raw_data") is not (not is_bootstrap):
             raise SingleNodeValidationError(
-                f"datasets.{name} must be classified MEASURED_TRIFLECT_SAMPLE; "
+                f"datasets.{name}.raw_data must be {str(not is_bootstrap).lower()}."
+            )
+        if record.get("evidence_class") != expected_class:
+            raise SingleNodeValidationError(
+                f"datasets.{name} must be classified {expected_class}; "
                 "literature, model and synthetic data are benchmark/test inputs only."
             )
         if _text(record.get("sample_id"), f"datasets.{name}.sample_id") != sample_id:
@@ -145,6 +150,12 @@ def _validate_manifest(
             raise SingleNodeValidationError(f"datasets.{name} SHA-256 mismatch.")
         paths[name] = path
         hashes[name] = actual
+    bootstrap_record = manifest["process_tomography_bootstrap"]
+    counts_digest = hashes["process_tomography_counts"]
+    if bootstrap_record.get("source_count_dataset_sha256") != counts_digest:
+        raise SingleNodeValidationError(
+            "Bootstrap reconstruction must reference the exact process-tomography count dataset SHA-256."
+        )
     return paths, hashes
 
 
@@ -174,8 +185,10 @@ def _weighted_linear_fit(rows: list[dict[str, str]]) -> dict[str, float]:
     return {
         "frequency_shift_slope_Hz_per_nm": slope,
         "frequency_shift_slope_standard_uncertainty_Hz_per_nm": math.sqrt(1.0 / sxx),
-        "cavity_detuning_sensitivity_rad_per_s_per_nm": 2.0 * math.pi * slope,
-        "cavity_detuning_sensitivity_standard_uncertainty_rad_per_s_per_nm": 2.0 * math.pi / math.sqrt(sxx),
+        "cavity_resonance_shift_rad_per_s_per_nm": 2.0 * math.pi * slope,
+        "cavity_resonance_shift_standard_uncertainty_rad_per_s_per_nm": 2.0 * math.pi / math.sqrt(sxx),
+        "probe_minus_cavity_detuning_sensitivity_rad_per_s_per_nm": -2.0 * math.pi * slope,
+        "probe_minus_cavity_detuning_sensitivity_standard_uncertainty_rad_per_s_per_nm": 2.0 * math.pi / math.sqrt(sxx),
         "intercept_Hz": intercept,
         "weighted_r_squared": r_squared,
         "displacement_span_nm": max(x) - min(x),
@@ -311,6 +324,13 @@ def validate_package(config: dict[str, Any], evidence_root: Path) -> dict[str, A
     if wavelength <= 0 or temperature <= 0:
         raise SingleNodeValidationError("Wavelength and cryogenic operating temperature must be positive.")
     reviewers = _validate_reviewers(config)
+    provenance = config.get("provenance") or {}
+    for key in (
+        "sample_history_and_chain_of_custody", "calibration_register",
+        "data_acquisition_software_and_version", "reconstruction_software_and_version",
+        "analysis_environment", "uncertainty_budget_and_correlations",
+    ):
+        _text(provenance.get(key), f"provenance.{key}")
     paths, hashes = _validate_manifest(config, evidence_root, sample_id)
 
     motion = _read_csv(paths["motion_trace"], (
