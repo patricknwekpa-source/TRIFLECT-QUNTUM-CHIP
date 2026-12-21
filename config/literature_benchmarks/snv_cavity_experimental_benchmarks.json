@@ -1,0 +1,103 @@
+{
+  "schema_version": "TRIFLECT_EXTERNAL_SNV_CAVITY_BENCHMARKS_V1",
+  "status": "LITERATURE_BENCHMARK_ONLY_NOT_TRIFLECT_DATA",
+  "purpose": "Provide current, traceable experimental context for a SnV spin-photon interface. These numbers are not copied into any TRIFLECT device input and must not be treated as target-chip performance.",
+  "benchmarks": [
+    {
+      "id": "snv_spin_resolved_microcavity_2026",
+      "source": {
+        "title": "High-cooperativity coupling and spin-resolved extinction of tin-vacancy centers in a diamond-like microcavity",
+        "journal": "PRX Quantum",
+        "status": "Accepted paper",
+        "accepted_date": "2026-11-02",
+        "doi": "10.1103/jhhs-kls1",
+        "url": "https://doi.org/10.1103/jhhs-kls1"
+      },
+      "platform": "SnV centre in a diamond membrane integrated with a tunable open Fabry-Perot microcavity; not the TRIFLECT suspended nanobeam/SiN/AlN device.",
+      "reported_results": {
+        "diamond_like_effective_purcell_factor_C0": {
+          "value": 4.1,
+          "standard_uncertainty": 0.1,
+          "unit": "dimensionless"
+        },
+        "air_like_effective_purcell_factor_C0": {
+          "value": 1.85,
+          "standard_uncertainty": 0.05,
+          "unit": "dimensionless"
+        },
+        "coherent_cooperativity_C": {
+          "value": 4.0,
+          "standard_uncertainty": 1.3,
+          "unit": "dimensionless"
+        },
+        "resonant_extinction_contrast": {
+          "value": 0.96,
+          "standard_uncertainty": null,
+          "unit": "fraction"
+        },
+        "projected_spin_resolved_extinction_contrast": {
+          "value": 0.91,
+          "standard_uncertainty": null,
+          "unit": "fraction",
+          "qualification": "Projected contrast under the reported spin-selective operating scheme; do not relabel as a measured TRIFLECT process fidelity."
+        }
+      },
+      "transferability": "External benchmark only. The paper uses an open Fabry-Perot cavity and its own sample, temperature, field, optical transition, mode profile, losses and measurement chain. TRIFLECT must measure or independently derive its own rates, mode overlap, spin selection rules and mechanical cavity sensitivity."
+    },
+    {
+      "id": "snv_nanophotonic_waveguide_2024",
+      "source": {
+        "title": "A diamond nanophotonic interface with an optically accessible deterministic electronuclear spin register",
+        "journal": "Nature Photonics",
+        "published_date": "2023-11-13",
+        "volume_pages": "18, 156-161 (2024)",
+        "doi": "10.1038/s41566-023-01332-8",
+        "url": "https://doi.org/10.1038/s41566-023-01332-8"
+      },
+      "platform": "Fibre-packaged diamond nanophotonic waveguide with a 117SnV centre; not a cavity-reflection measurement of TRIFLECT.",
+      "reported_results": {
+        "waveguide_to_fibre_extraction_efficiency": {
+          "value": 0.57,
+          "standard_uncertainty": 0.06,
+          "unit": "fraction"
+        },
+        "spin_gated_single_photon_nonlinearity_contrast": {
+          "value": 0.11,
+          "standard_uncertainty": 0.01,
+          "unit": "fraction"
+        },
+        "hyperfine_splitting": {
+          "value": 452,
+          "standard_uncertainty": 7,
+          "unit": "MHz"
+        }
+      },
+      "transferability": "External waveguide/interface benchmark only. Device-specific extraction, optical transitions, sample quality and collection path differ from the TRIFLECT cavity design."
+    },
+    {
+      "id": "snv_photonic_crystal_cavity_2021",
+      "source": {
+        "title": "Quantum Photonic Interface for Tin-Vacancy Centers in Diamond",
+        "journal": "Physical Review X",
+        "published_date": "2021-07-26",
+        "doi": "10.1103/PhysRevX.11.031021",
+        "url": "https://doi.org/10.1103/PhysRevX.11.031021"
+      },
+      "platform": "SnV centres in one-dimensional diamond photonic-crystal resonators.",
+      "reported_results": {
+        "purcell_factor": {
+          "value": 25,
+          "standard_uncertainty": null,
+          "unit": "dimensionless"
+        },
+        "fraction_of_photons_channelled_to_cavity_mode": {
+          "value": 0.90,
+          "standard_uncertainty": null,
+          "unit": "fraction"
+        }
+      },
+      "transferability": "Historical cavity benchmark only; it does not establish the resonance shift per nanometre of mechanical motion or the TRIFLECT spin-photon process channel."
+    }
+  ],
+  "decision_rule": "Literature benchmark values may set comparison ranges or inform an experimental design review, but they must never populate a sample-specific measured input record. TRIFLECT device rates, displacement-to-resonance slope, complex spin-resolved reflection, detector response and outcome-resolved process matrices must come from the identified TRIFLECT sample."
+}
