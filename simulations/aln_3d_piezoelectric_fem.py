@@ -219,7 +219,7 @@ def simulate(config: dict[str, Any]) -> dict[str, Any]:
     k_rows: list[int] = []
     k_cols: list[int] = []
     k_vals: list[float] = []
-    elem_data: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = []
+    elem_data: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, list[tuple[np.ndarray, np.ndarray, float]]]] = []
 
     # Each Hex8 element uses 2x2x2 full integration.
     for i in range(nx):
@@ -280,7 +280,7 @@ def simulate(config: dict[str, Any]) -> dict[str, Any]:
                 mass_rows.extend(u_dofs[rr].tolist())
                 mass_cols.extend(u_dofs[cc].tolist())
                 mass_vals.extend(me[rr, cc].tolist())
-                elem_data.append((nodes, u_dofs, p_dofs, c_mat, e_mat, eps_mat, np.asarray(quadrature_records, dtype=object)))
+                elem_data.append((nodes, u_dofs, p_dofs, c_mat, e_mat, eps_mat, quadrature_records))
 
     total_dofs = 4 * node_count
     stiffness = coo_matrix((k_vals, (k_rows, k_cols)), shape=(total_dofs, total_dofs)).tocsr()
