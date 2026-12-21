@@ -146,6 +146,17 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
             row["dimension_conformance_fraction"] = float(np.mean(accepted))
         rows.append(row)
 
+    sample_correlation: list[list[float | None]] = []
+    ordered = [samples[name] for name in names]
+    for left in ordered:
+        row: list[float | None] = []
+        for right in ordered:
+            if np.std(left) == 0 or np.std(right) == 0:
+                row.append(None)
+            else:
+                row.append(float(np.corrcoef(left, right)[0, 1]))
+        sample_correlation.append(row)
+
     if all(item.get("acceptance_min") is not None for item in dimensions):
         accepted_all = np.ones(count, dtype=bool)
         for item in dimensions:
@@ -160,6 +171,7 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
         "classification": config.get("input_classification", "UNSPECIFIED_REVIEWED_INPUT"),
         "monte_carlo": {"sample_count": count, "random_seed": seed},
         "correlation_model": correlation,
+        "sample_pearson_correlation_matrix": sample_correlation,
         "dimension_statistics": rows,
         "joint_geometric_conformance_fraction": joint_conformance,
         "interpretation": "Geometric acceptance screen only; not fabrication yield and not optical/quantum performance.",
