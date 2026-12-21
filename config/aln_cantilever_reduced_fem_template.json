@@ -1,0 +1,25 @@
+{
+  "schema_version": "TRIFLECT_ALN_REDUCED_CANTILEVER_FEM_V0_1",
+  "status": "INCOMPLETE_REDUCED_ALN_CANTILEVER_INPUT",
+  "model_authorized": false,
+  "beam": {
+    "youngs_modulus_Pa": null,
+    "density_kg_m3": null,
+    "width_m": null,
+    "thickness_m": null,
+    "length_m": null,
+    "effective_piezo_curvature_per_volt_per_m": null,
+    "applied_voltage_V": null,
+    "element_count": 20,
+    "curvature_source": null
+  },
+  "review": {
+    "effective_curvature_reviewed": false,
+    "beam_geometry_reviewed": false,
+    "material_data_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Template only. Effective curvature per volt must be supplied by a reviewed stack calculation or calibration; this model does not infer it from a single AlN tensor value."
+}
