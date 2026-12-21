@@ -47,6 +47,36 @@
       "source_count_dataset_sha256": null
     }
   },
+  "cavity_qed_physical_inputs": {
+    "rates_rad_per_s": {
+      "cavity_external_energy_decay_rate_kappa_ex": null,
+      "cavity_internal_energy_decay_rate_kappa_i": null,
+      "emitter_cavity_coupling_g": null,
+      "emitter_population_decay_rate_gamma": null,
+      "emitter_pure_dephasing_rate_gamma_phi": null
+    },
+    "standard_uncertainties_rad_per_s": {
+      "cavity_external_energy_decay_rate_kappa_ex": null,
+      "cavity_internal_energy_decay_rate_kappa_i": null,
+      "emitter_cavity_coupling_g": null,
+      "emitter_population_decay_rate_gamma": null,
+      "emitter_pure_dephasing_rate_gamma_phi": null
+    },
+    "emitter_detuning_Hz": null,
+    "emitter_detuning_standard_uncertainty_Hz": null,
+    "spin_selectivity": {
+      "spin_0_transition_coupled": null,
+      "spin_1_transition_coupled": null
+    },
+    "provenance": {
+      "cavity_loss_measurement": null,
+      "emitter_coupling_fit": null,
+      "emitter_linewidth_measurement": null,
+      "dephasing_measurement": null,
+      "spin_selection_rule_source": null,
+      "reflection_port_calibration": null
+    }
+  },
   "heralded_process_reconstruction": null,
   "independent_reviewers": [
     {
@@ -91,7 +121,10 @@
       "frequency_std_Hz"
     ],
     "spin_resolved_reflection_columns": [
-      "probe_detuning_Hz",
+      "displacement_nm",
+      "probe_frequency_Hz",
+      "cavity_resonance_Hz",
+      "cavity_resonance_std_Hz",
       "spin_state",
       "reflection_real",
       "reflection_imag",
