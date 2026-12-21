@@ -264,3 +264,27 @@ jobs:
         run: |
           python tests/verify_multicomponent_optimisation.py
           python tests/verify_model_experiment_comparison.py
+
+  single-node-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install scientific dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile the single-node evidence validator and regression suites
+        run: |
+          python -m py_compile tools/validate_single_node_package.py
+          python -m py_compile simulations/sn_v_cavity_qed_input_output.py simulations/layer2_motion_cavity_reflection.py simulations/triflect_heralded_gate_fidelity.py
+          python -m py_compile tests/verify_single_node_validation.py tests/verify_layer2_motion_cavity_reflection.py tests/verify_triflect_heralded_gate_fidelity.py
+      - name: Verify the physical evidence template remains blocked
+        run: python tools/validate_single_node_package.py --expect-blocked
+      - name: Verify the motion-to-detuning and heralded-process integrations
+        run: |
+          python tests/verify_layer2_motion_cavity_reflection.py
+          python tests/verify_triflect_heralded_gate_fidelity.py
+          python tests/verify_single_node_validation.py

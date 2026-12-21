@@ -120,3 +120,11 @@
 ## v6 history
 
 The original v6 proposal is retained in the supplied local project archive. It is historical design context; v7/v8 documentation is the current physics-qualified description.
+
+## 2026-12-21 — Single-node distinctive-mechanism validation package
+
+- Added a fail-closed evidence validator for the measured motion → cavity-resonance shift → spin-resolved complex reflection → heralded spin-photon process chain.
+- Added same-sample raw-data SHA-256 checks, sample/provenance consistency, two independent reviewers from distinct affiliations, a weighted displacement-to-cavity-frequency fit with the correct probe-minus-cavity detuning sign, and complex reflection branch checks.
+- Integrated the existing outcome-resolved heralded-process engine and added percentile intervals from at least 100 process-tomography count-bootstrap reconstructions, separately reporting conditional process overlap, heralding probability and leakage.
+- Added current external SnV experimental benchmarks with explicit platform-transferability warnings and an external research-partner brief.
+- Added a dedicated CI job. Synthetic fixtures are software tests only; no TRIFLECT experimental measurement or process fidelity is claimed.
