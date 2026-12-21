@@ -8,7 +8,8 @@
   },
   "success_factors": null,
   "gate_fidelity_factors": null,
-  "independence_assumption": "All factor distributions are sampled independently unless a future reviewed covariance model is explicitly supplied.",
+  "correlation_model": null,
+  "independence_assumption": "Success factors are sampled independently when correlation_model is null; an optional reviewed Gaussian-copula matrix can describe latent dependence.",
   "review": {
     "architecture_reviewed": false,
     "distribution_sources_reviewed": false,
@@ -23,5 +24,5 @@
     "gate-fidelity distributions reported separately from success probability",
     "input hashes, random seed and Monte Carlo run manifest"
   ],
-  "notes": "Template only. Every factor distribution must be based on measured, supplier, reviewed simulation or clearly identified scenario data. The tool multiplies only success-probability factors. Gate fidelities are reported separately and are not multiplied into a success probability. Independent sampling is an explicit simplifying assumption, not evidence that physical errors are independent."
+  "notes": "Template only. Every factor distribution must be based on measured, supplier, reviewed simulation or clearly identified scenario data. The tool multiplies only success-probability factors. Gate fidelities are reported separately and are not multiplied into a success probability. A Gaussian-copula matrix is a user-supplied dependence assumption, not evidence that physical errors have that correlation."
 }
