@@ -234,3 +234,33 @@ jobs:
         run: |
           python tests/verify_quantum_protocol_independent.py
           python tests/verify_bosonic_spin_photon_interference.py
+
+  engineering-v05:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install scientific dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile v0.5 3-D FEM, stack, optimisation and comparison modules
+        run: |
+          python -m py_compile simulations/aln_3d_piezoelectric_fem.py simulations/multicomponent_design_optimisation.py tools/validate_asbuilt_3d_stack.py tools/compare_model_to_experiment.py
+          python -m py_compile tests/verify_aln_3d_piezoelectric_fem.py tests/verify_asbuilt_3d_stack.py tests/verify_multicomponent_optimisation.py tests/verify_model_experiment_comparison.py
+      - name: Verify new physical-input templates remain fail-closed
+        run: |
+          python simulations/aln_3d_piezoelectric_fem.py --expect-blocked
+          python tools/validate_asbuilt_3d_stack.py --expect-blocked
+          python simulations/multicomponent_design_optimisation.py --expect-blocked
+          python tools/compare_model_to_experiment.py --expect-blocked
+      - name: Run 3-D coupled piezoelectric FEM and stack geometry tests
+        run: |
+          python tests/verify_aln_3d_piezoelectric_fem.py
+          python tests/verify_asbuilt_3d_stack.py
+      - name: Run multi-component optimisation and experiment comparison tests
+        run: |
+          python tests/verify_multicomponent_optimisation.py
+          python tests/verify_model_experiment_comparison.py
