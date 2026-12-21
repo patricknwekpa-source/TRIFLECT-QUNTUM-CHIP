@@ -124,3 +124,40 @@ This closes the gap of having no executable example result from the gate-realism
 The latest supplied GitHub Actions run screenshot reports overall **Success** and green completion for `scientific-models`, `conceptual-gds`, and `full-vector-waveguide` (8m 10s; two artifacts). The full-vector job, including the previously pending higher-order MPB survey, is complete for that run. The workflow page remains the authoritative source for the run identifier, commit association and artifact downloads.
 
 This is a completed software/CI verification record, not an independent scientific review or physical validation. The virtual gate benchmark remains based on the illustrative assumptions documented in `docs/VIRTUAL_GATE_BENCHMARK.md`. Physical device validation, foundry sign-off and fabrication release remain **NOT COMPLETE / NOT AUTHORIZED** until the evidence in Sections 3–5 is supplied and reviewed.
+
+## 10. v0.5 software engineering and verification record — 21 December 2026
+
+**Engineering milestone:** TRIFLECT v0.5 — full-stack inputs, coupled multiphysics and multi-component optimisation.  
+**Merge:** PR [#13](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/13), merged to `main` at [e9069a74762c239a3c38464e3be7d2972a722294](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/commit/e9069a74762c239a3c38464e3be7d2972a722294).
+
+The PR validation workflow completed successfully on all five jobs:
+- `engineering-v05`: layered 3-D FEM, as-built stack/feature validation, multi-component optimiser, model/experiment comparison, and fail-closed template tests;
+- `engineering-v04`: prior uncertainty/tolerance, reduced AlN, DBR optimisation, raw-data intake and quantum-map tests;
+- `scientific-models`: existing model/reproducibility suite;
+- `conceptual-gds`: conceptual layout and closed fabrication gates;
+- `full-vector-waveguide`: Meep/MPB interface, full-vector convergence, analytical slab cross-check and higher-order MPB survey.
+
+The post-merge `main` workflow is recorded at [run 50871773462](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50871773462). The final post-merge result must be read from that workflow; a PR run passing is not a substitute for checking the merged commit.
+
+### v0.5 scope limits
+
+- The 3-D piezoelectric FEM is a layered cantilever subsystem model. It does not yet include a complete wafer/chip thermal-electrical-optical-quantum multiphysics model, finite electrode solids/fringing, material nonlinearities or measured dynamic feedback.
+- The as-built contract is a schema/consistency validator. It is not populated with measured sample geometry or a complete solver-ready unstructured mesh.
+- The multi-component optimiser requires reviewed sweep data. It fits quadratic response surfaces and its output must be re-evaluated with the underlying full-wave/quantum solvers; no globally optimal TRIFLECT geometry has been established.
+- The model/experiment comparison pipeline is tested with synthetic data only. No actual cryogenic/optical measurement set is registered by this milestone.
+
+## 11. Outstanding external physical gates — unchanged
+
+| Gate | Current status after v0.5 |
+|---|---|
+| Sample-specific as-built SEM/AFM/FIB geometry | NOT SUPPLIED |
+| Actual cryogenic SnV spectroscopy and transition/orientation data | NOT MEASURED |
+| Same-process optical n,k at operating wavelength and temperature | NOT MEASURED |
+| DBR witness-coupon reflectance/thickness validation | NOT MEASURED |
+| Calibrated optical-port transfer/loss data | NOT MEASURED |
+| AlN film/device tensors, actuator displacement and tuning measurements | NOT MEASURED |
+| Frozen and experimentally checked two-node protocol | NOT VALIDATED |
+| Foundry PDK, official DRC/LVS and process-owner sign-off | NOT SUPPLIED |
+| Physical chip fabrication and prototype testing | NOT PERFORMED |
+
+**Final release decision remains NOT RELEASED FOR FABRICATION.** The v0.5 software milestone advances the analysis platform, but no sample, lab result, foundry approval or fabricated chip is implied. A release decision may change only after source files, calibration/uncertainty records, reviewer sign-off and formal process approval are attached and checked.
