@@ -411,3 +411,17 @@ The following five milestones define the next evidence-driven development phase.
 ### Milestone exit criteria
 
 A milestone is complete only when its reviewed input package, source provenance, executable run configuration, raw outputs, uncertainty/convergence checks, independent review and evidence-register entry are present. Missing inputs remain explicitly blocked; no placeholder or synthetic result may be represented as a measured TRIFLECT result. Fabrication release requires its own formal authorization.
+
+
+## Priority 1 — single-node distinctive mechanism
+
+The current priority is to validate the distinctive physical chain on one identified cryogenic sample:
+
+**measured motion → measured cavity-resonance detuning → spin-dependent complex reflection → heralded spin-photon process.**
+
+- [Single-node validation protocol and evidence contract](docs/SINGLE_NODE_DISTINCTIVE_MECHANISM_VALIDATION.md)
+- [External research-partner brief](docs/SINGLE_NODE_EXTERNAL_RESEARCH_PARTNER_BRIEF.md)
+- [Fail-closed input template](config/single_node_validation_template.json)
+- [External SnV experimental benchmarks (not TRIFLECT measurements)](config/literature_benchmarks/snv_cavity_experimental_benchmarks.json)
+
+The package checks raw-data SHA-256 hashes, same-sample provenance, two independent reviewers from distinct affiliations, measured motion/resonance/phase-referenced spin reflection, and bootstrap uncertainty for outcome-resolved process tomography. The current repository still has no TRIFLECT raw cryogenic dataset or independent review records, so its experimental validation status remains **BLOCKED — NOT MEASURED**. Synthetic CI fixtures validate software only.
