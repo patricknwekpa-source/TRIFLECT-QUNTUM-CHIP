@@ -100,6 +100,13 @@ class SingleNodeValidationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.sample_id = "SNV-TEST-01"
+        rates = {
+            "cavity_external_energy_decay_rate_kappa_ex": 5.0e9,
+            "cavity_internal_energy_decay_rate_kappa_i": 1.0e9,
+            "emitter_cavity_coupling_g": 2.0e9,
+            "emitter_population_decay_rate_gamma": 1.0e8,
+            "emitter_pure_dephasing_rate_gamma_phi": 1.0e7,
+        }
         self.config = {
             "status": "REVIEWED_SINGLE_NODE_VALIDATION_PACKAGE",
             "model_authorized": True,
@@ -147,13 +154,6 @@ class SingleNodeValidationTests(unittest.TestCase):
              "frequency_std_Hz": 1.0e4}
             for x in (-2, -1, 0, 1, 2, 3)
         ]
-        rates = {
-            "cavity_external_energy_decay_rate_kappa_ex": 5.0e9,
-            "cavity_internal_energy_decay_rate_kappa_i": 1.0e9,
-            "emitter_cavity_coupling_g": 2.0e9,
-            "emitter_population_decay_rate_gamma": 1.0e8,
-            "emitter_pure_dephasing_rate_gamma_phi": 1.0e7,
-        }
         reflection_rows = []
         for displacement in (-1.0, 0.0, 1.0):
             cavity_frequency = 619e12 + 2.0e6 * displacement
