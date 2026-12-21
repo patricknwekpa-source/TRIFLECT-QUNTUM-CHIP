@@ -42,8 +42,9 @@
       "path": null,
       "sha256": null,
       "sample_id": null,
-      "evidence_class": "MEASURED_TRIFLECT_SAMPLE",
-      "raw_data": true
+      "evidence_class": "DERIVED_FROM_MEASURED_TRIFLECT_SAMPLE",
+      "raw_data": false,
+      "source_count_dataset_sha256": null
     }
   },
   "heralded_process_reconstruction": null,
