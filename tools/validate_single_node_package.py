@@ -21,10 +21,12 @@ DEFAULT_OUTPUT = ROOT / "results" / "single_node_validation" / "summary.json"
 
 try:
     from simulations.triflect_heralded_gate_fidelity import analyze as analyze_heralded_process
+    from simulations.sn_v_cavity_qed_input_output import reflection_coefficient
 except ModuleNotFoundError:
     import sys
     sys.path.insert(0, str(ROOT))
     from simulations.triflect_heralded_gate_fidelity import analyze as analyze_heralded_process
+    from simulations.sn_v_cavity_qed_input_output import reflection_coefficient
 
 
 class SingleNodeValidationError(ValueError):
@@ -190,6 +192,9 @@ def _weighted_linear_fit(rows: list[dict[str, str]]) -> dict[str, float]:
         "probe_minus_cavity_detuning_sensitivity_rad_per_s_per_nm": -2.0 * math.pi * slope,
         "probe_minus_cavity_detuning_sensitivity_standard_uncertainty_rad_per_s_per_nm": 2.0 * math.pi / math.sqrt(sxx),
         "intercept_Hz": intercept,
+        "weighted_mean_displacement_nm": xbar,
+        "slope_variance_Hz2": 1.0 / sxx,
+        "intercept_prediction_variance_Hz2": 1.0 / weight_sum,
         "weighted_r_squared": r_squared,
         "displacement_span_nm": max(x) - min(x),
         "observation_count": len(x),
@@ -218,38 +223,177 @@ def _validate_motion(rows: list[dict[str, str]]) -> dict[str, float]:
     }
 
 
-def _validate_spin_reflection(rows: list[dict[str, str]]) -> dict[str, float]:
-    grouped: dict[float, dict[str, list[complex]]] = {}
-    total_uncertainty: dict[str, list[float]] = {"spin_0": [], "spin_1": []}
+def _validate_cavity_qed_inputs(config: dict[str, Any]) -> dict[str, Any]:
+    cavity = config.get("cavity_qed_physical_inputs")
+    if not isinstance(cavity, dict):
+        raise SingleNodeValidationError("cavity_qed_physical_inputs is required.")
+    rates = cavity.get("rates_rad_per_s") or {}
+    uncertainties = cavity.get("standard_uncertainties_rad_per_s") or {}
+    keys = (
+        "cavity_external_energy_decay_rate_kappa_ex",
+        "cavity_internal_energy_decay_rate_kappa_i",
+        "emitter_cavity_coupling_g",
+        "emitter_population_decay_rate_gamma",
+        "emitter_pure_dephasing_rate_gamma_phi",
+    )
+    values = {}
+    for key in keys:
+        value = _number(rates.get(key), f"cavity_qed_physical_inputs.rates_rad_per_s.{key}")
+        sigma = _number(uncertainties.get(key), f"cavity_qed_physical_inputs.standard_uncertainties_rad_per_s.{key}")
+        if sigma <= 0:
+            raise SingleNodeValidationError(f"Uncertainty for {key} must be positive.")
+        values[key] = value
+        if key == "cavity_external_energy_decay_rate_kappa_ex" and value <= 0:
+            raise SingleNodeValidationError("External cavity energy-decay rate must be positive.")
+        if key == "cavity_internal_energy_decay_rate_kappa_i" and value < 0:
+            raise SingleNodeValidationError("Internal cavity energy-decay rate must be nonnegative.")
+        if key == "emitter_cavity_coupling_g" and value < 0:
+            raise SingleNodeValidationError("Emitter-cavity coupling must be nonnegative.")
+        if key == "emitter_population_decay_rate_gamma" and value <= 0:
+            raise SingleNodeValidationError("Emitter population decay rate must be positive.")
+        if key == "emitter_pure_dephasing_rate_gamma_phi" and value < 0:
+            raise SingleNodeValidationError("Emitter pure-dephasing rate must be nonnegative.")
+    emitter_detuning = _number(cavity.get("emitter_detuning_Hz"), "cavity_qed_physical_inputs.emitter_detuning_Hz")
+    emitter_detuning_uncertainty = _number(
+        cavity.get("emitter_detuning_standard_uncertainty_Hz"),
+        "cavity_qed_physical_inputs.emitter_detuning_standard_uncertainty_Hz",
+    )
+    if emitter_detuning_uncertainty <= 0:
+        raise SingleNodeValidationError("Emitter-detuning standard uncertainty must be positive.")
+    selection = cavity.get("spin_selectivity") or {}
+    spin0, spin1 = selection.get("spin_0_transition_coupled"), selection.get("spin_1_transition_coupled")
+    if not isinstance(spin0, bool) or not isinstance(spin1, bool) or spin0 == spin1:
+        raise SingleNodeValidationError("Spin branches must have different, reviewed coupling flags.")
+    sources = cavity.get("provenance") or {}
+    for key in ("cavity_loss_measurement", "emitter_coupling_fit", "emitter_linewidth_measurement",
+                "dephasing_measurement", "spin_selection_rule_source", "reflection_port_calibration"):
+        _text(sources.get(key), f"cavity_qed_physical_inputs.provenance.{key}")
+    return {
+        "rates_rad_per_s": values,
+        "standard_uncertainties_rad_per_s": {
+            key: _number(uncertainties[key], f"standard_uncertainties_rad_per_s.{key}")
+            for key in keys
+        },
+        "emitter_detuning_Hz": emitter_detuning,
+        "emitter_detuning_standard_uncertainty_Hz": emitter_detuning_uncertainty,
+        "spin_selectivity": {"spin_0": spin0, "spin_1": spin1},
+        "provenance": sources,
+    }
+
+
+def _validate_spin_reflection(
+    rows: list[dict[str, str]],
+    detuning_fit: dict[str, float],
+    cavity_qed: dict[str, Any],
+) -> dict[str, Any]:
+    grouped: dict[tuple[float, float], dict[str, list[complex]]] = {}
+    measured_uncertainties: list[float] = []
+    predicted_contrasts = []
+    measured_detunings = []
+    resonance_fit_residuals = []
+    chi_square = 0.0
+    predicted_rows = []
+    rates = cavity_qed["rates_rad_per_s"]
+    spin_selectivity = cavity_qed["spin_selectivity"]
+    kex = rates["cavity_external_energy_decay_rate_kappa_ex"]
+    ki = rates["cavity_internal_energy_decay_rate_kappa_i"]
+    g = rates["emitter_cavity_coupling_g"]
+    gamma = rates["emitter_population_decay_rate_gamma"]
+    gamma_phi = rates["emitter_pure_dephasing_rate_gamma_phi"]
+    delta_a = 2.0 * math.pi * cavity_qed["emitter_detuning_Hz"]
+
     for index, row in enumerate(rows):
-        detuning = _number(row["probe_detuning_Hz"], f"reflection row {index}.probe_detuning_Hz")
+        displacement = _number(row["displacement_nm"], f"reflection row {index}.displacement_nm")
+        probe = _number(row["probe_frequency_Hz"], f"reflection row {index}.probe_frequency_Hz")
+        cavity_frequency = _number(row["cavity_resonance_Hz"], f"reflection row {index}.cavity_resonance_Hz")
+        cavity_sigma = _number(row["cavity_resonance_std_Hz"], f"reflection row {index}.cavity_resonance_std_Hz")
+        if cavity_sigma <= 0:
+            raise SingleNodeValidationError("cavity_resonance_std_Hz must be positive.")
         spin = _text(row["spin_state"], f"reflection row {index}.spin_state")
         if spin not in ("spin_0", "spin_1"):
             raise SingleNodeValidationError("spin_state values must be spin_0 or spin_1.")
         real = _number(row["reflection_real"], f"reflection row {index}.reflection_real")
         imag = _number(row["reflection_imag"], f"reflection row {index}.reflection_imag")
-        uncertainty = _number(row["amplitude_std"], f"reflection row {index}.amplitude_std")
-        if uncertainty <= 0:
+        sigma = _number(row["amplitude_std"], f"reflection row {index}.amplitude_std")
+        if sigma <= 0:
             raise SingleNodeValidationError("amplitude_std must be positive.")
-        grouped.setdefault(detuning, {"spin_0": [], "spin_1": []})[spin].append(complex(real, imag))
-        total_uncertainty[spin].append(uncertainty)
-    paired = []
-    for detuning, branches in grouped.items():
-        if branches["spin_0"] and branches["spin_1"]:
-            r0 = sum(branches["spin_0"]) / len(branches["spin_0"])
-            r1 = sum(branches["spin_1"]) / len(branches["spin_1"])
-            paired.append(abs(r0 - r1))
-    if len(paired) < 3:
-        raise SingleNodeValidationError(
-            "Phase-referenced reflection data must contain at least three detunings with both spin branches."
+        measured = complex(real, imag)
+        delta_hz = probe - cavity_frequency
+        delta_c = 2.0 * math.pi * delta_hz
+        predicted = reflection_coefficient(
+            kex, ki, g, gamma, gamma_phi, delta_c, delta_a, spin_selectivity[spin]
         )
-    return {
-        "paired_detuning_count": len(paired),
-        "mean_complex_amplitude_contrast": sum(paired) / len(paired),
-        "mean_spin_0_amplitude_standard_uncertainty": sum(total_uncertainty["spin_0"]) / len(total_uncertainty["spin_0"]),
-        "mean_spin_1_amplitude_standard_uncertainty": sum(total_uncertainty["spin_1"]) / len(total_uncertainty["spin_1"]),
-    }
+        if abs(predicted) > 1.0 + 1e-8:
+            raise SingleNodeValidationError(
+                "Cavity-QED parameters predict a non-passive reflection amplitude; review rates and conventions."
+            )
+        residual = measured - predicted
+        chi_square += (residual.real ** 2 + residual.imag ** 2) / (sigma ** 2)
+        measured_uncertainties.append(sigma)
+        measured_detunings.append(delta_hz)
+        key = (round(displacement, 9), round(probe, 3))
+        grouped.setdefault(key, {"spin_0": [], "spin_1": []})[spin].append(measured)
+        model_group = grouped[key]
+        model_key = f"{spin}_predicted"
+        if model_key not in model_group:
+            model_group[model_key] = []
+        model_group[model_key].append(predicted)
 
+        fit_frequency = (
+            detuning_fit["intercept_Hz"]
+            + detuning_fit["frequency_shift_slope_Hz_per_nm"] * displacement
+        )
+        fit_sigma = math.sqrt(
+            detuning_fit["intercept_prediction_variance_Hz2"]
+            + (displacement - detuning_fit["weighted_mean_displacement_nm"]) ** 2
+            * detuning_fit["slope_variance_Hz2"]
+        )
+        resonance_fit_residuals.append(
+            (cavity_frequency - fit_frequency) / math.sqrt(cavity_sigma ** 2 + fit_sigma ** 2)
+        )
+        predicted_rows.append({
+            "displacement_nm": displacement,
+            "spin_state": spin,
+            "probe_minus_cavity_detuning_Hz": delta_hz,
+            "measured_reflection_real_imag": [real, imag],
+            "predicted_reflection_real_imag": [float(predicted.real), float(predicted.imag)],
+            "complex_residual_real_imag": [float(residual.real), float(residual.imag)],
+            "amplitude_standard_uncertainty_per_quadrature": sigma,
+        })
+
+    measured_contrasts, model_contrasts = [], []
+    unique_displacements = set()
+    for (displacement, _probe), branches in grouped.items():
+        if branches["spin_0"] and branches["spin_1"]:
+            m0 = sum(branches["spin_0"]) / len(branches["spin_0"])
+            m1 = sum(branches["spin_1"]) / len(branches["spin_1"])
+            p0 = sum(branches["spin_0_predicted"]) / len(branches["spin_0_predicted"])
+            p1 = sum(branches["spin_1_predicted"]) / len(branches["spin_1_predicted"])
+            measured_contrasts.append(abs(m0 - m1))
+            model_contrasts.append(abs(p0 - p1))
+            unique_displacements.add(displacement)
+    if len(measured_contrasts) < 3 or len(unique_displacements) < 3:
+        raise SingleNodeValidationError(
+            "Spin-resolved reflection must cover at least three measured displacements with paired spin branches."
+        )
+    dof = max(1, 2 * len(rows))
+    resonance_residual_rms = math.sqrt(
+        sum(value * value for value in resonance_fit_residuals) / len(resonance_fit_residuals)
+    )
+    return {
+        "observation_count": len(rows),
+        "paired_spin_measurement_points": len(measured_contrasts),
+        "distinct_measured_displacements_nm": sorted(unique_displacements),
+        "probe_minus_cavity_detuning_range_Hz": [min(measured_detunings), max(measured_detunings)],
+        "mean_measured_complex_amplitude_contrast": sum(measured_contrasts) / len(measured_contrasts),
+        "mean_modelled_complex_amplitude_contrast": sum(model_contrasts) / len(model_contrasts),
+        "complex_reflection_chi_square": chi_square,
+        "complex_reflection_degrees_of_freedom": dof,
+        "complex_reflection_reduced_chi_square": chi_square / dof,
+        "cavity_resonance_fit_standardised_residual_rms": resonance_residual_rms,
+        "predicted_and_measured_reflection_rows": predicted_rows,
+        "amplitude_uncertainty_convention": "amplitude_std is the standard uncertainty of each real/imaginary field quadrature",
+    }
 
 def _validate_process_counts(rows: list[dict[str, str]]) -> dict[str, int]:
     settings = set()
@@ -340,7 +484,9 @@ def validate_package(config: dict[str, Any], evidence_root: Path) -> dict[str, A
         "displacement_nm", "cavity_resonance_Hz", "frequency_std_Hz"
     ), "cavity_resonance_sweep")
     reflection = _read_csv(paths["spin_resolved_reflection"], (
-        "probe_detuning_Hz", "spin_state", "reflection_real", "reflection_imag", "amplitude_std"
+        "displacement_nm", "probe_frequency_Hz", "cavity_resonance_Hz",
+        "cavity_resonance_std_Hz", "spin_state", "reflection_real",
+        "reflection_imag", "amplitude_std"
     ), "spin_resolved_reflection")
     counts = _read_csv(paths["process_tomography_counts"], (
         "input_state", "measurement_basis", "detector_outcome", "counts", "integration_time_s"
@@ -351,7 +497,8 @@ def validate_package(config: dict[str, Any], evidence_root: Path) -> dict[str, A
 
     motion_summary = _validate_motion(motion)
     detuning_fit = _weighted_linear_fit(cavity)
-    reflection_summary = _validate_spin_reflection(reflection)
+    cavity_qed = _validate_cavity_qed_inputs(config)
+    reflection_summary = _validate_spin_reflection(reflection, detuning_fit, cavity_qed)
     tomography_summary = _validate_process_counts(counts)
 
     process_config = config.get("heralded_process_reconstruction")
@@ -380,7 +527,8 @@ def validate_package(config: dict[str, Any], evidence_root: Path) -> dict[str, A
             "motion_trace": motion_summary,
             "motion_to_cavity_detuning_fit": detuning_fit,
             "spin_resolved_reflection": reflection_summary,
-            "mechanism_chain": "measured actuator displacement -> measured cavity resonance shift -> phase-referenced spin-conditioned complex reflection",
+            "cavity_qed_physical_inputs": cavity_qed,
+            "mechanism_chain": "measured actuator displacement -> measured cavity resonance shift -> measured probe-minus-cavity detuning -> modelled-versus-measured spin-conditioned complex reflection",
         },
         "process_tomography": {
             "raw_count_data": tomography_summary,
