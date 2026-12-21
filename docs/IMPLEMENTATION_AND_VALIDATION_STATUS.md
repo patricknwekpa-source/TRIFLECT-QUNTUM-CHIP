@@ -1,11 +1,20 @@
-# TRIFLECT v8.4.3 — Implementation and Validation Status
+# TRIFLECT v0.5 — Implementation and Validation Status
 
-**Status date:** 2026-12-19  
+**Status date:** 2026-12-21  
 **Branch:** `main`
 
 This register separates software capability from device-level validation. A model being present and passing automated tests does not establish that its inputs describe a fabricated device or that its outputs are experimentally achieved.
 
 ## Executive status
+
+The current `main` branch includes the v0.5 engineering milestone. In addition to the existing optical, cavity, quantum-protocol and v0.4 robustness models, it now contains a layered 3-D coupled piezoelectric FEM, an as-built stack/feature evidence validator, a source-hashed multi-component optimiser and an uncertainty-aware model/experiment comparison tool. These are software capabilities with synthetic regression coverage; physical input templates remain fail-closed until actual sample data and qualified review are available.
+
+| New v0.5 workstream | Software status on main | What remains before a physical claim |
+|---|---|---|
+| Layered 3-D AlN piezoelectric FEM | Hex8 finite-element core couples static mechanical displacement and electric potential across bonded stack layers, with idealized electrode-potential planes and stress/field postprocessing. | Sample-specific device-frame tensors, actual layer/electrode geometry, mesh convergence, electrode/fringing and thermal extensions, and calibrated actuator comparison. It is not a complete wafer/chip multiphysics model. |
+| As-built 3-D geometry and materials | Validator checks sample identity, operating-point n,k provenance/uncertainty, region roles, feature-level nanobeam holes/tapers/window/DBR records, emitter and ports. | Actual metrology/CAD exports, a detailed solver mesh including arbitrary profiles/roughness/holes, and independent review. The template is still incomplete. |
+| Multi-component design optimisation | Source-hashed quadratic response surfaces, leave-one-out model checks, Pareto reporting and bounded weighted search. | A traceable sweep table spanning all selected subsystems and direct full-physics re-simulation of candidate designs. No whole-chip optimum is asserted yet. |
+| Model-to-experiment comparison | Raw-data hash checks and uncertainty-aware residual/coverage screening. | Actual calibrated measurements, complete uncertainty/covariance model and qualified subsystem validation. No measurement is created or marked MEASURED by the tool. |
 
 TRIFLECT now includes an integrated virtual screen joining available SiN, DBR, AlN, SnV cavity, bosonic interference and two-node conditional spin-state model components. The integrated screen uses existing MPB/DBR outputs where available and openly labelled synthetic scenarios where physical geometry or measurements are missing. The complete calibrated physical two-node protocol and device-specific performance result remain open.
 
