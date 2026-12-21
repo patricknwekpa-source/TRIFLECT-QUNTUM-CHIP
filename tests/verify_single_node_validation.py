@@ -22,6 +22,7 @@ from tools.validate_single_node_package import (
     SingleNodeValidationError,
     validate_package,
 )
+from simulations.sn_v_cavity_qed_input_output import reflection_coefficient
 
 
 def _write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> str:
@@ -114,6 +115,24 @@ class SingleNodeValidationTests(unittest.TestCase):
                 "uncertainty_budget_and_correlations": "synthetic test fixture",
             },
             "heralded_process_reconstruction": _process_config(),
+            "cavity_qed_physical_inputs": {
+                "rates_rad_per_s": rates,
+                "standard_uncertainties_rad_per_s": {key: max(abs(value) * 0.05, 1.0) for key, value in rates.items()},
+                "emitter_detuning_Hz": 0.0,
+                "emitter_detuning_standard_uncertainty_Hz": 1.0e5,
+                "spin_selectivity": {
+                    "spin_0_transition_coupled": True,
+                    "spin_1_transition_coupled": False
+                },
+                "provenance": {
+                    "cavity_loss_measurement": "synthetic test fixture",
+                    "emitter_coupling_fit": "synthetic test fixture",
+                    "emitter_linewidth_measurement": "synthetic test fixture",
+                    "dephasing_measurement": "synthetic test fixture",
+                    "spin_selection_rule_source": "synthetic test fixture",
+                    "reflection_port_calibration": "synthetic test fixture"
+                }
+            },
             "datasets": {},
         }
 
@@ -128,14 +147,37 @@ class SingleNodeValidationTests(unittest.TestCase):
              "frequency_std_Hz": 1.0e4}
             for x in (-2, -1, 0, 1, 2, 3)
         ]
+        rates = {
+            "cavity_external_energy_decay_rate_kappa_ex": 5.0e9,
+            "cavity_internal_energy_decay_rate_kappa_i": 1.0e9,
+            "emitter_cavity_coupling_g": 2.0e9,
+            "emitter_population_decay_rate_gamma": 1.0e8,
+            "emitter_pure_dephasing_rate_gamma_phi": 1.0e7,
+        }
         reflection_rows = []
-        for detuning in (-1e8, 0.0, 1e8):
-            reflection_rows.extend([
-                {"probe_detuning_Hz": detuning, "spin_state": "spin_0",
-                 "reflection_real": 0.2, "reflection_imag": 0.1, "amplitude_std": 0.01},
-                {"probe_detuning_Hz": detuning, "spin_state": "spin_1",
-                 "reflection_real": 0.8, "reflection_imag": -0.1, "amplitude_std": 0.01},
-            ])
+        for displacement in (-1.0, 0.0, 1.0):
+            cavity_frequency = 619e12 + 2.0e6 * displacement
+            probe_frequency = 619e12
+            delta_c = 2.0 * math.pi * (probe_frequency - cavity_frequency)
+            for spin, coupled in (("spin_0", True), ("spin_1", False)):
+                amplitude = reflection_coefficient(
+                    rates["cavity_external_energy_decay_rate_kappa_ex"],
+                    rates["cavity_internal_energy_decay_rate_kappa_i"],
+                    rates["emitter_cavity_coupling_g"],
+                    rates["emitter_population_decay_rate_gamma"],
+                    rates["emitter_pure_dephasing_rate_gamma_phi"],
+                    delta_c, 0.0, coupled
+                )
+                reflection_rows.append({
+                    "displacement_nm": displacement,
+                    "probe_frequency_Hz": probe_frequency,
+                    "cavity_resonance_Hz": cavity_frequency,
+                    "cavity_resonance_std_Hz": 1.0e4,
+                    "spin_state": spin,
+                    "reflection_real": amplitude.real,
+                    "reflection_imag": amplitude.imag,
+                    "amplitude_std": 0.01,
+                })
         count_rows = [
             {"input_state": f"in_{i}", "measurement_basis": f"basis_{i}",
              "detector_outcome": "reflected_success", "counts": 10, "integration_time_s": 1.0}
@@ -150,7 +192,7 @@ class SingleNodeValidationTests(unittest.TestCase):
         files = {
             "motion_trace": ("motion.csv", ["time_s", "actuator_drive_V", "displacement_nm", "displacement_std_nm"], motion_rows),
             "cavity_resonance_sweep": ("cavity.csv", ["displacement_nm", "cavity_resonance_Hz", "frequency_std_Hz"], cavity_rows),
-            "spin_resolved_reflection": ("reflection.csv", ["probe_detuning_Hz", "spin_state", "reflection_real", "reflection_imag", "amplitude_std"], reflection_rows),
+            "spin_resolved_reflection": ("reflection.csv", ["displacement_nm", "probe_frequency_Hz", "cavity_resonance_Hz", "cavity_resonance_std_Hz", "spin_state", "reflection_real", "reflection_imag", "amplitude_std"], reflection_rows),
             "process_tomography_counts": ("counts.csv", ["input_state", "measurement_basis", "detector_outcome", "counts", "integration_time_s"], count_rows),
             "process_tomography_bootstrap": ("bootstrap.csv", ["conditional_choi_overlap", "heralding_probability", "leakage_fraction_given_herald"], bootstrap_rows),
         }
@@ -179,7 +221,14 @@ class SingleNodeValidationTests(unittest.TestCase):
         fit = report["measured_mechanism"]["motion_to_cavity_detuning_fit"]
         self.assertAlmostEqual(fit["frequency_shift_slope_Hz_per_nm"], 2.0e6, places=5)
         self.assertAlmostEqual(fit["probe_minus_cavity_detuning_sensitivity_rad_per_s_per_nm"], -2 * math.pi * 2e6, places=4)
-        self.assertEqual(report["measured_mechanism"]["spin_resolved_reflection"]["paired_detuning_count"], 3)
+        reflection = report["measured_mechanism"]["spin_resolved_reflection"]
+        self.assertEqual(reflection["paired_spin_measurement_points"], 3)
+        self.assertAlmostEqual(reflection["complex_reflection_reduced_chi_square"], 0.0, places=8)
+        self.assertAlmostEqual(
+            reflection["mean_measured_complex_amplitude_contrast"],
+            reflection["mean_modelled_complex_amplitude_contrast"],
+            places=12
+        )
         metrics = report["process_tomography"]["heralded_process_analysis"]["metrics"]
         self.assertAlmostEqual(metrics["heralding_probability_per_attempt_maximally_mixed_input"], 0.45, places=12)
         self.assertAlmostEqual(metrics["conditional_choi_overlap_given_computational_output"], 1.0, places=12)
