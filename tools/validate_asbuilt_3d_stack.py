@@ -137,6 +137,73 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
                     )
             checked_pairs += 1
 
+    features = config.get("geometry_features") or {}
+    for feature_key in ("nanobeam_holes", "diamond_taper_sections", "sin_taper_sections",
+                        "oxide_window", "dbr_layer_sequence"):
+        if feature_key not in features:
+            raise AsBuiltStackError(f"geometry_features.{feature_key} is required.")
+    holes = features["nanobeam_holes"]
+    if not isinstance(holes, list) or len(holes) < 2:
+        raise AsBuiltStackError("geometry_features.nanobeam_holes must contain at least two measured holes.")
+    hole_x = []
+    for index, hole in enumerate(holes):
+        _required(hole, ("center_xyz_um", "radius_y_um", "radius_z_um", "source_dataset_id"),
+                 f"geometry_features.nanobeam_holes[{index}]")
+        center = _finite_vector(hole["center_xyz_um"], 3, f"geometry_features.nanobeam_holes[{index}].center_xyz_um")
+        radii = (float(hole["radius_y_um"]), float(hole["radius_z_um"]))
+        if not all(math.isfinite(v) and v > 0 for v in radii):
+            raise AsBuiltStackError(f"geometry_features.nanobeam_holes[{index}] radii must be finite and positive.")
+        hole_x.append(float(center[0]))
+    if len(set(hole_x)) != len(hole_x):
+        raise AsBuiltStackError("Nanobeam hole x coordinates must be unique.")
+
+    def validate_taper_sections(key: str) -> int:
+        sections = features[key]
+        if not isinstance(sections, list) or not sections:
+            raise AsBuiltStackError(f"geometry_features.{key} must be a non-empty measured section list.")
+        ordered = sorted(sections, key=lambda item: float(item.get("x_start_um", float("nan"))))
+        previous_end = None
+        for index, section in enumerate(ordered):
+            _required(section, ("x_start_um", "x_end_um", "width_start_um",
+                                "width_end_um", "thickness_um", "center_y_um",
+                                "center_z_um", "source_dataset_id"),
+                      f"geometry_features.{key}[{index}]")
+            numbers = [float(section[field]) for field in
+                       ("x_start_um", "x_end_um", "width_start_um", "width_end_um",
+                        "thickness_um", "center_y_um", "center_z_um")]
+            if not all(math.isfinite(value) for value in numbers):
+                raise AsBuiltStackError(f"geometry_features.{key}[{index}] contains non-finite values.")
+            x0, x1, w0, w1, thickness, _, _ = numbers
+            if x1 <= x0 or min(w0, w1, thickness) <= 0:
+                raise AsBuiltStackError(f"geometry_features.{key}[{index}] has invalid length or cross-section.")
+            if previous_end is not None and x0 < previous_end-1e-9:
+                raise AsBuiltStackError(f"geometry_features.{key} sections overlap in x.")
+            previous_end = x1
+        return len(ordered)
+
+    diamond_taper_count = validate_taper_sections("diamond_taper_sections")
+    sin_taper_count = validate_taper_sections("sin_taper_sections")
+    window = features["oxide_window"]
+    _required(window, ("center_xyz_um", "size_xyz_um", "etch_depth_um", "source_dataset_id"),
+              "geometry_features.oxide_window")
+    _finite_vector(window["center_xyz_um"], 3, "geometry_features.oxide_window.center_xyz_um")
+    window_size = _finite_vector(window["size_xyz_um"], 3, "geometry_features.oxide_window.size_xyz_um")
+    if np.any(window_size <= 0) or float(window["etch_depth_um"]) <= 0:
+        raise AsBuiltStackError("geometry_features.oxide_window dimensions and etch depth must be positive.")
+    dbr_sequence = features["dbr_layer_sequence"]
+    if not isinstance(dbr_sequence, list) or len(dbr_sequence) < 2:
+        raise AsBuiltStackError("geometry_features.dbr_layer_sequence must include at least two measured layers.")
+    dbr_ids: set[str] = set()
+    for index, layer in enumerate(dbr_sequence):
+        _required(layer, ("layer_id", "material_id", "thickness_nm", "source_dataset_id"),
+                  f"geometry_features.dbr_layer_sequence[{index}]")
+        if layer["layer_id"] in dbr_ids or layer["material_id"] not in materials:
+            raise AsBuiltStackError("DBR layer IDs must be unique and every layer material must be present.")
+        dbr_ids.add(layer["layer_id"])
+        thickness = float(layer["thickness_nm"])
+        if not math.isfinite(thickness) or thickness <= 0:
+            raise AsBuiltStackError("DBR layer thicknesses must be finite and positive.")
+
     emitter = config.get("emitter") or {}
     _required(emitter, ("position_xyz_um", "dipole_unit_vector_xyz", "source_dataset_id"), "emitter")
     position = _finite_vector(emitter["position_xyz_um"], 3, "emitter.position_xyz_um")
@@ -165,6 +232,10 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
         "sample_identity": sample,
         "operating_point": operating,
         "region_count": len(regions),
+        "nanobeam_hole_count": len(holes),
+        "diamond_taper_section_count": diamond_taper_count,
+        "sin_taper_section_count": sin_taper_count,
+        "dbr_layer_count": len(dbr_sequence),
         "material_count": len(materials),
         "region_roles_present": sorted(roles),
         "overlap_pairs_checked": checked_pairs,
