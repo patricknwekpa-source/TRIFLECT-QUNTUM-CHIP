@@ -157,13 +157,18 @@ class SingleNodeValidationTests(unittest.TestCase):
         for name, (filename, columns, rows) in files.items():
             path = base / filename
             digest = _write_csv(path, columns, rows)
+            is_bootstrap = name == "process_tomography_bootstrap"
             self.config["datasets"][name] = {
                 "path": str(path.relative_to(self.root)),
                 "sha256": digest,
                 "sample_id": self.sample_id,
-                "evidence_class": "MEASURED_TRIFLECT_SAMPLE",
-                "raw_data": True,
+                "evidence_class": ("DERIVED_FROM_MEASURED_TRIFLECT_SAMPLE" if is_bootstrap
+                                   else "MEASURED_TRIFLECT_SAMPLE"),
+                "raw_data": not is_bootstrap,
             }
+        self.config["datasets"]["process_tomography_bootstrap"]["source_count_dataset_sha256"] = (
+            self.config["datasets"]["process_tomography_counts"]["sha256"]
+        )
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -173,7 +178,7 @@ class SingleNodeValidationTests(unittest.TestCase):
         self.assertEqual(report["status"], "SINGLE_NODE_EVIDENCE_PACKAGE_VALIDATED")
         fit = report["measured_mechanism"]["motion_to_cavity_detuning_fit"]
         self.assertAlmostEqual(fit["frequency_shift_slope_Hz_per_nm"], 2.0e6, places=5)
-        self.assertAlmostEqual(fit["cavity_detuning_sensitivity_rad_per_s_per_nm"], 2 * math.pi * 2e6, places=4)
+        self.assertAlmostEqual(fit["probe_minus_cavity_detuning_sensitivity_rad_per_s_per_nm"], -2 * math.pi * 2e6, places=4)
         self.assertEqual(report["measured_mechanism"]["spin_resolved_reflection"]["paired_detuning_count"], 3)
         metrics = report["process_tomography"]["heralded_process_analysis"]["metrics"]
         self.assertAlmostEqual(metrics["heralding_probability_per_attempt_maximally_mixed_input"], 0.45, places=12)
