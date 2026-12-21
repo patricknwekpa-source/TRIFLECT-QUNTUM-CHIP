@@ -1,0 +1,17 @@
+{
+  "schema_version": "TRIFLECT_GEOMETRY_TOLERANCE_V0_1",
+  "status": "INCOMPLETE_FABRICATION_TOLERANCE_INPUTS",
+  "model_authorized": false,
+  "input_classification": "SCENARIO_ASSUMPTIONS_NOT_PROCESS_CAPABILITY",
+  "monte_carlo": {"sample_count": 20000, "random_seed": 619},
+  "dimensions": null,
+  "correlation_model": null,
+  "review": {
+    "geometry_reviewed": false,
+    "tolerance_sources_reviewed": false,
+    "reviewer_role": null,
+    "review_date": null,
+    "review_record": null
+  },
+  "notes": "Template only. Add measured process distributions and explicit geometry acceptance windows. The output is geometric conformance, not manufacturing yield or optical performance."
+}
