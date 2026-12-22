@@ -1,0 +1,45 @@
+{
+  "schema_version": "TRIFLECT_DESIGN_INTENT_LAYOUT_PLACEMENTS_V0_1",
+  "status": "DISPLAY_ONLY_PLACEMENT_ASSUMPTIONS_NOT_PHYSICAL_REGISTRATION",
+  "component_placement_um": {
+    "cavity_origin_um": [
+      350,
+      820
+    ],
+    "diamond_sin_coupler_origin_um": [
+      760,
+      820
+    ],
+    "aln_actuator_origin_um": [
+      1320,
+      820
+    ],
+    "loopback_left_grating_origin_um": [
+      150,
+      320
+    ],
+    "mzi_splitter_origin_um": [
+      1110,
+      320
+    ],
+    "mzi_combiner_origin_um": [
+      1370,
+      320
+    ],
+    "dbr_rim_origin_um": [
+      350,
+      820
+    ],
+    "dbr_rim_footprint_um": [
+      22,
+      8
+    ],
+    "dbr_rim_margin_um": 1,
+    "mzi_route_vertical_detour_um": 5
+  },
+  "notes": [
+    "These XY values are newly chosen plan-view presentation placements, not dimensions from nominal v0.2.",
+    "DBR rim footprint is a reservation placeholder only.",
+    "No complete chip die outline or physical hybrid interface is implied."
+  ]
+}
