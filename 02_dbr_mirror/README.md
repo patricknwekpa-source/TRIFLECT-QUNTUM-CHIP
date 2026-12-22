@@ -1,17 +1,19 @@
 # 02 — SiO2/Ta2O5 DBR mirror
 
-## Current calculations
+## Current model status
 
-A normal-incidence, lossless, planar transfer-matrix model evaluates 12 alternating quarter-wave SiO2/Ta2O5 pairs at a 619 nm design wavelength. The assumed incident medium is diamond (n = 2.41), the exit medium is silica (n = 1.457), and the first layer adjacent to diamond is SiO2.
+The repository contains several levels of DBR analysis:
 
-The normal-incidence calculation gives about 99.9702% reflectance at 619 nm. The v8 sensitivity study adds TE/TM response for internal incidence angles from 0 to 30 degrees and a seeded independent-layer thickness-error Monte Carlo.
+- A historical normal-incidence, lossless quarter-wave transfer-matrix screen for 12 SiO2/Ta2O5 pairs at 619 nm.
+- Angle- and polarisation-dependent screening, including a seeded layer-thickness-error Monte Carlo.
+- A dispersive/absorptive transfer-matrix implementation and robust layer-thickness optimisation infrastructure that can accept traceable complex optical constants.
 
-At 20 degrees internal incidence, the ideal fixed-wavelength model gives about 99.87% TE reflectance and 24.34% TM reflectance. This is a warning about angle/polarisation sensitivity at the fixed 619 nm wavelength, not a final coating prediction.
+The historical 99.9702% normal-incidence and angle/polarisation values belong to the ideal constant-index model. They are not measurements or a prediction for a TRIFLECT coating lot.
 
 ## Limitations
 
-The model uses constant real indices. It omits dispersion, absorption, roughness, interfacial layers, real substrate details, coating stress, measured angle distribution and coupling to the diamond nanobeam cavity. The Monte Carlo sigma values (0.5, 1 and 2 nm) are analyst-selected scenarios, not deposition-process capability.
+The engineering input is still missing actual deposited layer thicknesses, same-run witness-coupon spectra, traceable cryogenic complex n,k data, substrate/interface details, roughness, stress and the real incidence-angle/polarisation distribution. Robust optimisation is only meaningful when its objective and material/uncertainty inputs are grounded in the intended coating process.
 
 ## Next work
 
-Use traceable dispersive n and k values for the actual SiO2/Ta2O5 deposition processes, the exact substrate and layer sequence, incidence-angle distribution, polarisation and measured layer-thickness statistics. Compare the predicted spectrum with a measured witness sample.
+Populate the dispersive DBR input from a selected coating process and reviewed witness-coupon/metrology data. Compare modelled reflection spectra against calibrated measurements and propagate layer-thickness and optical-constant uncertainty. Keep legacy quarter-wave arithmetic clearly labelled as a reference calculation.
