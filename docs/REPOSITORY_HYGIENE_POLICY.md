@@ -21,7 +21,7 @@ Generated GDS/OAS, NumPy archives and mesh/field files should normally be upload
 
 External actions in `.github/workflows/` are pinned to full 40-character commit references. The commit references were resolved from the official action repositories' major-version tags during this review. The workflow explicitly grants only `contents: read`; untrusted pull requests do not use `pull_request_target`.
 
-Action updates must be deliberate: resolve the desired upstream tag to a commit, inspect its release/change notes, update the SHA, and let the complete workflow pass.
+Dependabot is configured for weekly pip and GitHub Actions update pull requests. Action updates must still be reviewed: resolve the desired upstream tag to a commit, inspect its release/change notes, update the SHA, and let the complete workflow pass.
 
 ## Automated checks
 
