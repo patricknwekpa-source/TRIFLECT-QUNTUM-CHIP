@@ -367,3 +367,34 @@ jobs:
           python tests/verify_layer2_motion_cavity_reflection.py
           python tests/verify_triflect_heralded_gate_fidelity.py
           python tests/verify_single_node_validation.py
+
+  design-intent-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install design-intent export dependencies
+        run: python -m pip install gdstk matplotlib reportlab
+      - name: Generate and validate the traceable v0.2 design-intent package
+        run: |
+          python -m py_compile design_intent/v0_2/build_triflect_design_intent.py
+          python design_intent/v0_2/build_triflect_design_intent.py
+          python -m zipfile -t design_intent/v0_2/TRIFLECT_v0_2_DESIGN_INTENT_PACKAGE.zip
+      - name: Upload the nine design-intent deliverables
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-design-intent-v0.2
+          path: |
+            design_intent/v0_2/TRIFLECT_v0_2_DESIGN_DOSSIER.pdf
+            design_intent/v0_2/TRIFLECT_v0_2_DESIGN_INTENT_NOT_FOR_FABRICATION.gds
+            design_intent/v0_2/TRIFLECT_v0_2_PLAN_VIEW_DESIGN_INTENT.svg
+            design_intent/v0_2/TRIFLECT_v0_2_PLAN_VIEW_DESIGN_INTENT.png
+            design_intent/v0_2/TRIFLECT_v0_2_PARAMETER_TRACEABILITY.csv
+            design_intent/v0_2/config_triflect_design_intent_layout_v0_1.json
+            design_intent/v0_2/TRIFLECT_v0_2_EXPORT_MANIFEST.json
+            design_intent/v0_2/build_triflect_design_intent.py
+            design_intent/v0_2/TRIFLECT_v0_2_DESIGN_INTENT_PACKAGE.zip
+          if-no-files-found: error
+          retention-days: 90
