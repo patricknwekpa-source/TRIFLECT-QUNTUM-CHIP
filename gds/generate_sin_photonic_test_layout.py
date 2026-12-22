@@ -140,7 +140,10 @@ def main() -> int:
     )
     args = parser.parse_args()
     p = json.loads(args.parameters.read_text(encoding="utf-8"))
-    model = validate_layout_inputs(p)
+    try:
+        model = validate_layout_inputs(p)
+    except ValueError as exc:
+        raise SystemExit(f"BLOCKED - complete sourced geometry and process-layer inputs required: {exc}") from exc
 
     width = model["width_um"]
     straight = model["straight_length_um"]
