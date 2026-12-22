@@ -85,7 +85,11 @@
     "sin200_reference_loopback_config": "config/sin200_reference_loopback_638_test_v0_1.json",
     "sin200_reference_loopback_generator": "gds/generate_sin200_reference_loopback_test.py",
     "sin200_reference_loopback_test": "tests/verify_sin200_reference_loopback_test.py",
-    "sin200_reference_loopback_report": "docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md"
+    "sin200_reference_loopback_report": "docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md",
+    "asbuilt_stack_gap_register": "config/asbuilt_stack_gap_register_v0_1.json",
+    "asbuilt_stack_gap_report": "docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md",
+    "asbuilt_stack_gap_validator": "tools/validate_asbuilt_stack_gap_register.py",
+    "asbuilt_stack_gap_test": "tests/verify_asbuilt_stack_gap_register.py"
   },
   "engineering_workstreams": [
     {
@@ -249,6 +253,25 @@
         "Reproducible local pre-DRC under authorised usage terms; full foundry DRC separately completed",
         "Current open-platform and file-level licence terms have been differentiated for the candidate PDK",
         "Alternative visible-SiN platforms are screened against the 619 nm operating target and current availability"
+      ]
+    },
+    {
+      "id": "ASBUILT_STACK_GAP_REGISTER",
+      "scope": "Traceable bridge from nominal reference geometry to sample-specific 3D stack and physical-characterisation evidence",
+      "entry_point": "config/asbuilt_stack_gap_register_v0_1.json",
+      "acceptance_guide": "docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md",
+      "validation": "tools/validate_asbuilt_stack_gap_register.py",
+      "regression_test": "tests/verify_asbuilt_stack_gap_register.py",
+      "status": "NOMINAL_REFERENCE_GAPS_MAPPED_PHYSICAL_MEASUREMENTS_NOT_SUPPLIED",
+      "required_evidence": [
+        "Sample, wafer, chip, process revision and chain-of-custody identity",
+        "Calibrated cross-section and morphology measurements registered to device coordinates",
+        "Same-process complex optical constants applicable to 619 nm and 2-4 K",
+        "Cryogenic SnV spectroscopy and emitter registration",
+        "AlN film and actuator characterization",
+        "DBR witness-coupon layer, optical-constant and reflectance data",
+        "Calibrated optical-port and power measurements",
+        "Independent as-built geometry, material and sample-identity review"
       ]
     }
   ],

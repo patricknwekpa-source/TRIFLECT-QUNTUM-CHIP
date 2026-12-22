@@ -48,9 +48,11 @@ jobs:
           python tools/validate_nominal_integration_design.py
       - name: Validate physical-characterisation intake and provenance
         run: |
-          python -m py_compile tools/validate_physical_characterization_intake.py tests/verify_physical_characterization_intake.py
+          python -m py_compile tools/validate_physical_characterization_intake.py tests/verify_physical_characterization_intake.py tools/validate_asbuilt_stack_gap_register.py tests/verify_asbuilt_stack_gap_register.py
           python tools/validate_physical_characterization_intake.py
           python tests/verify_physical_characterization_intake.py
+          python tools/validate_asbuilt_stack_gap_register.py
+          python tests/verify_asbuilt_stack_gap_register.py
       - name: Audit material-property intake template
         run: python tools/audit_material_inputs.py --expect-template
       - name: Verify diamond-to-SiN transfer and protocol templates remain blocked

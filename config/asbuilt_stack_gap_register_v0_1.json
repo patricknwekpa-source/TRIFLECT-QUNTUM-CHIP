@@ -1,0 +1,403 @@
+{
+  "schema_version": "TRIFLECT_ASBUILT_STACK_GAP_REGISTER_V0_1",
+  "revision": "0.1",
+  "status": "NOMINAL_REFERENCE_ONLY_AWAITING_MEASUREMENTS",
+  "classification": "Traceability register separating literature reference geometry and engineering assumptions from TRIFLECT sample measurements. Not an as-built stack, process selection, DRC result, solver authorization, mask, or fabrication release.",
+  "project": "TRIFLECT-QUNTUM-CHIP",
+  "operating_point": {
+    "target_wavelength_nm": 619,
+    "target_temperature_K": [
+      2,
+      4
+    ],
+    "status": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+  },
+  "coordinate_frame": {
+    "nominal_frame": "DEVICE_XYZ_RIGHT_HANDED",
+    "origin": "SnV defect-cavity centre; nanobeam mid-plane z=0",
+    "status": "NOMINAL_FRAME_ONLY_REQUIRES_SAMPLE_REGISTRATION"
+  },
+  "authorizations": {
+    "model_authorized": false,
+    "physical_measurement_claim": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false
+  },
+  "sample_identity": {
+    "sample_id": null,
+    "wafer_id": null,
+    "chip_id": null,
+    "fabrication_run_id": null,
+    "process_revision": null,
+    "status": "NOT_SUPPLIED"
+  },
+  "stack_topology": {
+    "status": "NOT_FROZEN",
+    "explanation": "The repository defines functional modules and nominal component dimensions, but not one approved physical vertical ordering or complete bonded hybrid stack. The modules below must not be interpreted as a fabricated layer-by-layer cross-section.",
+    "required_resolution": [
+      "Confirm whether the diamond membrane is transferred onto exposed SiN and record the actual interface layers.",
+      "Register the AlN actuator and electrodes relative to the diamond cavity and SiN routing; mechanical attachment and physical separation are not fully dimensioned.",
+      "Confirm physical location, orientation and optical path of the DBR relative to the SnV cavity.",
+      "Measure substrate, buried oxide, cladding and oxide-window geometry on the actual sample."
+    ]
+  },
+  "modules": [
+    {
+      "id": "silicon_handle_and_buried_oxide",
+      "role": "Mechanical substrate and optical undercladding below SiN",
+      "material_system": "Silicon handle with SiO2 buried oxide (nominal baseline only)",
+      "nominal_reference": {
+        "handle_material": "Si, approximated in nominal model",
+        "handle_thickness_um": null,
+        "buried_oxide_material": "SiO2",
+        "buried_oxide_thickness_um": 3,
+        "classification": "ENGINEERING_BASELINE_ASSUMPTION_NOT_TRIFLECT_MEASUREMENT",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/diamond_sin_transfer_nominal_v0_2.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "BELOW_SIN_NOMINAL_TOPOLOGY_ONLY",
+      "required_evidence": [
+        "handle wafer material and thickness",
+        "BOX thickness and uniformity",
+        "surface roughness and wafer/process identity",
+        "cross-section registration and uncertainty"
+      ]
+    },
+    {
+      "id": "sin_photonic_core",
+      "role": "Visible-wavelength optical routing, grating couplers and passive components",
+      "material_system": "Si3N4 core with SiO2 cladding outside the exposed window",
+      "nominal_reference": {
+        "core_thickness_nm": 100,
+        "nominal_routing_width_nm": 360,
+        "grating_reference_wavelength_nm": 638,
+        "target_device_wavelength_nm": 619,
+        "classification": "REFERENCE_COMPONENT_GEOMETRY_AND_NOMINAL_CROSS_SECTION_NOT_619_NM_PROCESS_QUALIFICATION",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/sin200_reference_grating_638_test_v0_1.json",
+          "config/sin200_reference_loopback_638_test_v0_1.json",
+          "config/sin200_mmi_mzi_reference_test_v0_1.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "CORE_ON_BURIED_OXIDE_NOMINAL_TOPOLOGY_ONLY",
+      "required_evidence": [
+        "actual SiN thickness and width distributions",
+        "etch depth and sidewall angle",
+        "film composition and density",
+        "surface roughness",
+        "same-process n and k at 619 nm and 2-4 K",
+        "approved cladding and substrate cross-section"
+      ]
+    },
+    {
+      "id": "exposed_oxide_window",
+      "role": "Local exposed-SiN window for transferred diamond-to-SiN coupler",
+      "material_system": "SiO2 cladding/window boundary over SiN",
+      "nominal_reference": {
+        "window_length_um": 25,
+        "window_width_um": 8,
+        "nominal_etch_stop": "top surface of 100 nm SiN guide",
+        "etch_depth_um": null,
+        "classification": "ENGINEERING_WINDOW_DIMENSIONS; ETCH_DEPTH_AND_ACTUAL_PROCESS_NOT_SPECIFIED",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/diamond_sin_transfer_nominal_v0_2.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "LOCAL_WINDOW_AROUND_COUPLER_NOMINAL_TOPOLOGY_ONLY",
+      "required_evidence": [
+        "window length and width",
+        "etch depth and endpoint",
+        "edge profile and residue",
+        "registration relative to SiN core",
+        "cladding thickness and composition"
+      ]
+    },
+    {
+      "id": "diamond_snv_membrane_and_nanobeam",
+      "role": "619 nm SnV spin-photon emitter and diamond photonic-crystal cavity",
+      "material_system": "Single-crystal diamond membrane with SnV emitter",
+      "nominal_reference": {
+        "membrane_thickness_nm": 188,
+        "nanobeam_width_nm": 261.25,
+        "nanobeam_length_um": 16.61681,
+        "hole_count": 35,
+        "output_taper_length_um": 9,
+        "taper_width_nm": [
+          261.25,
+          50
+        ],
+        "nominal_emitter_depth_below_top_surface_nm": 88,
+        "classification": "LITERATURE_BENCHMARK_AND_ENGINEERING_RECONSTRUCTION_FROM_ANOTHER_DEVICE_NOT_TRIFLECT_MEASUREMENT",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/diamond_cavity_nominal_v0_2.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "TRANSFERRED_MEMBRANE_AND_ANCHOR_PLACEMENT_NOT_AS_BUILT",
+      "required_evidence": [
+        "membrane thickness and spatial uniformity",
+        "beam width and hole centres/radii",
+        "sidewall angle and roughness",
+        "taper profile and anchor/support geometry",
+        "crystal cut and orientation",
+        "SnV position, site class and dipole from cryogenic spectroscopy"
+      ]
+    },
+    {
+      "id": "diamond_sin_transfer_interface",
+      "role": "Optical transfer between diamond taper and SiN inverse taper",
+      "material_system": "Diamond-to-SiN interface; actual bond/residual layer unknown",
+      "nominal_reference": {
+        "coupler_overlap_length_um": 21,
+        "diamond_taper_length_um": 9,
+        "diamond_tip_width_nm": 50,
+        "sin_taper_length_um": 4,
+        "finite_sin_tip_width_nm": 10,
+        "nominal_vertical_surface_gap_nm": 0,
+        "nominal_lateral_offset_nm": 0,
+        "permanent_bond_layer": "none in nominal optical model",
+        "nominal_residual_interface_layer_thickness_nm": 0,
+        "classification": "IDEALIZED_DIRECT_CONTACT_MODEL_NOT_MEASURED_INTERFACE",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/diamond_sin_transfer_nominal_v0_2.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "INTERFACE_GEOMETRY_UNRESOLVED",
+      "required_evidence": [
+        "vertical gap",
+        "lateral offset and angular misalignment",
+        "bond/adhesion layer identity and thickness",
+        "residual contamination or standoff thickness",
+        "cross-section registration uncertainty",
+        "actual transfer-process record"
+      ]
+    },
+    {
+      "id": "aln_strain_actuator",
+      "role": "Piezoelectric mechanical tuning of diamond quantum-memory structure",
+      "material_system": "AlN thin film; crystal orientation and film properties unverified",
+      "nominal_reference": {
+        "cantilever_length_um": 30,
+        "cantilever_width_um": 5,
+        "aln_thickness_um": 0.5,
+        "target_mechanical_frequency_MHz": 10,
+        "classification": "ENGINEERING_STARTING_GEOMETRY_NOT_FEM_OPTIMIZED_OR_MEASURED",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/aln_3d_piezoelectric_fem_template.json",
+          "config/aln_actuator_template.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "MECHANICAL_ATTACHMENT_AND_VERTICAL_PLACEMENT_NOT_FROZEN",
+      "required_evidence": [
+        "AlN thickness and composition",
+        "crystal polarity and device-frame orientation",
+        "residual film stress",
+        "cantilever and trench dimensions",
+        "mechanical attachment to diamond",
+        "measured resonance, Q, displacement and strain response"
+      ]
+    },
+    {
+      "id": "actuator_electrodes",
+      "role": "Electrical drive for AlN piezoelectric actuator",
+      "material_system": "Nominal Ti/Au electrode system",
+      "nominal_reference": {
+        "adhesion_layer_nm": 10,
+        "electrode_material": "Ti/Au",
+        "main_metal_thickness_nm": 100,
+        "nominal_electrode_gap_um": 2,
+        "classification": "ENGINEERING_MASK_STARTING_ASSUMPTION_NOT_MEASURED",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/aln_actuator_template.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "ELECTRODE_PATTERN_AND_CONTACT_TO_ALN_NOT_AS_BUILT",
+      "required_evidence": [
+        "actual metal sequence and thickness",
+        "electrode gap and edge profile",
+        "electrical continuity and contact resistance",
+        "electrode-to-AlN registration",
+        "parasitic capacitance and calibrated drive response"
+      ]
+    },
+    {
+      "id": "dbr_reflector",
+      "role": "Nominal optical reflector concept associated with cavity",
+      "material_system": "Alternating SiO2/Ta2O5 dielectric layers",
+      "nominal_reference": {
+        "pair_count": 12,
+        "sequence_from_incident_diamond": [
+          "SiO2",
+          "Ta2O5"
+        ],
+        "sio2_quarter_wave_thickness_nm": 106.1800549,
+        "ta2o5_quarter_wave_thickness_nm": 72.995283,
+        "total_nominal_thickness_um": 2.1501041,
+        "classification": "IDEAL_LOSSLESS_QUARTER_WAVE_CALCULATION_NOT_DEPOSITED_OR_MEASURED_COATING",
+        "source_files": [
+          "design/nominal_integration_design_v0_2.json",
+          "config/dbr_dispersive_template.json"
+        ]
+      },
+      "asbuilt_dimensions": null,
+      "physical_measurement_status": "NOT_MEASURED",
+      "stack_position_status": "DBR_LOCATION_AND_INTEGRATION_ORDER_NOT_FROZEN",
+      "required_evidence": [
+        "actual layer sequence and thicknesses",
+        "same-run witness-coupon ID",
+        "complex n and k for each deposited layer",
+        "roughness and interface quality",
+        "measured reflectance versus wavelength, angle and polarization",
+        "physical location and alignment to cavity"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "diamond_to_sin",
+      "model_assumption": "Direct contact; 0 nm nominal gap; no permanent bond layer; 0 nm nominal residual layer.",
+      "asbuilt_status": "NOT_MEASURED",
+      "required_measurements": [
+        "vertical gap",
+        "lateral offset",
+        "bond/residue layer",
+        "angular alignment",
+        "registration uncertainty"
+      ]
+    },
+    {
+      "id": "sin_to_box_and_handle",
+      "model_assumption": "3.0 um SiO2 BOX and approximated silicon handle in nominal transfer model.",
+      "asbuilt_status": "NOT_MEASURED",
+      "required_measurements": [
+        "BOX thickness",
+        "handle material and thickness",
+        "SiN/BOX interface and roughness"
+      ]
+    },
+    {
+      "id": "aln_to_diamond_mechanical",
+      "model_assumption": "AlN actuator concept mechanically coupled to diamond quantum-memory structure; detailed attachment is not frozen.",
+      "asbuilt_status": "NOT_MEASURED",
+      "required_measurements": [
+        "attachment topology",
+        "mechanical contact dimensions",
+        "gap or bonding layer",
+        "strain-transfer calibration"
+      ]
+    },
+    {
+      "id": "dbr_to_cavity",
+      "model_assumption": "DBR optical reflector concept; nominal file does not establish complete as-built DBR location and alignment.",
+      "asbuilt_status": "NOT_MEASURED",
+      "required_measurements": [
+        "DBR position and orientation",
+        "cavity optical-axis registration",
+        "measured reflectance and coating thickness"
+      ]
+    }
+  ],
+  "measurement_packages": [
+    {
+      "id": "stack_and_interface_cross_section",
+      "priority": "P0",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "sem_afm_fib_morphology",
+      "priority": "P0",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "optical_constants_vs_wavelength_and_temperature",
+      "priority": "P0",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "cryogenic_snv_spectroscopy",
+      "priority": "P1",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "aln_film_and_actuator_characterization",
+      "priority": "P1",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "dbr_witness_coupon",
+      "priority": "P1",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "optical_port_and_power_calibration",
+      "priority": "P1",
+      "status": "NOT_MEASURED"
+    }
+  ],
+  "execution_sequence": [
+    {
+      "step": 1,
+      "id": "sample_and_process_identity",
+      "priority": "P0",
+      "action": "Assign sample, wafer/chip, fabrication-run and process-revision identifiers and preserve chain-of-custody records.",
+      "exit_criterion": "Every measurement record can be traced to the same physical sample and process revision."
+    },
+    {
+      "step": 2,
+      "id": "cross_section_and_morphology",
+      "priority": "P0",
+      "action": "Populate stack/interface and SEM/AFM/FIB packages using calibrated facility measurements and registered coordinates.",
+      "exit_criterion": "Actual substrate/BOX/SiN/window/diamond/interface/anchor geometry and uncertainty are documented."
+    },
+    {
+      "step": 3,
+      "id": "same_process_optical_constants",
+      "priority": "P0",
+      "action": "Obtain traceable complex optical constants or a validated bounded dispersion model for the actual films over the required wavelength and temperature range.",
+      "exit_criterion": "Model inputs cover 619 nm and 2-4 K, or an evidence-backed interpolation/extrapolation policy is independently approved."
+    },
+    {
+      "step": 4,
+      "id": "functional_material_characterization",
+      "priority": "P1",
+      "action": "Complete cryogenic SnV spectroscopy, AlN film/actuator, DBR witness-coupon and optical-port/power calibration packages.",
+      "exit_criterion": "Each package contains raw data, calibration, uncertainty, sample identity and reviewer sign-off."
+    },
+    {
+      "step": 5,
+      "id": "asbuilt_3d_stack_review",
+      "priority": "P0",
+      "action": "Populate config/asbuilt_3d_stack_template.json exclusively from reviewed physical datasets and registered geometry.",
+      "exit_criterion": "The as-built validator accepts the sample-specific stack and independent reviewers approve geometry, materials and sample registration."
+    }
+  ],
+  "release_boundary": {
+    "asbuilt_stack_template_must_remain_blocked_until_sample_data_and_review": true,
+    "physical_inputs_reviewed": false,
+    "process_selected": false,
+    "process_specific_drc_passed": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false
+  }
+}
