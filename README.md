@@ -10,7 +10,7 @@
 
 ## Controlled engineering baseline
 
-The current engineering starting point is documented in the [TRIFLECT engineering baseline v0.1](engineering/TRIFLECT_ENGINEERING_BASELINE_V0_1.md), with its machine-readable [engineering manifest](engineering/triflect_engineering_manifest_v0_1.json). This records the hybrid quantum-photonic architecture, the existing simulation/layout toolchain, the first single-node validation work package and the evidence required before physical layout or fabrication. It does not authorize fabrication.
+The current engineering starting point is documented in the [TRIFLECT engineering baseline v0.1](engineering/TRIFLECT_ENGINEERING_BASELINE_V0_1.md), with its machine-readable [engineering manifest](engineering/triflect_engineering_manifest_v0_1.json). This records the hybrid quantum-photonic architecture, the existing simulation/layout toolchain, the first single-node validation work package and the evidence required before physical layout or fabrication. It does not authorize fabrication. The first dimensioned 2-D cavity component preview and the current repository audit are documented in [the layout note](docs/DIMENSIONED_COMPONENT_LAYOUT_V0_1.md) and [the engineering audit](engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md); both retain the process and fabrication gates.
 
 ## Virtual Layer 2 gate snapshot
 
