@@ -1,0 +1,122 @@
+{
+  "schema_version": "TRIFLECT_SIN200_REFERENCE_GRATING_638_TEST_V0_1",
+  "status": "PUBLISHED_REFERENCE_COMPONENT_RECONSTRUCTION_TEST_ONLY",
+  "classification": "Geometry reconstruction for software validation only. Not a foundry-approved TRIFLECT component, mask layout, or fabrication input.",
+  "reference_component": "CORNERSTONE SiN200 visible rectangular grating coupler, xs_n638",
+  "public_documentation_url": "https://gdsfactory.github.io/cspdk/cells_sin200/",
+  "upstream_open_pdk_source": {
+    "repository": "https://github.com/gdsfactory/cspdk",
+    "branch": "main",
+    "commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+    "files": [
+      {
+        "path": "cspdk/sin200/tech.py",
+        "git_blob_sha": "65791e9b01e593cb2ec14b6e7f452480ba815aa8"
+      },
+      {
+        "path": "cspdk/sin200/cells.py",
+        "git_blob_sha": "d635d2e026dadca1e8bda5fb385ed12e25241bab"
+      },
+      {
+        "path": "cspdk/_cells.py",
+        "git_blob_sha": "f0c51fe961d413a48849bbb0cd7bd6b815f6b80b"
+      }
+    ],
+    "note": "Open gdsfactory/cspdk source snapshot used to reconstruct the published component recipe; distinct from the CORNERSTONE core foundry PDK source repository."
+  },
+  "geometry": {
+    "wavelength_um": 0.638,
+    "cross_section_name": "xs_n638",
+    "waveguide_input_width_um": 0.36,
+    "cross_section_default_bend_radius_um": 40,
+    "period_um": 0.504,
+    "n_periods": 30,
+    "fill_factor": 0.5278,
+    "taper_length_um": 200,
+    "slab_width_um": 5.5,
+    "etched_trench_span_um": 6.5,
+    "first_trench_offset_after_taper_um": 3.538,
+    "slab_tail_after_last_trench_um": 10,
+    "fiber_angle_from_vertical_deg": 18
+  },
+  "derived_geometry": {
+    "database_grid_um": 0.001,
+    "documentation_fill_factor_rounded": 0.528,
+    "trench_width_snapped_um": 0.266,
+    "inter_trench_gap_um": 0.238,
+    "first_trench_start_x_um": 203.538,
+    "last_trench_start_x_um": 218.154,
+    "last_trench_end_x_um": 218.42,
+    "slab_end_x_um": 228.42,
+    "trench_overhang_each_side_um": 0.5,
+    "fiber_port_center_x_um": 210.979
+  },
+  "source_layer_roles": {
+    "nitride_core": {
+      "name": "NITRIDE",
+      "gds_layer": 203,
+      "datatype": 0,
+      "purpose": "Drawn SiN core, taper and slab."
+    },
+    "nitride_etch": {
+      "name": "NITRIDE_ETCH",
+      "gds_layer": 204,
+      "datatype": 0,
+      "purpose": "Dark-field etched trenches; subtracted from drawn NITRIDE to obtain the remaining nitride region."
+    }
+  },
+  "release_boundary": {
+    "process_selected": false,
+    "process_binding_applied_to_triflect_production_layouts": false,
+    "field_polarity_confirmed": false,
+    "official_proprietary_drc_executed": false,
+    "foundry_full_drc": false,
+    "foundry_signoff": false,
+    "optical_performance_validated": false,
+    "619nm_design_validated": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false,
+    "not_for_fabrication": true
+  },
+  "reference_gds_validation": {
+    "status": "EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
+    "repository": "gdsfactory/cspdk",
+    "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+    "path": "tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+    "git_blob_sha1": "280572b586361727599abe4fd1813807da8a7e0d",
+    "byte_size": 2126,
+    "root_repository_license": "MIT",
+    "root_license_path": "LICENSE",
+    "root_license_url": "https://github.com/gdsfactory/cspdk/blob/551db9b7802e3a2302d80ddda9d5ef1524f6119c/LICENSE",
+    "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+    "compared_layers": [
+      "203/0",
+      "204/0"
+    ],
+    "equality_method": "Exact KLayout merged-region symmetric difference at original coordinates; no geometric alignment or tolerance shift is permitted.",
+    "reference_file_retained_in_triflect_repository": false,
+    "last_successful_run_id": 51075445192,
+    "last_successful_run_number": 409,
+    "last_successful_head": "b7bfa3becaaee2593e3dc1703a85520988d77a0b",
+    "generated_gds_sha256": "f9245944d364cfb6d5a74c24369fd270b5f66301ac6f9bd8f20ca030afc9685a",
+    "reference_sha256": "f2a2f91b0f36d69f7fd29b19802d9f6165774374763aa433b8cc6acc8be688d5",
+    "layer_results": [
+      {
+        "layer": "203/0",
+        "exact_geometry_match": true,
+        "symmetric_difference_region_count": 0,
+        "symmetric_difference_area_um2": 0,
+        "reference_merged_region_count": 1,
+        "generated_merged_region_count": 1
+      },
+      {
+        "layer": "204/0",
+        "exact_geometry_match": true,
+        "symmetric_difference_region_count": 0,
+        "symmetric_difference_area_um2": 0,
+        "reference_merged_region_count": 30,
+        "generated_merged_region_count": 30
+      }
+    ]
+  }
+}

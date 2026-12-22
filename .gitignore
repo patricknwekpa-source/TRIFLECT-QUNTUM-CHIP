@@ -14,3 +14,13 @@ Desktop.ini
 build/
 dist/
 *.egg-info/
+# Additional local analysis and editor artifacts
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.cache/
+*.swp
+*.swo

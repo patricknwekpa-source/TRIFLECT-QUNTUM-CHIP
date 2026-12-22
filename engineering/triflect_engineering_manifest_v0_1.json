@@ -1,0 +1,320 @@
+{
+  "schema_version": "TRIFLECT_ENGINEERING_MANIFEST_V0_1",
+  "project": "TRIFLECT-QUNTUM-CHIP",
+  "revision": "0.1",
+  "status": "DESIGN_INTENT_ONLY",
+  "classification": "Controlled engineering index. It references existing project files and records missing evidence; it is not as-built device data, a foundry PDK, a physical mask, or fabrication authorization.",
+  "baseline": {
+    "source_branch": "main",
+    "source_commit": "d1323e1c218edc243902c9a25b57cf2699d6a567",
+    "baseline_date": "2026-12-21"
+  },
+  "device": {
+    "device_id": null,
+    "sample_id": null,
+    "revision": "engineering-baseline-v0.1",
+    "architecture": "Hybrid quantum-photonic spin-photon interconnect using two SnV diamond spin nodes and a SiN photonic interconnect.",
+    "functional_layers": {
+      "layer_1": "Partner SnV spin node in diamond; cavity-assisted optical interface and local spin readout.",
+      "layer_2": "Source SnV spin node in isotopically enriched diamond; local spin initialization/control and cavity-assisted photon generation/collection.",
+      "layer_3": "Si3N4 photonic interconnect in SiO2 cladding with an AlN piezo-optomechanical tuning/switching concept."
+    },
+    "quantum_objective": "Heralded remote spin-spin entanglement through two-photon interference. Motion-controlled spin-dependent cavity reflection remains a separate mechanism/gate hypothesis requiring its own physical validation."
+  },
+  "operating_targets": {
+    "wavelength_nm": {
+      "value": 619,
+      "status": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+    },
+    "temperature_K": {
+      "minimum": 2,
+      "maximum": 4,
+      "status": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+    }
+  },
+  "technology_selection": {
+    "primary_domain": "HYBRID_QUANTUM_PHOTONICS",
+    "photonic_core": [
+      "diamond SnV nanophotonic cavity",
+      "Si3N4 waveguide routing and optical interconnect",
+      "AlN piezo-optomechanical actuator concept",
+      "DBR/cavity optical reflector concept"
+    ],
+    "digital_cmos_flow": {
+      "status": "NOT_SELECTED_FOR_PHOTONIC_CORE",
+      "note": "LibreLane/OpenLane with SKY130 is not the mask-design flow for the diamond/SiN/AlN photonic core. A separate controller/readout ASIC may be designed later if the electronics scope requires it."
+    },
+    "fabrication_process": null,
+    "pdk_or_process_revision": null,
+    "approved_layer_map": null,
+    "process_drc_deck": null,
+    "connectivity_or_lvs_deck": null
+  },
+  "canonical_project_files": {
+    "architecture": "docs/ARCHITECTURE.md",
+    "nominal_design": "design/nominal_integration_design_v0_2.json",
+    "reference_design": "design/reference_design_v0_1.json",
+    "physical_characterization_intake": "data/physical_characterization/intake_v0_1.json",
+    "single_node_validation_template": "config/single_node_validation_template.json",
+    "device_cross_section_template": "config/device_cross_section_template.json",
+    "prefabrication_device_template": "config/prefabrication_device_template.json",
+    "fabrication_parameters_template": "config/fabrication_parameters_template.json",
+    "fabrication_release_template": "config/fabrication_release_template.json",
+    "physical_input_register_template": "config/physical_validation_input_register_template.csv",
+    "photonic_process_binding_template": "config/photonic_process_binding_template_v0_1.json",
+    "dimensioned_cavity_layout_generator": "gds/generate_dimensioned_cavity_layout.py",
+    "dimensioned_component_layout_guide": "docs/DIMENSIONED_COMPONENT_LAYOUT_V0_1.md",
+    "repository_engineering_audit": "engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md",
+    "repository_hygiene_audit": "tools/repository_hygiene.py",
+    "repository_hygiene_test": "tests/verify_repository_hygiene.py",
+    "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md",
+    "dependabot_configuration": ".github/dependabot.yml",
+    "process_pdk_candidate_review": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
+    "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json",
+    "sin200_source_audit": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
+    "visible_sin_pdk_comparison": "docs/VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md",
+    "sin200_test_fixture_generator": "gds/generate_sin200_candidate_test_fixture.py",
+    "sin200_test_fixture_test": "tests/verify_sin200_candidate_test_fixture.py",
+    "sin200_test_fixture_report": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
+    "sin200_layer_semantics_note": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
+    "sin200_reference_grating_config": "config/sin200_reference_grating_638_test_v0_1.json",
+    "sin200_combined_layer_component_generator": "gds/generate_sin200_combined_layer_component.py",
+    "sin200_combined_layer_component_test": "tests/verify_sin200_combined_layer_component.py",
+    "sin200_combined_layer_component_report": "docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md",
+    "sin200_reference_gds_comparison_test": "tests/compare_sin200_reference_gds.py",
+    "sin200_reference_loopback_config": "config/sin200_reference_loopback_638_test_v0_1.json",
+    "sin200_reference_loopback_generator": "gds/generate_sin200_reference_loopback_test.py",
+    "sin200_reference_loopback_test": "tests/verify_sin200_reference_loopback_test.py",
+    "sin200_reference_loopback_report": "docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md",
+    "asbuilt_stack_gap_register": "config/asbuilt_stack_gap_register_v0_1.json",
+    "asbuilt_stack_gap_report": "docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md",
+    "asbuilt_stack_gap_validator": "tools/validate_asbuilt_stack_gap_register.py",
+    "asbuilt_stack_gap_test": "tests/verify_asbuilt_stack_gap_register.py"
+  },
+  "engineering_workstreams": [
+    {
+      "id": "WAVEGUIDE",
+      "scope": "SiN vector eigenmode and waveguide cross-section",
+      "entry_point": "simulations/mpb_sin_device_waveguide.py",
+      "required_evidence": [
+        "reviewed device cross-section",
+        "substrate and cladding stack",
+        "wavelength- and temperature-applicable complex refractive indices",
+        "mesh and domain convergence"
+      ],
+      "status": "SOFTWARE_PRESENT_DEVICE_INPUTS_REQUIRED"
+    },
+    {
+      "id": "CAVITY",
+      "scope": "3-D SnV diamond nanobeam cavity",
+      "entry_point": "simulations/diamond_nanobeam_cavity_3d.py",
+      "required_evidence": [
+        "dimensioned cavity geometry and per-hole profile",
+        "emitter position and dipole orientation",
+        "sample/process-specific optical constants",
+        "mesh, PML and domain convergence"
+      ],
+      "status": "SOFTWARE_PRESENT_DEVICE_INPUTS_REQUIRED"
+    },
+    {
+      "id": "DIAMOND_SIN_TRANSFER",
+      "scope": "3-D diamond-to-SiN optical transfer",
+      "entry_point": "simulations/diamond_sin_transfer_3d.py",
+      "required_evidence": [
+        "actual 3-D interface and bonding/oxide stack",
+        "input/output mode definitions and port planes",
+        "material dispersion/loss data",
+        "alignment and power-balance validation"
+      ],
+      "status": "SOFTWARE_PRESENT_DEVICE_INPUTS_REQUIRED"
+    },
+    {
+      "id": "DBR",
+      "scope": "Dispersive and absorptive DBR analysis",
+      "entry_point": "simulations/dbr_dispersive_tmm.py",
+      "required_evidence": [
+        "measured layer order and thicknesses",
+        "traceable complex n,k data",
+        "same-run witness coupon and reflectance data",
+        "angle and polarization conditions"
+      ],
+      "status": "MODEL_PRESENT_DEVICE_DATA_REQUIRED"
+    },
+    {
+      "id": "ALN_ACTUATOR",
+      "scope": "Layered piezoelectric actuator and optical tuning response",
+      "entry_point": "simulations/aln_3d_piezoelectric_fem.py",
+      "required_evidence": [
+        "actual layer and electrode geometry",
+        "crystal orientation and device-frame tensors",
+        "temperature-specific material data",
+        "calibrated displacement/strain/resonance response"
+      ],
+      "status": "SOFTWARE_PRESENT_DEVICE_INPUTS_REQUIRED"
+    },
+    {
+      "id": "SINGLE_NODE_MECHANISM",
+      "scope": "Motion-to-detuning, spin-dependent complex reflection and heralded process validation",
+      "entry_point": "tools/validate_single_node_package.py",
+      "configuration_template": "config/single_node_validation_template.json",
+      "required_evidence": [
+        "same-sample calibrated motion trace",
+        "same-sample cavity resonance sweep",
+        "spin-resolved complex reflection data",
+        "cavity-QED physical rates and selection-rule evidence",
+        "process tomography counts and bootstrap uncertainty",
+        "two independent qualified reviews"
+      ],
+      "status": "VALIDATOR_PRESENT_PHYSICAL_DATA_NOT_SUPPLIED"
+    },
+    {
+      "id": "TWO_NODE_PROTOCOL",
+      "scope": "Two-photon interference and conditional two-spin state",
+      "entry_point": "simulations/bosonic_spin_photon_interference.py",
+      "required_evidence": [
+        "reviewed spin/photon initial states",
+        "optical unitary and phase/polarization transfer",
+        "detector POVMs and accepted herald patterns",
+        "calibrated loss, distinguishability and spin-noise inputs"
+      ],
+      "status": "MODEL_PRESENT_PROTOCOL_INPUTS_NOT_FROZEN"
+    },
+    {
+      "id": "PHYSICAL_LAYOUT",
+      "scope": "Photonic component layout and fabrication GDS",
+      "entry_point": "gds/",
+      "required_evidence": [
+        "named fabrication process and controlled revision",
+        "approved layer map and design-rule deck",
+        "reviewed dimensions, materials and stack",
+        "process-specific DRC and connectivity/LVS reports",
+        "packaging and cryogenic compatibility review"
+      ],
+      "status": "FABRICATION_BLOCKED"
+    },
+    {
+      "id": "DIMENSIONED_CAVITY_COMPONENT_LAYOUT",
+      "scope": "Dimensioned 2-D SnV diamond nanobeam cavity component geometry",
+      "entry_point": "gds/generate_dimensioned_cavity_layout.py",
+      "source_configuration": "config/diamond_cavity_nominal_v0_2.json",
+      "validation": "tests/verify_dimensioned_cavity_layout.py",
+      "status": "RESEARCH_GDS_GENERATED_SOURCE_GEOMETRY_NOT_INDEPENDENTLY_REVIEWED",
+      "required_evidence": [
+        "independent review of the nominal cavity hole array and taper geometry",
+        "as-built membrane, anchor and support metrology",
+        "full 3-D device stack and material inputs",
+        "approved process layer map and mask polarity",
+        "process-specific DRC and photonic connectivity review"
+      ]
+    },
+    {
+      "id": "PROCESS_PDK_BINDING",
+      "scope": "Controlled mapping from logical component roles to an approved photonics process/PDK",
+      "entry_point": "config/photonic_process_binding_template_v0_1.json",
+      "status": "TEMPLATE_ONLY_PROCESS_NOT_SELECTED",
+      "required_evidence": [
+        "named fabrication facility and controlled process revision",
+        "official PDK release and immutable source/hash",
+        "approved logical-to-process layer mapping and mask polarity",
+        "process design-rule and photonic connectivity decks",
+        "material stack and process owner review"
+      ]
+    },
+    {
+      "id": "REPOSITORY_HYGIENE",
+      "scope": "Tracked transient-file prevention and CI supply-chain hygiene",
+      "entry_point": "tools/repository_hygiene.py",
+      "validation": "tests/verify_repository_hygiene.py",
+      "status": "AUTOMATED_CI_CHECK_ADDED",
+      "required_evidence": [
+        "tracked files exclude local environments, caches, bytecode and build outputs",
+        "required ignore patterns remain present",
+        "external GitHub actions remain pinned to reviewed immutable commit SHAs",
+        "workflow permissions remain read-only and untrusted pull requests do not use pull_request_target",
+        "large/generated binary artifacts receive explicit human review"
+      ]
+    },
+    {
+      "id": "PROCESS_PDK_CANDIDATE_REVIEW",
+      "scope": "Layer-by-layer separation and qualification of photonic, material-integration, coating and optional CMOS process candidates",
+      "entry_point": "config/process_pdk_candidate_register_v0_1.json",
+      "acceptance_guide": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
+      "status": "UPSTREAM_SIN200_SOURCE_AUDITED_LICENCE_AND_PREFAB_DRC_OPEN",
+      "required_evidence": [
+        "Electronic CMOS and photonic process domains remain separate",
+        "Exact public PDK release, source revision and hashes are frozen",
+        "Full process layer map, datatypes and mask polarity are confirmed",
+        "Physical cross-section, materials and design rules are process-owner approved",
+        "619 nm and 2-4 K material/device applicability are validated",
+        "Diamond, AlN and actuator electrodes have separately selected compatible processes",
+        "Independent process-specific DRC and optical connectivity reviews are complete",
+        "Written licence terms for the CORNERSTONE foundry process files and proprietary DRC",
+        "Foundry confirmation of light/dark field semantics and label-layer DRC handling",
+        "Reproducible local pre-DRC under authorised usage terms; full foundry DRC separately completed",
+        "Current open-platform and file-level licence terms have been differentiated for the candidate PDK",
+        "Alternative visible-SiN platforms are screened against the 619 nm operating target and current availability"
+      ]
+    },
+    {
+      "id": "ASBUILT_STACK_GAP_REGISTER",
+      "scope": "Traceable bridge from nominal reference geometry to sample-specific 3D stack and physical-characterisation evidence",
+      "entry_point": "config/asbuilt_stack_gap_register_v0_1.json",
+      "acceptance_guide": "docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md",
+      "validation": "tools/validate_asbuilt_stack_gap_register.py",
+      "regression_test": "tests/verify_asbuilt_stack_gap_register.py",
+      "status": "NOMINAL_REFERENCE_GAPS_MAPPED_PHYSICAL_MEASUREMENTS_NOT_SUPPLIED",
+      "required_evidence": [
+        "Sample, wafer, chip, process revision and chain-of-custody identity",
+        "Calibrated cross-section and morphology measurements registered to device coordinates",
+        "Same-process complex optical constants applicable to 619 nm and 2-4 K",
+        "Cryogenic SnV spectroscopy and emitter registration",
+        "AlN film and actuator characterization",
+        "DBR witness-coupon layer, optical-constant and reflectance data",
+        "Calibrated optical-port and power measurements",
+        "Independent as-built geometry, material and sample-identity review"
+      ]
+    }
+  ],
+  "release_gates": {
+    "physical_inputs_reviewed": false,
+    "full_vector_waveguide_converged": false,
+    "cavity_geometry_and_model_reviewed": false,
+    "diamond_sin_transfer_reviewed": false,
+    "aln_actuator_reviewed": false,
+    "two_node_protocol_reviewed": false,
+    "process_selected": false,
+    "process_specific_drc_passed": false,
+    "connectivity_or_lvs_reviewed": false,
+    "fabrication_authorized": false,
+    "dimensioned_cavity_geometry_reviewed": false,
+    "process_pdk_binding_reviewed": false,
+    "photonic_connectivity_checked": false,
+    "physical_mask_generation_authorized": false,
+    "process_pdk_candidate_review_complete": false,
+    "sin200_source_snapshot_recorded": true,
+    "sin200_field_semantics_confirmed": false,
+    "sin200_drc_discrepancies_resolved": false,
+    "foundry_pdk_license_terms_confirmed": false,
+    "sin200_pre_drc_reproduced": false,
+    "visible_sin_candidate_comparison_complete": true,
+    "sin200_test_fixture_geometry_checked": false,
+    "sin200_layer_coexistence_semantics_reviewed": false,
+    "sin200_combined_layer_reference_component_checked": true,
+    "sin200_component_layer_stack_semantics_reviewed": false,
+    "sin200_component_source_geometry_reviewed": false,
+    "sin200_reference_gds_geometry_comparison_checked": true,
+    "sin200_reference_component_independent_geometry_match": true,
+    "sin200_loopback_integration_geometry_checked": true,
+    "sin200_mmi_mzi_reference_integration_checked": true
+  },
+  "first_work_package": {
+    "id": "WP-001-SINGLE-NODE-MECHANISM",
+    "priority": "P0",
+    "status": "AWAITING_SAMPLE_SPECIFIC_DATA",
+    "measurement_intake": "data/physical_characterization/intake_v0_1.json",
+    "validation_template": "config/single_node_validation_template.json",
+    "acceptance_guide": "docs/SINGLE_NODE_DISTINCTIVE_MECHANISM_VALIDATION.md",
+    "rule": "Do not mark a measurement as measured, authorize a model, or report physical performance until source data, sample identity, calibration, uncertainty, hashes and independent review are present."
+  },
+  "fabrication_authorization": false
+}

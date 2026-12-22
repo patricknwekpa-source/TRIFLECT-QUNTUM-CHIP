@@ -1,0 +1,109 @@
+{
+  "schema_version": "TRIFLECT_SIN200_MMI_MZI_REFERENCE_TEST_V0_1",
+  "status": "SOURCE_PINNED_MMI_MZI_REFERENCE_TEST_ONLY_NOT_FOR_FABRICATION",
+  "classification": "Source-based software regression for the public SiN200 638 nm 2x2 MMI and Mach-Zehnder reference fixtures. Not a TRIFLECT production layout or fabrication input.",
+  "upstream": {
+    "repository": "gdsfactory/cspdk",
+    "commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+    "repository_license": "MIT"
+  },
+  "references": {
+    "mmi2x2_gds": {
+      "path": "tests/gds_ref_sin200/mmi2x2_n638.gds",
+      "git_blob_sha1": "742230760ca7f651dd4f545af0e1dbeda6938d5e",
+      "byte_size": 4490,
+      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/gds_ref_sin200/mmi2x2_n638.gds"
+    },
+    "mzi_gds": {
+      "path": "tests/gds_ref_sin200/mzi_n638.gds",
+      "git_blob_sha1": "1a2e4877faf173efac633745c6d8224fabc3013e",
+      "byte_size": 19250,
+      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/gds_ref_sin200/mzi_n638.gds"
+    },
+    "mmi2x2_settings_yaml": {
+      "path": "tests/test_settings_mmi2x2_n638_.yml",
+      "git_blob_sha1": "cedb2e369dcc5f56469b91ea2d15c0cb938af16d",
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/cedb2e369dcc5f56469b91ea2d15c0cb938af16d",
+      "transport": "github_git_blob_api_json_base64"
+    },
+    "mzi_settings_yaml": {
+      "path": "tests/test_settings_mzi_n638_.yml",
+      "git_blob_sha1": "c83dbc7d4b2ecae2b67ce78ee06b9900e435c447",
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/c83dbc7d4b2ecae2b67ce78ee06b9900e435c447",
+      "transport": "github_git_blob_api_json_base64"
+    },
+    "mzi_netlist_yaml": {
+      "path": "tests/test_netlists_mzi_n638_.yml",
+      "git_blob_sha1": "ad92f1e4ea65a61e1b6c366c6c34fc265e64a853",
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/ad92f1e4ea65a61e1b6c366c6c34fc265e64a853",
+      "transport": "github_git_blob_api_json_base64"
+    },
+    "sin200_cells_source": {
+      "path": "cspdk/sin200/cells.py",
+      "git_blob_sha1": "d635d2e026dadca1e8bda5fb385ed12e25241bab",
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/d635d2e026dadca1e8bda5fb385ed12e25241bab",
+      "transport": "github_git_blob_api_json_base64"
+    }
+  },
+  "expected_mmi2x2": {
+    "wavelength_nm": 638,
+    "cross_section": "xs_n638",
+    "waveguide_port_width_um": 0.36,
+    "length_mmi_um": 73.2,
+    "width_mmi_um": 3.5,
+    "length_taper_um": 40,
+    "width_taper_um": 1.4,
+    "gap_mmi_um": 0.35,
+    "port_centres_um": {
+      "o1": [
+        -40,
+        -0.875
+      ],
+      "o2": [
+        -40,
+        0.875
+      ],
+      "o3": [
+        113.2,
+        0.875
+      ],
+      "o4": [
+        113.2,
+        -0.875
+      ]
+    }
+  },
+  "expected_mzi": {
+    "wavelength_nm": 638,
+    "cross_section": "xs_n638",
+    "waveguide_port_width_um": 0.36,
+    "splitter_component": "mmi1x2",
+    "combiner_component": "mmi2x2",
+    "delta_length_um": 10,
+    "euler_bend_instances": 8,
+    "straight_instances": 6,
+    "net_count": 16,
+    "output_port_mapping": {
+      "o1": "cp1,o1",
+      "o2": "cp2,o2",
+      "o3": "cp2,o1"
+    }
+  },
+  "expected_layout": {
+    "core_layer": "203/0",
+    "database_unit_um": 0.001
+  },
+  "release_boundary": {
+    "process_selected": false,
+    "process_binding_applied_to_triflect_production_layouts": false,
+    "field_polarity_confirmed": false,
+    "proprietary_foundry_drc_executed": false,
+    "foundry_signoff": false,
+    "optical_performance_validated": false,
+    "619nm_design_validated": false,
+    "cryogenic_performance_validated": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false,
+    "not_for_fabrication": true
+  }
+}

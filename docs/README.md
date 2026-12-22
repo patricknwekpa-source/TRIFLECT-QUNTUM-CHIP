@@ -1,6 +1,13 @@
 # Documentation index
 
-- [Repository audit — 19 December 2026](REPOSITORY_AUDIT_2026-12-19.md): current strengths, gaps and recommended engineering priorities.
+- [Visible SiN PDK candidate comparison — 22 December 2026](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md): compare public visible-SiN options against the 619 nm target and distinguish open access from explicit file licensing.
+
+- [CORNERSTONE SiN200 upstream source audit — 22 December 2026](SIN200_SOURCE_AUDIT_2026-12-22.md): frozen source files, layer semantics, physical stack, pre-DRC limitations, material-data and licensing blockers.
+
+- [PDK and process-integration review — 22 December 2026](PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md): process-domain split, first visible SiN candidate, source/provenance checks and layer-by-layer acceptance gates.
+
+- [Repository audit — 19 December 2026](REPOSITORY_AUDIT_2026-12-19.md): earlier strengths, gaps and engineering priorities.
+- [Repository hygiene policy](REPOSITORY_HYGIENE_POLICY.md): tracked-file rules, text-result retention and immutable CI dependencies.
 - [TRIFLECT v7 architecture report](TRIFLECT_Quantum_Chip_Project_v7.md): physics-qualified architecture and initial component calculations.
 - [Simulation upgrade programme](SIMULATION_UPGRADE_PLAN.md): ordered component-to-system simulation sequence and required inputs.
 - [Codespaces and GDS setup](CODESPACES_AND_GDS.md): Python 3.12 container and layout commands.

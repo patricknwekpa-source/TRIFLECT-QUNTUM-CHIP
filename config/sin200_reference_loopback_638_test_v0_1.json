@@ -1,0 +1,56 @@
+{
+  "schema_version": "TRIFLECT_SIN200_REFERENCE_LOOPBACK_638_TEST_V0_1",
+  "status": "REFERENCE_LOOPBACK_TEST_ONLY_NOT_FOR_FABRICATION",
+  "classification": "Two-component software integration fixture assembled from a source-verified 638 nm reference grating cell. Not a foundry-approved test die or production mask.",
+  "component_reference_config": "config/sin200_reference_grating_638_test_v0_1.json",
+  "loopback": {
+    "bridge_length_um": 500,
+    "bridge_width_um": 0.36,
+    "bridge_overlap_each_end_um": 0.001,
+    "bridge_layer": "203/0",
+    "left_grating": {
+      "origin_um": [
+        0,
+        0
+      ],
+      "rotation_deg": 180
+    },
+    "right_grating": {
+      "origin_um": [
+        500,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    "grating_count": 2
+  },
+  "derived_expectations": {
+    "database_grid_um": 0.001,
+    "drawn_core_regions_before_etch": 1,
+    "etched_trench_regions": 60,
+    "remaining_nitride_regions_after_etch": 61,
+    "overall_bbox_um": {
+      "left": -228.42,
+      "bottom": -3.25,
+      "right": 728.42,
+      "top": 3.25
+    }
+  },
+  "source_layer_semantics": {
+    "nitride": "203/0",
+    "nitride_etch": "204/0",
+    "physical_nitride_expression": "NITRIDE minus NITRIDE_ETCH"
+  },
+  "release_boundary": {
+    "process_selected": false,
+    "process_binding_applied_to_triflect_production_layouts": false,
+    "field_polarity_confirmed": false,
+    "official_proprietary_drc_executed": false,
+    "foundry_signoff": false,
+    "optical_performance_validated": false,
+    "619nm_design_validated": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false,
+    "not_for_fabrication": true
+  }
+}

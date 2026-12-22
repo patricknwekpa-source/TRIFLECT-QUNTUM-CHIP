@@ -1,0 +1,810 @@
+{
+  "schema_version": "TRIFLECT_PROCESS_PDK_CANDIDATE_REGISTER_V0_1",
+  "review_date": "2026-12-22",
+  "status": "CANDIDATE_REVIEW_ONLY_NO_PROCESS_SELECTED",
+  "classification": "Research and engineering decision record. Not a foundry PDK, approved layer map, process qualification, mask release or fabrication authorization.",
+  "design_targets": {
+    "optical_wavelength_nm": {
+      "value": 619,
+      "status": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+    },
+    "operating_temperature_K": {
+      "minimum": 2,
+      "maximum": 4,
+      "status": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+    },
+    "photonic_architecture": [
+      "SnV diamond nanobeam cavity",
+      "Si3N4 optical interconnect",
+      "AlN piezo-optomechanical tuning concept"
+    ],
+    "electronics": "No controller/readout ASIC process has been selected."
+  },
+  "process_tracks": [
+    {
+      "id": "SIN_ROUTING",
+      "function": "Visible-wavelength SiN routing and passive optical components",
+      "candidate": "CORNERSTONE SiN200 visible",
+      "foundry_or_service": "CORNERSTONE, University of Southampton",
+      "status": "PROMISING_CANDIDATE_NOT_SELECTED_OR_BOUND",
+      "published_process_data": {
+        "core_material": "SiN",
+        "core_thickness_nm": 200,
+        "buried_oxide_thickness_um": 2,
+        "stated_etch_depth_nm": 200,
+        "nominal_bands_nm": [
+          520,
+          638,
+          780
+        ],
+        "cross_section_at_638_nm": {
+          "name": "xs_n638",
+          "core_width_um": 0.36,
+          "default_bend_radius_um": 40
+        },
+        "published_key_gds_layers": [
+          {
+            "name": "SiN_Etch1_LF_200nm",
+            "gds_layer": 203,
+            "datatype": 0,
+            "purpose": "Full SiN etch to BOX, light-field waveguide definition; drawn layer described as protected; alias wg_lf."
+          },
+          {
+            "name": "SiN_Etch1_DF_200nm",
+            "gds_layer": 204,
+            "datatype": 0,
+            "purpose": "Full SiN etch to BOX, dark-field waveguide definition; drawn layer described as etched; alias wg_df."
+          },
+          {
+            "name": "Heat_Fil_LF",
+            "gds_layer": 39,
+            "datatype": 0,
+            "purpose": "Light-field TiN heater filament."
+          },
+          {
+            "name": "Heat_CP_LF",
+            "gds_layer": 41,
+            "datatype": 0,
+            "purpose": "Light-field Al heater contact pads and electrical routing."
+          },
+          {
+            "name": "Clad_Open_DF",
+            "gds_layer": 22,
+            "datatype": 0,
+            "purpose": "Dark-field oxide/cladding opening."
+          },
+          {
+            "name": "Floorplan",
+            "gds_layer": 99,
+            "datatype": 0,
+            "purpose": "Information-only cell outline."
+          },
+          {
+            "name": "Label_Etch_DF",
+            "gds_layer": 100,
+            "datatype": 0,
+            "purpose": "Dark-field labels; YAML and DRC disagree about whether labels are checked."
+          }
+        ]
+      },
+      "wavelength_assessment": {
+        "project_target_nm": 619,
+        "nearest_nominal_model_nm": 638,
+        "documented_straight_bend_taper_sweep_nm": [
+          618,
+          658
+        ],
+        "calculated_offset_from_638_percent": -2.978,
+        "assessment": "Target is near the low edge of the documented sweep. This does not establish foundry qualification, validated grating coupling or cryogenic operation at 619 nm."
+      },
+      "geometry_assessment": {
+        "existing_repository_reference_cross_section_nm": {
+          "width": 300,
+          "height": 120
+        },
+        "candidate_638nm_cross_section_nm": {
+          "width": 360,
+          "height": 200
+        },
+        "assessment": "Different geometries. Existing MPB results must not be relabelled as results for this candidate process."
+      },
+      "materials_assessment": {
+        "project_temperature_K": [
+          2,
+          4
+        ],
+        "cspdk_material_cards": "Lossless literature-based Si/SiN/Ge models; actual CORNERSTONE film data still needed according to package notes.",
+        "required": [
+          "Process-specific complex n,k",
+          "temperature provenance",
+          "film thickness statistics",
+          "sidewall angle",
+          "roughness",
+          "cladding/interface data"
+        ]
+      },
+      "actuator_boundary": "Published HEATER and PAD layers are for the process heater and contacts; they do not qualify an AlN piezoelectric actuator/electrode stack.",
+      "package_snapshot": {
+        "package": "cspdk",
+        "version": "2.3.0",
+        "release_date": "2026-12-14",
+        "source_archive_sha256": "06755e9f01e2ef1b7f3a4fa6e8d2b45bcdb3b7aaa4915aedc82f958895de80b5",
+        "wheel_sha256": "49a08c9effd1f90fb206798d2361bf75f5d93111ce934ecb4c733223d7b465f3",
+        "pypi_provenance_present": false,
+        "note": "Package hash identifies bytes; it does not authenticate a foundry-controlled process revision."
+      },
+      "required_evidence": [
+        "Written use, modification and redistribution terms for CORNERSTONE foundry process files and proprietary DRC",
+        "Foundry-confirmed controlled SiN200 PDK and DRC revisions",
+        "Written confirmation of the light-field/dark-field waveguide convention and mask polarity",
+        "Resolution of the Label_Etch_DF DRC discrepancy",
+        "Complete authoritative layer list, marker/label/keepout exclusions and official design guide",
+        "KLayout version and reproducible batch pre-DRC run on an authorised test layout",
+        "Foundry full DRC report and process-owner review for any eventual submitted design",
+        "619 nm / 2-4 K validated complex optical constants and actual film data",
+        "Independent full-vector waveguide and component validation",
+        "Written process-owner review of the proposed diamond/AlN hybrid interface"
+      ],
+      "official_pdk_source_snapshot": {
+        "repository_url": "https://github.com/cornerstone-uos/cornerstone-pdk",
+        "repository_description": "Official PDK release repository according to its README",
+        "pdk_directory": "SiN200",
+        "branch_at_capture": "main",
+        "commit_sha": "8ee990c9cfe779afababc51a16a87ba64b7daee1",
+        "commit_date_utc": "2026-12-15T13:54:21Z",
+        "github_commit_signature_verified": true,
+        "source_files": [
+          {
+            "path": "SiN200/process_overview.yaml",
+            "git_blob_sha1": "94a1bfc9e049b5a90bb80e29992dbea680bfedba"
+          },
+          {
+            "path": "SiN200/drc_rules.lydrc",
+            "git_blob_sha1": "6c4a2eb33fe6556e4bc946dc1d2db8f785bd2dc3"
+          },
+          {
+            "path": "SiN200/layers.lyp",
+            "git_blob_sha1": "c6c6f4159e94c4abfd713f480ef13ddce4fac315"
+          },
+          {
+            "path": "SiN200/cross-sections/cross_sections.yaml",
+            "git_blob_sha1": "b135a256233f0386745f8fa7e5180fd75a35fd75"
+          },
+          {
+            "path": "SiN200/materials/SiN.csv",
+            "git_blob_sha1": "99f02b428919abf1fdfaeb9e1e7cde0719307a98"
+          },
+          {
+            "path": "SiN200/materials/SiO2.csv",
+            "git_blob_sha1": "24c8fb8ff27abc538b1b99c30ac9b8805fc02f78"
+          },
+          {
+            "path": "SiN200/CHANGELOG.md",
+            "git_blob_sha1": "45f4d25463afc4372568360ae1b32ccc38ee237a"
+          }
+        ],
+        "blob_hash_algorithm": "Git SHA-1 object IDs; upstream commit SHA freezes the reviewed tree.",
+        "platform_changelog_version": "1.1.0",
+        "platform_changelog_last_updated": "2026-07-29"
+      },
+      "layer_map_audit": {
+        "database_grid_um": 0.001,
+        "floorplan_bbox_um": {
+          "width": 11470,
+          "height": 15450
+        },
+        "waveguide_layer_choice": "wg_lf OR NOT wg_df",
+        "field_semantics_confirmed": false,
+        "label_drc_conflict": {
+          "exists": true,
+          "process_overview_statement": "Label_Etch_DF description states labels will not be checked in DRC.",
+          "drc_script_statement": "GDS 100/0 is loaded and checked at 0.25 um minimum width and 0.25 um minimum space.",
+          "resolution": "Written CORNERSTONE clarification required."
+        },
+        "drc_script": {
+          "header_version": "4.0",
+          "header_release_date": "2026-05-29",
+          "latest_source_commit_date": "2026-12-15",
+          "classification": "PRE_DRC_ONLY",
+          "full_drc_performed_by": "CORNERSTONE process team",
+          "locally_executed_on_triflect_gds": false
+        },
+        "rules": [
+          {
+            "layer": "203/0",
+            "minimum_width_um": 0.2,
+            "minimum_gap_um": 0.2,
+            "long_feature_width_um": 0.35,
+            "long_feature_gap_um": 0.25,
+            "long_feature_scale_um": 20
+          },
+          {
+            "layer": "204/0",
+            "minimum_width_um": 0.2,
+            "minimum_gap_um": 0.2,
+            "long_feature_width_um": 0.25,
+            "long_feature_gap_um": 0.35,
+            "long_feature_scale_um": 20
+          },
+          {
+            "layer": "39/0",
+            "minimum_width_um": 0.6,
+            "minimum_gap_um": 5
+          },
+          {
+            "layer": "41/0",
+            "minimum_width_um": 2,
+            "minimum_gap_um": 5
+          },
+          {
+            "layer": "22/0",
+            "minimum_width_um": 20,
+            "minimum_gap_um": 20
+          },
+          {
+            "layer": "100/0",
+            "minimum_width_um": 0.25,
+            "minimum_gap_um": 0.25,
+            "source_conflict": true
+          }
+        ]
+      },
+      "source_physical_stack": [
+        {
+          "role": "BOX",
+          "material": "SiO2",
+          "thickness_um": 2,
+          "tolerance_um": null,
+          "gds_binding": null
+        },
+        {
+          "role": "Waveguide",
+          "material": "SiN",
+          "thickness_um": 0.2,
+          "tolerance_um": 0.015,
+          "gds_binding": "wg_lf OR NOT wg_df"
+        },
+        {
+          "role": "TOX",
+          "material": "SiO2",
+          "thickness_um": 2,
+          "tolerance_um": 0.2,
+          "gds_binding": "NOT Clad_Open_DF"
+        },
+        {
+          "role": "Heater_filament",
+          "material": "TiN",
+          "thickness_um": 0.22,
+          "tolerance_um": 0.01,
+          "gds_binding": "39/0"
+        },
+        {
+          "role": "Contact_pads",
+          "material": "Al",
+          "thickness_um": 0.22,
+          "tolerance_um": 0.01,
+          "gds_binding": "41/0"
+        }
+      ],
+      "source_cross_sections": [
+        {
+          "name": "strip_520nm",
+          "wavelength_nm": 520,
+          "width_um": 0.27,
+          "minimum_bend_radius_um": 30,
+          "layer": "203/0"
+        },
+        {
+          "name": "strip_638nm",
+          "wavelength_nm": 638,
+          "width_um": 0.36,
+          "minimum_bend_radius_um": 40,
+          "layer": "203/0"
+        },
+        {
+          "name": "strip_780nm",
+          "wavelength_nm": 780,
+          "width_um": 0.5,
+          "minimum_bend_radius_um": 60,
+          "layer": "203/0"
+        }
+      ],
+      "source_material_data": {
+        "SiN": {
+          "file": "SiN.csv",
+          "git_blob_sha1": "99f02b428919abf1fdfaeb9e1e7cde0719307a98",
+          "rows": 709,
+          "columns": [
+            "wavelength_nm",
+            "refractive_index_n"
+          ],
+          "extinction_coefficient_k_present": false,
+          "temperature_field_present": false
+        },
+        "SiO2": {
+          "file": "SiO2.csv",
+          "git_blob_sha1": "24c8fb8ff27abc538b1b99c30ac9b8805fc02f78",
+          "rows": 709,
+          "columns": [
+            "wavelength_nm",
+            "refractive_index_n"
+          ],
+          "extinction_coefficient_k_present": false,
+          "temperature_field_present": false
+        },
+        "package_note": "cspdk documents these Si/SiN/Ge cards as lossless literature-based models and says actual CORNERSTONE film data are still needed."
+      },
+      "licensing_assessment": {
+        "cornerstone_terms_page": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+        "official_open_platform_claim": true,
+        "pdk_access_public": true,
+        "pdk_access_fee": "PUBLICLY_AVAILABLE_FREE_OF_COST",
+        "nda_required_for_standard_pdk_access": false,
+        "core_official_pdk_repository": "https://github.com/cornerstone-uos/cornerstone-pdk",
+        "core_pdk_repository_license_metadata_declared": false,
+        "community_repository": "https://github.com/cornerstone-uos/cornerstone-community",
+        "community_repository_license": "TAPR_OPEN_HARDWARE_LICENSE_V1_0",
+        "community_license_scope": "Community repository only; not automatically the licence of the separate cornerstone-pdk core repository.",
+        "foundry_drc_header_marks_proprietary": true,
+        "drc_header_text": "#CORNERSTONE Proprietary",
+        "cspdk_python_package_license": "MIT",
+        "cspdk_mit_scope_applies_automatically_to_foundry_process_files": false,
+        "classification": "PUBLIC_OPEN_PLATFORM_PDK_ACCESS_NO_COST_NO_NDA; CORE_REPOSITORY_FILE_LEVEL_LICENCE_AND_PROPRIETARY_DRC_HANDLING_NEED_SCOPE_CLARIFICATION",
+        "allowed_work_disposition": "Continue internal candidate evaluation under published PDK access terms; do not mirror or redistribute core files or proprietary DRC based solely on Community repository terms."
+      },
+      "source_audit": {
+        "completed": true,
+        "snapshot_date": "2026-12-22",
+        "report": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
+        "note": "Source inspection and transcription completed; no local DRC run or process-owner qualification performed."
+      },
+      "open_platform_assessment": {
+        "official_cornerstone_open_platform_claim": true,
+        "public_free_no_nda_access_confirmed": true,
+        "terms_url": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+        "community_repository_license": "TAPR Open Hardware License v1.0",
+        "community_license_applies_automatically_to_core_repository": false,
+        "core_repository_license_metadata_declared": false,
+        "foundry_drc_header_marks_proprietary": true,
+        "conclusion": "Internal standard-PDK evaluation is permitted under published access terms; Core-file redistribution and proprietary-DRC derivative scope remain separate questions."
+      },
+      "test_fixture_evaluation": {
+        "status": "PER_LAYER_FIXTURE_GEOMETRY_PASS_PROCESS_SEMANTICS_CLARIFIED",
+        "generator": "gds/generate_sin200_candidate_test_fixture.py",
+        "regression_test": "tests/verify_sin200_candidate_test_fixture.py",
+        "report": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
+        "test_feature_length_um": 21,
+        "positive_variants": [
+          {
+            "variant": "LF",
+            "gds_layer": 203,
+            "datatype": 0,
+            "width_nm": 360,
+            "gap_nm": 260
+          },
+          {
+            "variant": "DF",
+            "gds_layer": 204,
+            "datatype": 0,
+            "width_nm": 260,
+            "gap_nm": 360
+          }
+        ],
+        "floorplan_layer": "99/0",
+        "floorplan_bbox_um": {
+          "width": 11470,
+          "height": 15450
+        },
+        "grid_um": 0.001,
+        "gds_test_only": true,
+        "official_proprietary_drc_executed": false,
+        "foundry_signoff": false,
+        "process_binding_applied_to_triflect_layouts": false,
+        "field_convention_confirmed": false,
+        "fabrication_authorized": false,
+        "per_layer_isolation_fixtures": true,
+        "process_layer_coexistence_supported_by_published_component_docs": true,
+        "process_level_exclusivity_asserted": false,
+        "coexistence_source_reference": "https://gdsfactory.github.io/cspdk/cells_sin200/",
+        "last_geometry_validation_run_id": 51069487485,
+        "last_geometry_validation_head": "1ed2215614fb88e08dd13702a19636d94e2dbebe",
+        "semantics_correction_ci_pending": true
+      },
+      "combined_layer_reference_component_test": {
+        "status": "PINNED_REFERENCE_EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
+        "config": "config/sin200_reference_grating_638_test_v0_1.json",
+        "generator": "gds/generate_sin200_combined_layer_component.py",
+        "regression_test": "tests/verify_sin200_combined_layer_component.py",
+        "report": "docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md",
+        "upstream_cspdk_main_commit": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+        "gds_layers_in_same_cell": [
+          "203/0 NITRIDE",
+          "204/0 NITRIDE_ETCH"
+        ],
+        "geometry_reference_wavelength_nm": 638,
+        "n_periods": 30,
+        "input_core_width_nm": 360,
+        "snapped_trench_width_nm": 266,
+        "snapped_pitch_nm": 504,
+        "snapped_inter_trench_gap_nm": 238,
+        "grid_nm": 1,
+        "source_rule_screen_only": true,
+        "boolean_layer_stack_check_expected": "NITRIDE minus NITRIDE_ETCH",
+        "proprietary_foundry_drc_executed": false,
+        "foundry_signoff": false,
+        "optical_validation_at_619nm": false,
+        "process_binding_applied_to_triflect_layouts": false,
+        "field_polarity_confirmed": false,
+        "fabrication_authorized": false
+      },
+      "reference_gds_geometry_comparison": {
+        "status": "EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
+        "test": "tests/compare_sin200_reference_gds.py",
+        "source_repository": "gdsfactory/cspdk",
+        "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+        "source_path": "tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+        "source_git_blob_sha1": "280572b586361727599abe4fd1813807da8a7e0d",
+        "source_repository_license": "MIT",
+        "compared_layers": [
+          "203/0",
+          "204/0"
+        ],
+        "comparison_method": "KLayout exact merged-region symmetric difference in original coordinates.",
+        "reference_binary_copied_into_triflect": false,
+        "exact_geometry_match": true,
+        "proprietary_foundry_drc_executed": false,
+        "foundry_signoff": false,
+        "fabrication_authorized": false,
+        "last_successful_run_id": 51075445192,
+        "last_successful_run_number": 409,
+        "last_successful_head": "b7bfa3becaaee2593e3dc1703a85520988d77a0b",
+        "generated_gds_sha256": "f9245944d364cfb6d5a74c24369fd270b5f66301ac6f9bd8f20ca030afc9685a",
+        "reference_sha256": "f2a2f91b0f36d69f7fd29b19802d9f6165774374763aa433b8cc6acc8be688d5",
+        "layer_results": [
+          {
+            "layer": "203/0",
+            "exact_geometry_match": true,
+            "symmetric_difference_region_count": 0,
+            "symmetric_difference_area_um2": 0,
+            "reference_merged_region_count": 1,
+            "generated_merged_region_count": 1
+          },
+          {
+            "layer": "204/0",
+            "exact_geometry_match": true,
+            "symmetric_difference_region_count": 0,
+            "symmetric_difference_area_um2": 0,
+            "reference_merged_region_count": 30,
+            "generated_merged_region_count": 30
+          }
+        ]
+      },
+      "loopback_integration_test": {
+        "status": "GEOMETRY_CONNECTIVITY_CI_PASS",
+        "config": "config/sin200_reference_loopback_638_test_v0_1.json",
+        "generator": "gds/generate_sin200_reference_loopback_test.py",
+        "regression_test": "tests/verify_sin200_reference_loopback_test.py",
+        "report": "docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md",
+        "base_component_reference_gds_exact_match": true,
+        "grating_count": 2,
+        "bridge_length_um": 500,
+        "bridge_width_um": 0.36,
+        "bridge_width_margin_nm": 10,
+        "expected_drawn_core_regions": 1,
+        "expected_etch_regions": 60,
+        "expected_remaining_core_regions": 61,
+        "proprietary_foundry_drc_executed": false,
+        "fabrication_authorized": false,
+        "last_successful_run_id": 51078640130,
+        "last_successful_run_number": 412,
+        "last_successful_head": "d10bf2513ab2d6418868b64ca1bf5efe0c34d880",
+        "ci_validation": {
+          "conclusion": "success",
+          "jobs_total": 6,
+          "jobs_success": 6,
+          "full_vector_higher_order_mpb_survey": "success",
+          "geometry_checks": {
+            "connected_drawn_core_regions": 1,
+            "etch_trenches": 60,
+            "remaining_nitride_regions_after_etch": 61,
+            "bridge_width_um": 0.36,
+            "bridge_width_margin_nm": 10
+          },
+          "test_artifact": "triflect-sin200-two-grating-loopback-test-only"
+        }
+      },
+      "mmi_mzi_reference_integration_test": {
+        "status": "SOURCE_REFERENCE_GEOMETRY_AND_NETLIST_CI_PASS",
+        "config": "config/sin200_mmi_mzi_reference_test_v0_1.json",
+        "regression_test": "tests/verify_sin200_mmi_mzi_reference_integration.py",
+        "report": "docs/SIN200_MMI_MZI_REFERENCE_INTEGRATION_2026-12-22.md",
+        "upstream_repository": "gdsfactory/cspdk",
+        "upstream_commit": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+        "wavelength_nm": 638,
+        "mmi2x2_reference": "tests/gds_ref_sin200/mmi2x2_n638.gds",
+        "mzi_reference": "tests/gds_ref_sin200/mzi_n638.gds",
+        "source_topology": "1x2 splitter, two routed arms, 2x2 MMI combiner",
+        "proprietary_foundry_drc_executed": false,
+        "optical_performance_validated": false,
+        "fabrication_authorized": false,
+        "last_successful_run_id": 51083580660,
+        "last_successful_run_number": 416,
+        "last_successful_head": "24b8e9dd05fe6ea101663334bcd581155582ba84",
+        "ci_validation": {
+          "conclusion": "success",
+          "job": "conceptual-gds",
+          "test_step": "Verify source-pinned SiN200 638 nm 2x2 MMI and MZI reference integration",
+          "artifact_name": "triflect-sin200-mmi-mzi-reference-test-only",
+          "artifact_id": 17557757754,
+          "reference_files_verified": 6,
+          "workflow_run": {
+            "id": 51083580660,
+            "number": 416,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "24b8e9dd05fe6ea101663334bcd581155582ba84",
+            "jobs_total": 6,
+            "jobs_success": 6,
+            "full_vector_higher_order_mpb_survey": "success",
+            "url": "https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/51083580660"
+          },
+          "mmi2x2": {
+            "cross_section": "xs_n638",
+            "body_um": {
+              "length": 73.2,
+              "width": 3.5
+            },
+            "taper_um": {
+              "length": 40,
+              "width": 1.4
+            },
+            "gap_um": 0.35,
+            "port_width_um": 0.36,
+            "port_centres_um": {
+              "o1": [
+                -40,
+                -0.875
+              ],
+              "o2": [
+                -40,
+                0.875
+              ],
+              "o3": [
+                113.2,
+                0.875
+              ],
+              "o4": [
+                113.2,
+                -0.875
+              ]
+            },
+            "klayout": {
+              "database_unit_um": 0.001,
+              "top_cells": 1,
+              "merged_core_regions": 1,
+              "core_area_um2": 397,
+              "bbox_um": {
+                "width": 153.2,
+                "height": 3.5
+              }
+            }
+          },
+          "mzi": {
+            "splitter": "mmi1x2_n638",
+            "combiner": "mmi2x2_n638",
+            "cross_section": "xs_n638",
+            "differential_arm_length_um": 10,
+            "euler_bends": 8,
+            "straight_segments": 6,
+            "net_count": 16,
+            "selected_arm_connections": [
+              [
+                "b1,o1",
+                "cp1,o2"
+              ],
+              [
+                "b5,o1",
+                "cp1,o3"
+              ],
+              [
+                "b4,o2",
+                "cp2,o3"
+              ],
+              [
+                "b8,o1",
+                "cp2,o4"
+              ]
+            ],
+            "external_port_mapping": {
+              "o1": "cp1,o1",
+              "o2": "cp2,o2",
+              "o3": "cp2,o1"
+            },
+            "klayout": {
+              "database_unit_um": 0.001,
+              "top_cells": 1,
+              "cell_count": 7,
+              "merged_core_regions": 1,
+              "core_area_um2": 765.20564,
+              "bbox_um": {
+                "width": 411.7,
+                "height": 171.11
+              }
+            }
+          },
+          "optical_performance_measured": false,
+          "foundry_drc_executed": false,
+          "fabrication_authorized": false
+        }
+      }
+    },
+    {
+      "id": "DIAMOND_SNVCAVITY",
+      "function": "Diamond membrane, SnV cavity etch, holes, anchor and support",
+      "candidate": null,
+      "status": "NO_PROCESS_SELECTED",
+      "required_evidence": [
+        "Diamond process owner and controlled process revision",
+        "Membrane thickness, crystal orientation and surface preparation",
+        "Etch recipe, hole profile and sidewall control",
+        "Anchor/support/substrate/bonding sequence",
+        "SnV-compatible thermal and process budget",
+        "Diamond-to-SiN alignment and interface qualification"
+      ]
+    },
+    {
+      "id": "ALN_ACTUATOR",
+      "function": "AlN piezoelectric thin film and actuator patterning",
+      "candidate": null,
+      "status": "NO_PROCESS_SELECTED",
+      "required_evidence": [
+        "AlN deposition and etch process",
+        "Film thickness, stoichiometry, crystal orientation and piezoelectric tensor",
+        "Temperature-specific material data",
+        "Thermal budget and compatibility with SiN/diamond/bonding",
+        "Process-owner-approved actuator cross-section and design rules"
+      ]
+    },
+    {
+      "id": "ACTUATOR_ELECTRODES",
+      "function": "Electrode material, routing, contacts and vias for AlN actuation",
+      "candidate": null,
+      "status": "NO_PROCESS_SELECTED",
+      "required_evidence": [
+        "Electrode material and thickness",
+        "Contact resistance and sheet resistance",
+        "Voltage/current limits and dielectric reliability",
+        "Alignment, enclosure, spacing and density rules",
+        "Cryogenic and piezoelectric qualification"
+      ]
+    },
+    {
+      "id": "DBR_COATING",
+      "function": "Optical multilayer reflector/coating",
+      "candidate": null,
+      "status": "SEPARATE_COATING_WORKSTREAM",
+      "required_evidence": [
+        "Coating supplier/process revision",
+        "Layer sequence and measured thicknesses",
+        "Complex n,k at target wavelength and temperature",
+        "Witness-coupon reflectance and uncertainty"
+      ]
+    },
+    {
+      "id": "OPTIONAL_CMOS_CONTROLLER",
+      "function": "Separate controller/readout ASIC, only if required by system specification",
+      "candidates": [
+        {
+          "name": "SkyWater SKY130",
+          "domain": "130 nm mixed-signal CMOS",
+          "status": "OPEN_PDK_EXPERIMENTAL_PREVIEW_PER_PUBLIC_PDK_DOCUMENTATION"
+        },
+        {
+          "name": "GlobalFoundries GF180MCU",
+          "domain": "180 nm bulk MCU CMOS, 3.3 V/6 V process",
+          "status": "OPEN_PDK_EXPERIMENTAL_PREVIEW_ALPHA_PER_PUBLIC_PDK_DOCUMENTATION"
+        }
+      ],
+      "status": "NOT_REQUIRED_FOR_PHOTONIC_CORE_AND_NOT_SELECTED",
+      "required_evidence": [
+        "Controller/readout electrical requirements",
+        "Voltage domains, analogue precision, pad count, timing and power",
+        "Temperature and packaging strategy",
+        "Exact PDK revision and process variant",
+        "Supported tapeout program and run-specific submission constraints"
+      ]
+    }
+  ],
+  "process_service_notes": {
+    "cornerstone": "Published service page states no PDK licensing fees and no NDA unless requested for its bespoke route; it also requires a project proposal/quote and purchase order for fabrication submission. PDK access is not free wafer fabrication.",
+    "efabless": "Tiny Tapeout reported Efabless shutdown on 2025-03-01.",
+    "tiny_tapeout": "Current documentation lists SKY130A, IHP SG13G2 and GF180MCU shuttle PDK families. Exact run availability and terms require confirmation.",
+    "license_caution": "The official foundry repository is publicly readable but has no declared repository licence; the DRC header says CORNERSTONE Proprietary. The separate gdsfactory/cspdk MIT licence does not automatically apply to foundry process files. Obtain written use and redistribution terms."
+  },
+  "release_gates": {
+    "process_selected": false,
+    "pdk_revision_frozen": false,
+    "full_layer_map_reviewed": false,
+    "mask_polarity_reviewed": false,
+    "cross_section_and_stack_reviewed": false,
+    "cryogenic_materials_validated": false,
+    "diamond_process_reviewed": false,
+    "aln_process_reviewed": false,
+    "actuator_electrodes_reviewed": false,
+    "photonic_drc_passed": false,
+    "optical_connectivity_reviewed": false,
+    "independent_review_complete": false,
+    "physical_mask_generation_authorized": false,
+    "fabrication_authorized": false,
+    "sin200_field_semantics_confirmed": false,
+    "sin200_drc_discrepancies_resolved": false,
+    "foundry_pdk_license_terms_confirmed": false,
+    "sin200_pre_drc_reproduced": false,
+    "sin200_pdk_access_terms_checked": true,
+    "sin200_core_file_redistribution_terms_confirmed": false,
+    "sin200_test_fixture_geometry_checked": false,
+    "sin200_combined_layer_reference_component_checked": true,
+    "sin200_reference_gds_geometry_comparison_checked": true,
+    "sin200_loopback_integration_geometry_checked": true,
+    "sin200_mmi_mzi_reference_integration_checked": true
+  },
+  "sources": [
+    "https://www.stonybrook.edu/research-security/research_activities/pdk.html",
+    "https://cornerstone.sotonfab.co.uk/mpw/technology-platforms/",
+    "https://cornerstone.sotonfab.co.uk/bespoke-fabrication/",
+    "https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/",
+    "https://gdsfactory.github.io/cspdk/cells_sin200/",
+    "https://gdsfactory.github.io/cspdk/models_sin200/",
+    "https://pypi.org/project/cspdk/2.3.0/",
+    "https://github.com/google/skywater-pdk",
+    "https://github.com/google/gf180mcu-pdk",
+    "https://www.tinytapeout.com/specs/analog/",
+    "https://www.tinytapeout.com/news/efabless-shutsdown/",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/tree/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/process_overview.yaml",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/drc_rules.lydrc",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/layers.lyp",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/cross-sections/cross_sections.yaml",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiN.csv",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiO2.csv",
+    "https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/",
+    "https://www.aimphotonics.com/pdk",
+    "https://www.aimphotonics.com/silicon-nitride-pdk",
+    "https://www.aimphotonics.com/pdk-agreements"
+  ],
+  "alternative_candidates": [
+    {
+      "name": "AIM Photonics Visible SiN PDK",
+      "public_availability_status": "COMING_SOON",
+      "access_terms": "Applicable PDK license/agreement(s) must be executed before access.",
+      "relevance_to_619nm": "Potentially visible once released; no released platform data currently available to assess.",
+      "disposition": "WATCH_LIST_NOT_ACTIVE_CANDIDATE"
+    },
+    {
+      "name": "AIM Photonics SiN Near-Infrared PDK",
+      "current_version": "1.2",
+      "published_component_ranges_nm": [
+        [
+          700,
+          1625
+        ],
+        [
+          700,
+          1300
+        ]
+      ],
+      "access_terms": "Request and applicable PDK agreement required.",
+      "relevance_to_619nm": "619 nm is outside published component-library range.",
+      "disposition": "NOT_COMPATIBLE_WITH_CURRENT_TARGET"
+    }
+  ],
+  "official_platform_terms": {
+    "open_platform_url": "https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/",
+    "core_platform_repository": "https://github.com/cornerstone-uos/cornerstone-pdk",
+    "community_platform_repository": "https://github.com/cornerstone-uos/cornerstone-community",
+    "pdk_access_terms_url": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+    "public_free_access_without_nda": true,
+    "community_license": "TAPR Open Hardware License v1.0",
+    "community_license_applies_to_core_pdk_repository": false
+  }
+}

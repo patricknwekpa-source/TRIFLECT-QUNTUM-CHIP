@@ -8,6 +8,12 @@
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
+The repository includes a [tracked-file and workflow hygiene audit](tools/repository_hygiene.py) and [hygiene policy](docs/REPOSITORY_HYGIENE_POLICY.md). CI checks local-artifact exclusions and immutable GitHub Action references while preserving text-based result provenance.
+
+## Controlled engineering baseline
+
+The current engineering starting point is documented in the [TRIFLECT engineering baseline v0.1](engineering/TRIFLECT_ENGINEERING_BASELINE_V0_1.md), with its machine-readable [engineering manifest](engineering/triflect_engineering_manifest_v0_1.json). This records the hybrid quantum-photonic architecture, the existing simulation/layout toolchain, the first single-node validation work package and the evidence required before physical layout or fabrication. It does not authorize fabrication. The first dimensioned 2-D cavity component preview and the current repository audit are documented in [the layout note](docs/DIMENSIONED_COMPONENT_LAYOUT_V0_1.md) and [the engineering audit](engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md); both retain the process and fabrication gates.
+
 ## Virtual Layer 2 gate snapshot
 
 The architecture-specific synthetic CZ screen now connects Layer 2 logical motion to Layer 1 spin-dependent SnV cavity reflection.
@@ -68,6 +74,8 @@ The follow-on nominal reference now fills the previous engineering input gaps wi
 The follow-on engineering update adds an explicit cavity output-taper and finite support-solid geometry builder, and a temperature/wavelength-bounded Meep Lorentzian dispersion input path for the diamond-to-SiN transfer solver. It also adds a seven-package physical-characterisation intake for cryogenic SnV spectroscopy, SEM/AFM/FIB metrology, stack/interface cross-section, same-process optical constants, DBR witness coupons, optical port calibration and AlN actuator characterisation.
 
 All physical measurement packages intentionally start at `NOT_MEASURED`; no sample measurements are fabricated. The cavity and transfer configs remain blocked until actual data and independent review are available. The cavity mode-volume/Purcell implementation remains restricted to nondispersive material models.
+
+The nominal-to-as-built transition is tracked in the [as-built stack gap register](docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md) and its [machine-readable ledger](config/asbuilt_stack_gap_register_v0_1.json). The register distinguishes source reference geometry and engineering assumptions from measurements still required on an identified physical sample; its CI validator keeps model, mask and fabrication authorizations closed.
 
 [Physical characterisation and calibration plan](docs/PHYSICAL_CHARACTERIZATION_AND_CALIBRATION_PLAN.md) · [Measurement intake JSON](data/physical_characterization/intake_v0_1.json) · [Intake validator](tools/validate_physical_characterization_intake.py)
 

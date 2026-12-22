@@ -1,6 +1,7 @@
-# MPB full-vector SiN waveguide baseline
+# Historical MPB full-vector SiN waveguide baseline (stored reference snapshot)
 
 **Workflow:** [GitHub Actions run 50496544482](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50496544482)  
+**Snapshot status:** committed historical reference output; newer CI runs regenerate the full-vector and higher-order study as workflow artifacts.  
 **Commit:** `a28c457a576671a5dbd4071843c760d41bbf7772`  
 **Input configuration SHA-256:** `ad54fe40af674d6024c157545043fb1cc52b8f91882077643f8008a69f0c0f97`  
 **Status:** successful full-vector solver run; provisional legacy geometry only.
@@ -26,7 +27,7 @@ The solve used 40, 60 and 80 pixels/µm, across 2.4 × 1.8 µm and 3.2 × 2.4 µ
 - Relative change between the smallest and largest domain at the highest resolution: 0.000446%.
 - Both are below the configured 0.5% numerical tolerance.
 
-This is numerical convergence for the assumed ideal model only. It does not establish that the assumed dimensions or refractive indices describe the eventual device.
+This stored snapshot is numerical convergence for the assumed ideal model only; it is not necessarily the latest solver run. The workflow artifact linked above is the exact output for this historical snapshot. It does not establish that the assumed dimensions or refractive indices describe the eventual device.
 
 ## Files
 
