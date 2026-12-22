@@ -36,11 +36,16 @@ def git_blob_sha1(data: bytes) -> str:
 
 
 def fetch_reference(name: str, entry: dict, directory: Path) -> tuple[Path, dict]:
+    accept_header = (
+        "application/vnd.github+json"
+        if entry.get("transport") == "github_git_blob_api_json_base64"
+        else "application/octet-stream"
+    )
     request = Request(
         str(entry["raw_url"]),
         headers={
             "User-Agent": "TRIFLECT-SiN200-MMI-MZI-reference-verifier",
-            "Accept": "application/octet-stream",
+            "Accept": accept_header,
         },
     )
     try:
