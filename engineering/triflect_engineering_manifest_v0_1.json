@@ -80,7 +80,8 @@
     "sin200_reference_grating_config": "config/sin200_reference_grating_638_test_v0_1.json",
     "sin200_combined_layer_component_generator": "gds/generate_sin200_combined_layer_component.py",
     "sin200_combined_layer_component_test": "tests/verify_sin200_combined_layer_component.py",
-    "sin200_combined_layer_component_report": "docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md"
+    "sin200_combined_layer_component_report": "docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md",
+    "sin200_reference_gds_comparison_test": "tests/compare_sin200_reference_gds.py"
   },
   "engineering_workstreams": [
     {
@@ -273,7 +274,9 @@
     "sin200_layer_coexistence_semantics_reviewed": false,
     "sin200_combined_layer_reference_component_checked": false,
     "sin200_component_layer_stack_semantics_reviewed": false,
-    "sin200_component_source_geometry_reviewed": false
+    "sin200_component_source_geometry_reviewed": false,
+    "sin200_reference_gds_geometry_comparison_checked": false,
+    "sin200_reference_component_independent_geometry_match": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

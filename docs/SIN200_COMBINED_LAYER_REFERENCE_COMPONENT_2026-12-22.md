@@ -67,3 +67,10 @@ CI uploads the GDS and manifest as a 30-day test artifact. No binary layout is c
 This is a 638 nm reference component reconstructed from the public cspdk source recipe. It does not establish performance at the project's 619 nm target, measured loss, cryogenic behaviour at 2–4 K, actual process-film properties, device connectivity, full DRC, mask polarity for a submission, yield, hybrid diamond/AlN integration, process-owner acceptance or fabrication readiness.
 
 The production process-binding template remains blank. Process selection, physical mask generation and fabrication authorization remain false.
+
+
+## 6. Pinned upstream reference-GDS comparison
+
+A separate CI check now retrieves the reference file `tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds` from `gdsfactory/cspdk` commit `551db9b7802e3a2302d80ddda9d5ef1524f6119c`. The frozen Git blob SHA-1 is `280572b586361727599abe4fd1813807da8a7e0d` (2,126 bytes). The source repository root licence at the same commit is MIT; the comparison uses the reference file temporarily and does not copy the upstream binary into this repository.
+
+The comparison checks exact KLayout merged-region equality separately for 203/0 and 204/0, in the original coordinate system and without translation, rotation, scaling or a geometric tolerance. It writes `TRIFLECT_SIN200_REFERENCE_GDS_LAYER_COMPARISON.json` into the CI artifact directory. Both layers must have zero symmetric-difference area for the comparison to pass. A passing comparison would establish geometry reproduction of this published 638 nm component only; it would not establish process-owner acceptance, optical performance at 619 nm, execution of proprietary CORNERSTONE pre-DRC, foundry sign-off or fabrication readiness.

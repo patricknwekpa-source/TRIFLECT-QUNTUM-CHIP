@@ -436,6 +436,25 @@
         "process_binding_applied_to_triflect_layouts": false,
         "field_polarity_confirmed": false,
         "fabrication_authorized": false
+      },
+      "reference_gds_geometry_comparison": {
+        "status": "PINNED_SOURCE_REFERENCE_COMPARISON_CI_PENDING",
+        "test": "tests/compare_sin200_reference_gds.py",
+        "source_repository": "gdsfactory/cspdk",
+        "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+        "source_path": "tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+        "source_git_blob_sha1": "280572b586361727599abe4fd1813807da8a7e0d",
+        "source_repository_license": "MIT",
+        "compared_layers": [
+          "203/0",
+          "204/0"
+        ],
+        "comparison_method": "KLayout exact merged-region symmetric difference in original coordinates.",
+        "reference_binary_copied_into_triflect": false,
+        "exact_geometry_match": false,
+        "proprietary_foundry_drc_executed": false,
+        "foundry_signoff": false,
+        "fabrication_authorized": false
       }
     },
     {
@@ -543,7 +562,8 @@
     "sin200_pdk_access_terms_checked": true,
     "sin200_core_file_redistribution_terms_confirmed": false,
     "sin200_test_fixture_geometry_checked": false,
-    "sin200_combined_layer_reference_component_checked": false
+    "sin200_combined_layer_reference_component_checked": false,
+    "sin200_reference_gds_geometry_comparison_checked": false
   },
   "sources": [
     "https://www.stonybrook.edu/research-security/research_activities/pdk.html",

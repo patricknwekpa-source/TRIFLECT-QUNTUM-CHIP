@@ -45,3 +45,8 @@ See `docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md` for a reproducible, two-vari
 ## Combined-layer SiN200 reference component
 
 See docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md for a reconstructed 638 nm rectangular grating-coupler component based on the public CORNERSTONE/cspdk source recipe. It combines the NITRIDE core/taper/slab (203/0) with 30 NITRIDE_ETCH trenches (204/0) in one cell. The regression checks GDS readback, numeric geometry, grid and the NITRIDE-minus-ETCH Boolean layer-stack semantics. The resulting file is a software test fixture only; no production process binding or fabrication authorization is implied.
+
+
+## Pinned reference-GDS comparison
+
+The CI regression downloads the 638 nm SiN200 reference GDS from a pinned gdsfactory/cspdk commit, verifies its Git blob SHA-1 and compares the merged regions on 203/0 and 204/0 against the reconstructed component. The upstream binary is used temporarily and is not copied into the TRIFLECT repository; CI retains only a machine-readable comparison report. See docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md.

@@ -77,5 +77,23 @@
     "physical_mask_generation_authorized": false,
     "fabrication_authorized": false,
     "not_for_fabrication": true
+  },
+  "reference_gds_validation": {
+    "status": "PINNED_REFERENCE_COMPARISON_CI_PENDING",
+    "repository": "gdsfactory/cspdk",
+    "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+    "path": "tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+    "git_blob_sha1": "280572b586361727599abe4fd1813807da8a7e0d",
+    "byte_size": 2126,
+    "root_repository_license": "MIT",
+    "root_license_path": "LICENSE",
+    "root_license_url": "https://github.com/gdsfactory/cspdk/blob/551db9b7802e3a2302d80ddda9d5ef1524f6119c/LICENSE",
+    "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
+    "compared_layers": [
+      "203/0",
+      "204/0"
+    ],
+    "equality_method": "Exact KLayout merged-region symmetric difference at original coordinates; no geometric alignment or tolerance shift is permitted.",
+    "reference_file_retained_in_triflect_repository": false
   }
 }
