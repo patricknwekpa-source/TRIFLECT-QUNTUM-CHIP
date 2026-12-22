@@ -85,12 +85,20 @@ def main() -> int:
         "sin200_pdk_access_terms_checked",
         "sin200_combined_layer_reference_component_checked",
         "sin200_reference_gds_geometry_comparison_checked",
+        "sin200_loopback_integration_geometry_checked",
     }
     assert all(
         value is (key in completed_non_release_checks)
         for key, value in record["release_gates"].items()
     )
-    assert record["release_gates"]["sin200_loopback_integration_geometry_checked"] is False
+    assert record["release_gates"]["sin200_loopback_integration_geometry_checked"] is True
+    loopback = sin["loopback_integration_test"]
+    assert loopback["status"] == "GEOMETRY_CONNECTIVITY_CI_PASS"
+    assert loopback["ci_validation"]["conclusion"] == "success"
+    assert loopback["ci_validation"]["jobs_total"] == 6
+    assert loopback["ci_validation"]["jobs_success"] == 6
+    assert loopback["ci_validation"]["full_vector_higher_order_mpb_survey"] == "success"
+    assert record["release_gates"]["sin200_mmi_mzi_reference_integration_checked"] is False
 
     print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
     print("PASS: material data and foundry-file licensing blockers are explicit.")

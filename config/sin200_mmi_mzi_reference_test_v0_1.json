@@ -16,7 +16,7 @@
     },
     "mzi_gds": {
       "path": "tests/gds_ref_sin200/mzi_n638.gds",
-      "git_blob_sha1": "1a2e4877faf173efac633cda65c6d8224fabc3013e",
+      "git_blob_sha1": "1a2e4877faf173efac633745c6d8224fabc3013e",
       "byte_size": 19250,
       "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/gds_ref_sin200/mzi_n638.gds"
     },
