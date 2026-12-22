@@ -1,18 +1,21 @@
 # 01 — SiN waveguide mode profile
 
-## Current v7/v8 calculations
+## Current solver status
 
-The repository contains two scalar approximations at 619 nm for a nominal 120 nm high by 300 nm wide Si3N4 core in SiO2:
+TRIFLECT now contains both scalar screening studies and a fully vectorial MPB waveguide solver path:
 
-- 1-D slab + effective-index approximation (EIM): lateral n_eff about 1.6109.
-- Scalar 2-D transverse Helmholtz eigenproblem: n_eff about 1.5964 at 10 nm grid spacing and about 1.5983 at 20 nm.
+- The v7/v8 scalar EIM and transverse Helmholtz studies remain historical screening results.
+- A six-case MPB mode study was recorded for the nominal 120 nm high × 300 nm wide SiN core at 619 nm, with 40/60/80 pixels per micrometre and two transverse supercells.
+- A higher-order MPB band survey is available to probe additional guided branches.
 
-The v8 scalar 2-D width sweep finds one bound mode at 300 nm width and a second scalar bound mode at 460/500 nm. These are screening values only.
+The stored results remain tied to the legacy idealised 300 × 120 nm cross-section and assumed lossless real refractive indices. They are not evidence that this is the selected TRIFLECT process cross-section.
 
-## Limitations
+## Interpretation boundary
 
-Neither calculation is a full-vector 2-D/3-D Maxwell eigenmode result. They do not certify polarisation families, sidewall-angle effects, bend loss, propagation loss, coupling, anisotropy, material dispersion, absorption, roughness or piezo-optic perturbations. The mesh sweep shows the scalar result changes with grid spacing.
+Full-vector Maxwell modelling improves the field solution but does not validate the physical stack. The existing studies do not establish the actual substrate/cladding geometry, cryogenic complex material constants, sidewall profile, propagation loss, bend loss, taper/coupler performance or fabrication tolerance.
+
+The 300 × 120 nm straight-guide proposal must remain separate from the 100 nm-high diamond-to-SiN transfer taper until a dimensioned, reviewed interface definition connects them.
 
 ## Next work
 
-Use the actual process cross-section, dispersive complex optical constants, substrate and cladding stack, sidewall angle and both relevant polarisations in a full-vector eigenmode solver. Report mode profiles, effective/group indices, confinement, mode count, bend loss and mesh/domain convergence. Do not call the 300 nm width fabrication-qualified or verified single-mode until this is done.
+Use process-supplied cross-sections and traceable wavelength/temperature-specific optical constants, then repeat mode-count, polarisation, mesh and domain convergence studies. Add bends, tapers and access/transition structures only after the straight cross-section is reviewed. Do not call the proposal fabrication-qualified or verified single-mode on the basis of the legacy studies.
