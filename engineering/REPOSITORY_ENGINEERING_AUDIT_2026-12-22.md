@@ -71,3 +71,32 @@ No selected photonics foundry/process, controlled PDK, approved mask layer map o
 ## What the audit does not establish
 
 This was a static source/configuration review plus checks reported by the repository's GitHub Actions status. It did not perform an independent security penetration test, run physical-device measurements, validate the full photonic design, authenticate literature claims or verify a foundry process. It does not authorize fabrication.
+
+
+## Additional static hygiene checks
+
+### F-06 — Base scientific dependencies are range-pinned, not locked
+
+**Files:** `requirements.txt`, `requirements-fullwave.txt`, `requirements-codespace.txt`  
+**Severity:** reproducibility / supply-chain hygiene
+
+The optional full-wave and GDS requirements are exact-version pinned, but the base scientific requirements use lower bounds (`numpy>=2.0`, `scipy>=1.11`, `matplotlib>=3.8`). A future resolver can therefore install newer versions without a source change, which may change numerical behaviour or break an old run.
+
+**Disposition:** no malicious dependency was identified in the inspected files. Before publication or a formal reproducibility claim, capture a tested Python 3.12 lock/constraints set with hashes and update it through reviewed dependency changes. Do not guess package versions before a passing environment has been captured.
+
+### F-07 — GitHub Actions dependencies use moving version tags
+
+**File:** `.github/workflows/verify.yml`  
+**Severity:** CI supply-chain hardening
+
+The workflow uses `actions/checkout@v4`, `actions/setup-python@v5` and `actions/upload-artifact@v4`. These major-version tags are convenient but are not immutable commit references.
+
+**Disposition:** the workflow declares `permissions: contents: read`, and the inspected workflow contains no secrets interpolation or credential export. For stronger supply-chain control, pin each action to its verified full commit SHA and configure Dependabot or another reviewed update process. The use of version tags is a hardening opportunity, not evidence of compromise.
+
+### Static pattern scan
+
+A read-only pattern scan of the 20 Python files under `gds/` and `tools/` checked for common network clients, `eval`/`exec`, shell execution, shell=True, credential environment access and deserialization helpers. No matches were found in that scan. It was not a scan of every test/simulation file, a dependency malware analysis, a secret-scanning service, or a penetration test.
+
+## CI compatibility regression found during this increment
+
+The first expanded CI run confirmed the new dimensioned GDS and KLayout read-back, but a legacy gate test rejected the changed refusal-message prefix from the refactored incomplete-input validators. The validators were updated to preserve the existing `BLOCKED - ...` contract. The subsequent run on the latest PR head is the authoritative validation run.
