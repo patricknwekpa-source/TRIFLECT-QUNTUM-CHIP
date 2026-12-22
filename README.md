@@ -75,6 +75,8 @@ The follow-on engineering update adds an explicit cavity output-taper and finite
 
 All physical measurement packages intentionally start at `NOT_MEASURED`; no sample measurements are fabricated. The cavity and transfer configs remain blocked until actual data and independent review are available. The cavity mode-volume/Purcell implementation remains restricted to nondispersive material models.
 
+The nominal-to-as-built transition is tracked in the [as-built stack gap register](docs/ASBUILT_STACK_GAP_REGISTER_V0_1.md) and its [machine-readable ledger](config/asbuilt_stack_gap_register_v0_1.json). The register distinguishes source reference geometry and engineering assumptions from measurements still required on an identified physical sample; its CI validator keeps model, mask and fabrication authorizations closed.
+
 [Physical characterisation and calibration plan](docs/PHYSICAL_CHARACTERIZATION_AND_CALIBRATION_PLAN.md) · [Measurement intake JSON](data/physical_characterization/intake_v0_1.json) · [Intake validator](tools/validate_physical_characterization_intake.py)
 
 **Original dimensioned reference redraws:**
