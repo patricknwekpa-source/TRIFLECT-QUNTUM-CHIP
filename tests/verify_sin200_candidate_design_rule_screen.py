@@ -35,7 +35,10 @@ def main() -> int:
     assert target["status"] == "WITHIN_MODEL_SWEEP_NEAR_LOWER_BOUND_NO_NAMED_PROFILE"
     assert report["layout_checks"]["KLayout_pre_drc_run"] == "NOT_RUN"
     assert report["layout_checks"]["foundry_full_drc"] == "NOT_RUN"
-    assert all(value is False for value in report["release_boundary"].values() if isinstance(value, bool))
+    assert report["release_boundary"]["process_selected"] is False
+    assert report["release_boundary"]["physical_mask_generation_authorized"] is False
+    assert report["release_boundary"]["fabrication_authorized"] is False
+    assert report["release_boundary"]["not_for_fabrication"] is True
     print("PASS: SiN200 source profiles and width/bend rules are cross-checked.")
     print("PASS: conditional DRC remains shape-context dependent; no GDS DRC is claimed.")
     print("PASS: 619 nm is in the documented sweep but has no exact named cross-section.")

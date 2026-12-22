@@ -65,8 +65,8 @@ def main() -> int:
 
     assert sin["source_audit"]["completed"] is True
     assert sin["open_platform_assessment"]["official_cornerstone_open_platform_claim"] is True
-    assert sin["open_platform_assessment"]["foundry_source_repository_license_declared"] is False
-    assert sin["open_platform_assessment"]["drc_macro_proprietary_header"] is True
+    assert sin["open_platform_assessment"]["core_repository_license_metadata_declared"] is False
+    assert sin["open_platform_assessment"]["foundry_drc_header_marks_proprietary"] is True
     alternatives = {item["name"]: item for item in record["alternative_candidates"]}
     assert alternatives["AIM Photonics Visible SiN PDK"]["public_availability_status"] == "COMING_SOON"
     assert alternatives["AIM Photonics SiN Near-Infrared PDK"]["disposition"] == "NOT_COMPATIBLE_WITH_CURRENT_TARGET"
