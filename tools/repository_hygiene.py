@@ -49,7 +49,7 @@ GENERATED_BINARY_SUFFIXES = {
     ".gds", ".oas", ".npz", ".npy", ".h5", ".hdf5",
     ".vtk", ".vtu", ".msh",
 }
-ACTION_USES = re.compile(r"(?m)^\s*uses:\s*([^\s#]+)")
+ACTION_USES = re.compile(r"(?m)^\s*(?:-\s*)?uses:\s*([^\s#]+)")
 SHA_REF = re.compile(r"^[0-9a-f]{40}$")
 
 
