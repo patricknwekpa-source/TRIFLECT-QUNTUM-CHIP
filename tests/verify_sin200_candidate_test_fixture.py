@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import json
 import tempfile
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import gdstk
 import klayout.db as kdb
@@ -17,7 +21,6 @@ from gds.generate_sin200_candidate_test_fixture import (
     source_layer_and_rule,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "config" / "process_pdk_candidate_register_v0_1.json"
 DEFAULT_FIXTURE_DIR = ROOT / "build" / "gds" / "sin200_candidate_test_only"
 
