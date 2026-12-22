@@ -27,6 +27,24 @@ def run_generator(config: Path, output: Path) -> subprocess.CompletedProcess[str
 
 
 def main() -> int:
+    # Process binding is intentionally blank: arbitrary logical layer values
+    # must never be mistaken for a selected process PDK.
+    binding = json.loads(
+        (ROOT / "config" / "photonic_process_binding_template_v0_1.json").read_text(encoding="utf-8")
+    )
+    assert binding["status"] == "BLOCKED_PROCESS_NOT_SELECTED"
+    assert binding["fabrication_authorized"] is False
+    assert all(value is False for value in binding["release_gates"].values())
+    for item in binding["logical_to_process_layer_map"]:
+        if item["logical_role"] == "ANNOTATIONS_EXCLUDE_FROM_MASK":
+            assert item["mask_polarity"] == "ANNOTATION_ONLY"
+            continue
+        assert item["gds_layer"] is None
+        assert item["gds_datatype"] is None
+        assert item["mask_polarity"] is None
+    assert binding["process"]["pdk_name"] is None
+    assert binding["process"]["pdk_version"] is None
+
     with tempfile.TemporaryDirectory(prefix="triflect-layout-") as tmp:
         work = Path(tmp)
         output = work / "TRIFLECT_DIAMOND_CAVITY_RESEARCH_NOT_FOR_FABRICATION.gds"
@@ -80,6 +98,7 @@ def main() -> int:
     print("PASS: dimensioned cavity geometry generated; gdstk and KLayout agree on the 35-hole layout.")
     print("PASS: process mapping, DRC, connectivity and fabrication authorization remain explicitly absent.")
     print("PASS: overlapping holes are rejected before GDS output.")
+    print("PASS: process binding remains blank until official PDK/process evidence is supplied.")
     return 0
 
 
