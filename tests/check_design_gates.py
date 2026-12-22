@@ -3,6 +3,7 @@
 from __future__ import annotations
 import json
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,8 +56,28 @@ def main() -> int:
         assert report["status"] == "BLOCKED_NOT_FABRICATION_READY"
         assert "requirements.process_drc_passed" in report["missing_or_unapproved"]
         assert "requirements.process_lvs_or_connectivity_reviewed" in report["missing_or_unapproved"]
+        assert report["not_for_fabrication"] is True
+        assert report["fabrication_authorized"] is False
+
+        complete["requirements"] = {
+            "full_vector_waveguide_model_reviewed": True,
+            "diamond_cavity_geometry_reviewed": True,
+            "aln_actuator_geometry_reviewed": True,
+            "diamond_sin_interface_reviewed": True,
+            "process_drc_passed": True,
+            "process_lvs_or_connectivity_reviewed": True,
+        }
+        config_path.write_text(json.dumps(complete), encoding="utf-8")
+        populated = run([sys.executable, "gds/check_fabrication_inputs.py", "--parameters", str(config_path)])
+        assert populated.returncode == 0
+        populated_report = json.loads(populated.stdout)
+        assert populated_report["status"] == "READY_FOR_PROCESS_REVIEW"
+        assert populated_report["process_review_ready"] is True
+        assert populated_report["not_for_fabrication"] is True
+        assert populated_report["fabrication_authorized"] is False
 
     print("Design-gate checks passed: incomplete fabrication, AlN, cavity and SiN inputs remain blocked.")
+    print("Missing mandatory review flags block readiness; populated checklist never authorizes fabrication.")
     print("Missing mandatory review flags also block process-review readiness.")
     print("No physical geometry or actuator result was invented from unknown inputs.")
     return 0
