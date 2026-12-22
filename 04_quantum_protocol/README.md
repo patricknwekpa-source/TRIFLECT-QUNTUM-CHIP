@@ -1,30 +1,31 @@
 # 04 — Spin-photon quantum protocol
 
-## Baseline research route: two-photon interference
+## Model and validation status
 
-The v7/v8 baseline is a proposal: two SnV spin nodes each emit a photon correlated with their local spin; photons interfere at a common beamsplitter; selected detection outcomes may herald a non-classical correlation between stationary spins.
+The current repository contains executable spin-photon and two-node modelling infrastructure, including:
+- spin-photon state construction and outcome-resolved heralding;
+- two-photon interference and conditional two-spin-state calculations;
+- virtual integrated link-budget and sensitivity screens;
+- a fail-closed single-node evidence package for motion-to-detuning, spin-conditioned complex reflection and heralded-process validation.
 
-Remote two-photon interference between separate SnV centres has already been reported in the literature cited in [docs/REFERENCES.md](../docs/REFERENCES.md). TRIFLECT must therefore identify what its particular hybrid integration adds; it should not claim remote SnV interference as a new primitive.
+These are software and theoretical capabilities, not a completed experimental protocol. The precise SnV transition, optical encoding, pulse sequence, accepted detector patterns, calibrated optical transfer, detector POVMs and device-specific noise parameters still need to be frozen and independently reviewed.
 
-This remains a protocol direction, not a completed derivation or simulation. The following are still required:
+## Primary research route: two-photon interference
 
-- define the spin basis, selected optical transition and photonic encoding;
-- specify optical pulse sequence, timing and polarisation;
-- derive accepted detector patterns and the conditional two-spin density matrix;
-- determine local corrections and define the entanglement witness or tomography;
-- model photon distinguishability, detector dark counts, false heralds and spin decoherence;
-- calculate heralding probability and fidelity from the derived conditional state.
+The two-node route remains a candidate: two SnV spin nodes generate spin-correlated photons that interfere at a common beamsplitter, with selected detection outcomes intended to herald correlations between stationary spins.
 
-Two-photon interference alone demonstrates photon indistinguishability, not spin-spin entanglement.
+Remote two-photon interference between separate SnV centres has already been reported in the literature cited in [docs/REFERENCES.md](../docs/REFERENCES.md). TRIFLECT must identify what its hybrid integration adds; it should not claim remote SnV interference itself as a new primitive.
 
-## Stretch route: spin-dependent cavity reflection
+Two-photon interference alone does not establish spin-spin entanglement. The project must derive the conditional two-spin state for each accepted pattern, specify local corrections, and define an entanglement witness or tomography procedure.
 
-The single-photon cavity-mediated reflection route remains a stretch option. A high DBR reflectance alone does not establish a useful spin-dependent reflection operation. A complete input-output model is required, including cavity decay channels, external coupling, emitter linewidth, cooperativity, branching, spin decoherence and optical loss.
+## Distinctive single-node route
 
-## No-cloning boundary
+The motion-controlled spin-dependent cavity-reflection mechanism is tracked as a separate hypothesis. It requires sample-specific calibrated motion, cavity-resonance shifts, spin-resolved complex reflection, cavity-QED rates and heralded process tomography. The validator enforces evidence provenance and independent review; it does not supply missing measurements or compute a device result from synthetic fixtures.
 
-Entanglement is correlation, not duplication of an unknown quantum state. A separate quantum-state-transfer or teleportation project would need a fully specified measurement and feed-forward protocol.
+## Evidence boundary
 
-## Required next deliverable
+Current virtual fidelity, probability and rate outputs remain scenario calculations. They must not be described as measured TRIFLECT process fidelity, demonstrated remote entanglement or fabricated-device performance.
 
-Freeze a protocol specification and derive the conditional state for each accepted detection pattern before estimating heralding fidelity or a quantum-network rate.
+## Next work
+
+Freeze the exact physical protocol and operating point, validate the single-node spin-photon interface with measured data, then use the reviewed source/detector definitions and calibrated optical network to derive and test the two-node conditional-state model.
