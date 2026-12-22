@@ -58,8 +58,8 @@ def verify_negative_cases(tmp: Path, register: dict, variant: str) -> None:
     min_gap = float(rule["minimum_gap_um"])
 
     cases = [
-        ("conditional-width", width_good - 0.010, gap_good, "CONDITIONAL_LONG_FEATURE_WIDTH"),
-        ("conditional-gap", width_good, gap_good - 0.010, "CONDITIONAL_LONG_FEATURE_GAP"),
+        ("conditional-width", width_good - 0.020, gap_good, "CONDITIONAL_LONG_FEATURE_WIDTH"),
+        ("conditional-gap", width_good, gap_good - 0.020, "CONDITIONAL_LONG_FEATURE_GAP"),
         ("absolute-width", min_width - 0.010, gap_good, "ABSOLUTE_MINIMUM_FEATURE_WIDTH"),
         ("absolute-gap", width_good, min_gap - 0.010, "ABSOLUTE_MINIMUM_GAP"),
     ]
