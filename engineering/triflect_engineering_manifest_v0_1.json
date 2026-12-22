@@ -72,7 +72,10 @@
     "process_pdk_candidate_review": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
     "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json",
     "sin200_source_audit": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
-    "visible_sin_pdk_comparison": "docs/VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md"
+    "visible_sin_pdk_comparison": "docs/VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md",
+    "sin200_test_fixture_generator": "gds/generate_sin200_candidate_test_fixture.py",
+    "sin200_test_fixture_test": "tests/verify_sin200_candidate_test_fixture.py",
+    "sin200_test_fixture_report": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md"
   },
   "engineering_workstreams": [
     {
@@ -260,7 +263,8 @@
     "sin200_drc_discrepancies_resolved": false,
     "foundry_pdk_license_terms_confirmed": false,
     "sin200_pre_drc_reproduced": false,
-    "visible_sin_candidate_comparison_complete": true
+    "visible_sin_candidate_comparison_complete": true,
+    "sin200_test_fixture_geometry_checked": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

@@ -158,6 +158,18 @@ jobs:
         run: |
           python -m py_compile gds/generate_nanobeam_pattern.py gds/generate_sin_photonic_test_layout.py tests/verify_gds_geometry_safety.py
           python tests/verify_gds_geometry_safety.py
+      - name: Generate and independently check test-only SiN200 LF and DF GDS variants
+        run: |
+          python -m py_compile gds/generate_sin200_candidate_test_fixture.py tests/verify_sin200_candidate_test_fixture.py
+          python gds/generate_sin200_candidate_test_fixture.py --output-dir build/gds/sin200_candidate_test_only
+          python tests/verify_sin200_candidate_test_fixture.py --fixture-dir build/gds/sin200_candidate_test_only
+      - name: Upload test-only SiN200 candidate layouts (not for fabrication)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-sin200-source-rule-test-only
+          path: build/gds/sin200_candidate_test_only/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload dimensioned cavity research geometry (not for fabrication)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
