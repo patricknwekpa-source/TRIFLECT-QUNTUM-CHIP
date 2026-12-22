@@ -154,14 +154,19 @@ def audit_material_rows(rows: list[dict[str, str]]) -> dict[str, Any]:
                 f"material row {index} ({material}): unrecognised or missing status {status!r}."
             )
 
+        row_matches_target = (
+            status == "MEASURED_PROJECT_SAMPLE"
+            and numbers["lambda_nm"] is not None
+            and numbers["temperature_K"] is not None
+            and math.isclose(numbers["lambda_nm"], TARGET_WAVELENGTH_NM, rel_tol=0.0, abs_tol=1e-6)
+            and TARGET_TEMPERATURE_K[0] <= numbers["temperature_K"] <= TARGET_TEMPERATURE_K[1]
+        )
         audited.append({
             "material": material,
             "role": str(row.get("role", "")),
             "status": status,
             "contains_numeric_data": has_numeric,
-            "counts_as_target_measurement": (
-                status == "MEASURED_PROJECT_SAMPLE" and material in target_materials
-            ),
+            "counts_as_target_measurement": row_matches_target,
         })
 
     missing_materials = sorted(set(REQUIRED_MATERIALS) - target_materials)
@@ -209,9 +214,36 @@ def audit_dbr_material_file(path: Path) -> dict[str, Any]:
             rows = list(reader)
     except OSError as exc:
         raise ReadinessInputError(f"{path}: {exc}") from exc
+    if not rows:
+        return {
+            "status": "BLOCKED_NO_DBR_SAMPLE_DATA",
+            "rows_checked": 0,
+            "materials_at_target": [],
+            "interpretation": "DBR optical constants must be tied to the deposited coating run and witness coupon.",
+        }
+    materials_at_target: set[str] = set()
+    for index, row in enumerate(rows, start=2):
+        for field in required:
+            if not str(row.get(field, "")).strip():
+                raise ReadinessInputError(f"DBR material row {index}: {field} is required.")
+        numeric = {
+            field: _number_or_none(row.get(field, ""), f"DBR material row {index} {field}")
+            for field in ("wavelength_nm", "temperature_K", "n_real", "k_imag", "uncertainty_n", "uncertainty_k")
+        }
+        if any(value is None for value in numeric.values()):
+            raise ReadinessInputError(f"DBR material row {index}: numeric data are incomplete.")
+        if (numeric["n_real"] < 1 or numeric["k_imag"] < 0
+                or numeric["uncertainty_n"] < 0 or numeric["uncertainty_k"] < 0):
+            raise ReadinessInputError(f"DBR material row {index}: optical constants/uncertainties are invalid.")
+        if (math.isclose(numeric["wavelength_nm"], TARGET_WAVELENGTH_NM, rel_tol=0.0, abs_tol=1e-6)
+                and TARGET_TEMPERATURE_K[0] <= numeric["temperature_K"] <= TARGET_TEMPERATURE_K[1]):
+            materials_at_target.add(str(row["material"]).strip())
+    missing = sorted({"SiO2", "Ta2O5"} - materials_at_target)
     return {
-        "status": "BLOCKED_NO_DBR_SAMPLE_DATA" if not rows else "REVIEW_REQUIRED",
+        "status": "PASS_DBR_SAMPLE_DATA" if not missing else "BLOCKED_INCOMPLETE_DBR_SAMPLE_DATA",
         "rows_checked": len(rows),
+        "materials_at_target": sorted(materials_at_target),
+        "required_materials_missing": missing,
         "interpretation": "DBR optical constants must be tied to the deposited coating run and witness coupon.",
     }
 
@@ -324,7 +356,7 @@ def _audit_intake(intake: dict[str, Any]) -> dict[str, Any]:
 
 def _process_status(register: dict[str, Any]) -> dict[str, Any]:
     status = str(register.get("status", "UNKNOWN"))
-    selected = status in {"PROCESS_SELECTED_REVIEWED", "CONTROLLED_PROCESS_SELECTED"}
+    selected = status.startswith("PROCESS_SELECTED") or status == "CONTROLLED_PROCESS_SELECTED"
     return {
         "status": "PROCESS_SELECTED" if selected else "NOT_SELECTED",
         "register_status": status,
@@ -370,13 +402,17 @@ def assess(root: Path = ROOT) -> dict[str, Any]:
         proposal_check = {"status": "BLOCKED_PROPOSAL_PROVENANCE", "reason": str(exc)}
 
     process_check = _process_status(process_register)
-    p0_missing = [
-        package_id for package_id in P0_PACKAGES
-        if (intake.get("packages", {}).get(package_id) or {}).get("status") != "MEASURED"
-    ]
+    accepted_measured = set(intake_check.get("measured_package_ids", []))
+    p0_missing = [package_id for package_id in P0_PACKAGES if package_id not in accepted_measured]
     material_missing = material_check.get("required_materials_missing_619nm_2to4K_data", list(REQUIRED_MATERIALS))
     blockers: list[dict[str, str]] = []
 
+    if intake_check["status"] != "PASS_INTAKE_SCHEMA_AND_PROVENANCE_RULES":
+        blockers.append({
+            "id": "physical_characterization_intake_integrity",
+            "priority": "P0",
+            "reason": "; ".join(intake_check.get("errors", [])) or "Physical-characterisation intake is not valid.",
+        })
     if intake_check["sample_identity_missing_fields"]:
         blockers.append({
             "id": "sample_identity",
@@ -433,9 +469,6 @@ def assess(root: Path = ROOT) -> dict[str, Any]:
         })
 
     package_statuses = [
-        {"id": package_id, "status": data.get("status"), "priority": data.get("priority")}
-        for package_id, data in (stack_gap.get("measurement_packages") or [])
-    ] if False else [
         {"id": item.get("id"), "status": item.get("status"), "priority": item.get("priority")}
         for item in (stack_gap.get("measurement_packages") or [])
         if isinstance(item, dict)
