@@ -112,7 +112,10 @@ def main() -> int:
     )
     args = parser.parse_args()
     p = json.loads(args.parameters.read_text(encoding="utf-8"))
-    model = validate_parameters(p)
+    try:
+        model = validate_parameters(p)
+    except ValueError as exc:
+        raise SystemExit(f"BLOCKED - missing/unreviewed cavity geometry: {exc}") from exc
 
     um = 1e-3
     width = model["beam_width_nm"] * um
