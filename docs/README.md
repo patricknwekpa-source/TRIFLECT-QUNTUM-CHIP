@@ -1,6 +1,7 @@
 # Documentation index
 
-- [Repository audit — 19 December 2026](REPOSITORY_AUDIT_2026-12-19.md): current strengths, gaps and recommended engineering priorities.
+- [Repository audit — 19 December 2026](REPOSITORY_AUDIT_2026-12-19.md): earlier strengths, gaps and engineering priorities.
+- [Repository hygiene policy](REPOSITORY_HYGIENE_POLICY.md): tracked-file rules, text-result retention and immutable CI dependencies.
 - [TRIFLECT v7 architecture report](TRIFLECT_Quantum_Chip_Project_v7.md): physics-qualified architecture and initial component calculations.
 - [Simulation upgrade programme](SIMULATION_UPGRADE_PLAN.md): ordered component-to-system simulation sequence and required inputs.
 - [Codespaces and GDS setup](CODESPACES_AND_GDS.md): Python 3.12 container and layout commands.
