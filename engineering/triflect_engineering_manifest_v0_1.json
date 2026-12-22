@@ -60,7 +60,11 @@
     "prefabrication_device_template": "config/prefabrication_device_template.json",
     "fabrication_parameters_template": "config/fabrication_parameters_template.json",
     "fabrication_release_template": "config/fabrication_release_template.json",
-    "physical_input_register_template": "config/physical_validation_input_register_template.csv"
+    "physical_input_register_template": "config/physical_validation_input_register_template.csv",
+    "photonic_process_binding_template": "config/photonic_process_binding_template_v0_1.json",
+    "dimensioned_cavity_layout_generator": "gds/generate_dimensioned_cavity_layout.py",
+    "dimensioned_component_layout_guide": "docs/DIMENSIONED_COMPONENT_LAYOUT_V0_1.md",
+    "repository_engineering_audit": "engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md"
   },
   "engineering_workstreams": [
     {
@@ -162,6 +166,34 @@
         "packaging and cryogenic compatibility review"
       ],
       "status": "FABRICATION_BLOCKED"
+    },
+    {
+      "id": "DIMENSIONED_CAVITY_COMPONENT_LAYOUT",
+      "scope": "Dimensioned 2-D SnV diamond nanobeam cavity component geometry",
+      "entry_point": "gds/generate_dimensioned_cavity_layout.py",
+      "source_configuration": "config/diamond_cavity_nominal_v0_2.json",
+      "validation": "tests/verify_dimensioned_cavity_layout.py",
+      "status": "RESEARCH_GDS_GENERATED_SOURCE_GEOMETRY_NOT_INDEPENDENTLY_REVIEWED",
+      "required_evidence": [
+        "independent review of the nominal cavity hole array and taper geometry",
+        "as-built membrane, anchor and support metrology",
+        "full 3-D device stack and material inputs",
+        "approved process layer map and mask polarity",
+        "process-specific DRC and photonic connectivity review"
+      ]
+    },
+    {
+      "id": "PROCESS_PDK_BINDING",
+      "scope": "Controlled mapping from logical component roles to an approved photonics process/PDK",
+      "entry_point": "config/photonic_process_binding_template_v0_1.json",
+      "status": "TEMPLATE_ONLY_PROCESS_NOT_SELECTED",
+      "required_evidence": [
+        "named fabrication facility and controlled process revision",
+        "official PDK release and immutable source/hash",
+        "approved logical-to-process layer mapping and mask polarity",
+        "process design-rule and photonic connectivity decks",
+        "material stack and process owner review"
+      ]
     }
   ],
   "release_gates": {
@@ -174,7 +206,11 @@
     "process_selected": false,
     "process_specific_drc_passed": false,
     "connectivity_or_lvs_reviewed": false,
-    "fabrication_authorized": false
+    "fabrication_authorized": false,
+    "dimensioned_cavity_geometry_reviewed": false,
+    "process_pdk_binding_reviewed": false,
+    "photonic_connectivity_checked": false,
+    "physical_mask_generation_authorized": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",
