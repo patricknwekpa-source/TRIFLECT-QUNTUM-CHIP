@@ -61,6 +61,7 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         raise LayoutInputError("Exactly two reviewed-in-config beam segments (main section and taper) are required.")
     segments = sorted(segments, key=lambda item: finite_number(item.get("x_start_um"), "segment.x_start_um"))
     parsed_segments = []
+    tol = 1e-8
     for index, segment in enumerate(segments):
         x0 = finite_number(segment.get("x_start_um"), f"beam_segments[{index}].x_start_um")
         x1 = finite_number(segment.get("x_end_um"), f"beam_segments[{index}].x_end_um")
@@ -69,11 +70,10 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         height = finite_number(segment.get("height_um"), f"beam_segments[{index}].height_um")
         if x1 <= x0 or min(w0, w1, height) <= 0:
             raise LayoutInputError(f"Beam segment {index} has non-positive dimensions.")
-        if not math.isclose(height, beam_thickness, abs_tol=tol if "tol" in locals() else 1e-8, rel_tol=0):
+        if not math.isclose(height, beam_thickness, abs_tol=tol, rel_tol=0):
             raise LayoutInputError(f"Beam segment {index} thickness disagrees with beam_thickness_um.")
         parsed_segments.append({"x0": x0, "x1": x1, "w0": w0, "w1": w1, "height": height})
     main, taper = parsed_segments
-    tol = 1e-8
     if not math.isclose(main["x0"], -beam_length / 2, abs_tol=tol, rel_tol=0):
         raise LayoutInputError("Main beam start does not match declared beam_length_um.")
     if not math.isclose(taper["x1"], beam_length / 2, abs_tol=tol, rel_tol=0):
