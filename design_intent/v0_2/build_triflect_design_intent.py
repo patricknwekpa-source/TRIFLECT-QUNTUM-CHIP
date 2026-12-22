@@ -63,7 +63,7 @@ def line(cell,points,width,layer):
 def build_gds(src, placements, path):
  design=src["design/nominal_integration_design_v0_2.json"]
  cav=src["config/diamond_cavity_nominal_v0_2.json"]["geometry_um"]
- transfer=src["config/diamond_sin_transfer_nominal_v0_2.json"]["geometry"]
+ transfer=src["config/diamond_sin_transfer_nominal_v0_2.json"]["geometry_um"]
  grsrc=src["config/sin200_reference_grating_638_test_v0_1.json"]
  gr=grsrc["geometry"]; gd=grsrc["derived_geometry"]
  loop=src["config/sin200_reference_loopback_638_test_v0_1.json"]["loopback"]
