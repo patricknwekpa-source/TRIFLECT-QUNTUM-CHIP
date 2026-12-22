@@ -69,6 +69,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         height = finite_number(segment.get("height_um"), f"beam_segments[{index}].height_um")
         if x1 <= x0 or min(w0, w1, height) <= 0:
             raise LayoutInputError(f"Beam segment {index} has non-positive dimensions.")
+        if not math.isclose(height, beam_thickness, abs_tol=tol if "tol" in locals() else 1e-8, rel_tol=0):
+            raise LayoutInputError(f"Beam segment {index} thickness disagrees with beam_thickness_um.")
         parsed_segments.append({"x0": x0, "x1": x1, "w0": w0, "w1": w1, "height": height})
     main, taper = parsed_segments
     tol = 1e-8
@@ -137,8 +139,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         size = item.get("size_xyz_um")
         if not isinstance(centre, list) or len(centre) != 3 or not isinstance(size, list) or len(size) != 3:
             raise LayoutInputError(f"{label} must have xyz centre and size vectors.")
-        if any(finite_number(v, f"{label}.center") == float("inf") for v in centre):
-            raise LayoutInputError(f"{label} has invalid centre coordinates.")
+        for coordinate_index, value in enumerate(centre):
+            finite_number(value, f"{label}.center[{coordinate_index}]")
         if any(finite_number(v, f"{label}.size") <= 0 for v in size):
             raise LayoutInputError(f"{label} dimensions must be positive.")
     # The 3-D support pedestal is intentionally excluded from this 2-D mask view.
