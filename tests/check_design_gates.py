@@ -78,7 +78,6 @@ def main() -> int:
 
     print("Design-gate checks passed: incomplete fabrication, AlN, cavity and SiN inputs remain blocked.")
     print("Missing mandatory review flags block readiness; populated checklist never authorizes fabrication.")
-    print("Missing mandatory review flags also block process-review readiness.")
     print("No physical geometry or actuator result was invented from unknown inputs.")
     return 0
 
