@@ -67,7 +67,8 @@
     "repository_engineering_audit": "engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md",
     "repository_hygiene_audit": "tools/repository_hygiene.py",
     "repository_hygiene_test": "tests/verify_repository_hygiene.py",
-    "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md"
+    "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md",
+    "dependabot_configuration": ".github/dependabot.yml"
   },
   "engineering_workstreams": [
     {
