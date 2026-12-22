@@ -64,7 +64,10 @@
     "photonic_process_binding_template": "config/photonic_process_binding_template_v0_1.json",
     "dimensioned_cavity_layout_generator": "gds/generate_dimensioned_cavity_layout.py",
     "dimensioned_component_layout_guide": "docs/DIMENSIONED_COMPONENT_LAYOUT_V0_1.md",
-    "repository_engineering_audit": "engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md"
+    "repository_engineering_audit": "engineering/REPOSITORY_ENGINEERING_AUDIT_2026-12-22.md",
+    "repository_hygiene_audit": "tools/repository_hygiene.py",
+    "repository_hygiene_test": "tests/verify_repository_hygiene.py",
+    "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md"
   },
   "engineering_workstreams": [
     {
@@ -193,6 +196,20 @@
         "approved logical-to-process layer mapping and mask polarity",
         "process design-rule and photonic connectivity decks",
         "material stack and process owner review"
+      ]
+    },
+    {
+      "id": "REPOSITORY_HYGIENE",
+      "scope": "Tracked transient-file prevention and CI supply-chain hygiene",
+      "entry_point": "tools/repository_hygiene.py",
+      "validation": "tests/verify_repository_hygiene.py",
+      "status": "AUTOMATED_CI_CHECK_ADDED",
+      "required_evidence": [
+        "tracked files exclude local environments, caches, bytecode and build outputs",
+        "required ignore patterns remain present",
+        "external GitHub actions remain pinned to reviewed immutable commit SHAs",
+        "workflow permissions remain read-only and untrusted pull requests do not use pull_request_target",
+        "large/generated binary artifacts receive explicit human review"
       ]
     }
   ],
