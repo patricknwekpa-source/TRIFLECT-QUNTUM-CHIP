@@ -369,11 +369,10 @@
         "conclusion": "Internal standard-PDK evaluation is permitted under published access terms; Core-file redistribution and proprietary-DRC derivative scope remain separate questions."
       },
       "test_fixture_evaluation": {
-        "status": "FIXTURE_GENERATOR_COMMITTED_CI_VALIDATION_PENDING",
+        "status": "PER_LAYER_FIXTURE_GEOMETRY_PASS_PROCESS_SEMANTICS_CLARIFIED",
         "generator": "gds/generate_sin200_candidate_test_fixture.py",
         "regression_test": "tests/verify_sin200_candidate_test_fixture.py",
         "report": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
-        "variants_are_mutually_exclusive": true,
         "test_feature_length_um": 21,
         "positive_variants": [
           {
@@ -402,7 +401,14 @@
         "foundry_signoff": false,
         "process_binding_applied_to_triflect_layouts": false,
         "field_convention_confirmed": false,
-        "fabrication_authorized": false
+        "fabrication_authorized": false,
+        "per_layer_isolation_fixtures": true,
+        "process_layer_coexistence_supported_by_published_component_docs": true,
+        "process_level_exclusivity_asserted": false,
+        "coexistence_source_reference": "https://gdsfactory.github.io/cspdk/cells_sin200/",
+        "last_geometry_validation_run_id": 51069487485,
+        "last_geometry_validation_head": "1ed2215614fb88e08dd13702a19636d94e2dbebe",
+        "semantics_correction_ci_pending": true
       }
     },
     {

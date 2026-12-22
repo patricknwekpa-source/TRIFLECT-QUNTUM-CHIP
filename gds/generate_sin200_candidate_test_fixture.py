@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Generate isolated, test-only CORNERSTONE SiN200 layer-geometry fixtures.
+"""Generate isolated, test-only CORNERSTONE SiN200 per-layer geometry fixtures.
 
-Two alternative GDS files are produced: one drawing only the documented
-light-field layer (203/0), and one drawing only the documented dark-field
-layer (204/0). They are not combined, are not a TRIFLECT mask map, and are
-never suitable for fabrication.
+Two separate GDS test files are produced: one isolates the documented
+light-field input layer (203/0), and one isolates the dark-field etch layer
+(204/0). This is test isolation only, not a claim that process layers are
+mutually exclusive. Published SiN200 component examples use 203/0 core/taper
+geometry together with 204/0 etched trenches in the same grating component.
 
-The evaluator below checks only the simple rectangle geometry against the
-published numeric width/space thresholds recorded in the candidate register.
-It is not the proprietary CORNERSTONE DRC macro and is not foundry sign-off.
+The files are not TRIFLECT production masks and are never suitable for
+fabrication. The evaluator checks simple rectangle geometry against published
+numeric width/space thresholds. It is not the proprietary CORNERSTONE DRC
+macro and is not foundry sign-off.
 """
 from __future__ import annotations
 
@@ -244,7 +246,10 @@ def generate_positive_variants(output_dir: Path, register: dict[str, Any]) -> di
         "candidate_pdk_source_commit": track["official_pdk_source_snapshot"]["commit_sha"],
         "process_binding_applied_to_triflect_layouts": False,
         "field_convention_confirmed": False,
-        "lf_df_variants_are_mutually_exclusive_test_cases": True,
+        "per_layer_isolation_fixtures": True,
+        "process_layer_coexistence_supported_by_published_component_examples": True,
+        "no_claim_of_process_level_exclusivity": True,
+        "process_layer_coexistence_reference": "https://gdsfactory.github.io/cspdk/cells_sin200/",
         "variants": variants,
         "omitted_layers": {
             "GDS_100_labels": "Omitted pending the documented YAML-versus-DRC label-check discrepancy.",

@@ -173,3 +173,14 @@ AIM Photonics lists its Visible SiN PDK as coming soon. Its currently available 
 **Disposition:** keep CORNERSTONE SiN200 as the first visible-process candidate for due diligence, not as a selected or fully qualified process. Keep AIM Visible SiN on a watch list; do not substitute its near-IR kit into a 619 nm design.
 
 **Correction:** added a source-backed comparison and explicit file-level licensing questions. No process binding or fabrication release gate was opened.
+
+
+### F-15 — Per-layer fixture isolation must not be mistaken for process-level layer exclusivity
+
+**Files:** `gds/generate_sin200_candidate_test_fixture.py`, `tests/verify_sin200_candidate_test_fixture.py`, `docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md`, `config/process_pdk_candidate_register_v0_1.json`
+
+**Severity:** mask-layer interpretation / documentation risk
+
+The first fixture version described its separate LF and DF files as "mutually exclusive test cases". That phrasing could be misread as claiming that GDS layers 203/0 and 204/0 are mutually exclusive in an actual SiN200 device. The public SiN200 component documentation shows a core/taper definition on 203/0 together with etched grating trenches on 204/0 in the same grating component.
+
+**Correction:** reclassify the two GDS files as per-layer isolation fixtures used only to exercise numeric width/spacing tests independently. The generator manifest, regression test, process register and documentation now state that process-level exclusivity is not asserted and link to the published coexistence example. The exact foundry field/polarity convention remains a separate process-owner confirmation gate. No combined TRIFLECT mask map, process selection or fabrication authorization is implied.

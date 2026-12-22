@@ -97,7 +97,11 @@ def main() -> int:
             verify_negative_cases(Path(temp), register, variant)
 
     assert manifest["field_convention_confirmed"] is False
-    assert manifest["lf_df_variants_are_mutually_exclusive_test_cases"] is True
+    assert manifest["per_layer_isolation_fixtures"] is True
+    assert manifest["process_layer_coexistence_supported_by_published_component_examples"] is True
+    assert manifest["no_claim_of_process_level_exclusivity"] is True
+    assert manifest["process_layer_coexistence_reference"] == "https://gdsfactory.github.io/cspdk/cells_sin200/"
+    assert "lf_df_variants_are_mutually_exclusive_test_cases" not in manifest
     assert manifest["release_boundary"]["process_selected"] is False
     assert manifest["release_boundary"]["physical_mask_generation_authorized"] is False
     assert manifest["release_boundary"]["fabrication_authorized"] is False
