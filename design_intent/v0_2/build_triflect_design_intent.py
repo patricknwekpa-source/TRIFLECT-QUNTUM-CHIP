@@ -188,7 +188,7 @@ def build_plan(src,placements,svg,png):
 
 def write_csv(src,path,placements):
  d=src["design/nominal_integration_design_v0_2.json"]; c=src["config/diamond_cavity_nominal_v0_2.json"]["geometry_um"]
- t=src["config/diamond_sin_transfer_nominal_v0_2.json"]["geometry"]
+ t=src["config/diamond_sin_transfer_nominal_v0_2.json"]["geometry_um"]
  grsrc=src["config/sin200_reference_grating_638_test_v0_1.json"]; g=grsrc["geometry"]; gd=grsrc["derived_geometry"]
  l=src["config/sin200_reference_loopback_638_test_v0_1.json"]["loopback"]
  m=src["config/sin200_mmi_mzi_reference_test_v0_1.json"]["expected_mmi2x2"]
