@@ -86,6 +86,7 @@ def main() -> int:
         "sin200_combined_layer_reference_component_checked",
         "sin200_reference_gds_geometry_comparison_checked",
         "sin200_loopback_integration_geometry_checked",
+        "sin200_mmi_mzi_reference_integration_checked",
     }
     assert all(
         value is (key in completed_non_release_checks)
@@ -98,7 +99,23 @@ def main() -> int:
     assert loopback["ci_validation"]["jobs_total"] == 6
     assert loopback["ci_validation"]["jobs_success"] == 6
     assert loopback["ci_validation"]["full_vector_higher_order_mpb_survey"] == "success"
-    assert record["release_gates"]["sin200_mmi_mzi_reference_integration_checked"] is False
+    assert record["release_gates"]["sin200_mmi_mzi_reference_integration_checked"] is True
+    mmi_mzi = sin["mmi_mzi_reference_integration_test"]
+    assert mmi_mzi["status"] == "SOURCE_REFERENCE_GEOMETRY_AND_NETLIST_CI_PASS"
+    assert mmi_mzi["last_successful_run_id"] == 51083580660
+    assert mmi_mzi["last_successful_run_number"] == 416
+    assert mmi_mzi["last_successful_head"] == "24b8e9dd05fe6ea101663334bcd581155582ba84"
+    ci = mmi_mzi["ci_validation"]
+    assert ci["conclusion"] == "success"
+    assert ci["reference_files_verified"] == 6
+    workflow = ci["workflow_run"]
+    assert workflow["status"] == "completed" and workflow["conclusion"] == "success"
+    assert workflow["jobs_total"] == 6 and workflow["jobs_success"] == 6
+    assert workflow["full_vector_higher_order_mpb_survey"] == "success"
+    assert ci["artifact_name"] == "triflect-sin200-mmi-mzi-reference-test-only"
+    assert mmi_mzi["optical_performance_measured"] is False
+    assert mmi_mzi["foundry_drc_executed"] is False
+    assert mmi_mzi["fabrication_authorized"] is False
 
     print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
     print("PASS: material data and foundry-file licensing blockers are explicit.")
