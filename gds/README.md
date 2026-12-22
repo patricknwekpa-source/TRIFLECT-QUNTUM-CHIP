@@ -10,7 +10,8 @@
 ## Parameter-gated component geometry
 
 - `generate_sin_photonic_test_layout.py` — generates straight, S-bend and 2×2 MMI plan-view geometry only after process and layout inputs are provided.
-- `generate_sin200_candidate_test_fixture.py` — creates separate test-only LF (203/0) and DF (204/0) SiN200 geometry fixtures for independent source-rule screening; never use as a TRIFLECT production mask.
+- `generate_sin200_candidate_test_fixture.py` — creates per-layer isolation fixtures for independent 203/0 and 204/0 source-rule checks.
+- `generate_sin200_combined_layer_component.py` — reconstructs a published 638 nm SiN200 rectangular grating component with 203/0 core geometry and 204/0 etched trenches in one test-only GDS cell.
 - `generate_nanobeam_pattern.py` — generates a 2-D nanobeam hole pattern only after a complete, reviewed geometry file is supplied.
 - `check_fabrication_inputs.py` — fail-closed checker for process/PDK and engineering review inputs.
 
@@ -38,4 +39,9 @@ The new cavity component preview is dimensioned but still uses logical layer IDs
 
 ## SiN200 candidate PDK test fixture
 
-See `docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md` for a reproducible, two-variant GDS fixture and independent source-rule screening. The LF and DF variants are mutually exclusive and remain test files only. They do not confirm the foundry field convention, run the proprietary DRC, or assign production layers. CI publishes the temporary binary GDSs as a 30-day artifact; the repository retains only the generator, test and manifest source.
+See `docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md` for a reproducible, two-variant GDS fixture and independent source-rule screening. The LF and DF files are per-layer isolation fixtures, not mutually exclusive process choices. The combined-layer reference component is a separate 638 nm reconstruction using both layers in one cell. These tests do not confirm field polarity, run the proprietary DRC, or assign production layers. CI publishes the temporary binary GDSs as a 30-day artifact; the repository retains only the generator, test and manifest source.
+
+
+## Combined-layer SiN200 reference component
+
+See docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md for a reconstructed 638 nm rectangular grating-coupler component based on the public CORNERSTONE/cspdk source recipe. It combines the NITRIDE core/taper/slab (203/0) with 30 NITRIDE_ETCH trenches (204/0) in one cell. The regression checks GDS readback, numeric geometry, grid and the NITRIDE-minus-ETCH Boolean layer-stack semantics. The resulting file is a software test fixture only; no production process binding or fabrication authorization is implied.

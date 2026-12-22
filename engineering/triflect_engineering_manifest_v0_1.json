@@ -76,7 +76,11 @@
     "sin200_test_fixture_generator": "gds/generate_sin200_candidate_test_fixture.py",
     "sin200_test_fixture_test": "tests/verify_sin200_candidate_test_fixture.py",
     "sin200_test_fixture_report": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
-    "sin200_layer_semantics_note": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md"
+    "sin200_layer_semantics_note": "docs/SIN200_MINIMAL_TEST_LAYOUT_2026-12-22.md",
+    "sin200_reference_grating_config": "config/sin200_reference_grating_638_test_v0_1.json",
+    "sin200_combined_layer_component_generator": "gds/generate_sin200_combined_layer_component.py",
+    "sin200_combined_layer_component_test": "tests/verify_sin200_combined_layer_component.py",
+    "sin200_combined_layer_component_report": "docs/SIN200_COMBINED_LAYER_REFERENCE_COMPONENT_2026-12-22.md"
   },
   "engineering_workstreams": [
     {
@@ -266,7 +270,10 @@
     "sin200_pre_drc_reproduced": false,
     "visible_sin_candidate_comparison_complete": true,
     "sin200_test_fixture_geometry_checked": false,
-    "sin200_layer_coexistence_semantics_reviewed": false
+    "sin200_layer_coexistence_semantics_reviewed": false,
+    "sin200_combined_layer_reference_component_checked": false,
+    "sin200_component_layer_stack_semantics_reviewed": false,
+    "sin200_component_source_geometry_reviewed": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",
