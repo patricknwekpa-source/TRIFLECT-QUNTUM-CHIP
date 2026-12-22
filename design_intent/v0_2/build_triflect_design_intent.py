@@ -157,7 +157,7 @@ def build_plan(src,placements,svg,png):
  tx,ty=placements["diamond_sin_coupler_origin_um"]
  ax.add_patch(Rectangle((tx-12.5,ty-4),25,8,facecolor="#e9edf2",edgecolor="#8a9bad",lw=1))
  ax.add_patch(Rectangle((tx-10.5,ty-.13),21,.26,facecolor="#95a7ba",edgecolor="#34495e",lw=1))
- ax.add_patch(Polygon([(tx-10.5,ty-.005),(tx+10.5,ty-.025),(tx+10.5,ty+.025),(tx-10.5,ty+.005)],closed=True,facecolor="#3e88b7",edgecolor="#205574",lw=1))
+ ax.add_patch(MplPolygon([(tx-10.5,ty-.005),(tx+10.5,ty-.025),(tx+10.5,ty+.025),(tx-10.5,ty+.005)],closed=True,facecolor="#3e88b7",edgecolor="#205574",lw=1))
  ax.text(tx-12,ty+6,"DIAMOND / SiN COUNTER-TAPER",fontsize=9,weight="bold")
  ax.text(tx-12,ty-6,"Separate 201 nm diamond-transfer / 100 nm SiN model",fontsize=8)
  axx,ayy=placements["aln_actuator_origin_um"]; aln=design["aln_strain_actuator"]["nominal_mask_starting_geometry"]
