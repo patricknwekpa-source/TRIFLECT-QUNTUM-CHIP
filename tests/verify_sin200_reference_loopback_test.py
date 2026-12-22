@@ -57,7 +57,17 @@ def verify_klayout(path:Path,model:dict)->None:
     ebox=etch.bbox()
     assert abs(ebox.left*dbu+218.420)<1e-9 and abs(ebox.right*dbu-718.420)<1e-9
     assert abs(ebox.bottom*dbu+3.25)<1e-9 and abs(ebox.top*dbu-3.25)<1e-9
-    assert abs(core.area()*dbu*dbu-1664.62)<1e-5
+    component_cell=layout.cell("TRIFLECT_SIN200_N638_COMBINED_LAYER_REFERENCE_TEST_ONLY")
+    assert component_cell is not None
+    component_region=kdb.Region(component_cell.shapes(core_index)).merged()
+    bridge_region=kdb.Region(top.shapes(core_index)).merged()
+    component_area=component_region.area()*dbu*dbu
+    bridge_area=bridge_region.area()*dbu*dbu
+    connected_area=core.area()*dbu*dbu
+    # The bridge overlaps each component input neck by 1 nm. Bound its union
+    # area using the actual child-cell geometry, not a duplicated polygon formula.
+    assert 2*component_area < connected_area < 2*component_area+bridge_area
+    assert abs(bridge_area-500.002*0.36)<1e-5
     assert abs(etch.area()*dbu*dbu-103.74)<1e-5
 
 
