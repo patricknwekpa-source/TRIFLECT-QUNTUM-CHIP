@@ -26,6 +26,11 @@ jobs:
           cache-dependency-path: requirements.txt
       - name: Install numerical dependencies
         run: python -m pip install -r requirements.txt
+      - name: Audit repository hygiene and immutable workflow references
+        run: |
+          python -m py_compile tools/repository_hygiene.py tests/verify_repository_hygiene.py
+          python tools/repository_hygiene.py
+          python tests/verify_repository_hygiene.py
       - name: Validate central design assumptions and input templates
         run: python tools/validate_project_inputs.py
       - name: Validate literature-benchmarked reference design and redraw inputs
