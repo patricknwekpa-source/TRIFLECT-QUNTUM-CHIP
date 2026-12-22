@@ -1,0 +1,143 @@
+{
+  "schema_version": "TRIFLECT_PHOTONIC_PROCESS_BINDING_V0_1",
+  "status": "BLOCKED_PROCESS_NOT_SELECTED",
+  "classification": "Blank process-binding contract. This file intentionally contains no foundry layer numbers, stack thicknesses or DRC values.",
+  "coordinate_units": "micrometres",
+  "database_grid_nm": null,
+  "process": {
+    "facility_or_foundry": null,
+    "process_name": null,
+    "process_revision": null,
+    "pdk_name": null,
+    "pdk_version": null,
+    "official_pdk_source_url": null,
+    "pdk_archive_path": null,
+    "pdk_archive_sha256": null,
+    "process_design_rule_deck_path": null,
+    "process_design_rule_deck_sha256": null,
+    "connectivity_or_photonic_netlist_deck_path": null,
+    "connectivity_or_photonic_netlist_deck_sha256": null
+  },
+  "logical_to_process_layer_map": [
+    {
+      "logical_role": "DIAMOND_HOLE_FEATURES",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "DIAMOND_MEMBRANE_OUTLINE",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "SIN_WAVEGUIDE_CORE",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "ALN_ACTUATOR_FEATURES",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "ELECTRODE_METAL",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "ALIGNMENT_MARKS",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": null,
+      "process_purpose": null,
+      "source_document": null
+    },
+    {
+      "logical_role": "ANNOTATIONS_EXCLUDE_FROM_MASK",
+      "gds_layer": null,
+      "gds_datatype": null,
+      "mask_polarity": "ANNOTATION_ONLY",
+      "process_purpose": "NON_MASK",
+      "source_document": null
+    }
+  ],
+  "design_rules": {
+    "minimum_feature_width_nm": null,
+    "minimum_space_nm": null,
+    "minimum_hole_diameter_nm": null,
+    "minimum_hole_to_hole_space_nm": null,
+    "minimum_waveguide_bend_radius_um": null,
+    "minimum_enclosure_nm": null,
+    "minimum_overlay_tolerance_nm": null,
+    "grid_multiple_nm": null
+  },
+  "physical_stack": [
+    {
+      "role": "diamond_device_layer",
+      "material": "diamond",
+      "thickness_nm": null,
+      "source_document": null
+    },
+    {
+      "role": "photonic_routing_layer",
+      "material": "silicon_nitride",
+      "thickness_nm": null,
+      "source_document": null
+    },
+    {
+      "role": "actuator_layer",
+      "material": "aluminium_nitride",
+      "thickness_nm": null,
+      "source_document": null
+    },
+    {
+      "role": "substrate_and_cladding",
+      "material": null,
+      "thickness_nm": null,
+      "source_document": null
+    }
+  ],
+  "review": {
+    "process_owner_reviewed": false,
+    "photonic_layout_reviewed": false,
+    "material_stack_reviewed": false,
+    "mask_polarity_reviewed": false,
+    "reviewer_roles": null,
+    "review_date": null,
+    "review_record_path": null,
+    "review_record_sha256": null
+  },
+  "release_gates": {
+    "process_selected": false,
+    "pdk_revision_confirmed": false,
+    "layer_map_confirmed": false,
+    "design_rule_deck_confirmed": false,
+    "connectivity_deck_confirmed": false,
+    "physical_stack_confirmed": false,
+    "independent_review_complete": false,
+    "process_drc_passed": false,
+    "photonic_connectivity_reviewed": false
+  },
+  "fabrication_authorized": false,
+  "notes": [
+    "Populate only from an official process/PDK release and process-owner-approved documents.",
+    "Logical GDS layer numbers in research previews are not valid substitutes for this mapping.",
+    "The validator and this template do not execute DRC, LVS or optical simulations.",
+    "A complete process binding is a prerequisite for process-specific sign-off, not sign-off itself."
+  ]
+}
