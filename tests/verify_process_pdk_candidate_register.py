@@ -79,7 +79,13 @@ def main() -> int:
         if item["logical_role"] != "ANNOTATIONS_EXCLUDE_FROM_MASK"
     )
     assert all(value is False for value in binding["release_gates"].values())
-    assert all(value is False for value in record["release_gates"].values())
+    assert record["release_gates"]["sin200_pdk_access_terms_checked"] is True
+    assert record["release_gates"]["sin200_core_file_redistribution_terms_confirmed"] is False
+    assert all(
+        value is False
+        for key, value in record["release_gates"].items()
+        if key != "sin200_pdk_access_terms_checked"
+    )
 
     print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
     print("PASS: material data and foundry-file licensing blockers are explicit.")
