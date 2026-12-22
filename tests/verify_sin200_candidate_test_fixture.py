@@ -44,7 +44,8 @@ def verify_klayout_readback(path: Path, variant: str, register: dict) -> None:
     assert cell.shapes(selected).size() == 2
     assert cell.shapes(alternate).size() == 0
     assert cell.shapes(floorplan).size() == 1
-    bbox = cell.shapes(floorplan).bbox()
+    floorplan_shape = next(iter(cell.shapes(floorplan)))
+    bbox = floorplan_shape.bbox()
     assert abs(bbox.width() * layout.dbu - 11470.0) < 1e-9
     assert abs(bbox.height() * layout.dbu - 15450.0) < 1e-9
 
