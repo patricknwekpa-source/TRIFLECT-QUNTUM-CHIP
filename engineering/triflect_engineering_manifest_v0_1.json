@@ -68,7 +68,9 @@
     "repository_hygiene_audit": "tools/repository_hygiene.py",
     "repository_hygiene_test": "tests/verify_repository_hygiene.py",
     "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md",
-    "dependabot_configuration": ".github/dependabot.yml"
+    "dependabot_configuration": ".github/dependabot.yml",
+    "process_pdk_candidate_review": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
+    "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json"
   },
   "engineering_workstreams": [
     {
@@ -212,6 +214,22 @@
         "workflow permissions remain read-only and untrusted pull requests do not use pull_request_target",
         "large/generated binary artifacts receive explicit human review"
       ]
+    },
+    {
+      "id": "PROCESS_PDK_CANDIDATE_REVIEW",
+      "scope": "Layer-by-layer separation and qualification of photonic, material-integration, coating and optional CMOS process candidates",
+      "entry_point": "config/process_pdk_candidate_register_v0_1.json",
+      "acceptance_guide": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
+      "status": "CANDIDATE_FOUND_NO_PROCESS_BINDING",
+      "required_evidence": [
+        "Electronic CMOS and photonic process domains remain separate",
+        "Exact public PDK release, source revision and hashes are frozen",
+        "Full process layer map, datatypes and mask polarity are confirmed",
+        "Physical cross-section, materials and design rules are process-owner approved",
+        "619 nm and 2-4 K material/device applicability are validated",
+        "Diamond, AlN and actuator electrodes have separately selected compatible processes",
+        "Independent process-specific DRC and optical connectivity reviews are complete"
+      ]
     }
   ],
   "release_gates": {
@@ -228,7 +246,8 @@
     "dimensioned_cavity_geometry_reviewed": false,
     "process_pdk_binding_reviewed": false,
     "photonic_connectivity_checked": false,
-    "physical_mask_generation_authorized": false
+    "physical_mask_generation_authorized": false,
+    "process_pdk_candidate_review_complete": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

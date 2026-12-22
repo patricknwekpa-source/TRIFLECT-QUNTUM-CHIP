@@ -134,3 +134,15 @@ The hygiene script reports large or generated binary result files for human revi
 Immutable action SHAs and version-ranged Python requirements improve reviewability but need a maintained update process; otherwise pinned actions and numerical libraries can become stale.
 
 **Correction:** Dependabot is configured to open weekly pull requests for pip requirements and GitHub Actions. These are proposed updates only; CI and human review remain necessary before adoption.
+
+
+### F-11 — CMOS open PDKs were being considered without a separate photonic-process candidate review
+
+**Files:** `config/photonic_process_binding_template_v0_1.json`, `docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md`, `config/process_pdk_candidate_register_v0_1.json`  
+**Severity:** process-selection / integration risk
+
+SKY130 and GF180MCU are CMOS process kits, not layer definitions for the SnV diamond cavity, SiN optical routing or AlN actuator. Treating their electronic layer maps as the photonic core would create a false process binding.
+
+**Disposition:** documented separate process tracks and reviewed CORNERSTONE SiN200 visible as a first photonic-routing candidate. Its published SiN200 stack uses a 200 nm SiN core and 2 µm BOX, with a 638 nm example cross-section distinct from the repository's legacy 300 nm × 120 nm guide. The 619 nm target is near the low edge of the PDK's documented 638 nm guide/bend/taper model interval. The package notes that actual CORNERSTONE film data are still needed and PyPI provides no package provenance for cspdk 2.3.0. Diamond, AlN and actuator electrode processes remain unselected. The process-binding template remains blank; all mask/fabrication gates remain false.
+
+**Correction:** add a controlled candidate register and stepwise acceptance procedure. No candidate layer numbers are written into the fabrication binding, and no physical mask generation is authorized.
