@@ -146,3 +146,15 @@ SKY130 and GF180MCU are CMOS process kits, not layer definitions for the SnV dia
 **Disposition:** documented separate process tracks and reviewed CORNERSTONE SiN200 visible as a first photonic-routing candidate. Its published SiN200 stack uses a 200 nm SiN core and 2 µm BOX, with a 638 nm example cross-section distinct from the repository's legacy 300 nm × 120 nm guide. The 619 nm target is near the low edge of the PDK's documented 638 nm guide/bend/taper model interval. The package notes that actual CORNERSTONE film data are still needed and PyPI provides no package provenance for cspdk 2.3.0. Diamond, AlN and actuator electrode processes remain unselected. The process-binding template remains blank; all mask/fabrication gates remain false.
 
 **Correction:** add a controlled candidate register and stepwise acceptance procedure. No candidate layer numbers are written into the fabrication binding, and no physical mask generation is authorized.
+
+
+### F-12 — Public access did not establish the SiN200 process-file licence or full DRC status
+
+**Files:** `docs/SIN200_SOURCE_AUDIT_2026-12-22.md`, `config/process_pdk_candidate_register_v0_1.json`  
+**Severity:** process-control and release-signoff blocker
+
+The CORNERSTONE source is publicly readable, but the official repository has no declared GitHub licence and the SiN200 DRC file is marked `CORNERSTONE Proprietary`. The separate gdsfactory/cspdk package's MIT licence does not automatically cover these foundry files. The current process overview also conflicts with the DRC script on whether labels are checked. The script expressly describes itself as pre-DRC; full DRC remains a foundry task.
+
+**Disposition:** classify SiN200 as publicly accessible with foundry-data licence/permission unresolved. Obtain written usage/redistribution terms and clarification of the controlled DRC revision, field convention, label checks and complete layer list before use. The local DRC has not been run.
+
+**Correction:** captured the upstream commit and source file Git object IDs, layer definitions, stack, source checks, cross-sections and material-data limitations in the candidate record and source audit. Added an automated regression test to prevent the binding and fabrication gates from being opened by candidate metadata.

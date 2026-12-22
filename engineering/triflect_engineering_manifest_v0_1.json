@@ -70,7 +70,8 @@
     "repository_hygiene_policy": "docs/REPOSITORY_HYGIENE_POLICY.md",
     "dependabot_configuration": ".github/dependabot.yml",
     "process_pdk_candidate_review": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
-    "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json"
+    "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json",
+    "sin200_source_audit": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md"
   },
   "engineering_workstreams": [
     {
@@ -220,7 +221,7 @@
       "scope": "Layer-by-layer separation and qualification of photonic, material-integration, coating and optional CMOS process candidates",
       "entry_point": "config/process_pdk_candidate_register_v0_1.json",
       "acceptance_guide": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
-      "status": "CANDIDATE_FOUND_NO_PROCESS_BINDING",
+      "status": "UPSTREAM_SIN200_SOURCE_AUDITED_LICENCE_AND_PREFAB_DRC_OPEN",
       "required_evidence": [
         "Electronic CMOS and photonic process domains remain separate",
         "Exact public PDK release, source revision and hashes are frozen",
@@ -228,7 +229,10 @@
         "Physical cross-section, materials and design rules are process-owner approved",
         "619 nm and 2-4 K material/device applicability are validated",
         "Diamond, AlN and actuator electrodes have separately selected compatible processes",
-        "Independent process-specific DRC and optical connectivity reviews are complete"
+        "Independent process-specific DRC and optical connectivity reviews are complete",
+        "Written licence terms for the CORNERSTONE foundry process files and proprietary DRC",
+        "Foundry confirmation of light/dark field semantics and label-layer DRC handling",
+        "Reproducible local pre-DRC under authorised usage terms; full foundry DRC separately completed"
       ]
     }
   ],
@@ -247,7 +251,12 @@
     "process_pdk_binding_reviewed": false,
     "photonic_connectivity_checked": false,
     "physical_mask_generation_authorized": false,
-    "process_pdk_candidate_review_complete": false
+    "process_pdk_candidate_review_complete": false,
+    "sin200_source_snapshot_recorded": true,
+    "sin200_field_semantics_confirmed": false,
+    "sin200_drc_discrepancies_resolved": false,
+    "foundry_pdk_license_terms_confirmed": false,
+    "sin200_pre_drc_reproduced": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

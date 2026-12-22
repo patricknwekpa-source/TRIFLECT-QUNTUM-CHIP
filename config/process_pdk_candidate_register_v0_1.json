@@ -44,40 +44,46 @@
         },
         "published_key_gds_layers": [
           {
-            "name": "NITRIDE",
+            "name": "SiN_Etch1_LF_200nm",
             "gds_layer": 203,
             "datatype": 0,
-            "purpose": "SiN core"
+            "purpose": "Full SiN etch to BOX, light-field waveguide definition; drawn layer described as protected; alias wg_lf."
           },
           {
-            "name": "NITRIDE_ETCH",
+            "name": "SiN_Etch1_DF_200nm",
             "gds_layer": 204,
             "datatype": 0,
-            "purpose": "Nitride etch including grating trenches"
+            "purpose": "Full SiN etch to BOX, dark-field waveguide definition; drawn layer described as etched; alias wg_df."
           },
           {
-            "name": "FLOORPLAN",
-            "gds_layer": 99,
-            "datatype": 0,
-            "purpose": "Design area outline"
-          },
-          {
-            "name": "HEATER",
+            "name": "Heat_Fil_LF",
             "gds_layer": 39,
             "datatype": 0,
-            "purpose": "Heater filament"
+            "purpose": "Light-field TiN heater filament."
           },
           {
-            "name": "PAD",
+            "name": "Heat_CP_LF",
             "gds_layer": 41,
             "datatype": 0,
-            "purpose": "Metal traces and contact pads"
+            "purpose": "Light-field Al heater contact pads and electrical routing."
           },
           {
-            "name": "CLAD_OPEN",
+            "name": "Clad_Open_DF",
             "gds_layer": 22,
             "datatype": 0,
-            "purpose": "Cladding opening"
+            "purpose": "Dark-field oxide/cladding opening."
+          },
+          {
+            "name": "Floorplan",
+            "gds_layer": 99,
+            "datatype": 0,
+            "purpose": "Information-only cell outline."
+          },
+          {
+            "name": "Label_Etch_DF",
+            "gds_layer": 100,
+            "datatype": 0,
+            "purpose": "Dark-field labels; YAML and DRC disagree about whether labels are checked."
           }
         ]
       },
@@ -128,14 +134,220 @@
         "note": "Package hash identifies bytes; it does not authenticate a foundry-controlled process revision."
       },
       "required_evidence": [
-        "Exact process PDK source and immutable revision",
-        "Complete current layer map, datatypes and mask polarity",
-        "KLayout technology and process DRC deck",
-        "Physical cross-section and stack owner confirmation",
-        "619 nm and 2-4 K process/material suitability",
+        "Written use, modification and redistribution terms for CORNERSTONE foundry process files and proprietary DRC",
+        "Foundry-confirmed controlled SiN200 PDK and DRC revisions",
+        "Written confirmation of the light-field/dark-field waveguide convention and mask polarity",
+        "Resolution of the Label_Etch_DF DRC discrepancy",
+        "Complete authoritative layer list, marker/label/keepout exclusions and official design guide",
+        "KLayout version and reproducible batch pre-DRC run on an authorised test layout",
+        "Foundry full DRC report and process-owner review for any eventual submitted design",
+        "619 nm / 2-4 K validated complex optical constants and actual film data",
         "Independent full-vector waveguide and component validation",
-        "Written process-owner review of the proposed interface"
-      ]
+        "Written process-owner review of the proposed diamond/AlN hybrid interface"
+      ],
+      "official_pdk_source_snapshot": {
+        "repository_url": "https://github.com/cornerstone-uos/cornerstone-pdk",
+        "repository_description": "Official PDK release repository according to its README",
+        "pdk_directory": "SiN200",
+        "branch_at_capture": "main",
+        "commit_sha": "8ee990c9cfe779afababc51a16a87ba64b7daee1",
+        "commit_date_utc": "2026-12-15T13:54:21Z",
+        "github_commit_signature_verified": true,
+        "source_files": [
+          {
+            "path": "SiN200/process_overview.yaml",
+            "git_blob_sha1": "94a1bfc9e049b5a90bb80e29992dbea680bfedba"
+          },
+          {
+            "path": "SiN200/drc_rules.lydrc",
+            "git_blob_sha1": "6c4a2eb33fe6556e4bc946dc1d2db8f785bd2dc3"
+          },
+          {
+            "path": "SiN200/layers.lyp",
+            "git_blob_sha1": "c6c6f4159e94c4abfd713f480ef13ddce4fac315"
+          },
+          {
+            "path": "SiN200/cross-sections/cross_sections.yaml",
+            "git_blob_sha1": "b135a256233f0386745f8fa7e5180fd75a35fd75"
+          },
+          {
+            "path": "SiN200/materials/SiN.csv",
+            "git_blob_sha1": "99f02b428919abf1fdfaeb9e1e7cde0719307a98"
+          },
+          {
+            "path": "SiN200/materials/SiO2.csv",
+            "git_blob_sha1": "24c8fb8ff27abc538b1b99c30ac9b8805fc02f78"
+          },
+          {
+            "path": "SiN200/CHANGELOG.md",
+            "git_blob_sha1": "45f4d25463afc4372568360ae1b32ccc38ee237a"
+          }
+        ],
+        "blob_hash_algorithm": "Git SHA-1 object IDs; upstream commit SHA freezes the reviewed tree.",
+        "platform_changelog_version": "1.1.0",
+        "platform_changelog_last_updated": "2026-07-29"
+      },
+      "layer_map_audit": {
+        "database_grid_um": 0.001,
+        "floorplan_bbox_um": {
+          "width": 11470,
+          "height": 15450
+        },
+        "waveguide_layer_choice": "wg_lf OR NOT wg_df",
+        "field_semantics_confirmed": false,
+        "label_drc_conflict": {
+          "exists": true,
+          "process_overview_statement": "Label_Etch_DF description states labels will not be checked in DRC.",
+          "drc_script_statement": "GDS 100/0 is loaded and checked at 0.25 um minimum width and 0.25 um minimum space.",
+          "resolution": "Written CORNERSTONE clarification required."
+        },
+        "drc_script": {
+          "header_version": "4.0",
+          "header_release_date": "2026-05-29",
+          "latest_source_commit_date": "2026-12-15",
+          "classification": "PRE_DRC_ONLY",
+          "full_drc_performed_by": "CORNERSTONE process team",
+          "locally_executed_on_triflect_gds": false
+        },
+        "rules": [
+          {
+            "layer": "203/0",
+            "minimum_width_um": 0.2,
+            "minimum_gap_um": 0.2,
+            "long_feature_width_um": 0.35,
+            "long_feature_gap_um": 0.25,
+            "long_feature_scale_um": 20
+          },
+          {
+            "layer": "204/0",
+            "minimum_width_um": 0.2,
+            "minimum_gap_um": 0.2,
+            "long_feature_width_um": 0.25,
+            "long_feature_gap_um": 0.35,
+            "long_feature_scale_um": 20
+          },
+          {
+            "layer": "39/0",
+            "minimum_width_um": 0.6,
+            "minimum_gap_um": 5
+          },
+          {
+            "layer": "41/0",
+            "minimum_width_um": 2,
+            "minimum_gap_um": 5
+          },
+          {
+            "layer": "22/0",
+            "minimum_width_um": 20,
+            "minimum_gap_um": 20
+          },
+          {
+            "layer": "100/0",
+            "minimum_width_um": 0.25,
+            "minimum_gap_um": 0.25,
+            "source_conflict": true
+          }
+        ]
+      },
+      "source_physical_stack": [
+        {
+          "role": "BOX",
+          "material": "SiO2",
+          "thickness_um": 2,
+          "tolerance_um": null,
+          "gds_binding": null
+        },
+        {
+          "role": "Waveguide",
+          "material": "SiN",
+          "thickness_um": 0.2,
+          "tolerance_um": 0.015,
+          "gds_binding": "wg_lf OR NOT wg_df"
+        },
+        {
+          "role": "TOX",
+          "material": "SiO2",
+          "thickness_um": 2,
+          "tolerance_um": 0.2,
+          "gds_binding": "NOT Clad_Open_DF"
+        },
+        {
+          "role": "Heater_filament",
+          "material": "TiN",
+          "thickness_um": 0.22,
+          "tolerance_um": 0.01,
+          "gds_binding": "39/0"
+        },
+        {
+          "role": "Contact_pads",
+          "material": "Al",
+          "thickness_um": 0.22,
+          "tolerance_um": 0.01,
+          "gds_binding": "41/0"
+        }
+      ],
+      "source_cross_sections": [
+        {
+          "name": "strip_520nm",
+          "wavelength_nm": 520,
+          "width_um": 0.27,
+          "minimum_bend_radius_um": 30,
+          "layer": "203/0"
+        },
+        {
+          "name": "strip_638nm",
+          "wavelength_nm": 638,
+          "width_um": 0.36,
+          "minimum_bend_radius_um": 40,
+          "layer": "203/0"
+        },
+        {
+          "name": "strip_780nm",
+          "wavelength_nm": 780,
+          "width_um": 0.5,
+          "minimum_bend_radius_um": 60,
+          "layer": "203/0"
+        }
+      ],
+      "source_material_data": {
+        "SiN": {
+          "file": "SiN.csv",
+          "git_blob_sha1": "99f02b428919abf1fdfaeb9e1e7cde0719307a98",
+          "rows": 709,
+          "columns": [
+            "wavelength_nm",
+            "refractive_index_n"
+          ],
+          "extinction_coefficient_k_present": false,
+          "temperature_field_present": false
+        },
+        "SiO2": {
+          "file": "SiO2.csv",
+          "git_blob_sha1": "24c8fb8ff27abc538b1b99c30ac9b8805fc02f78",
+          "rows": 709,
+          "columns": [
+            "wavelength_nm",
+            "refractive_index_n"
+          ],
+          "extinction_coefficient_k_present": false,
+          "temperature_field_present": false
+        },
+        "package_note": "cspdk documents these Si/SiN/Ge cards as lossless literature-based models and says actual CORNERSTONE film data are still needed."
+      },
+      "licensing_assessment": {
+        "upstream_foundry_repository_license_declared": false,
+        "foundry_drc_header_marks_proprietary": true,
+        "separate_gdsfactory_cspdk_package_license": "MIT",
+        "package_license_applies_to_foundry_process_files": false,
+        "classification": "PUBLICLY_ACCESSIBLE_WITH_FOUNDRY_DATA_LICENSE_UNRESOLVED",
+        "written_permission_required_before_copy_or_redistribution": true
+      },
+      "source_audit": {
+        "completed": true,
+        "snapshot_date": "2026-12-22",
+        "report": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
+        "note": "Source inspection and transcription completed; no local DRC run or process-owner qualification performed."
+      }
     },
     {
       "id": "DIAMOND_SNVCAVITY",
@@ -217,7 +429,8 @@
   "process_service_notes": {
     "cornerstone": "Published service page states no PDK licensing fees and no NDA unless requested for its bespoke route; it also requires a project proposal/quote and purchase order for fabrication submission. PDK access is not free wafer fabrication.",
     "efabless": "Tiny Tapeout reported Efabless shutdown on 2025-03-01.",
-    "tiny_tapeout": "Current documentation lists SKY130A, IHP SG13G2 and GF180MCU shuttle PDK families. Exact run availability and terms require confirmation."
+    "tiny_tapeout": "Current documentation lists SKY130A, IHP SG13G2 and GF180MCU shuttle PDK families. Exact run availability and terms require confirmation.",
+    "license_caution": "The official foundry repository is publicly readable but has no declared repository licence; the DRC header says CORNERSTONE Proprietary. The separate gdsfactory/cspdk MIT licence does not automatically apply to foundry process files. Obtain written use and redistribution terms."
   },
   "release_gates": {
     "process_selected": false,
@@ -233,7 +446,11 @@
     "optical_connectivity_reviewed": false,
     "independent_review_complete": false,
     "physical_mask_generation_authorized": false,
-    "fabrication_authorized": false
+    "fabrication_authorized": false,
+    "sin200_field_semantics_confirmed": false,
+    "sin200_drc_discrepancies_resolved": false,
+    "foundry_pdk_license_terms_confirmed": false,
+    "sin200_pre_drc_reproduced": false
   },
   "sources": [
     "https://www.stonybrook.edu/research-security/research_activities/pdk.html",
@@ -246,6 +463,13 @@
     "https://github.com/google/skywater-pdk",
     "https://github.com/google/gf180mcu-pdk",
     "https://www.tinytapeout.com/specs/analog/",
-    "https://www.tinytapeout.com/news/efabless-shutsdown/"
+    "https://www.tinytapeout.com/news/efabless-shutsdown/",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/tree/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/process_overview.yaml",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/drc_rules.lydrc",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/layers.lyp",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/cross-sections/cross_sections.yaml",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiN.csv",
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiO2.csv"
   ]
 }

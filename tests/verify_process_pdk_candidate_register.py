@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Validate the reviewed SiN200 source record and keep process release gates closed."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTER = ROOT / "config" / "process_pdk_candidate_register_v0_1.json"
+BINDING = ROOT / "config" / "photonic_process_binding_template_v0_1.json"
+
+def main() -> int:
+    record = json.loads(REGISTER.read_text(encoding="utf-8"))
+    binding = json.loads(BINDING.read_text(encoding="utf-8"))
+
+    assert record["schema_version"] == "TRIFLECT_PROCESS_PDK_CANDIDATE_REGISTER_V0_1"
+    assert record["status"] == "CANDIDATE_REVIEW_ONLY_NO_PROCESS_SELECTED"
+    tracks = {item["id"]: item for item in record["process_tracks"]}
+    assert tracks["SIN_ROUTING"]["status"] == "PROMISING_CANDIDATE_NOT_SELECTED_OR_BOUND"
+    assert tracks["DIAMOND_SNVCAVITY"]["status"] == "NO_PROCESS_SELECTED"
+    assert tracks["ALN_ACTUATOR"]["status"] == "NO_PROCESS_SELECTED"
+    assert tracks["ACTUATOR_ELECTRODES"]["status"] == "NO_PROCESS_SELECTED"
+    assert tracks["DBR_COATING"]["status"] == "SEPARATE_COATING_WORKSTREAM"
+    assert tracks["OPTIONAL_CMOS_CONTROLLER"]["status"] == "NOT_REQUIRED_FOR_PHOTONIC_CORE_AND_NOT_SELECTED"
+
+    sin = tracks["SIN_ROUTING"]
+    snapshot = sin["official_pdk_source_snapshot"]
+    assert re.fullmatch(r"[0-9a-f]{40}", snapshot["commit_sha"])
+    assert snapshot["github_commit_signature_verified"] is True
+    source_files = {item["path"]: item["git_blob_sha1"] for item in snapshot["source_files"]}
+    required = {
+        "SiN200/process_overview.yaml",
+        "SiN200/drc_rules.lydrc",
+        "SiN200/layers.lyp",
+        "SiN200/cross-sections/cross_sections.yaml",
+        "SiN200/materials/SiN.csv",
+        "SiN200/materials/SiO2.csv",
+    }
+    assert required <= set(source_files)
+    assert all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in source_files.values())
+
+    layers = {(item["gds_layer"], item["datatype"]) for item in sin["published_process_data"]["published_key_gds_layers"]}
+    assert {(203,0),(204,0),(39,0),(41,0),(22,0),(99,0),(100,0)} <= layers
+    layer_audit = sin["layer_map_audit"]
+    assert layer_audit["waveguide_layer_choice"] == "wg_lf OR NOT wg_df"
+    assert layer_audit["label_drc_conflict"]["exists"] is True
+    assert layer_audit["drc_script"]["classification"] == "PRE_DRC_ONLY"
+    assert layer_audit["drc_script"]["locally_executed_on_triflect_gds"] is False
+
+    material = sin["source_material_data"]
+    assert material["SiN"]["rows"] == 709
+    assert material["SiO2"]["rows"] == 709
+    assert material["SiN"]["extinction_coefficient_k_present"] is False
+    assert material["SiO2"]["temperature_field_present"] is False
+
+    licence = sin["licensing_assessment"]
+    assert licence["upstream_foundry_repository_license_declared"] is False
+    assert licence["foundry_drc_header_marks_proprietary"] is True
+    assert licence["written_permission_required_before_copy_or_redistribution"] is True
+
+    assert sin["source_audit"]["completed"] is True
+    assert binding["fabrication_authorized"] is False
+    assert binding["status"] == "BLOCKED_PROCESS_NOT_SELECTED"
+    assert all(value is None for value in binding["process"].values())
+    assert all(
+        item["gds_layer"] is None and item["gds_datatype"] is None
+        for item in binding["logical_to_process_layer_map"]
+        if item["logical_role"] != "ANNOTATIONS_EXCLUDE_FROM_MASK"
+    )
+    assert all(value is False for value in binding["release_gates"].values())
+    assert all(value is False for value in record["release_gates"].values())
+
+    print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
+    print("PASS: material data and foundry-file licensing blockers are explicit.")
+    print("PASS: candidate metadata cannot open the process binding, mask or fabrication gates.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
