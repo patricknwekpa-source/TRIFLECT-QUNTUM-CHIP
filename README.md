@@ -8,7 +8,7 @@
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
-The repository includes a [tracked-file and workflow hygiene audit](tools/repository_hygiene.py) that preserves text-based result provenance while rejecting committed caches/build products and mutable GitHub Action references.
+The repository includes a [tracked-file and workflow hygiene audit](tools/repository_hygiene.py) and [hygiene policy](docs/REPOSITORY_HYGIENE_POLICY.md). CI checks local-artifact exclusions and immutable GitHub Action references while preserving text-based result provenance.
 
 ## Controlled engineering baseline
 
