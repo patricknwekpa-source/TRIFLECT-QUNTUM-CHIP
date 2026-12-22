@@ -18,8 +18,8 @@ jobs:
   scientific-models:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -74,7 +74,7 @@ jobs:
           python simulations/virtual_gate_benchmark.py
           python tests/verify_virtual_gate_benchmark.py
       - name: Upload virtual gate benchmark report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: triflect-virtual-gate-benchmark-${{ github.sha }}
           path: results/virtual_gate_benchmark/summary.json
@@ -86,7 +86,7 @@ jobs:
           python simulations/layer2_virtual_gate_benchmark.py
           python tests/verify_layer2_virtual_gate_benchmark.py
       - name: Upload Layer 2 virtual gate benchmark report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: triflect-layer2-virtual-gate-${{ github.sha }}
           path: results/layer2_virtual_gate/
@@ -98,7 +98,7 @@ jobs:
           python simulations/integrated_virtual_system_model.py
           python tests/verify_integrated_virtual_system_model.py
       - name: Upload integrated virtual system report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: triflect-integrated-virtual-system-${{ github.sha }}
           path: results/integrated_virtual_system/
@@ -121,8 +121,8 @@ jobs:
   conceptual-gds:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -149,7 +149,7 @@ jobs:
           python -m py_compile gds/generate_nanobeam_pattern.py gds/generate_sin_photonic_test_layout.py tests/verify_gds_geometry_safety.py
           python tests/verify_gds_geometry_safety.py
       - name: Upload dimensioned cavity research geometry (not for fabrication)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: triflect-dimensioned-cavity-research-not-for-fabrication
           path: |
@@ -170,8 +170,8 @@ jobs:
       UCX_TLS: self,sm
       UCX_LOG_LEVEL: warn
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Install scientific and full-vector solver dependencies
@@ -209,7 +209,7 @@ jobs:
           python -m py_compile simulations/mpb_higher_order_survey.py simulations/mpb_sin_device_waveguide.py
           python tests/verify_device_cross_section_gate.py
       - name: Upload full-vector mode fields and reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: triflect-mpb-full-vector-${{ github.sha }}
           path: |
@@ -222,8 +222,8 @@ jobs:
   engineering-v04:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -256,8 +256,8 @@ jobs:
   engineering-v05:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -286,8 +286,8 @@ jobs:
   single-node-validation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
