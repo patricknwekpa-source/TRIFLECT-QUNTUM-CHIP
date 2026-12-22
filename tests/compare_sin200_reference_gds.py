@@ -149,8 +149,8 @@ def compare_layer(reference_path: Path, generated_path: Path, layer: str) -> dic
 def compare(config_path: Path, generated_path: Path, report_path: Path) -> dict:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     reference = config["reference_gds_validation"]
-    if reference.get("status") != "PINNED_REFERENCE_COMPARISON_CI_PENDING":
-        raise ReferenceComparisonError("Reference comparison config is not in pending review status.")
+    if reference.get("status") not in {"PINNED_REFERENCE_COMPARISON_CI_PENDING", "EXACT_LAYER_GEOMETRY_MATCH_CI_PASS"}:
+        raise ReferenceComparisonError("Reference comparison config has an unsupported review status.")
     if not generated_path.is_file():
         raise ReferenceComparisonError(f"Generated GDS does not exist: {generated_path}")
 

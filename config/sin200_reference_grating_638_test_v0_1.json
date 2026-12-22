@@ -79,7 +79,7 @@
     "not_for_fabrication": true
   },
   "reference_gds_validation": {
-    "status": "PINNED_REFERENCE_COMPARISON_CI_PENDING",
+    "status": "EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
     "repository": "gdsfactory/cspdk",
     "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
     "path": "tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds",
@@ -94,6 +94,29 @@
       "204/0"
     ],
     "equality_method": "Exact KLayout merged-region symmetric difference at original coordinates; no geometric alignment or tolerance shift is permitted.",
-    "reference_file_retained_in_triflect_repository": false
+    "reference_file_retained_in_triflect_repository": false,
+    "last_successful_run_id": 51075445192,
+    "last_successful_run_number": 409,
+    "last_successful_head": "b7bfa3becaaee2593e3dc1703a85520988d77a0b",
+    "generated_gds_sha256": "f9245944d364cfb6d5a74c24369fd270b5f66301ac6f9bd8f20ca030afc9685a",
+    "reference_sha256": "f2a2f91b0f36d69f7fd29b19802d9f6165774374763aa433b8cc6acc8be688d5",
+    "layer_results": [
+      {
+        "layer": "203/0",
+        "exact_geometry_match": true,
+        "symmetric_difference_region_count": 0,
+        "symmetric_difference_area_um2": 0,
+        "reference_merged_region_count": 1,
+        "generated_merged_region_count": 1
+      },
+      {
+        "layer": "204/0",
+        "exact_geometry_match": true,
+        "symmetric_difference_region_count": 0,
+        "symmetric_difference_area_um2": 0,
+        "reference_merged_region_count": 30,
+        "generated_merged_region_count": 30
+      }
+    ]
   }
 }

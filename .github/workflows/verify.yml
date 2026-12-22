@@ -177,6 +177,18 @@ jobs:
           python tests/verify_sin200_combined_layer_component.py
           python -m py_compile tests/compare_sin200_reference_gds.py
           python tests/compare_sin200_reference_gds.py --generated build/gds/sin200_combined_layer_component_test_only/TRIFLECT_SIN200_N638_COMBINED_LAYER_REFERENCE_COMPONENT_TEST_ONLY_NOT_FOR_FABRICATION.gds --report build/gds/sin200_combined_layer_component_test_only/TRIFLECT_SIN200_REFERENCE_GDS_LAYER_COMPARISON.json
+      - name: Generate and verify two-grating SiN200 reference loopback integration test
+        run: |
+          python -m py_compile gds/generate_sin200_reference_loopback_test.py tests/verify_sin200_reference_loopback_test.py
+          python gds/generate_sin200_reference_loopback_test.py --output-dir build/gds/sin200_loopback_component_test_only
+          python tests/verify_sin200_reference_loopback_test.py
+      - name: Upload two-grating SiN200 loopback integration test (not for fabrication)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-sin200-two-grating-loopback-test-only
+          path: build/gds/sin200_loopback_component_test_only/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload combined-layer SiN200 reference component (not for fabrication)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

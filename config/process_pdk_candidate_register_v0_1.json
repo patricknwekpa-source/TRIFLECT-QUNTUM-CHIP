@@ -411,7 +411,7 @@
         "semantics_correction_ci_pending": true
       },
       "combined_layer_reference_component_test": {
-        "status": "GENERATOR_COMMITTED_CI_VALIDATION_PENDING",
+        "status": "PINNED_REFERENCE_EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
         "config": "config/sin200_reference_grating_638_test_v0_1.json",
         "generator": "gds/generate_sin200_combined_layer_component.py",
         "regression_test": "tests/verify_sin200_combined_layer_component.py",
@@ -438,7 +438,7 @@
         "fabrication_authorized": false
       },
       "reference_gds_geometry_comparison": {
-        "status": "PINNED_SOURCE_REFERENCE_COMPARISON_CI_PENDING",
+        "status": "EXACT_LAYER_GEOMETRY_MATCH_CI_PASS",
         "test": "tests/compare_sin200_reference_gds.py",
         "source_repository": "gdsfactory/cspdk",
         "source_commit_sha": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
@@ -451,9 +451,49 @@
         ],
         "comparison_method": "KLayout exact merged-region symmetric difference in original coordinates.",
         "reference_binary_copied_into_triflect": false,
-        "exact_geometry_match": false,
+        "exact_geometry_match": true,
         "proprietary_foundry_drc_executed": false,
         "foundry_signoff": false,
+        "fabrication_authorized": false,
+        "last_successful_run_id": 51075445192,
+        "last_successful_run_number": 409,
+        "last_successful_head": "b7bfa3becaaee2593e3dc1703a85520988d77a0b",
+        "generated_gds_sha256": "f9245944d364cfb6d5a74c24369fd270b5f66301ac6f9bd8f20ca030afc9685a",
+        "reference_sha256": "f2a2f91b0f36d69f7fd29b19802d9f6165774374763aa433b8cc6acc8be688d5",
+        "layer_results": [
+          {
+            "layer": "203/0",
+            "exact_geometry_match": true,
+            "symmetric_difference_region_count": 0,
+            "symmetric_difference_area_um2": 0,
+            "reference_merged_region_count": 1,
+            "generated_merged_region_count": 1
+          },
+          {
+            "layer": "204/0",
+            "exact_geometry_match": true,
+            "symmetric_difference_region_count": 0,
+            "symmetric_difference_area_um2": 0,
+            "reference_merged_region_count": 30,
+            "generated_merged_region_count": 30
+          }
+        ]
+      },
+      "loopback_integration_test": {
+        "status": "GENERATOR_COMMITTED_CI_VALIDATION_PENDING",
+        "config": "config/sin200_reference_loopback_638_test_v0_1.json",
+        "generator": "gds/generate_sin200_reference_loopback_test.py",
+        "regression_test": "tests/verify_sin200_reference_loopback_test.py",
+        "report": "docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md",
+        "base_component_reference_gds_exact_match": true,
+        "grating_count": 2,
+        "bridge_length_um": 500,
+        "bridge_width_um": 0.36,
+        "bridge_width_margin_nm": 10,
+        "expected_drawn_core_regions": 1,
+        "expected_etch_regions": 60,
+        "expected_remaining_core_regions": 61,
+        "proprietary_foundry_drc_executed": false,
         "fabrication_authorized": false
       }
     },
@@ -562,8 +602,9 @@
     "sin200_pdk_access_terms_checked": true,
     "sin200_core_file_redistribution_terms_confirmed": false,
     "sin200_test_fixture_geometry_checked": false,
-    "sin200_combined_layer_reference_component_checked": false,
-    "sin200_reference_gds_geometry_comparison_checked": false
+    "sin200_combined_layer_reference_component_checked": true,
+    "sin200_reference_gds_geometry_comparison_checked": true,
+    "sin200_loopback_integration_geometry_checked": false
   },
   "sources": [
     "https://www.stonybrook.edu/research-security/research_activities/pdk.html",

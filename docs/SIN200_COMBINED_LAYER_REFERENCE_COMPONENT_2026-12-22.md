@@ -74,3 +74,19 @@ The production process-binding template remains blank. Process selection, physic
 A separate CI check now retrieves the reference file `tests/fixtures/foundry/sin200/SiN200nm_638nm_TE_STRIP_Grating_Coupler.gds` from `gdsfactory/cspdk` commit `551db9b7802e3a2302d80ddda9d5ef1524f6119c`. The frozen Git blob SHA-1 is `280572b586361727599abe4fd1813807da8a7e0d` (2,126 bytes). The source repository root licence at the same commit is MIT; the comparison uses the reference file temporarily and does not copy the upstream binary into this repository.
 
 The comparison checks exact KLayout merged-region equality separately for 203/0 and 204/0, in the original coordinate system and without translation, rotation, scaling or a geometric tolerance. It writes `TRIFLECT_SIN200_REFERENCE_GDS_LAYER_COMPARISON.json` into the CI artifact directory. Both layers must have zero symmetric-difference area for the comparison to pass. A passing comparison would establish geometry reproduction of this published 638 nm component only; it would not establish process-owner acceptance, optical performance at 619 nm, execution of proprietary CORNERSTONE pre-DRC, foundry sign-off or fabrication readiness.
+
+
+## 7. Exact reference-GDS comparison result
+
+CI run #409 (head `b7bfa3becaaee2593e3dc1703a85520988d77a0b`) verified the pinned upstream file and found an exact in-place layer-geometry match. The generated GDS SHA-256 is `f9245944d364cfb6d5a74c24369fd270b5f66301ac6f9bd8f20ca030afc9685a`; the upstream fixture Git blob SHA-1 is `280572b586361727599abe4fd1813807da8a7e0d` and its SHA-256 is `f2a2f91b0f36d69f7fd29b19802d9f6165774374763aa433b8cc6acc8be688d5`.
+
+| Layer | Reference regions | Generated regions | Symmetric-difference regions | Symmetric-difference area |
+|---|---:|---:|---:|---:|
+| 203/0 | 1 | 1 | 0 | 0.0 µm² |
+| 204/0 | 30 | 30 | 0 | 0.0 µm² |
+
+The comparison used original coordinates without translation, rotation, scaling or geometric tolerance. This verifies reproduction of the published 638 nm component only.
+
+## 8. Two-grating loopback integration fixture
+
+A software test connects two exact-reference 638 nm grating cells through a 500 µm straight 203/0 bridge with 360 nm width. The bridge overlaps each verified input neck by 1 nm to ensure continuity. The regression checks hierarchical GDS, one connected 203/0 core region before etch, 60 total 204/0 trenches and 61 remaining nitride regions after the source-defined subtraction. The bridge is 10 nm above the 350 nm conditional width threshold. See `docs/SIN200_REFERENCE_LOOPBACK_TEST_2026-12-22.md`.
