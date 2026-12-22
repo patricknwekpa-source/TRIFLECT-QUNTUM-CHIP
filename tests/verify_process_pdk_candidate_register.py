@@ -60,6 +60,12 @@ def main() -> int:
     assert licence["written_permission_required_before_copy_or_redistribution"] is True
 
     assert sin["source_audit"]["completed"] is True
+    assert sin["open_platform_assessment"]["official_cornerstone_open_platform_claim"] is True
+    assert sin["open_platform_assessment"]["foundry_source_repository_license_declared"] is False
+    assert sin["open_platform_assessment"]["drc_macro_proprietary_header"] is True
+    alternatives = {item["name"]: item for item in record["alternative_candidates"]}
+    assert alternatives["AIM Photonics Visible SiN PDK"]["public_availability_status"] == "COMING_SOON"
+    assert alternatives["AIM Photonics SiN Near-Infrared PDK"]["disposition"] == "NOT_COMPATIBLE_WITH_CURRENT_TARGET"
     assert binding["fabrication_authorized"] is False
     assert binding["status"] == "BLOCKED_PROCESS_NOT_SELECTED"
     assert all(value is None for value in binding["process"].values())

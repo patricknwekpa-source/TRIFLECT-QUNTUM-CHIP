@@ -71,7 +71,8 @@
     "dependabot_configuration": ".github/dependabot.yml",
     "process_pdk_candidate_review": "docs/PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md",
     "process_pdk_candidate_register": "config/process_pdk_candidate_register_v0_1.json",
-    "sin200_source_audit": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md"
+    "sin200_source_audit": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
+    "visible_sin_pdk_comparison": "docs/VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md"
   },
   "engineering_workstreams": [
     {
@@ -232,7 +233,9 @@
         "Independent process-specific DRC and optical connectivity reviews are complete",
         "Written licence terms for the CORNERSTONE foundry process files and proprietary DRC",
         "Foundry confirmation of light/dark field semantics and label-layer DRC handling",
-        "Reproducible local pre-DRC under authorised usage terms; full foundry DRC separately completed"
+        "Reproducible local pre-DRC under authorised usage terms; full foundry DRC separately completed",
+        "Current open-platform and file-level licence terms have been differentiated for the candidate PDK",
+        "Alternative visible-SiN platforms are screened against the 619 nm operating target and current availability"
       ]
     }
   ],
@@ -256,7 +259,8 @@
     "sin200_field_semantics_confirmed": false,
     "sin200_drc_discrepancies_resolved": false,
     "foundry_pdk_license_terms_confirmed": false,
-    "sin200_pre_drc_reproduced": false
+    "sin200_pre_drc_reproduced": false,
+    "visible_sin_candidate_comparison_complete": true
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

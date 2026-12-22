@@ -347,6 +347,15 @@
         "snapshot_date": "2026-12-22",
         "report": "docs/SIN200_SOURCE_AUDIT_2026-12-22.md",
         "note": "Source inspection and transcription completed; no local DRC run or process-owner qualification performed."
+      },
+      "open_platform_assessment": {
+        "official_cornerstone_open_platform_claim": true,
+        "official_statement": "CORNERSTONE describes Open Platform as an open-source initiative and says standard PDKs and community components can be downloaded.",
+        "foundry_source_repository_license_declared": false,
+        "drc_macro_proprietary_header": true,
+        "separate_cspdk_code_repository_license": "MIT",
+        "cspdk_mit_scope_applies_automatically_to_foundry_process_files": false,
+        "conclusion": "Open access is advertised; exact file-level licence/redistribution scope still requires written confirmation."
       }
     },
     {
@@ -470,6 +479,36 @@
     "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/layers.lyp",
     "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/cross-sections/cross_sections.yaml",
     "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiN.csv",
-    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiO2.csv"
+    "https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a87ba64b7daee1/SiN200/materials/SiO2.csv",
+    "https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/",
+    "https://www.aimphotonics.com/pdk",
+    "https://www.aimphotonics.com/silicon-nitride-pdk",
+    "https://www.aimphotonics.com/pdk-agreements"
+  ],
+  "alternative_candidates": [
+    {
+      "name": "AIM Photonics Visible SiN PDK",
+      "public_availability_status": "COMING_SOON",
+      "access_terms": "Applicable PDK license/agreement(s) must be executed before access.",
+      "relevance_to_619nm": "Potentially visible once released; no released platform data currently available to assess.",
+      "disposition": "WATCH_LIST_NOT_ACTIVE_CANDIDATE"
+    },
+    {
+      "name": "AIM Photonics SiN Near-Infrared PDK",
+      "current_version": "1.2",
+      "published_component_ranges_nm": [
+        [
+          700,
+          1625
+        ],
+        [
+          700,
+          1300
+        ]
+      ],
+      "access_terms": "Request and applicable PDK agreement required.",
+      "relevance_to_619nm": "619 nm is outside published component-library range.",
+      "disposition": "NOT_COMPATIBLE_WITH_CURRENT_TARGET"
+    }
   ]
 }

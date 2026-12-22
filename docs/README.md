@@ -1,5 +1,7 @@
 # Documentation index
 
+- [Visible SiN PDK candidate comparison — 22 December 2026](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md): compare public visible-SiN options against the 619 nm target and distinguish open access from explicit file licensing.
+
 - [CORNERSTONE SiN200 upstream source audit — 22 December 2026](SIN200_SOURCE_AUDIT_2026-12-22.md): frozen source files, layer semantics, physical stack, pre-DRC limitations, material-data and licensing blockers.
 
 - [PDK and process-integration review — 22 December 2026](PROCESS_PDK_CANDIDATE_REVIEW_2026-12-22.md): process-domain split, first visible SiN candidate, source/provenance checks and layer-by-layer acceptance gates.

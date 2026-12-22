@@ -89,9 +89,9 @@ The SiN and SiO2 CSV material tables each contain 709 rows with only wavelength 
 
 ## 6. Licence and permission status
 
-The official foundry repository is publicly readable, but its GitHub repository metadata has no declared licence. The SiN200 DRC macro includes the header `#CORNERSTONE Proprietary`. The separate `gdsfactory/cspdk` Python package's MIT licence does not automatically apply to the foundry's process definitions, proprietary DRC, material files or component GDS.
+CORNERSTONE's official Open Platform page describes an open-source initiative and says standard PDKs and community components can be downloaded through the platform. This is important evidence of intended open access. However, the exact SiN200 foundry repository inspected here has no GitHub licence declaration, and the DRC macro includes the header `#CORNERSTONE Proprietary`. The separate `gdsfactory/cspdk` code repository is MIT-licensed, but that code-package licence cannot automatically be assumed to cover every distinct foundry process file or proprietary DRC macro.
 
-Classify the candidate as **publicly accessible; foundry-data usage and redistribution licence unresolved**. Do not copy or redistribute proprietary process data or make derivative PDK distributions until written usage, modification and redistribution terms are obtained. No-licence-fee PDK access is not the same as a permissive open-source licence, and it does not mean wafer fabrication is free.
+Classify the candidate as **official open-platform access advertised; exact file-level licence and redistribution permissions not explicit in the frozen source snapshot**. Before copying, modifying or redistributing process data or derivative PDK content, obtain written confirmation of the applicable terms, especially for the DRC macro and design submission. Open PDK access or no PDK licence fee does not mean wafer fabrication, MPW slots, packaging or testing are free.
 
 ## 7. Findings that must be resolved with CORNERSTONE
 
@@ -127,3 +127,8 @@ No process has been selected. No foundry-approved TRIFLECT layer map exists. Mas
 - [SiN material table](https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/materials/SiN.csv)
 - [SiO2 material table](https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/materials/SiO2.csv)
 - [Platform changelog](https://github.com/cornerstone-uos/cornerstone-pdk/blob/8ee990c9cfe779afababc51a16a87ba64b7daee1/SiN200/CHANGELOG.md)
+
+
+## 10. Other visible-SiN candidate check
+
+A current alternative check found AIM Photonics' Visible SiN PDK listed as "Coming Soon", while its available near-infrared SiN library covers 700–1625 nm or 700–1300 nm. The near-IR offering does not cover the 619 nm TRIFLECT target. AIM's PDK access process also requires applicable agreement(s) to be executed before access. CORNERSTONE therefore remains the first candidate to investigate, but no process selection follows from that comparison. See [Visible SiN PDK candidate comparison](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md).

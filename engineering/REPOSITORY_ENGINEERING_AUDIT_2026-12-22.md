@@ -158,3 +158,18 @@ The CORNERSTONE source is publicly readable, but the official repository has no 
 **Disposition:** classify SiN200 as publicly accessible with foundry-data licence/permission unresolved. Obtain written usage/redistribution terms and clarification of the controlled DRC revision, field convention, label checks and complete layer list before use. The local DRC has not been run.
 
 **Correction:** captured the upstream commit and source file Git object IDs, layer definitions, stack, source checks, cross-sections and material-data limitations in the candidate record and source audit. Added an automated regression test to prevent the binding and fabrication gates from being opened by candidate metadata.
+
+
+### F-13 — Visible-SiN alternatives and open-access scope were not compared against 619 nm
+
+**Files:** `docs/VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md`, `config/process_pdk_candidate_register_v0_1.json`
+
+**Severity:** process-selection / licence due-diligence
+
+CORNERSTONE's official Open Platform describes itself as an open-source initiative with downloadable standard PDKs, while the inspected foundry SiN200 repository has no file-level licence metadata and its DRC macro is marked proprietary. The separate gdsfactory/cspdk code repository is MIT-licensed, but that fact alone does not settle the terms for every foundry process file.
+
+AIM Photonics lists its Visible SiN PDK as coming soon. Its currently available near-IR SiN libraries cover 700–1625 nm or 700–1300 nm, outside the current 619 nm target; its PDK access process also requires agreements to be executed.
+
+**Disposition:** keep CORNERSTONE SiN200 as the first visible-process candidate for due diligence, not as a selected or fully qualified process. Keep AIM Visible SiN on a watch list; do not substitute its near-IR kit into a 619 nm design.
+
+**Correction:** added a source-backed comparison and explicit file-level licensing questions. No process binding or fabrication release gate was opened.
