@@ -6,15 +6,19 @@ import hashlib
 import json
 import math
 import tempfile
+import sys
 from pathlib import Path
 from typing import Any
 import gdstk
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from gds.generate_sin200_combined_layer_component import (
     DEFAULT_CONFIG as COMPONENT_CONFIG, DEFAULT_REGISTER,
     build_gds as build_reference_component, derive_geometry, load_inputs,
 )
 
-ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG=ROOT/"config"/"sin200_reference_loopback_638_test_v0_1.json"
 DEFAULT_OUTPUT=ROOT/"build"/"gds"/"sin200_loopback_component_test_only"
 TOP_CELL="TRIFLECT_SIN200_N638_TWO_GRATING_LOOPBACK_TEST_ONLY"

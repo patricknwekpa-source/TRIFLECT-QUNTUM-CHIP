@@ -81,15 +81,20 @@ def main() -> int:
     assert all(value is False for value in binding["release_gates"].values())
     assert record["release_gates"]["sin200_pdk_access_terms_checked"] is True
     assert record["release_gates"]["sin200_core_file_redistribution_terms_confirmed"] is False
+    completed_non_release_checks = {
+        "sin200_pdk_access_terms_checked",
+        "sin200_combined_layer_reference_component_checked",
+        "sin200_reference_gds_geometry_comparison_checked",
+    }
     assert all(
-        value is False
+        value is (key in completed_non_release_checks)
         for key, value in record["release_gates"].items()
-        if key != "sin200_pdk_access_terms_checked"
     )
+    assert record["release_gates"]["sin200_loopback_integration_geometry_checked"] is False
 
     print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
     print("PASS: material data and foundry-file licensing blockers are explicit.")
-    print("PASS: candidate metadata cannot open the process binding, mask or fabrication gates.")
+    print("PASS: completed source-geometry checks are recorded without opening process, mask or fabrication gates.")
     return 0
 
 if __name__ == "__main__":
