@@ -182,6 +182,17 @@ jobs:
           python -m py_compile gds/generate_sin200_reference_loopback_test.py tests/verify_sin200_reference_loopback_test.py
           python gds/generate_sin200_reference_loopback_test.py --output-dir build/gds/sin200_loopback_component_test_only
           python tests/verify_sin200_reference_loopback_test.py
+      - name: Verify source-pinned SiN200 638 nm 2x2 MMI and MZI reference integration
+        run: |
+          python -m py_compile tests/verify_sin200_mmi_mzi_reference_integration.py
+          python tests/verify_sin200_mmi_mzi_reference_integration.py --report build/gds/sin200_mmi_mzi_reference_test_only/TRIFLECT_SIN200_MMI_MZI_REFERENCE_TEST_REPORT.json
+      - name: Upload SiN200 MMI and MZI reference integration report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-sin200-mmi-mzi-reference-test-only
+          path: build/gds/sin200_mmi_mzi_reference_test_only/TRIFLECT_SIN200_MMI_MZI_REFERENCE_TEST_REPORT.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload two-grating SiN200 loopback integration test (not for fabrication)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

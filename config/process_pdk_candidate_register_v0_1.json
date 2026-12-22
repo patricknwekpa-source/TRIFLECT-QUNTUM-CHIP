@@ -480,7 +480,7 @@
         ]
       },
       "loopback_integration_test": {
-        "status": "GENERATOR_COMMITTED_CI_VALIDATION_PENDING",
+        "status": "GEOMETRY_CONNECTIVITY_CI_PASS",
         "config": "config/sin200_reference_loopback_638_test_v0_1.json",
         "generator": "gds/generate_sin200_reference_loopback_test.py",
         "regression_test": "tests/verify_sin200_reference_loopback_test.py",
@@ -494,6 +494,38 @@
         "expected_etch_regions": 60,
         "expected_remaining_core_regions": 61,
         "proprietary_foundry_drc_executed": false,
+        "fabrication_authorized": false,
+        "last_successful_run_id": 51078640130,
+        "last_successful_run_number": 412,
+        "last_successful_head": "d10bf2513ab2d6418868b64ca1bf5efe0c34d880",
+        "ci_validation": {
+          "conclusion": "success",
+          "jobs_total": 6,
+          "jobs_success": 6,
+          "full_vector_higher_order_mpb_survey": "success",
+          "geometry_checks": {
+            "connected_drawn_core_regions": 1,
+            "etch_trenches": 60,
+            "remaining_nitride_regions_after_etch": 61,
+            "bridge_width_um": 0.36,
+            "bridge_width_margin_nm": 10
+          },
+          "test_artifact": "triflect-sin200-two-grating-loopback-test-only"
+        }
+      },
+      "mmi_mzi_reference_integration_test": {
+        "status": "SOURCE_REFERENCE_TEST_COMMITTED_CI_PENDING",
+        "config": "config/sin200_mmi_mzi_reference_test_v0_1.json",
+        "regression_test": "tests/verify_sin200_mmi_mzi_reference_integration.py",
+        "report": "docs/SIN200_MMI_MZI_REFERENCE_INTEGRATION_2026-12-22.md",
+        "upstream_repository": "gdsfactory/cspdk",
+        "upstream_commit": "551db9b7802e3a2302d80ddda9d5ef1524f6119c",
+        "wavelength_nm": 638,
+        "mmi2x2_reference": "tests/gds_ref_sin200/mmi2x2_n638.gds",
+        "mzi_reference": "tests/gds_ref_sin200/mzi_n638.gds",
+        "source_topology": "1x2 splitter, two routed arms, 2x2 MMI combiner",
+        "proprietary_foundry_drc_executed": false,
+        "optical_performance_validated": false,
         "fabrication_authorized": false
       }
     },
@@ -604,7 +636,8 @@
     "sin200_test_fixture_geometry_checked": false,
     "sin200_combined_layer_reference_component_checked": true,
     "sin200_reference_gds_geometry_comparison_checked": true,
-    "sin200_loopback_integration_geometry_checked": false
+    "sin200_loopback_integration_geometry_checked": true,
+    "sin200_mmi_mzi_reference_integration_checked": false
   },
   "sources": [
     "https://www.stonybrook.edu/research-security/research_activities/pdk.html",

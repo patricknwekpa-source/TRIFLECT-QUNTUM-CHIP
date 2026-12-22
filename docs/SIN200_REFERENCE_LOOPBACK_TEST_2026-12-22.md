@@ -40,3 +40,8 @@ CI uploads the GDS and manifest as a test-only artifact. The upstream reference 
 6. Release boundary
 
 This is a 638 nm reference layout, not a validated 619 nm device. It does not establish optical insertion loss, bandwidth, cryogenic behavior, actual process-film properties, yield, hybrid diamond/AlN integration, field polarity, process-owner acceptance, foundry sign-off or fabrication readiness. Process selection, production mask generation and fabrication authorization remain false.
+
+
+## 7. CI validation
+
+Run #412 completed successfully on 22 December 2026 at head d10bf2513ab2d6418868b64ca1bf5efe0c34d880. All six workflow jobs passed, including the full-vector higher-order MPB survey. The conceptual-GDS job completed the loopback geometry regression and uploaded the test-only artifact triflect-sin200-two-grating-loopback-test-only. This records a software geometry/connectivity regression pass only; process selection, proprietary foundry DRC, optical qualification and fabrication authorization remain false.

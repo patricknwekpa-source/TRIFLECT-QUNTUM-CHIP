@@ -281,7 +281,8 @@
     "sin200_component_source_geometry_reviewed": false,
     "sin200_reference_gds_geometry_comparison_checked": true,
     "sin200_reference_component_independent_geometry_match": true,
-    "sin200_loopback_integration_geometry_checked": false
+    "sin200_loopback_integration_geometry_checked": true,
+    "sin200_mmi_mzi_reference_integration_checked": false
   },
   "first_work_package": {
     "id": "WP-001-SINGLE-NODE-MECHANISM",

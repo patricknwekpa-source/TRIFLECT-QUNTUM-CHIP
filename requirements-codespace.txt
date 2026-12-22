@@ -1,3 +1,4 @@
 # Codespaces-only CAD/GDS helpers; scientific base dependencies are in requirements.txt.
 gdstk==1.0.3
 klayout==0.30.14
+PyYAML>=6.0,<7
