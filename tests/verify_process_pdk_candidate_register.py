@@ -113,9 +113,9 @@ def main() -> int:
     assert workflow["jobs_total"] == 6 and workflow["jobs_success"] == 6
     assert workflow["full_vector_higher_order_mpb_survey"] == "success"
     assert ci["artifact_name"] == "triflect-sin200-mmi-mzi-reference-test-only"
-    assert mmi_mzi["optical_performance_measured"] is False
-    assert mmi_mzi["foundry_drc_executed"] is False
-    assert mmi_mzi["fabrication_authorized"] is False
+    assert ci["optical_performance_measured"] is False
+    assert ci["foundry_drc_executed"] is False
+    assert ci["fabrication_authorized"] is False
 
     print("PASS: frozen SiN200 source, layer semantics, stack and DRC limitations recorded.")
     print("PASS: material data and foundry-file licensing blockers are explicit.")
