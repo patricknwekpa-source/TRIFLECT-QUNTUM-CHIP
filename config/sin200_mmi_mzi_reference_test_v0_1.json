@@ -23,22 +23,26 @@
     "mmi2x2_settings_yaml": {
       "path": "tests/test_settings_mmi2x2_n638_.yml",
       "git_blob_sha1": "cedb2e369dcc5f56469b91ea2d15c0cb938af16d",
-      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/test_settings_mmi2x2_n638_.yml"
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/cedb2e369dcc5f56469b91ea2d15c0cb938af16d",
+      "transport": "github_git_blob_api_json_base64"
     },
     "mzi_settings_yaml": {
       "path": "tests/test_settings_mzi_n638_.yml",
       "git_blob_sha1": "c83dbc7d4b2ecae2b67ce78ee06b9900e435c447",
-      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/test_settings_mzi_n638_.yml"
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/c83dbc7d4b2ecae2b67ce78ee06b9900e435c447",
+      "transport": "github_git_blob_api_json_base64"
     },
     "mzi_netlist_yaml": {
       "path": "tests/test_netlists_mzi_n638_.yml",
       "git_blob_sha1": "ad92f1e4ea65a61e1b6c366c6c34fc265e64a853",
-      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/tests/test_netlists_mzi_n638_.yml"
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/ad92f1e4ea65a61e1b6c366c6c34fc265e64a853",
+      "transport": "github_git_blob_api_json_base64"
     },
     "sin200_cells_source": {
       "path": "cspdk/sin200/cells.py",
       "git_blob_sha1": "d635d2e026dadca1e8bda5fb385ed12e25241bab",
-      "raw_url": "https://raw.githubusercontent.com/gdsfactory/cspdk/551db9b7802e3a2302d80ddda9d5ef1524f6119c/cspdk/sin200/cells.py"
+      "raw_url": "https://api.github.com/repos/gdsfactory/cspdk/git/blobs/d635d2e026dadca1e8bda5fb385ed12e25241bab",
+      "transport": "github_git_blob_api_json_base64"
     }
   },
   "expected_mmi2x2": {

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -44,9 +45,22 @@ def fetch_reference(name: str, entry: dict, directory: Path) -> tuple[Path, dict
     )
     try:
         with urlopen(request, timeout=45) as response:
-            data = response.read(MAX_REFERENCE_BYTES + 1)
+            payload = response.read((MAX_REFERENCE_BYTES * 2) + 65536)
     except (HTTPError, URLError, TimeoutError) as exc:
         raise ReferenceTestError(f"Could not retrieve pinned {name} reference: {exc}") from exc
+
+    if entry.get("transport") == "github_git_blob_api_json_base64":
+        try:
+            blob_response = json.loads(payload.decode("utf-8"))
+            if blob_response.get("encoding") != "base64":
+                raise ValueError("GitHub blob API did not return base64 content.")
+            encoded = "".join(str(blob_response["content"]).split())
+            data = base64.b64decode(encoded, validate=True)
+        except (UnicodeDecodeError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise ReferenceTestError(f"Could not decode pinned {name} Git blob response: {exc}") from exc
+    else:
+        data = payload
+
     if len(data) > MAX_REFERENCE_BYTES:
         raise ReferenceTestError(f"Pinned {name} reference exceeds the 10 MiB limit.")
 
