@@ -335,12 +335,22 @@
         "package_note": "cspdk documents these Si/SiN/Ge cards as lossless literature-based models and says actual CORNERSTONE film data are still needed."
       },
       "licensing_assessment": {
-        "upstream_foundry_repository_license_declared": false,
+        "cornerstone_terms_page": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+        "official_open_platform_claim": true,
+        "pdk_access_public": true,
+        "pdk_access_fee": "PUBLICLY_AVAILABLE_FREE_OF_COST",
+        "nda_required_for_standard_pdk_access": false,
+        "core_official_pdk_repository": "https://github.com/cornerstone-uos/cornerstone-pdk",
+        "core_pdk_repository_license_metadata_declared": false,
+        "community_repository": "https://github.com/cornerstone-uos/cornerstone-community",
+        "community_repository_license": "TAPR_OPEN_HARDWARE_LICENSE_V1_0",
+        "community_license_scope": "Community repository only; not automatically the licence of the separate cornerstone-pdk core repository.",
         "foundry_drc_header_marks_proprietary": true,
-        "separate_gdsfactory_cspdk_package_license": "MIT",
-        "package_license_applies_to_foundry_process_files": false,
-        "classification": "PUBLICLY_ACCESSIBLE_WITH_FOUNDRY_DATA_LICENSE_UNRESOLVED",
-        "written_permission_required_before_copy_or_redistribution": true
+        "drc_header_text": "#CORNERSTONE Proprietary",
+        "cspdk_python_package_license": "MIT",
+        "cspdk_mit_scope_applies_automatically_to_foundry_process_files": false,
+        "classification": "PUBLIC_OPEN_PLATFORM_PDK_ACCESS_NO_COST_NO_NDA; CORE_REPOSITORY_FILE_LEVEL_LICENCE_AND_PROPRIETARY_DRC_HANDLING_NEED_SCOPE_CLARIFICATION",
+        "allowed_work_disposition": "Continue internal candidate evaluation under published PDK access terms; do not mirror or redistribute core files or proprietary DRC based solely on Community repository terms."
       },
       "source_audit": {
         "completed": true,
@@ -350,12 +360,13 @@
       },
       "open_platform_assessment": {
         "official_cornerstone_open_platform_claim": true,
-        "official_statement": "CORNERSTONE describes Open Platform as an open-source initiative and says standard PDKs and community components can be downloaded.",
-        "foundry_source_repository_license_declared": false,
-        "drc_macro_proprietary_header": true,
-        "separate_cspdk_code_repository_license": "MIT",
-        "cspdk_mit_scope_applies_automatically_to_foundry_process_files": false,
-        "conclusion": "Open access is advertised; exact file-level licence/redistribution scope still requires written confirmation."
+        "public_free_no_nda_access_confirmed": true,
+        "terms_url": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+        "community_repository_license": "TAPR Open Hardware License v1.0",
+        "community_license_applies_automatically_to_core_repository": false,
+        "core_repository_license_metadata_declared": false,
+        "foundry_drc_header_marks_proprietary": true,
+        "conclusion": "Internal standard-PDK evaluation is permitted under published access terms; Core-file redistribution and proprietary-DRC derivative scope remain separate questions."
       }
     },
     {
@@ -459,7 +470,9 @@
     "sin200_field_semantics_confirmed": false,
     "sin200_drc_discrepancies_resolved": false,
     "foundry_pdk_license_terms_confirmed": false,
-    "sin200_pre_drc_reproduced": false
+    "sin200_pre_drc_reproduced": false,
+    "sin200_pdk_access_terms_checked": true,
+    "sin200_core_file_redistribution_terms_confirmed": false
   },
   "sources": [
     "https://www.stonybrook.edu/research-security/research_activities/pdk.html",
@@ -510,5 +523,14 @@
       "relevance_to_619nm": "619 nm is outside published component-library range.",
       "disposition": "NOT_COMPATIBLE_WITH_CURRENT_TARGET"
     }
-  ]
+  ],
+  "official_platform_terms": {
+    "open_platform_url": "https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/",
+    "core_platform_repository": "https://github.com/cornerstone-uos/cornerstone-pdk",
+    "community_platform_repository": "https://github.com/cornerstone-uos/cornerstone-community",
+    "pdk_access_terms_url": "https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html",
+    "public_free_access_without_nda": true,
+    "community_license": "TAPR Open Hardware License v1.0",
+    "community_license_applies_to_core_pdk_repository": false
+  }
 }

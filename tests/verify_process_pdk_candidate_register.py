@@ -55,9 +55,13 @@ def main() -> int:
     assert material["SiO2"]["temperature_field_present"] is False
 
     licence = sin["licensing_assessment"]
-    assert licence["upstream_foundry_repository_license_declared"] is False
+    assert licence["core_pdk_repository_license_metadata_declared"] is False
     assert licence["foundry_drc_header_marks_proprietary"] is True
-    assert licence["written_permission_required_before_copy_or_redistribution"] is True
+    assert licence["pdk_access_fee"] == "PUBLICLY_AVAILABLE_FREE_OF_COST"
+    assert licence["nda_required_for_standard_pdk_access"] is False
+    assert licence["community_repository_license"] == "TAPR_OPEN_HARDWARE_LICENSE_V1_0"
+    assert sin["open_platform_assessment"]["community_license_applies_automatically_to_core_repository"] is False
+    assert licence["classification"].startswith("PUBLIC_OPEN_PLATFORM_PDK_ACCESS_NO_COST_NO_NDA")
 
     assert sin["source_audit"]["completed"] is True
     assert sin["open_platform_assessment"]["official_cornerstone_open_platform_claim"] is True

@@ -132,3 +132,14 @@ No process has been selected. No foundry-approved TRIFLECT layer map exists. Mas
 ## 10. Other visible-SiN candidate check
 
 A current alternative check found AIM Photonics' Visible SiN PDK listed as "Coming Soon", while its available near-infrared SiN library covers 700–1625 nm or 700–1300 nm. The near-IR offering does not cover the 619 nm TRIFLECT target. AIM's PDK access process also requires applicable agreement(s) to be executed before access. CORNERSTONE therefore remains the first candidate to investigate, but no process selection follows from that comparison. See [Visible SiN PDK candidate comparison](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md).
+
+
+## 11. Clarified public-access and licence scope
+
+CORNERSTONE's published Terms of Use say its PDKs are publicly available free of cost without an NDA. The Open Platform page presents separate Core and Community platform links. The Community GitHub repository contains `LICENSE.txt` for TAPR Open Hardware License v1.0, and the Community Terms of Use explicitly apply that licence to the Community repository.
+
+The SiN200 files audited here reside in the separate `cornerstone-uos/cornerstone-pdk` official Core PDK repository, whose GitHub metadata declares no repository licence. Its SiN200 DRC still carries the header `#CORNERSTONE Proprietary`. The Community TAPR licence must not automatically be extended to Core PDK repository files or this DRC. The separate gdsfactory/cspdk MIT code-package licence also does not automatically cover those Core foundry files.
+
+This does **not** block internal evaluation: CORNERSTONE says PDKs are publicly available free of cost and without an NDA. The open point is the precise redistribution and derivative-work scope for Core repository files, particularly the proprietary DRC. Do not mirror or redistribute those files, or publish modified DRC derivatives, based only on the Community TAPR licence.
+
+References: [CORNERSTONE Terms of Use](https://cornerstone-community.readthedocs.io/en/stable/guidelines/index.html), [Open Platform Core/Community split](https://cornerstone.sotonfab.co.uk/mpw/process-design-kit/cornerstone-open-platform/), [Core PDK repository](https://github.com/cornerstone-uos/cornerstone-pdk), [Community repository and TAPR licence](https://github.com/cornerstone-uos/cornerstone-community).

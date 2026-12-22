@@ -32,7 +32,10 @@ jobs:
           python tools/repository_hygiene.py
           python tests/verify_repository_hygiene.py
       - name: Verify process PDK candidate register remains provenance-backed and fail-closed
-        run: python tests/verify_process_pdk_candidate_register.py
+        run: |
+          python tests/verify_process_pdk_candidate_register.py
+          python tools/sin200_candidate_design_rule_screen.py
+          python tests/verify_sin200_candidate_design_rule_screen.py
       - name: Validate central design assumptions and input templates
         run: python tools/validate_project_inputs.py
       - name: Validate literature-benchmarked reference design and redraw inputs
