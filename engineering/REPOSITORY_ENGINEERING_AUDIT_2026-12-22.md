@@ -110,3 +110,17 @@ The first expanded CI run confirmed the new dimensioned GDS and KLayout read-bac
 The previous checker iterated only over the supplied `requirements` entries. If process and device fields were populated but one or more approval keys were omitted, the missing flags were not reported. Its `not_for_fabrication` output also became false when the checklist was complete, even though the script did not execute foundry checks or authorize release.
 
 **Correction:** the checker now requires all six named review flags to exist and be the literal boolean `true`. It separately reports `process_review_ready`; `not_for_fabrication` remains true and `fabrication_authorized` remains false in every case. A populated checklist can only indicate readiness for process-owner review, not fabrication approval. Regression tests cover both omitted flags and a fully populated checklist that remains blocked from fabrication.
+
+
+### F-09 — Repository hygiene and workflow supply-chain controls
+
+**Files:** `tools/repository_hygiene.py`, `tests/verify_repository_hygiene.py`, `.github/workflows/verify.yml`, `.gitignore`  
+**Severity:** maintainability / supply-chain hardening
+
+The workflow previously referenced external GitHub actions by moving major-version tags and did not check whether local caches or build products had accidentally been committed.
+
+**Correction:** the current workflow pins checkout, setup-python and upload-artifact to verified full commit SHAs. A standard-library hygiene audit and isolated-Git regression test now check required ignore patterns, tracked transient directories, bytecode/temp files, mutable action refs, read-only workflow permissions and the absence of `pull_request_target`. The root ignore file also covers coverage, tox/nox, hypothesis, generic cache and editor swap outputs.
+
+The tree inventory contained no tracked local virtual environment, bytecode cache, build/distribution tree or editor temporary. Text-based historical result records were retained because they are documented reference data, not disposable cache. Older project landing pages were updated rather than deleted to preserve links while correcting stale status claims.
+
+The hygiene script reports large or generated binary result files for human review; it does not automatically delete files or imply that every binary artifact is unsafe.
