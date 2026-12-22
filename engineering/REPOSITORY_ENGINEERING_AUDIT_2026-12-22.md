@@ -100,3 +100,13 @@ A read-only pattern scan of the 20 Python files under `gds/` and `tools/` checke
 ## CI compatibility regression found during this increment
 
 The first expanded CI run confirmed the new dimensioned GDS and KLayout read-back, but a legacy gate test rejected the changed refusal-message prefix from the refactored incomplete-input validators. The validators were updated to preserve the existing `BLOCKED - ...` contract. The subsequent run on the latest PR head is the authoritative validation run.
+
+
+### F-08 — Fabrication input checker did not require every review flag
+
+**File:** `gds/check_fabrication_inputs.py`  
+**Severity:** release-gate correctness
+
+The previous checker iterated only over the supplied `requirements` entries. If process and device fields were populated but one or more approval keys were omitted, the missing flags were not reported. Its `not_for_fabrication` output also became false when the checklist was complete, even though the script did not execute foundry checks or authorize release.
+
+**Correction:** the checker now requires all six named review flags to exist and be the literal boolean `true`. It separately reports `process_review_ready`; `not_for_fabrication` remains true and `fabrication_authorized` remains false in every case. A populated checklist can only indicate readiness for process-owner review, not fabrication approval. Regression tests cover both omitted flags and a fully populated checklist that remains blocked from fabrication.
