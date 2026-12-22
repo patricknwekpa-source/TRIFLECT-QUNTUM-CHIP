@@ -2,6 +2,12 @@
 """Regression tests for geometry validation in the legacy GDS generators."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from gds.generate_nanobeam_pattern import validate_parameters as validate_nanobeam
 from gds.generate_sin_photonic_test_layout import (
     minimum_bezier_radius,
