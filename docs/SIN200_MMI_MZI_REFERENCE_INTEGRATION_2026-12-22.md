@@ -1,6 +1,6 @@
 # SiN200 638 nm 2×2 MMI and Mach–Zehnder reference integration test — 22 December 2026
 
-**Status:** Source-pinned software regression added; CI validation pending. This is not a new TRIFLECT production layout, a foundry DRC result, optical-performance data or a fabrication submission.
+**Status:** Source-pinned software regression passed in CI run #416 on 22 December 2026. The full six-job workflow completed successfully; test-only artifact uploaded. Not a production design or fabrication input. This is not a new TRIFLECT production layout, a foundry DRC result, optical-performance data or a fabrication submission.
 
 ## Scope
 
