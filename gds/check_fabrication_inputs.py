@@ -54,10 +54,12 @@ def validate(parameters: dict[str, Any]) -> dict[str, Any]:
     return {
         "status": "READY_FOR_PROCESS_REVIEW" if not missing else "BLOCKED_NOT_FABRICATION_READY",
         "missing_or_unapproved": missing,
-        "not_for_fabrication": bool(missing),
+        "process_review_ready": not missing,
+        "not_for_fabrication": True,
+        "fabrication_authorized": False,
         "message": (
-            "This checker reports only completeness of required inputs and review flags. "
-            "It does not perform foundry DRC/LVS, authenticate reviews, or certify fabrication."
+            "READY_FOR_PROCESS_REVIEW means only that required input fields and review flags are populated. "
+            "This checker does not authenticate reviews, perform foundry DRC/LVS, or authorize fabrication."
         ),
     }
 
