@@ -124,3 +124,13 @@ The workflow previously referenced external GitHub actions by moving major-versi
 The tree inventory contained no tracked local virtual environment, bytecode cache, build/distribution tree or editor temporary. Text-based historical result records were retained because they are documented reference data, not disposable cache. Older project landing pages were updated rather than deleted to preserve links while correcting stale status claims.
 
 The hygiene script reports large or generated binary result files for human review; it does not automatically delete files or imply that every binary artifact is unsafe.
+
+
+### F-10 — Dependency maintenance needed after immutable pinning
+
+**File:** `.github/dependabot.yml`  
+**Severity:** maintenance / supply-chain lifecycle
+
+Immutable action SHAs and version-ranged Python requirements improve reviewability but need a maintained update process; otherwise pinned actions and numerical libraries can become stale.
+
+**Correction:** Dependabot is configured to open weekly pull requests for pip requirements and GitHub Actions. These are proposed updates only; CI and human review remain necessary before adoption.
