@@ -55,6 +55,18 @@ jobs:
           python tests/verify_asbuilt_stack_gap_register.py
       - name: Audit material-property intake template
         run: python tools/audit_material_inputs.py --expect-template
+      - name: Build consolidated 619 nm physical-stack and optical readiness report
+        run: |
+          python -m py_compile tools/validate_619nm_device_readiness.py tests/verify_619nm_device_readiness.py
+          python tools/validate_619nm_device_readiness.py --expect-blocked --output results/619nm_device_readiness/readiness.json
+          python tests/verify_619nm_device_readiness.py
+      - name: Upload 619 nm physical-stack readiness report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-619nm-readiness-${{ github.sha }}
+          path: results/619nm_device_readiness/readiness.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify diamond-to-SiN transfer and protocol templates remain blocked
         run: |
           python tools/validate_next_stage_inputs.py --expect-template
