@@ -139,6 +139,24 @@ jobs:
         run: |
           python gds/generate_integrated_concept.py
           python gds/validate_integrated_concept.py build/gds/TRIFLECT_INTEGRATED_CONCEPT_NOT_FOR_FABRICATION.gds
+      - name: Generate and independently inspect dimensioned cavity research GDS
+        run: |
+          python -m py_compile gds/generate_dimensioned_cavity_layout.py tests/verify_dimensioned_cavity_layout.py
+          python gds/generate_dimensioned_cavity_layout.py
+          python tests/verify_dimensioned_cavity_layout.py
+      - name: Exercise positive and negative photonic geometry validation
+        run: |
+          python -m py_compile gds/generate_nanobeam_pattern.py gds/generate_sin_photonic_test_layout.py tests/verify_gds_geometry_safety.py
+          python tests/verify_gds_geometry_safety.py
+      - name: Upload dimensioned cavity research geometry (not for fabrication)
+        uses: actions/upload-artifact@v4
+        with:
+          name: triflect-dimensioned-cavity-research-not-for-fabrication
+          path: |
+            build/gds/TRIFLECT_DIAMOND_CAVITY_RESEARCH_NOT_FOR_FABRICATION.gds
+            build/gds/TRIFLECT_DIAMOND_CAVITY_RESEARCH_NOT_FOR_FABRICATION.manifest.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify fabrication and component design gates remain closed
         run: |
           python gds/check_fabrication_inputs.py
