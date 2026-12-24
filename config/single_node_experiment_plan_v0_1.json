@@ -1,0 +1,263 @@
+{
+  "schema_version": "TRIFLECT_SINGLE_NODE_EXPERIMENT_EXECUTION_PLAN_V0_1",
+  "status": "PLANNING_ONLY_NO_SAMPLE_MEASUREMENTS",
+  "project_target": {
+    "wavelength_nm": 619,
+    "temperature_K_range": [2, 4],
+    "classification": "PROJECT_TARGET_NOT_SAMPLE_MEASURED"
+  },
+  "primary_validation_question": "On one identified sample, can measured actuator motion be related to a reproducible cavity-resonance shift, and can that shift be associated with spin-dependent, phase-referenced complex reflection and a properly reconstructed heralded spin-photon process?",
+  "architecture_distinction": {
+    "system_objective": "Heralded remote spin-spin entanglement between two SnV centres using two-photon interference.",
+    "single_node_work_package": "Validate the motion-to-cavity-to-spin-reflection chain on one node before making device-specific gate claims.",
+    "caveat": "The motion-controlled single-node reflection route is a component-level mechanism-validation path. Passing it does not demonstrate two-node entanglement or the full system objective."
+  },
+  "measurement_packages": [
+    "cryogenic_snv_spectroscopy",
+    "sem_afm_fib_morphology",
+    "stack_and_interface_cross_section",
+    "optical_constants_vs_wavelength_and_temperature",
+    "dbr_witness_coupon",
+    "optical_port_and_power_calibration",
+    "aln_film_and_actuator_characterization"
+  ],
+  "starter_csv_templates": {
+    "motion_trace": "data/physical_characterization/templates/single_node/motion_trace_TEMPLATE.csv",
+    "cavity_resonance_sweep": "data/physical_characterization/templates/single_node/cavity_resonance_sweep_TEMPLATE.csv",
+    "spin_resolved_reflection": "data/physical_characterization/templates/single_node/spin_resolved_reflection_TEMPLATE.csv",
+    "process_tomography_counts": "data/physical_characterization/templates/single_node/process_tomography_counts_TEMPLATE.csv",
+    "process_tomography_bootstrap": "data/physical_characterization/templates/single_node/process_tomography_bootstrap_TEMPLATE.csv"
+  },
+  "stages": [
+    {
+      "sequence": 1,
+      "stage_id": "P0_SAMPLE_AND_PARTNER_READINESS",
+      "title": "Identify the sample and qualified measurement environment",
+      "prerequisites": [],
+      "intake_packages": [],
+      "single_node_datasets": [],
+      "required_outputs": [
+        "stable sample_id and wafer_or_chip_id",
+        "fabrication run and controlled process revision, if available",
+        "sample chain-of-custody record",
+        "named host laboratory and qualified technical contacts",
+        "pre-agreed measurement scope, review roles and data-transfer format"
+      ],
+      "exit_criteria": [
+        "One physical sample or explicitly identified test/witness sample is selected.",
+        "No literature, nominal or synthetic value is entered as a sample measurement.",
+        "Cryogenic, laser, microscopy, ion-beam and electrical work is assigned to appropriately equipped and qualified facility personnel."
+      ],
+      "stop_conditions": [
+        "Sample identity or provenance cannot be established.",
+        "The requested measurement cannot be performed or reviewed by a suitably qualified facility."
+      ]
+    },
+    {
+      "sequence": 2,
+      "stage_id": "P1_EMITTER_GEOMETRY_AND_STACK",
+      "title": "Characterise the SnV site and as-built physical structure",
+      "prerequisites": ["P0_SAMPLE_AND_PARTNER_READINESS"],
+      "intake_packages": [
+        "cryogenic_snv_spectroscopy",
+        "sem_afm_fib_morphology",
+        "stack_and_interface_cross_section"
+      ],
+      "single_node_datasets": [],
+      "required_outputs": [
+        "sample-specific SnV transition, linewidth, site assignment, position and dipole/polarisation basis with uncertainty",
+        "reviewed cavity/nanobeam morphology and registered geometry",
+        "reviewed substrate, oxide, cladding, diamond/SiN separation and interface description",
+        "raw data, calibration records, analysis provenance and hashes"
+      ],
+      "exit_criteria": [
+        "The emitter and geometry records refer to the same identified device or explicitly linked witness structure.",
+        "Any destructive cross-section is confined to a facility-approved witness or designated sacrificial region and is not represented as an intact active device measurement.",
+        "Nominal geometry remains separately labelled wherever metrology has not resolved it."
+      ],
+      "stop_conditions": [
+        "The emitter site, physical stack or coordinate registration is unresolved.",
+        "The measured geometry cannot be mapped to the model input without unreviewed assumptions."
+      ]
+    },
+    {
+      "sequence": 3,
+      "stage_id": "P2_OPTICAL_MATERIALS_AND_REFERENCE_PLANES",
+      "title": "Establish optical material and measurement references",
+      "prerequisites": ["P1_EMITTER_GEOMETRY_AND_STACK"],
+      "intake_packages": [
+        "optical_constants_vs_wavelength_and_temperature",
+        "dbr_witness_coupon",
+        "optical_port_and_power_calibration"
+      ],
+      "single_node_datasets": [],
+      "required_outputs": [
+        "same-process complex n,k data over the relevant wavelength range and applicable temperature, with fit validity and uncertainty",
+        "DBR layer sequence, thicknesses and reflectance data tied to its deposition run and witness-coupon identity",
+        "registered optical reference planes, mode/polarisation definitions, de-embedding method and calibrated loss uncertainty"
+      ],
+      "exit_criteria": [
+        "Each optical dataset is linked to its actual material, process or witness coupon.",
+        "Room-temperature or literature-only values are not relabelled as 2–4 K sample measurements.",
+        "Reference-plane and calibration conventions are documented before interpreting complex reflection."
+      ],
+      "stop_conditions": [
+        "The material fit does not cover the intended wavelength/temperature range.",
+        "The phase or power reference is not calibrated well enough for the intended comparison."
+      ]
+    },
+    {
+      "sequence": 4,
+      "stage_id": "P3_MOTION_TO_CAVITY_CALIBRATION",
+      "title": "Measure actuator displacement and cavity-frequency response",
+      "prerequisites": ["P1_EMITTER_GEOMETRY_AND_STACK", "P2_OPTICAL_MATERIALS_AND_REFERENCE_PLANES"],
+      "intake_packages": ["aln_film_and_actuator_characterization"],
+      "single_node_datasets": ["motion_trace", "cavity_resonance_sweep"],
+      "required_outputs": [
+        "time-aligned drive and independently measured displacement trace with uncertainty",
+        "cavity resonance versus measured displacement with fit residuals and signed slope",
+        "repeatability, drift, hysteresis and usable measured range assessment",
+        "explicit conversion from cavity-frequency shift to probe-minus-cavity detuning"
+      ],
+      "exit_criteria": [
+        "Motion and resonance data refer to the same sample and operating condition.",
+        "The signed motion-to-detuning slope is reported with uncertainty and is independently reviewed.",
+        "Any linear fit is restricted to the measured range; extrapolation is not treated as validation."
+      ],
+      "stop_conditions": [
+        "The measured displacement cannot be resolved from its uncertainty.",
+        "The cavity shift is not repeatable or its sign/reference convention is ambiguous."
+      ]
+    },
+    {
+      "sequence": 5,
+      "stage_id": "P4_SPIN_RESOLVED_COMPLEX_REFLECTION",
+      "title": "Test spin-dependent optical response",
+      "prerequisites": ["P1_EMITTER_GEOMETRY_AND_STACK", "P2_OPTICAL_MATERIALS_AND_REFERENCE_PLANES", "P3_MOTION_TO_CAVITY_CALIBRATION"],
+      "intake_packages": [
+        "cryogenic_snv_spectroscopy",
+        "optical_constants_vs_wavelength_and_temperature",
+        "dbr_witness_coupon",
+        "optical_port_and_power_calibration"
+      ],
+      "single_node_datasets": ["spin_resolved_reflection"],
+      "required_outputs": [
+        "phase-referenced complex reflection for both prepared spin branches",
+        "per-row probe frequency, simultaneous cavity resonance, displacement and uncertainties",
+        "spin-selection-rule provenance and sample-specific cavity-QED rate fits",
+        "measured-versus-modelled complex residuals and calibration limitations"
+      ],
+      "exit_criteria": [
+        "Both spin branches are measured over overlapping displacement and probe-frequency conditions.",
+        "Complex amplitude and phase are retained; intensity-only contrast is not treated as a coherent reflection measurement.",
+        "The cavity-QED comparison uses sample-specific, traceable parameters and reports residuals and uncertainty."
+      ],
+      "stop_conditions": [
+        "The phase reference or spin preparation/readout calibration is not trustworthy.",
+        "Spin-branch differences are not distinguishable from the documented uncertainty or systematic drift."
+      ]
+    },
+    {
+      "sequence": 6,
+      "stage_id": "P5_HERALDED_PROCESS_CHARACTERISATION",
+      "title": "Reconstruct and quantify the single-node spin-photon process",
+      "prerequisites": ["P4_SPIN_RESOLVED_COMPLEX_REFLECTION"],
+      "intake_packages": [
+        "cryogenic_snv_spectroscopy",
+        "optical_port_and_power_calibration",
+        "aln_film_and_actuator_characterization"
+      ],
+      "single_node_datasets": ["process_tomography_counts", "process_tomography_bootstrap"],
+      "required_outputs": [
+        "predefined logical basis, target operation, accepted outcomes, feed-forward frame and leakage definition",
+        "raw preparation/basis/outcome counts and integration times",
+        "reviewed outcome-resolved physical process reconstruction",
+        "at least 100 count-resampled reconstructions using the same documented physicality-constrained method",
+        "conditional Choi overlap, heralding probability, leakage and uncertainty reported separately"
+      ],
+      "exit_criteria": [
+        "The reconstruction is traceable to the exact raw-count dataset hash.",
+        "The bootstrap is generated by resampling counts and rerunning the reconstruction, not by perturbing final metrics.",
+        "State-independent CPTP average gate fidelity is reported only if the accepted-success effect satisfies the validator's input-independence condition."
+      ],
+      "stop_conditions": [
+        "The target operation, accepted outcomes or output frame were not frozen before data acquisition.",
+        "Detector calibration, leakage accounting or process reconstruction is incomplete."
+      ]
+    },
+    {
+      "sequence": 7,
+      "stage_id": "P6_INDEPENDENT_REVIEW_AND_MODEL_COMPARISON",
+      "title": "Review evidence and compare model with measurements",
+      "prerequisites": ["P2_OPTICAL_MATERIALS_AND_REFERENCE_PLANES", "P3_MOTION_TO_CAVITY_CALIBRATION", "P4_SPIN_RESOLVED_COMPLEX_REFLECTION", "P5_HERALDED_PROCESS_CHARACTERISATION"],
+      "intake_packages": [
+        "cryogenic_snv_spectroscopy",
+        "sem_afm_fib_morphology",
+        "stack_and_interface_cross_section",
+        "optical_constants_vs_wavelength_and_temperature",
+        "dbr_witness_coupon",
+        "optical_port_and_power_calibration",
+        "aln_film_and_actuator_characterization"
+      ],
+      "single_node_datasets": [
+        "motion_trace",
+        "cavity_resonance_sweep",
+        "spin_resolved_reflection",
+        "process_tomography_counts",
+        "process_tomography_bootstrap"
+      ],
+      "required_outputs": [
+        "completed single-node validation package with matching sample IDs and raw-file SHA-256 hashes",
+        "two independent signed reviews from distinct affiliations and required expertise",
+        "model-to-experiment comparison with residuals, uncertainty assumptions and known covariance limitations",
+        "updated evidence register that preserves all remaining blocked items"
+      ],
+      "exit_criteria": [
+        "The existing single-node evidence validator passes on reviewed sample-specific evidence.",
+        "The model-to-experiment comparison is reviewed; any correlated calibration uncertainty not represented by the current independent-error screen is handled separately.",
+        "Software CI success is not used as a substitute for facility calibration or scientific review."
+      ],
+      "stop_conditions": [
+        "Any required package is missing, cross-sample or not traceable.",
+        "Independent review identifies unresolved systematic or model-scope limitations."
+      ]
+    },
+    {
+      "sequence": 8,
+      "stage_id": "P7_TWO_NODE_EXTENSION",
+      "title": "Only then progress to remote two-node entanglement",
+      "prerequisites": ["P6_INDEPENDENT_REVIEW_AND_MODEL_COMPARISON"],
+      "intake_packages": [],
+      "single_node_datasets": [],
+      "required_outputs": [
+        "two separately characterised node interfaces",
+        "frozen two-node optical unitary, photon temporal/spectral/polarisation modes, detector POVMs and accepted herald patterns",
+        "calibrated link and interferometer losses, photon indistinguishability and spin-memory noise",
+        "raw two-node coincidence and spin-readout data with an independently reviewed entanglement analysis"
+      ],
+      "exit_criteria": [
+        "The two-node protocol and acceptance criteria are specified before the experiment.",
+        "Entanglement is supported by an appropriate measured witness or state/process reconstruction with uncertainty."
+      ],
+      "stop_conditions": [
+        "The single-node interface has not passed its evidence review.",
+        "A link-budget or synthetic virtual-system output is being used in place of a two-node measurement."
+      ]
+    }
+  ],
+  "validator_structural_minima_not_physics_thresholds": {
+    "minimum_distinct_motion_time_samples": 5,
+    "minimum_distinct_cavity_displacements": 5,
+    "minimum_paired_spin_reflection_points": 3,
+    "minimum_distinct_tomography_settings": 16,
+    "minimum_bootstrap_reconstructions": 100,
+    "minimum_independent_reviewers": 2,
+    "note": "These are software input-structure minima already used by the current validator. They are not scientific performance acceptance thresholds. Physical effect sizes, tolerances and pass/fail thresholds must be preregistered with qualified collaborators before measurements."
+  },
+  "release_boundary": {
+    "physical_measurements_present": false,
+    "physical_solver_authorized": false,
+    "fabrication_authorized": false,
+    "note": "This plan and its blank CSV templates are planning artifacts only. They contain no TRIFLECT sample measurements and do not authorize equipment operation, device-specific solver execution, mask generation or fabrication."
+  }
+}
