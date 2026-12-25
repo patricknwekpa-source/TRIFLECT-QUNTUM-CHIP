@@ -151,7 +151,7 @@ The consolidated [implementation and validation status](docs/IMPLEMENTATION_AND_
 
 ## Current evidence and simulation status
 
-**Latest main-branch verification (2026-12-19):** the post-merge [GitHub Actions run](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/50532581368) completed successfully across `full-vector-waveguide`, `scientific-models` and `conceptual-gds`. This confirms the repository's automated checks passed; it is not experimental validation of a physical device.
+**Verified baseline before this documentation update (2026-12-25):** main commit `fc03375484190eda6bb1e50d04472db1290de3fd` passed all eight jobs in [post-merge GitHub Actions run 51801781076](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/51801781076). This is software verification, not experimental validation of a physical device. The [prioritized parameter provenance register](docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md) distinguishes project targets, assumptions, derived values, synthetic scenarios and literature-only references.
 
 | Area | Current result/status | Evidence boundary |
 |---|---|---|
@@ -402,25 +402,23 @@ The repository includes an illustrative virtual two-qubit CNOT benchmark. Run `p
 These are **virtual illustrative results, not measured TRIFLECT device performance**. The CNOT is a generic benchmark gate, the noise values are analyst-selected assumptions, and the frequency maps are synthetic. The comparison threshold is a demonstration setting, not an external acceptance standard. See [VIRTUAL_GATE_BENCHMARK.md](docs/VIRTUAL_GATE_BENCHMARK.md) and [the assumptions file](config/virtual_gate_benchmark_assumptions.json). CI uploads the report artifact.
 
 
-## Latest repository verification — 19 December 2026
+## Latest repository verification — 25 December 2026
 
-The latest pull-request workflow screenshot supplied for this review shows **Success** for all three jobs: `scientific-models`, `conceptual-gds`, and `full-vector-waveguide`. The displayed run duration is 8m 10s and GitHub reports two artifacts. This closes the previously pending higher-order MPB survey for that workflow run. Use the Actions page for the authoritative run record and downloadable artifacts:
+The dependency-upgrade baseline immediately before this documentation/provenance update is main commit `fc03375484190eda6bb1e50d04472db1290de3fd`. Its [post-merge GitHub Actions run 51801781076](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/51801781076) completed successfully with **8 of 8 jobs passed**. See the [workflow history](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml) for newer runs associated with this update.
 
-- [Verify workflow history](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/workflows/verify.yml)
-- [Open the review pull request](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/pull/1)
+A successful workflow verifies the committed software checks, configured numerical screens and their declared legacy/reference inputs. It does not turn synthetic assumptions into measured device performance, validate a physical TRIFLECT stack, demonstrate remote spin entanglement or authorize fabrication.
 
-A successful workflow verifies the committed software checks and the stated legacy-geometry waveguide screen. It does not turn synthetic gate assumptions into measured device performance, validate a physical TRIFLECT stack, or authorize fabrication. The virtual CNOT benchmark remains illustrative; the physical-input and foundry-release gates remain closed.
-
+The [parameter provenance register](docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md) is the current index for high-impact targets, assumptions, synthetic scenario values, derived quantities and literature-only benchmarks. The accompanying validator checks source-value consistency and that unsupplied material inputs remain `UNKNOWN` and blank.
 
 ## Five priority development milestones
 
-The following five milestones define the next evidence-driven development phase. They are roadmap targets, not claims that the physical work has already been completed. Each milestone must use reviewed, traceable inputs and preserve the distinction between synthetic software tests and device-specific evidence.
+The following milestones define the next evidence-driven development phase. They are roadmap targets, not claims that physical work has been completed. The first priority is sample-specific single-node evidence; the two-node protocol and fabrication review remain downstream gates.
 
-1. **Complete the two-SnV-node conditional quantum-state calculation.** Freeze the physical protocol and provide reviewed spin/photon initial states, SnV optical selection rules, photon wavepackets, interferometer/optical unitary, detector POVMs, accepted herald patterns, feed-forward corrections, timing and calibrated noise. Report conditional density matrices, heralding probability, Bell-state fidelity, concurrence/negativity, uncertainty and numerical checks.
-2. **Feed reviewed SnV device parameters into the v8.8 gate-fidelity engine.** Establish a traceable parameter package covering the target native gate/unitary, gate duration, measured T1/T2, control calibration, crosstalk, leakage and uncertainty/correlation. Validate the resulting CPTP channel and report process fidelity, average gate fidelity, leakage-adjusted metrics and a non-double-counted error budget. The illustrative virtual CNOT benchmark is not a substitute for these inputs.
-3. **Run the 3-D diamond cavity and diamond-to-SiN transfer solvers with actual geometries and traceable material inputs.** Supply dimensioned, reviewed geometries, stack/bonding details, SnV position/orientation, wavelength- and temperature-appropriate optical constants, source/sample provenance, and convergence plans. Report cavity resonance/Q/mode volume/emitter overlap/Purcell estimate and transfer S-parameters/power balance/alignment sensitivity. Extend solver physics if the actual stack requires dispersion, absorption, substrate leakage or anisotropy.
-4. **Validate the AlN actuator model with material-specific and cryogenic parameters.** Obtain crystal orientation and device-frame piezoelectric, elastic, dielectric and photoelastic tensors at the operating temperature, plus electrode geometry, mechanical constraints, drive conditions and thermal boundary conditions. Validate against independent material/device measurements and report strain, displacement, optical shift, uncertainty and model limitations.
-5. **Produce a true physical GDS and complete fabrication-rule verification.** Select the foundry/process and obtain its authorized PDK, layer map, design rules and process constraints. Create layout from reviewed physical dimensions, run the foundry-approved DRC and LVS flows plus relevant reliability checks, resolve violations, and obtain documented design/foundry approval. Conceptual GDS and evidence-hash validation are not physical mask sign-off.
+1. **Maintain a traceable scientific input baseline.** Keep every high-impact parameter linked to an authoritative source, evidence class, applicability limit and replacement requirement. The [parameter provenance register](docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md) and its CI validator provide the starting contract.
+2. **Complete sample-specific single-node mechanism validation.** For one identified sample, establish the evidence chain from measured motion and cavity-resonance response through phase-referenced spin-dependent reflection and heralded spin-photon process characterization. Use the [single-node execution plan](docs/TRIFLECT_SINGLE_NODE_EXPERIMENT_EXECUTION_PLAN_V0_1.md); qualified facility personnel and independent reviewers own physical acquisition and evidence sign-off.
+3. **Freeze the two-node spin-photon protocol.** Define the spin basis, optical encoding/unitary, temporal modes, detector POVMs and accepted outcomes, feed-forward, timing and noise channels. Keep it separate from the local controlled-reflection gate benchmark.
+4. **Validate the two-node model with reviewed inputs.** Replace synthetic source, indistinguishability, memory, transfer and detector assumptions with traceable inputs before making device-specific predictions. Report conditional state, herald probability, fidelity/witness and uncertainty as separate metrics.
+5. **Evaluate fabrication readiness only after evidence review.** Select a process/PDK, establish reviewed physical geometry and materials, and obtain formal design-rule, verification and partner approvals. Conceptual GDS and software CI are not a fabrication release.
 
 ### Milestone exit criteria
 
