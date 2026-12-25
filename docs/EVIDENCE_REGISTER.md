@@ -38,6 +38,16 @@
 
 **Material-source provenance:** [material reference register](../config/material_reference_sources.csv) and [sourcing guide](MATERIAL_PROPERTY_SOURCING.md).
 
+## Current verification and parameter provenance — 25 December 2026
+
+The dependency-upgrade baseline immediately before the current documentation/provenance update was main commit `fc03375484190eda6bb1e50d04472db1290de3fd`. [Post-merge Actions run 51801781076](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/51801781076) completed successfully with all eight jobs passed. This confirms software checks only; it does not establish physical device performance.
+
+The prioritized [parameter provenance register](PARAMETER_PROVENANCE_REGISTER_V0_1.md) indexes 54 high-impact values across project targets, analyst assumptions, derived values, synthetic virtual scenarios and literature-only references. The source-pointer validator checks that registered values match their configuration fields and that the five material-property template rows remain `UNKNOWN` with measurement fields blank.
+
+The project-level target (619 nm and 2–4 K), legacy waveguide/DBR inputs, product-only 70% diamond-to-SiN link-budget factor, integrated virtual AlN/SnV/quantum parameters and the external literature benchmarks retain separate evidence classifications. In particular, the 70% transfer factor is not a transfer-solver result; the integrated Bell-state and gate metrics remain virtual outputs from synthetic inputs.
+
+No physical measurement or review status is promoted by this update. The seven physical-characterization packages remain `NOT_MEASURED`, and all physical solver and fabrication authorization gates remain closed.
+
 ## Status rules
 
 - **Proposed:** documented concept without a corresponding model or measurement.

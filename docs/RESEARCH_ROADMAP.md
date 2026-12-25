@@ -16,18 +16,22 @@ No future milestone below is claimed as complete. Each gate requires evidence be
 | G9 | Remote spin correlation | Conditional-state tomography or entanglement witness, fidelity and uncertainty | Entanglement experimentally supported and independently reviewed |
 | G10 | Integration review | Process-specific layout, DRC/LVS, thermal/magnetic packaging and reliability | Qualified process partner reviews the package |
 
-## Next recommended milestone
+## Current recommended milestone — single-node evidence preparation
 
-Do not attempt a single giant chip simulation. First obtain a reliable full-vector SiN waveguide solution and a realistic DBR spectrum. In parallel, freeze the SnV transition and nanobeam geometry needed for the cavity model. These establish credible optical inputs for the cavity and transfer simulations.
+The immediate scientific priority is the sample-specific single-node mechanism, not a larger integrated simulation. The software now has an ordered execution plan, blank CSV starters, raw-export ingestion, sample-custody/calibration handoff, source linkage and uncertainty-aware analysis. The next meaningful progress requires an appropriately equipped partner facility and qualified collaborators to provide and independently review traceable evidence for one identified sample.
 
-## First practical sequence
+The [parameter provenance register](PARAMETER_PROVENANCE_REGISTER_V0_1.md) should be used alongside the experiment plan to decide which inputs can be treated as project targets, external literature references, model assumptions or synthetic scenarios. Do not copy literature values into device-specific solver configurations without an applicability review.
 
-1. Complete the three configuration templates with sourced inputs and geometry.
-2. Run full-vector waveguide mode analysis at 619 nm and relevant polarisations.
-3. Replace constant-index DBR values with sourced complex dispersive n,k and rerun angle/polarisation sweeps.
-4. Run the SnV nanobeam cavity only after the full geometry and emitter placement are available.
-5. Model the diamond-to-SiN interface using the same frozen geometry and actual gap/taper.
-6. Derive the spin-photon protocol before building a QuTiP state-evolution model.
+## First evidence-driven sequence
+
+1. **Maintain the parameter baseline.** Keep high-impact model inputs linked to their authoritative configuration fields, evidence class, units, operating context, limitations and replacement evidence. Run the provenance validator as part of CI.
+2. **Establish sample and collaborator readiness.** A qualified facility and technical leads define sample identity, custody, data ownership, calibration records, and independent review responsibilities. The software plan does not provide instrument operating procedures.
+3. **Review the single-node data contract.** Use the [single-node execution plan](TRIFLECT_SINGLE_NODE_EXPERIMENT_EXECUTION_PLAN_V0_1.md), blank starter files, ingestion manifest, custody/calibration handoff and analysis contract. Preserve original facility exports and their provenance.
+4. **Obtain and review sample-specific evidence.** The single-node milestone concerns motion, cavity-resonance response, spin-dependent complex reflection and heralded spin-photon process characterization. Physical acquisition and instrument work belong to qualified personnel at an appropriately equipped facility.
+5. **Only then freeze the two-node protocol.** Use reviewed single-node parameters to define spin/photon states, temporal modes, optical unitary, detector outcomes, feed-forward, timing and noise. Keep local gate metrics distinct from remote Bell-state metrics.
+6. **Defer fabrication readiness.** Process selection, physical GDS, foundry DRC/LVS and sign-off remain separate gates after the geometry/material/evidence package is complete.
+
+The CSV starters and material-property templates remain intentionally blank. A passing validator confirms schema/provenance consistency only; it does not certify a measurement, model completeness or process readiness.
 
 ## Data integrity
 
