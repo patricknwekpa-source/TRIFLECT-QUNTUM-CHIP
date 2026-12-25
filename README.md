@@ -352,7 +352,7 @@ python tests/verify_next_stage_input_gates.py
 6. Replace ideal DBR constants with traceable dispersive complex optical data and measured coating thicknesses.
 7. Select a process/PDK and complete a real mask layout, official DRC/LVS and packaging/cryogenic engineering review.
 
-The detailed status is in [the repository audit](docs/REPOSITORY_AUDIT_2026-12-19.md), [simulation upgrade plan](docs/SIMULATION_UPGRADE_PLAN.md), and [evidence register](docs/EVIDENCE_REGISTER.md).
+The detailed status is in the [implementation and validation register](docs/IMPLEMENTATION_AND_VALIDATION_STATUS.md), [research roadmap](docs/RESEARCH_ROADMAP.md), and [evidence register](docs/EVIDENCE_REGISTER.md). The [parameter provenance register](docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md) tracks high-impact inputs and their evidence classes.
 
 ## Pre-fabrication virtual design platform
 
