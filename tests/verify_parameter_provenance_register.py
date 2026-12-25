@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import copy
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from tools.validate_parameter_provenance_register import (
     REGISTER_PATH,
@@ -12,9 +16,6 @@ from tools.validate_parameter_provenance_register import (
     validate_register,
     validate_register_data,
 )
-
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def expect_rejected(label: str, register: dict) -> None:
