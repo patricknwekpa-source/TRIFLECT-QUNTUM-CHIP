@@ -1,0 +1,17 @@
+{
+  "schema_version": "TRIFLECT_SINGLE_NODE_MEASUREMENT_HANDOFF_V0_1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "sample_id": null,
+  "sample_custody_record_path": null,
+  "sample_custody_record_sha256": null,
+  "ingestion_manifest_path": "config/single_node_data_ingestion_v0_1.json",
+  "ingestion_manifest_sha256": null,
+  "datasets": {
+    "snv_spectroscopy": null,
+    "cavity_resonance_sweep": null,
+    "spin_resolved_reflection": null,
+    "motion_trace": null,
+    "process_tomography_counts": null
+  },
+  "notes": "Template only. A complete handoff requires a same-sample custody record, the hash of the ingestion manifest, instrument model/serial/software metadata, and an immutable calibration-record file plus SHA-256 for each dataset. Operator identifiers should be pseudonymous facility IDs; do not include personal contact details. PASS_HANDOFF_FOR_INDEPENDENT_REVIEW is not measurement approval or experimental readiness."
+}
