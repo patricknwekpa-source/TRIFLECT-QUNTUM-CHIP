@@ -9,6 +9,8 @@
 
 ## Component-specific input templates
 
+- `parameter_provenance_register_v0_1.json`: prioritized index of important design targets, analyst assumptions, derived values, synthetic scenarios and literature-only benchmarks. Run `python tools/validate_parameter_provenance_register.py` to check source-value consistency and ensure material-property rows remain UNKNOWN and blank. See [the provenance register guide](../docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md).
+
 - `material_properties_template.csv`: traceable n/k and material-tensor values, measurement conditions and uncertainty.
 - `geometry_parameters_template.csv`: dimensioned device geometry and tolerance/provenance.
 - `fabrication_parameters_template.json`: process/PDK, approved layer map and review gates.
