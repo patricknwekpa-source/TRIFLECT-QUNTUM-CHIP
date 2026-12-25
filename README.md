@@ -436,6 +436,11 @@ The current priority is to validate the distinctive physical chain on one identi
 - [Single-node validation protocol and evidence contract](docs/SINGLE_NODE_DISTINCTIVE_MECHANISM_VALIDATION.md)
 - [External research-partner brief](docs/SINGLE_NODE_EXTERNAL_RESEARCH_PARTNER_BRIEF.md)
 - [Fail-closed input template](config/single_node_validation_template.json)
+- [Staged single-node experiment execution plan](docs/TRIFLECT_SINGLE_NODE_EXPERIMENT_EXECUTION_PLAN_V0_1.md)
+- [Machine-readable execution plan](config/single_node_experiment_plan_v0_1.json)
+- [Header-only single-node CSV starter pack](data/physical_characterization/templates/single_node/README.md)
+- [Raw-export ingestion and sample-custody/calibration handoff](docs/SINGLE_NODE_MEASUREMENT_HANDOFF_V0_1.md)
+- [Uncertainty-aware single-node analysis](docs/SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1.md)
 - [External SnV experimental benchmarks (not TRIFLECT measurements)](config/literature_benchmarks/snv_cavity_experimental_benchmarks.json)
 
-The package checks raw-data SHA-256 hashes, same-sample provenance, two independent reviewers from distinct affiliations, measured motion/resonance/phase-referenced spin reflection, and bootstrap uncertainty for outcome-resolved process tomography. The current repository still has no TRIFLECT raw cryogenic dataset or independent review records, so its experimental validation status remains **BLOCKED — NOT MEASURED**. Synthetic CI fixtures validate software only.
+The package checks raw-data SHA-256 hashes, same-sample provenance, two independent reviewers from distinct affiliations, measured motion/resonance/phase-referenced spin reflection, and bootstrap uncertainty for outcome-resolved process tomography. The current repository still has no TRIFLECT raw cryogenic dataset or independent review records, so its experimental validation status remains **BLOCKED — NOT MEASURED**. Synthetic CI fixtures validate software only. The execution plan sequences the seven measurement packages and distinguishes raw-export ingestion, custody/calibration handoff, source linkage, and downstream analysis. Its five CSV starters are header-only and match the single-node validation contract; the plan adds no sample data or authorization.
