@@ -1,5 +1,7 @@
 # Documentation index
 
+- [TRIFLECT single-node collaborator evidence package v0.1](SINGLE_NODE_COLLABORATOR_EVIDENCE_PACKAGE_V0_1.md): consolidated partner-facing evidence inventory, sample/data handoff sequence, review requirements, status semantics and validation commands. The bundle remains template-only.
+
 - [TRIFLECT parameter provenance register v0.1](PARAMETER_PROVENANCE_REGISTER_V0_1.md): prioritized parameter classifications, source pointers, limitations and unknown device inputs.
 
 - [Visible SiN PDK candidate comparison — 22 December 2026](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md): compare public visible-SiN options against the 619 nm target and distinguish open access from explicit file licensing.

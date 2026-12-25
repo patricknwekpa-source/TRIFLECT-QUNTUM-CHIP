@@ -1,5 +1,9 @@
 # External research-partner brief — TRIFLECT single-node validation
 
+**Start here:** [TRIFLECT single-node collaborator evidence package v0.1](SINGLE_NODE_COLLABORATOR_EVIDENCE_PACKAGE_V0_1.md) consolidates the handoff inventory, blank data templates, validation order, independent-review expectations and current evidence boundaries.
+
+**Current status:** planning and schema package only. The tracked physical-characterisation intake remains NOT_MEASURED; no sample-specific TRIFLECT measurements are supplied.
+
 ## Collaboration objective
 
 TRIFLECT proposes a motion-controlled, spin-selective SnV–cavity reflection interface. The priority question is not whether a numerical gate benchmark can be produced from assumed parameters. It is whether the complete physical chain can be measured on one identified cryogenic device:
