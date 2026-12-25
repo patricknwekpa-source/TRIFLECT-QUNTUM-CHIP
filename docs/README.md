@@ -1,5 +1,7 @@
 # Documentation index
 
+- [TRIFLECT parameter provenance register v0.1](PARAMETER_PROVENANCE_REGISTER_V0_1.md): prioritized parameter classifications, source pointers, limitations and unknown device inputs.
+
 - [Visible SiN PDK candidate comparison — 22 December 2026](VISIBLE_SIN_PDK_CANDIDATE_COMPARISON_2026-12-22.md): compare public visible-SiN options against the 619 nm target and distinguish open access from explicit file licensing.
 
 - [CORNERSTONE SiN200 upstream source audit — 22 December 2026](SIN200_SOURCE_AUDIT_2026-12-22.md): frozen source files, layer semantics, physical stack, pre-DRC limitations, material-data and licensing blockers.
