@@ -33,7 +33,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         source = root / "snv_spectroscopy.csv"
-        source.write_text("frequency_offset_MHz,signal_counts,signal_std_counts\\n0,1,0.1\\n", encoding="utf-8")
+        source.write_text("frequency_offset_MHz,signal_counts,signal_std_counts\n0,1,0.1\n", encoding="utf-8")
         source_hash = sha256_file(source)
         handoff_report = {
             "status": "PASS_HANDOFF_FOR_INDEPENDENT_REVIEW",
