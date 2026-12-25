@@ -1,7 +1,16 @@
-# TRIFLECT v0.5 — Implementation and Validation Status
+# TRIFLECT — Implementation and Validation Status
 
-**Status date:** 2026-12-21  
+**Status date:** 2026-12-25  
 **Branch:** `main`
+
+## Verified software baseline before this documentation/provenance update
+
+The verified main baseline for this update is commit `fc03375484190eda6bb1e50d04472db1290de3fd`. The dependency refresh in PR #34 is merged, and [post-merge workflow run 51801781076](https://github.com/patricknwekpa-source/TRIFLECT-QUNTUM-CHIP/actions/runs/51801781076) passed all eight configured jobs. This verifies repository software and numerical regression checks; it is not a physical experiment or a validation of a fabricated TRIFLECT device.
+
+The new [parameter provenance register v0.1](PARAMETER_PROVENANCE_REGISTER_V0_1.md) indexes 54 high-impact inputs by exact source-config JSON Pointer, classification, operating context and replacement/review requirement. Its validator detects source-value drift and requires the material-property intake rows to remain `UNKNOWN` and blank until traceable device/process evidence is available.
+
+No sample measurements, device-specific solver results, independent measurement reviews or fabrication authorizations are added by the provenance update. The seven physical-characterization packages remain `NOT_MEASURED`; physical solvers and fabrication release remain fail-closed.
+
 
 This register separates software capability from device-level validation. A model being present and passing automated tests does not establish that its inputs describe a fabricated device or that its outputs are experimentally achieved.
 
@@ -72,7 +81,7 @@ See also:
 - [Controlled-reflection gate model](LAYER2_CONTROLLED_REFLECTION_GATE.md)
 - [Heralded gate characterization](TRIFLECT_HERALDED_GATE_FIDELITY.md)
 - [Decision log](DECISION_LOG.md)
-- [Engineering input register](../config/engineering_input_register_template.csv)
+- [Parameter provenance register v0.1](PARAMETER_PROVENANCE_REGISTER_V0_1.md) and [machine-readable source-pointer register](../config/parameter_provenance_register_v0_1.json)
 
 ## Research-benchmarked reference design v0.1 (literature-only)
 
