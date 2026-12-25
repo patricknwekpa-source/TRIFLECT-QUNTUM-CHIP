@@ -379,6 +379,18 @@ jobs:
           python tests/verify_layer2_motion_cavity_reflection.py
           python tests/verify_triflect_heralded_gate_fidelity.py
           python tests/verify_single_node_validation.py
+      - name: Compile and run single-node physical-evidence linkage gate
+        run: |
+          python -m py_compile tools/validate_single_node_evidence_linkage.py tests/verify_single_node_evidence_linkage.py
+          python tools/validate_single_node_evidence_linkage.py --expect-blocked --output build/single_node_readiness/readiness.json
+          python tests/verify_single_node_evidence_linkage.py
+      - name: Upload single-node evidence-readiness report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triflect-single-node-readiness-${{ github.sha }}
+          path: build/single_node_readiness/readiness.json
+          if-no-files-found: error
+          retention-days: 30
 
   design-intent-package:
     runs-on: ubuntu-latest
