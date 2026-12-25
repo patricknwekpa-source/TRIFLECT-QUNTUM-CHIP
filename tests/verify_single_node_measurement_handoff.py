@@ -11,7 +11,15 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
-from tools.validate_single_node_measurement_handoff import DATASETS, validate_handoff
+from tools.validate_single_node_measurement_handoff import DATASETS, HandoffError, validate_handoff
+
+
+def is_blocked(config, root):
+    try:
+      report=validate_handoff(config,root)
+    except HandoffError:
+      return True
+    return report.get("status")=="BLOCKED"
 
 
 def sha(path:Path)->str:
@@ -88,24 +96,24 @@ def main()->int:
     assert original_hashes=={name:sha(root/(name+".csv")) for name in DATASETS}
 
     bad=copy.deepcopy(handoff); bad["sample_id"]="OTHER-SAMPLE"
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
     bad=copy.deepcopy(handoff); bad["sample_custody_record_sha256"]="0"*64
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
     bad=copy.deepcopy(handoff); bad["datasets"]["snv_spectroscopy"]["calibration_record_sha256"]="0"*64
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
     bad=copy.deepcopy(handoff); bad["datasets"]["motion_trace"]["instrument_serial_id"]=""
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
     bad=copy.deepcopy(handoff); bad["datasets"]["process_tomography_counts"]["calibration_id"]="WRONG-CAL-ID"
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
     bad=copy.deepcopy(handoff); bad["status"]="INCOMPLETE_NOT_AUTHORIZED"
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
 
     future_cal=copy.deepcopy(ingestion)
     future_cal["datasets"]["cavity_resonance_sweep"]["calibration"]["calibration_date"]="2027-01-01"
     future_path=root/"future-calibration.json"; future_path.write_text(json.dumps(future_cal),encoding="utf-8")
     bad=copy.deepcopy(handoff)
     bad["ingestion_manifest_path"]=future_path.name; bad["ingestion_manifest_sha256"]=sha(future_path)
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
 
     shared_raw=root/"shared-raw.csv"
     with shared_raw.open("w",newline="",encoding="utf-8") as stream:
@@ -118,7 +126,7 @@ def main()->int:
     duplicate_path=root/"duplicate-raw.json"; duplicate_path.write_text(json.dumps(duplicate),encoding="utf-8")
     bad=copy.deepcopy(handoff)
     bad["ingestion_manifest_path"]=duplicate_path.name; bad["ingestion_manifest_sha256"]=sha(duplicate_path)
-    assert validate_handoff(bad,root)["status"]=="BLOCKED"
+    assert is_blocked(bad,root)
 
   print("PASS: complete synthetic provenance envelope links custody, ingestion and calibration hashes.")
   print("PASS: sample mismatch, bad hashes, missing instrument metadata, calibration-ID mismatch, future calibration dates and reused raw files block.")
