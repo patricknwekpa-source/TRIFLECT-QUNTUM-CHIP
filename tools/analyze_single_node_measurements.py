@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DEFAULT_CONFIG = ROOT / "config" / "single_node_measurement_analysis_v0_1.json"
 DEFAULT_LINKAGE = ROOT / "config" / "single_node_evidence_linkage_v0_1.json"
 DEFAULT_OUTPUT = ROOT / "results" / "single_node_measurement_analysis"
@@ -526,6 +529,8 @@ def run_analysis(
     if spectroscopy_package.get("status") != "MEASURED" or spectroscopy_package.get("sample_id") != sample_id:
         raise MeasurementAnalysisError("Cryogenic SnV spectroscopy package must be MEASURED for the same sample.")
     records = spectroscopy_package.get("raw_data_files")
+    if not isinstance(records, list):
+        raise MeasurementAnalysisError("SnV spectroscopy package raw_data_files must be a list.")
     matching = [r for r in records if isinstance(r, dict) and r.get("dataset_id") == dataset_id]
     if len(matching) != 1:
         raise MeasurementAnalysisError("The SnV spectroscopy dataset ID must resolve to exactly one intake raw-data record.")
