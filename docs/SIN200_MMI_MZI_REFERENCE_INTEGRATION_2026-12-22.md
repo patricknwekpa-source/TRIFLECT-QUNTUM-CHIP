@@ -16,12 +16,12 @@ Root repository licence: MIT.
 |---|---|---|
 | 2×2 MMI reference GDS | tests/gds_ref_sin200/mmi2x2_n638.gds | 742230760ca7f651dd4f545af0e1dbeda6938d5e |
 | MZI reference GDS | tests/gds_ref_sin200/mzi_n638.gds | 1a2e4877faf173efac633cda65c6d8224fabc3013e |
-| 2×2 MMI settings | tests/test_settings_mmi2x2_n638_.yml | cedb2e369dcc5f56469b91ea2d15c0cb938af16d |
-| MZI settings | tests/test_settings_mzi_n638_.yml | c83dbc7d4b2ecae2b67ce78ee06b9900e435c447 |
-| MZI netlist | tests/test_netlists_mzi_n638_.yml | ad92f1e4ea65a61e1b6c366c6c34fc265e64a853 |
+| 2×2 MMI settings | tests/test_sin200/test_settings_mmi2x2_n638_.yml | cedb2e369dcc5f56469b91ea2d15c0cb938af16d |
+| MZI settings | tests/test_sin200/test_settings_mzi_n638_.yml | c83dbc7d4b2ecae2b67ce78ee06b9900e435c447 |
+| MZI netlist | tests/test_sin200/test_netlists_mzi_n638_.yml | ad92f1e4ea65a61e1b6c366c6c34fc265e64a853 |
 | SiN200 component recipe | cspdk/sin200/cells.py | d635d2e026dadca1e8bda5fb385ed12e25241bab |
 
-All references are downloaded temporarily at test time and verified against their Git blob identifiers. The GDS binaries are not committed to TRIFLECT.
+All references are downloaded temporarily from `raw.githubusercontent.com` using URLs pinned to the exact upstream commit. The verifier checks both the Git blob SHA-1 and exact byte size for every file; negative tests reject unpinned URLs, missing sizes and the rate-limited GitHub REST blob transport. The GDS binaries are not committed to TRIFLECT.
 
 ## Source-derived MMI checks
 
