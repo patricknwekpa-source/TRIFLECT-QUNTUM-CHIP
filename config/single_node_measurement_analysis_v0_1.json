@@ -1,0 +1,11 @@
+{
+  "schema_version": "TRIFLECT_SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "sample_id": null,
+  "linkage_manifest_sha256": null,
+  "snv_spectroscopy_dataset_id": null,
+  "snv_spectroscopy_sha256": null,
+  "monte_carlo_samples": 10000,
+  "random_seed": 20261225,
+  "notes": "Template only. The SnV spectroscopy dataset ID and SHA-256 must resolve to one raw_data_files entry in the measured cryogenic_snv_spectroscopy package. The tool also requires the full source-linkage gate and the existing reviewed single-node evidence validator to pass. SnV CSV columns: frequency_offset_MHz, signal_counts, signal_std_counts. This workflow reads raw files without modification and does not promote intake statuses or authorize device solvers, masks, fabrication or two-node claims."
+}
