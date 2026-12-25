@@ -38,6 +38,11 @@ jobs:
           python tests/verify_sin200_candidate_design_rule_screen.py
       - name: Validate central design assumptions and input templates
         run: python tools/validate_project_inputs.py
+      - name: Validate parameter provenance register and UNKNOWN material inputs
+        run: |
+          python -m py_compile tools/validate_parameter_provenance_register.py tests/verify_parameter_provenance_register.py
+          python tools/validate_parameter_provenance_register.py
+          python tests/verify_parameter_provenance_register.py
       - name: Validate literature-benchmarked reference design and redraw inputs
         run: |
           python -m py_compile tools/validate_reference_design.py
