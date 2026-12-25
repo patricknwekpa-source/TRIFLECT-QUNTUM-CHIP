@@ -1,0 +1,115 @@
+{
+  "schema_version": "TRIFLECT_SINGLE_NODE_COLLABORATOR_EVIDENCE_PACKAGE_V0_1",
+  "status": "PREPARED_TEMPLATE_ONLY",
+  "classification": "DOCUMENTATION_AND_EMPTY_TEMPLATES_NOT_DEVICE_MEASUREMENTS",
+  "not_device_measurements": true,
+  "scope": {
+    "primary_question": "For one identified sample, relate measured motion to cavity-resonance shift, spin-conditioned complex reflection, and a heralded spin-photon process.",
+    "validation_chain": [
+      "measured structural displacement",
+      "measured cavity-frequency response",
+      "probe-minus-cavity detuning",
+      "spin-dependent phase-referenced complex reflection",
+      "heralded spin-photon process"
+    ],
+    "system_objective": "Heralded remote spin-spin entanglement between two SnV centres using two-photon interference.",
+    "remote_entanglement_demonstrated": false,
+    "physical_measurements_present": false,
+    "physical_solver_authorized": false,
+    "fabrication_authorized": false,
+    "target_conditions": {
+      "wavelength_nm": 619,
+      "temperature_K_range": [2, 4],
+      "classification": "PROJECT_TARGETS_ONLY_NOT_SAMPLE_MEASUREMENTS"
+    }
+  },
+  "physical_characterization_package_ids": [
+    "cryogenic_snv_spectroscopy",
+    "sem_afm_fib_morphology",
+    "stack_and_interface_cross_section",
+    "optical_constants_vs_wavelength_and_temperature",
+    "dbr_witness_coupon",
+    "optical_port_and_power_calibration",
+    "aln_film_and_actuator_characterization"
+  ],
+  "raw_export_ingestion_dataset_ids": [
+    "snv_spectroscopy",
+    "cavity_resonance_sweep",
+    "spin_resolved_reflection",
+    "motion_trace",
+    "process_tomography_counts"
+  ],
+  "single_node_starter_templates": {
+    "motion_trace": "data/physical_characterization/templates/single_node/motion_trace_TEMPLATE.csv",
+    "cavity_resonance_sweep": "data/physical_characterization/templates/single_node/cavity_resonance_sweep_TEMPLATE.csv",
+    "spin_resolved_reflection": "data/physical_characterization/templates/single_node/spin_resolved_reflection_TEMPLATE.csv",
+    "process_tomography_counts": "data/physical_characterization/templates/single_node/process_tomography_counts_TEMPLATE.csv",
+    "process_tomography_bootstrap": "data/physical_characterization/templates/single_node/process_tomography_bootstrap_TEMPLATE.csv"
+  },
+  "required_artifacts": [
+    "docs/SINGLE_NODE_COLLABORATOR_EVIDENCE_PACKAGE_V0_1.md",
+    "docs/SINGLE_NODE_EXTERNAL_RESEARCH_PARTNER_BRIEF.md",
+    "docs/TRIFLECT_SINGLE_NODE_EXPERIMENT_EXECUTION_PLAN_V0_1.md",
+    "docs/SINGLE_NODE_DISTINCTIVE_MECHANISM_VALIDATION.md",
+    "docs/SINGLE_NODE_DATA_INGESTION_QA_V0_1.md",
+    "docs/SINGLE_NODE_MEASUREMENT_HANDOFF_V0_1.md",
+    "docs/SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1.md",
+    "docs/PARAMETER_PROVENANCE_REGISTER_V0_1.md",
+    "config/sample_custody_record_template_v0_1.json",
+    "config/single_node_validation_template.json",
+    "config/single_node_data_ingestion_v0_1.json",
+    "config/single_node_evidence_linkage_v0_1.json",
+    "config/single_node_measurement_handoff_v0_1.json",
+    "config/single_node_measurement_analysis_v0_1.json",
+    "data/physical_characterization/intake_v0_1.json",
+    "data/physical_characterization/templates/single_node/README.md",
+    "data/experimental_datasets/manifest_template.json",
+    "tools/validate_single_node_data_ingestion.py",
+    "tools/validate_single_node_measurement_handoff.py",
+    "tools/validate_single_node_evidence_linkage.py",
+    "tools/validate_single_node_package.py",
+    "tools/analyze_single_node_measurements.py",
+    "tests/verify_single_node_data_ingestion.py",
+    "tests/verify_single_node_measurement_handoff.py",
+    "tests/verify_single_node_evidence_linkage.py",
+    "tests/verify_single_node_validation.py",
+    "tests/verify_single_node_measurement_analysis.py"
+  ],
+  "required_incomplete_configuration_statuses": {
+    "config/single_node_validation_template.json": "INCOMPLETE_NOT_AUTHORIZED",
+    "config/single_node_data_ingestion_v0_1.json": "INCOMPLETE_NOT_AUTHORIZED",
+    "config/single_node_evidence_linkage_v0_1.json": "INCOMPLETE_NOT_AUTHORIZED",
+    "config/single_node_measurement_handoff_v0_1.json": "INCOMPLETE_NOT_AUTHORIZED",
+    "config/single_node_measurement_analysis_v0_1.json": "INCOMPLETE_NOT_AUTHORIZED"
+  },
+  "review_requirements": {
+    "minimum_independent_reviewers": 2,
+    "distinct_affiliations_required": true,
+    "independent_of_data_generation": true,
+    "required_scopes": [
+      "sample_identity_and_provenance",
+      "physical_and_cavity_qed_inputs",
+      "motion_to_detuning_sign_and_uncertainty",
+      "complex_reflection_phase_and_calibration",
+      "process_reconstruction_and_leakage",
+      "bootstrap_and_uncertainty_budget"
+    ],
+    "repository_identity_policy": "Use role identifiers; keep personal contact details and access-controlled records outside public repository files."
+  },
+  "validation_commands": [
+    "python tools/validate_single_node_collaborator_evidence_package.py",
+    "python tests/verify_single_node_collaborator_evidence_package.py",
+    "python tools/validate_single_node_data_ingestion.py --expect-blocked",
+    "python tools/validate_single_node_measurement_handoff.py --expect-blocked",
+    "python tools/validate_single_node_evidence_linkage.py --expect-blocked",
+    "python tools/validate_single_node_package.py --expect-blocked",
+    "python tools/analyze_single_node_measurements.py --expect-blocked"
+  ],
+  "interpretation_limits": [
+    "The 619 nm and 2-4 K settings are project targets, not sample-measured conditions.",
+    "The inventory pass means the documentation and blank-template bundle is internally consistent; it is not measurement approval.",
+    "Synthetic regression fixtures are not physical data and must not be classified as measured TRIFLECT evidence.",
+    "PASS_QC_FOR_REVIEW, PASS_HANDOFF_FOR_INDEPENDENT_REVIEW, PASS_SOURCE_LINKAGE, SINGLE_NODE_EVIDENCE_PACKAGE_VALIDATED, and ANALYSIS_COMPLETE_PENDING_QUALIFIED_REVIEW do not authorize solvers or fabrication and do not establish remote entanglement.",
+    "Physical measurements and specialist facility work require qualified personnel; physical-solver and fabrication gates remain independently controlled."
+  ]
+}
