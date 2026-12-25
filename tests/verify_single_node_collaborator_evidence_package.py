@@ -5,13 +5,17 @@ from __future__ import annotations
 import copy
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from tools.validate_single_node_collaborator_evidence_package import (
     DEFAULT_MANIFEST,
-    ROOT,
     CollaboratorPackageError,
     validate_package,
 )
