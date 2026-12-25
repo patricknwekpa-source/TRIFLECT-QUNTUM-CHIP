@@ -376,6 +376,11 @@ jobs:
         run: |
           python -m py_compile tests/verify_single_node_experiment_plan.py
           python tests/verify_single_node_experiment_plan.py
+      - name: Validate collaborator evidence-package inventory and blocked baseline
+        run: |
+          python -m py_compile tools/validate_single_node_collaborator_evidence_package.py tests/verify_single_node_collaborator_evidence_package.py
+          python tools/validate_single_node_collaborator_evidence_package.py
+          python tests/verify_single_node_collaborator_evidence_package.py
       - name: Compile the single-node evidence validator and regression suites
         run: |
           python -m py_compile tools/validate_single_node_package.py
