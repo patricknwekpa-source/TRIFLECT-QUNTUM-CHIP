@@ -1,0 +1,14 @@
+{
+  "schema_version": "TRIFLECT_SINGLE_NODE_DATA_INGESTION_V0_1",
+  "status": "INCOMPLETE_NOT_AUTHORIZED",
+  "sample_id": null,
+  "acquisition_batch_id": null,
+  "datasets": {
+    "snv_spectroscopy": null,
+    "cavity_resonance_sweep": null,
+    "spin_resolved_reflection": null,
+    "motion_trace": null,
+    "process_tomography_counts": null
+  },
+  "notes": "Template only. Each dataset record requires immutable CSV source path and SHA-256, unique dataset ID, same-sample identity, timezone-aware acquisition time, instrument/operator IDs, declared verified calibration metadata, and explicit column mappings with source and canonical units. No unit guessing. A PASS_QC_FOR_REVIEW report is not measurement approval, solver authorization, fabrication release or evidence of entanglement."
+}
