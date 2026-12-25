@@ -107,9 +107,14 @@ def main()->int:
     bad["ingestion_manifest_path"]=future_path.name; bad["ingestion_manifest_sha256"]=sha(future_path)
     assert validate_handoff(bad,root)["status"]=="BLOCKED"
 
+    shared_raw=root/"shared-raw.csv"
+    with shared_raw.open("w",newline="",encoding="utf-8") as stream:
+      writer=csv.DictWriter(stream,fieldnames=["x","y","u","t","v","d"])
+      writer.writeheader(); writer.writerow({"x":"1000","y":"100","u":"2","t":".1","v":".2","d":"3"})
     duplicate=copy.deepcopy(ingestion)
-    duplicate["datasets"]["motion_trace"]["source_path"]=duplicate["datasets"]["snv_spectroscopy"]["source_path"]
-    duplicate["datasets"]["motion_trace"]["source_sha256"]=duplicate["datasets"]["snv_spectroscopy"]["source_sha256"]
+    for dataset in ("snv_spectroscopy","motion_trace"):
+      duplicate["datasets"][dataset]["source_path"]=shared_raw.name
+      duplicate["datasets"][dataset]["source_sha256"]=sha(shared_raw)
     duplicate_path=root/"duplicate-raw.json"; duplicate_path.write_text(json.dumps(duplicate),encoding="utf-8")
     bad=copy.deepcopy(handoff)
     bad["ingestion_manifest_path"]=duplicate_path.name; bad["ingestion_manifest_sha256"]=sha(duplicate_path)
