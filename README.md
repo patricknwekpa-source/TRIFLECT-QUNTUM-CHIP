@@ -81,6 +81,8 @@ The nominal-to-as-built transition is tracked in the [as-built stack gap registe
 
 The first experimental milestone is now specified in the [single-node experimental validation roadmap](docs/SINGLE_NODE_EXPERIMENTAL_VALIDATION_ROADMAP_V0_1.md). The [evidence-linkage template](config/single_node_evidence_linkage_v0_1.json) and [linkage validator](tools/validate_single_node_evidence_linkage.py) cross-check the sample identity and raw dataset IDs between the seven-package intake and the existing single-node package. The current blank templates remain blocked; no physical measurements or fabrication authorization are implied.
 
+The companion [single-node measurement-analysis pipeline](docs/SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1.md) consumes a raw SnV spectral scan from the measured, same-sample intake and the existing validated cavity/reflection evidence. It performs a weighted Lorentzian spectroscopy fit, a covariance-aware cavity-resonance sensitivity fit and spin-resolved complex-reflection diagnostics, then writes uncertainty summaries and SVG plots. It runs only after the sample-linkage and existing single-node evidence gates pass; the analysis template remains incomplete until physical data and review are supplied. The pipeline is a read-only analysis hand-off, not an instrument-control driver or physical-readiness authorization.
+
 **Original dimensioned reference redraws:**
 
 ![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)
