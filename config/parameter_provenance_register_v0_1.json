@@ -574,7 +574,9 @@
       "json_pointer": "/diamond_to_sin_transfer/reported_fdt_transfer_efficiency_zero_angle",
       "applicability": "Value reported for the cited paper's diamond QMC / SiN PIC geometry and FDTD model.",
       "limitations": "The published stack and geometry are not automatically equivalent to the TRIFLECT interface; not a TRIFLECT measurement.",
-      "replacement_or_review_requirement": "Use only after explicit geometry/stack and method applicability review; otherwise retain as external benchmark."
+      "replacement_or_review_requirement": "Use only after explicit geometry/stack and method applicability review; otherwise retain as external benchmark.",
+      "reference_id": "CHEN_2024_ARXIV_2402_18057",
+      "reference_url": "https://arxiv.org/abs/2402.18057"
     },
     {
       "0": "C",
@@ -612,7 +614,9 @@
       "json_pointer": "/diamond_to_sin_transfer/reported_estimated_transfer_efficiency_at_0p5_degree",
       "applicability": "Alignment estimate for the cited paper's interface.",
       "limitations": "Not a measured TRIFLECT transfer and not a value for this project's unreviewed stack.",
-      "replacement_or_review_requirement": "Use only as a literature comparison with its angle and geometry context preserved."
+      "replacement_or_review_requirement": "Use only as a literature comparison with its angle and geometry context preserved.",
+      "reference_id": "CHEN_2024_ARXIV_2402_18057",
+      "reference_url": "https://arxiv.org/abs/2402.18057"
     },
     {
       "0": "C",
@@ -650,7 +654,9 @@
       "json_pointer": "/snv_nanobeam_cavity/reported_design_simulation/quality_factor",
       "applicability": "Design-simulated Q reported by Chen et al. for their reference cavity.",
       "limitations": "Different geometry and modelling stage from a fabricated/packaged cavity; not a TRIFLECT Q value.",
-      "replacement_or_review_requirement": "Retain as a literature benchmark only; compare only after matching definitions and geometry."
+      "replacement_or_review_requirement": "Retain as a literature benchmark only; compare only after matching definitions and geometry.",
+      "reference_id": "CHEN_2024_ARXIV_2402_18057",
+      "reference_url": "https://arxiv.org/abs/2402.18057"
     },
     {
       "0": "C",
@@ -688,7 +694,9 @@
       "json_pointer": "/snv_nanobeam_cavity/reported_example_measurement/quality_factor",
       "applicability": "Representative fabricated channel reported at room temperature in the cited paper.",
       "limitations": "Not a measurement of a TRIFLECT cavity; the source context differs from the design-simulated Q.",
-      "replacement_or_review_requirement": "Retain temperature, device and measurement-stage context; do not assign to a TRIFLECT device."
+      "replacement_or_review_requirement": "Retain temperature, device and measurement-stage context; do not assign to a TRIFLECT device.",
+      "reference_id": "CHEN_2024_ARXIV_2402_18057",
+      "reference_url": "https://arxiv.org/abs/2402.18057"
     },
     {
       "0": "C",
@@ -726,7 +734,9 @@
       "json_pointer": "/snv_nanobeam_cavity/reported_example_measurement/quality_factor_uncertainty",
       "applicability": "Uncertainty accompanying the cited room-temperature example Q.",
       "limitations": "Not a TRIFLECT measurement uncertainty.",
-      "replacement_or_review_requirement": "Use only with the cited Q and its stated sample/temperature context."
+      "replacement_or_review_requirement": "Use only with the cited Q and its stated sample/temperature context.",
+      "reference_id": "CHEN_2024_ARXIV_2402_18057",
+      "reference_url": "https://arxiv.org/abs/2402.18057"
     },
     {
       "0": "W",
@@ -768,7 +778,9 @@
       "json_pointer": "/aln/elastic_piezoelectric_reference/piezoelectric_stress_C_per_m2/e31",
       "applicability": "Cited 6mm c-axis-oriented AlN thin-film coefficient set.",
       "limitations": "An extraction-method reference set; not independently measured TRIFLECT film data, and no project device-frame transform is established.",
-      "replacement_or_review_requirement": "Use only after orientation, polarity, process and temperature applicability review."
+      "replacement_or_review_requirement": "Use only after orientation, polarity, process and temperature applicability review.",
+      "reference_id": "WANG_2022_MICROMACHINES_13_513",
+      "reference_url": "https://doi.org/10.3390/mi13040513"
     },
     {
       "0": "W",
@@ -810,7 +822,9 @@
       "json_pointer": "/aln/elastic_piezoelectric_reference/piezoelectric_stress_C_per_m2/e33",
       "applicability": "Cited 6mm c-axis-oriented AlN thin-film coefficient set.",
       "limitations": "Not a TRIFLECT film certificate or cryogenic device-frame tensor.",
-      "replacement_or_review_requirement": "Use only after orientation, polarity, process and temperature applicability review."
+      "replacement_or_review_requirement": "Use only after orientation, polarity, process and temperature applicability review.",
+      "reference_id": "WANG_2022_MICROMACHINES_13_513",
+      "reference_url": "https://doi.org/10.3390/mi13040513"
     },
     {
       "0": "L",
@@ -845,7 +859,9 @@
       "json_pointer": "/aln/photoelastic_reference/compiled_photoelastic_coefficients/p11",
       "applicability": "Review compilation for 6mm AlN.",
       "limitations": "Not a temperature-resolved measurement on the TRIFLECT film.",
-      "replacement_or_review_requirement": "Use as literature context only; require source and coordinate review before any physical solver input."
+      "replacement_or_review_requirement": "Use as literature context only; require source and coordinate review before any physical solver input.",
+      "reference_id": "LIU_BRUCH_TANG_2023_AOP",
+      "reference_url": "https://doi.org/10.1364/AOP.479017"
     },
     {
       "0": "B",
@@ -891,7 +907,9 @@
       "json_pointer": "/remote_snv_photon_interference/reported_zero_delay_hom_visibility",
       "applicability": "External remote SnV two-photon interference benchmark.",
       "limitations": "Not a complete TRIFLECT spin-entanglement protocol and not a TRIFLECT measurement.",
-      "replacement_or_review_requirement": "Preserve source method, photon tuning, temporal mode and uncertainty context in comparisons."
+      "replacement_or_review_requirement": "Preserve source method, photon tuning, temporal mode and uncertainty context in comparisons.",
+      "reference_id": "BUSHMAKIN_2026_PRAPPLIED_26_044023",
+      "reference_url": "https://doi.org/10.1103/cgf7-dd1b"
     },
     {
       "0": "B",
@@ -937,7 +955,9 @@
       "json_pointer": "/remote_snv_photon_interference/reported_hom_visibility_uncertainty",
       "applicability": "Uncertainty accompanying the cited external HOM visibility.",
       "limitations": "Not a TRIFLECT uncertainty estimate.",
-      "replacement_or_review_requirement": "Use only with the cited result and method context."
+      "replacement_or_review_requirement": "Use only with the cited result and method context.",
+      "reference_id": "BUSHMAKIN_2026_PRAPPLIED_26_044023",
+      "reference_url": "https://doi.org/10.1103/cgf7-dd1b"
     },
     {
       "0": "B",
@@ -983,7 +1003,9 @@
       "json_pointer": "/remote_snv_photon_interference/reported_remote_stark_tuning_GHz",
       "applicability": "Remote spectral tuning benchmark reported by the cited study.",
       "limitations": "Not a TRIFLECT tuning range or actuator result.",
-      "replacement_or_review_requirement": "Retain the source device and tuning method context in any comparison."
+      "replacement_or_review_requirement": "Retain the source device and tuning method context in any comparison.",
+      "reference_id": "BUSHMAKIN_2026_PRAPPLIED_26_044023",
+      "reference_url": "https://doi.org/10.1103/cgf7-dd1b"
     }
   ],
   "missing_device_inputs": {
