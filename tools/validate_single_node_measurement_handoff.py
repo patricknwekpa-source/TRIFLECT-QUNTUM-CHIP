@@ -13,6 +13,11 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from tools.validate_single_node_data_ingestion import (
     DATASETS,
@@ -21,7 +26,6 @@ from tools.validate_single_node_data_ingestion import (
     safe_path,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "single_node_measurement_handoff_v0_1.json"
 
 
