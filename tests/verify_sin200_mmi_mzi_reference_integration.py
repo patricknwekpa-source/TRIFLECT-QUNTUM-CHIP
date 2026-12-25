@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import json
 import math
@@ -36,35 +35,20 @@ def git_blob_sha1(data: bytes) -> str:
 
 
 def fetch_reference(name: str, entry: dict, directory: Path) -> tuple[Path, dict]:
-    accept_header = (
-        "application/vnd.github+json"
-        if entry.get("transport") == "github_git_blob_api_json_base64"
-        else "application/octet-stream"
-    )
     request = Request(
         str(entry["raw_url"]),
         headers={
             "User-Agent": "TRIFLECT-SiN200-MMI-MZI-reference-verifier",
-            "Accept": accept_header,
+            "Accept": "application/octet-stream",
         },
     )
     try:
         with urlopen(request, timeout=45) as response:
-            payload = response.read((MAX_REFERENCE_BYTES * 2) + 65536)
+            payload = response.read(MAX_REFERENCE_BYTES + 1)
     except (HTTPError, URLError, TimeoutError) as exc:
         raise ReferenceTestError(f"Could not retrieve pinned {name} reference: {exc}") from exc
 
-    if entry.get("transport") == "github_git_blob_api_json_base64":
-        try:
-            blob_response = json.loads(payload.decode("utf-8"))
-            if blob_response.get("encoding") != "base64":
-                raise ValueError("GitHub blob API did not return base64 content.")
-            encoded = "".join(str(blob_response["content"]).split())
-            data = base64.b64decode(encoded, validate=True)
-        except (UnicodeDecodeError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
-            raise ReferenceTestError(f"Could not decode pinned {name} Git blob response: {exc}") from exc
-    else:
-        data = payload
+    data = payload
 
     if len(data) > MAX_REFERENCE_BYTES:
         raise ReferenceTestError(f"Pinned {name} reference exceeds the 10 MiB limit.")
@@ -76,7 +60,9 @@ def fetch_reference(name: str, entry: dict, directory: Path) -> tuple[Path, dict
             f"{name} Git blob mismatch: expected {expected_blob}, received {actual_blob}."
         )
     expected_size = entry.get("byte_size")
-    if expected_size is not None and len(data) != int(expected_size):
+    if isinstance(expected_size, bool) or not isinstance(expected_size, int) or expected_size <= 0:
+        raise ReferenceTestError(f"{name} must declare a positive pinned byte_size.")
+    if len(data) != expected_size:
         raise ReferenceTestError(
             f"{name} byte-size mismatch: expected {expected_size}, received {len(data)}."
         )
@@ -295,10 +281,71 @@ def inspect_layout(path: Path, expected: dict, label: str) -> dict:
     }
 
 
+def validate_pinned_reference_manifest(config: dict) -> None:
+    """Require commit-addressed raw-content URLs and explicit integrity pins."""
+    upstream = config.get("upstream")
+    if not isinstance(upstream, dict):
+        raise ReferenceTestError("Upstream repository metadata is required.")
+    repository = upstream.get("repository")
+    commit = upstream.get("commit_sha")
+    if not isinstance(repository, str) or not repository.strip():
+        raise ReferenceTestError("Upstream repository must be declared.")
+    if (not isinstance(commit, str) or len(commit) != 40
+            or any(char not in "0123456789abcdef" for char in commit.lower())):
+        raise ReferenceTestError("Upstream commit_sha must be a 40-character Git commit ID.")
+    raw_prefix = f"https://raw.githubusercontent.com/{repository}/{commit}/"
+    references = config.get("references")
+    if not isinstance(references, dict) or not references:
+        raise ReferenceTestError("Pinned reference manifest must contain references.")
+    for name, entry in references.items():
+        if not isinstance(entry, dict):
+            raise ReferenceTestError(f"{name} reference entry must be an object.")
+        path = entry.get("path")
+        if not isinstance(path, str) or not path.strip() or path.startswith("/") or ".." in Path(path).parts:
+            raise ReferenceTestError(f"{name} must declare a safe repository-relative path.")
+        if entry.get("raw_url") != raw_prefix + path:
+            raise ReferenceTestError(
+                f"{name} must use the raw-content URL for its exact path at the pinned commit."
+            )
+        if "transport" in entry:
+            raise ReferenceTestError(
+                f"{name} must not use a GitHub REST blob transport; raw-content fetches are required."
+            )
+        blob = entry.get("git_blob_sha1")
+        if (not isinstance(blob, str) or len(blob) != 40
+                or any(char not in "0123456789abcdef" for char in blob.lower())):
+            raise ReferenceTestError(f"{name} must declare a 40-character Git blob SHA-1.")
+        size = entry.get("byte_size")
+        if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+            raise ReferenceTestError(f"{name} must declare a positive pinned byte_size.")
+
+
+def verify_reference_manifest_guards(config: dict) -> None:
+    """Exercise negative cases so rate-limited API URLs cannot be reintroduced."""
+    validate_pinned_reference_manifest(config)
+    invalid_url = json.loads(json.dumps(config))
+    invalid_url["references"]["mmi2x2_settings_yaml"]["raw_url"] += "?mutable=1"
+    invalid_transport = json.loads(json.dumps(config))
+    invalid_transport["references"]["mzi_settings_yaml"]["transport"] = "github_git_blob_api_json_base64"
+    invalid_size = json.loads(json.dumps(config))
+    invalid_size["references"]["mzi_netlist_yaml"].pop("byte_size")
+    for label, invalid in (
+        ("non-pinned raw URL", invalid_url),
+        ("REST blob API transport", invalid_transport),
+        ("missing source byte size", invalid_size),
+    ):
+        try:
+            validate_pinned_reference_manifest(invalid)
+        except ReferenceTestError:
+            continue
+        raise ReferenceTestError(f"Reference manifest guard accepted invalid case: {label}.")
+
+
 def run(config_path: Path, report_path: Path) -> dict:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     if config.get("status") != "SOURCE_PINNED_MMI_MZI_REFERENCE_TEST_ONLY_NOT_FOR_FABRICATION":
         raise ReferenceTestError("MMI/MZI reference config must remain test-only.")
+    verify_reference_manifest_guards(config)
     boundary = config["release_boundary"]
     required_false = (
         "process_selected",
@@ -345,7 +392,8 @@ def run(config_path: Path, report_path: Path) -> dict:
         "mmi2x2": {"settings": mmi_settings, "geometry": mmi_geometry},
         "mzi": {"settings": mzi_settings, "topology": topology, "geometry": mzi_geometry},
         "method": [
-            "Verify each upstream file against its pinned Git blob SHA-1 and expected byte size where supplied.",
+            "Require raw-content URLs to use the exact upstream commit and repository-relative path; reject REST blob API transports.",
+            "Verify each downloaded file against its pinned Git blob SHA-1 and exact byte size.",
             "Verify the SiN200 source recipe and parse upstream MMI settings, MZI settings and MZI netlist.",
             "Check all four MMI optical port locations and widths; ensure the MZI combiner settings match the MMI unit reference.",
             "Read both GDS fixtures with KLayout and verify a single top cell, 1 nm database unit and nonempty NITRIDE 203/0 geometry.",
