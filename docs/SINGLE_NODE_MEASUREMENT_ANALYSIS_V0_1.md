@@ -13,8 +13,11 @@ This is a read-only analysis stage downstream of the sample-linked evidence pack
 1. The PR #27 physical-characterisation-to-single-node source linkage validator to return \`PASS_SOURCE_LINKAGE\`.
 2. The existing \`validate_single_node_package.py\` validator to return \`SINGLE_NODE_EVIDENCE_PACKAGE_VALIDATED\`, including its raw-file hashes, same-sample checks, independent-review records, measured motion/resonance/reflection chain and heralded-process evidence.
 3. A selected raw SnV spectral scan to appear as a unique \`dataset_id\` in the measured \`cryogenic_snv_spectroscopy\` package for that same sample, with a matching SHA-256.
+4. The PR #30 sample-custody/calibration handoff validator to return `PASS_HANDOFF_FOR_INDEPENDENT_REVIEW`; its sample ID, SnV dataset ID, source path and SHA-256 must agree with the intake record used by analysis.
 
 The analysis config must be explicitly changed from \`INCOMPLETE_NOT_AUTHORIZED\` to \`READY_FOR_ANALYSIS\`, and populated with the physical sample ID, SnV spectroscopy dataset ID, raw-file SHA-256 and current linkage-manifest SHA-256. This status only permits the analysis workflow to start after the two upstream gates; the resulting report still remains pending qualified review.
+
+The analysis runner validates the handoff manifest at `config/single_node_measurement_handoff_v0_1.json` (or the path supplied with `--handoff`). It rejects a sample, dataset ID, raw path or digest mismatch between the handoff and the spectroscopy record. The resulting `summary.json` embeds the handoff validation report, including the sample-custody hash, ingestion-manifest hash, instrument/software metadata and calibration-record hashes. These checks establish structural consistency and file integrity only; facility records and operator credentials are not independently authenticated.
 
 ## SnV spectroscopy input
 
@@ -49,7 +52,7 @@ A successful analysis writes:
 - \`spin_resolved_complex_reflection.svg\` — measured and modelled complex-field quadratures by spin branch.
 - \`spin_reflection_contrast.svg\` — paired complex spin-branch contrast with propagated intervals.
 
-All raw data are read only. The tool does not edit the physical-characterisation intake, promote any package to \`MEASURED\`, change the existing readiness report, launch device-specific solvers or authorize layout release, mask generation, fabrication or two-node entanglement claims.
+All raw data and provenance records are read only. The tool does not edit the physical-characterisation intake, promote any package to \`MEASURED\`, change the existing readiness report, launch device-specific solvers or authorize layout release, mask generation, fabrication or two-node entanglement claims.
 
 ## Running and testing
 
@@ -58,7 +61,8 @@ After qualified staff have populated and reviewed the underlying measurement pac
 \`\`\`bash
 python tools/analyze_single_node_measurements.py \\
   --config config/single_node_measurement_analysis_v0_1.json \\
-  --linkage config/single_node_evidence_linkage_v0_1.json
+  --linkage config/single_node_evidence_linkage_v0_1.json \\
+  --handoff config/single_node_measurement_handoff_v0_1.json
 \`\`\`
 
 Run the fail-closed template and synthetic software tests with:
