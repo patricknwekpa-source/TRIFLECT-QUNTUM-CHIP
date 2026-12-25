@@ -19,7 +19,10 @@
     "fabrication_authorized": false,
     "target_conditions": {
       "wavelength_nm": 619,
-      "temperature_K_range": [2, 4],
+      "temperature_K_range": [
+        2,
+        4
+      ],
       "classification": "PROJECT_TARGETS_ONLY_NOT_SAMPLE_MEASUREMENTS"
     }
   },
@@ -73,7 +76,10 @@
     "tests/verify_single_node_measurement_handoff.py",
     "tests/verify_single_node_evidence_linkage.py",
     "tests/verify_single_node_validation.py",
-    "tests/verify_single_node_measurement_analysis.py"
+    "tests/verify_single_node_measurement_analysis.py",
+    "config/single_node_collaborator_evidence_package_v0_1.json",
+    "tools/validate_single_node_collaborator_evidence_package.py",
+    "tests/verify_single_node_collaborator_evidence_package.py"
   ],
   "required_incomplete_configuration_statuses": {
     "config/single_node_validation_template.json": "INCOMPLETE_NOT_AUTHORIZED",
