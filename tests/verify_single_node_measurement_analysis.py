@@ -35,6 +35,7 @@ def main() -> int:
         source = root / "snv_spectroscopy.csv"
         source.write_text("frequency_offset_MHz,signal_counts,signal_std_counts\n0,1,0.1\n", encoding="utf-8")
         source_hash = sha256_file(source)
+        (root / "other.csv").write_text("not the analyzed source", encoding="utf-8")
         handoff_report = {
             "status": "PASS_HANDOFF_FOR_INDEPENDENT_REVIEW",
             "sample_custody": {"sample_id": "SYNTHETIC-SAMPLE-01"},
@@ -54,7 +55,7 @@ def main() -> int:
             lambda report: report["sample_custody"].update(sample_id="OTHER-SAMPLE"),
             lambda report: report["datasets"]["snv_spectroscopy"].update(dataset_id="OTHER-DATASET"),
             lambda report: report["datasets"]["snv_spectroscopy"].update(source_sha256="0" * 64),
-            lambda report: report["datasets"]["snv_spectroscopy"].update(source_path="missing.csv"),
+            lambda report: report["datasets"]["snv_spectroscopy"].update(source_path="other.csv"),
             lambda report: report.update(status="BLOCKED"),
         ):
             invalid = copy.deepcopy(handoff_report)
