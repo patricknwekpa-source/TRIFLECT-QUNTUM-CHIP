@@ -443,3 +443,9 @@ jobs:
         run: python tools/validate_single_node_data_ingestion.py --expect-blocked
       - name: Run synthetic provenance and QC tests
         run: python tests/verify_single_node_data_ingestion.py
+      - name: Compile sample-custody and calibration handoff gate
+        run: python -m py_compile tools/validate_single_node_measurement_handoff.py tests/verify_single_node_measurement_handoff.py
+      - name: Verify incomplete handoff remains blocked
+        run: python tools/validate_single_node_measurement_handoff.py --expect-blocked
+      - name: Run synthetic sample-custody and calibration provenance tests
+        run: python tests/verify_single_node_measurement_handoff.py
