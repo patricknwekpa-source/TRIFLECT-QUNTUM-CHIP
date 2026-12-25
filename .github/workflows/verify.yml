@@ -388,7 +388,7 @@ jobs:
         env:
           MPLBACKEND: Agg
         run: |
-          python -m py_compile tools/analyze_single_node_measurements.py tests/verify_single_node_measurement_analysis.py
+          python -m py_compile tools/validate_single_node_measurement_handoff.py tools/analyze_single_node_measurements.py tests/verify_single_node_measurement_analysis.py
           python tools/analyze_single_node_measurements.py --expect-blocked
           python tests/verify_single_node_measurement_analysis.py
       - name: Upload single-node evidence-readiness report
