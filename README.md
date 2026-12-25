@@ -83,6 +83,8 @@ The first experimental milestone is now specified in the [single-node experiment
 
 The companion [single-node measurement-analysis pipeline](docs/SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1.md) consumes a raw SnV spectral scan from the measured, same-sample intake and the existing validated cavity/reflection evidence. It performs a weighted Lorentzian spectroscopy fit, a covariance-aware cavity-resonance sensitivity fit and spin-resolved complex-reflection diagnostics, then writes uncertainty summaries and SVG plots. It runs only after the sample-linkage and existing single-node evidence gates pass; the analysis template remains incomplete until physical data and review are supplied. The pipeline is a read-only analysis hand-off, not an instrument-control driver or physical-readiness authorization.
 
+The [single-node measurement handoff gate](docs/SINGLE_NODE_MEASUREMENT_HANDOFF_V0_1.md) adds sample-custody record hashing, instrument model/serial/software metadata, calibration-record SHA-256 checks and calibration-date chronology around the CSV ingestion contract. It is a provenance preflight for independent review only; custody and calibration records are hashed but not independently authenticated, and all blank templates remain fail-closed.
+
 **Original dimensioned reference redraws:**
 
 ![Single-sided SnV photonic-crystal cavity](docs/drawings/snv_single_sided_cavity_reference.svg)

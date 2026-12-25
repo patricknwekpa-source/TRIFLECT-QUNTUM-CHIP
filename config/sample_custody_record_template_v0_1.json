@@ -1,0 +1,8 @@
+{
+  "schema_version": "TRIFLECT_SAMPLE_CUSTODY_RECORD_V0_1",
+  "sample_id": null,
+  "wafer_or_chip_id": null,
+  "process_revision": null,
+  "custody_events": [],
+  "notes": "Record traceable transfer/receipt events using role identifiers and controlled facility record references. Do not include personal contact details or access credentials."
+}
