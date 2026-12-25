@@ -519,7 +519,7 @@ def run_analysis(
     output_dir: Path = DEFAULT_OUTPUT, root: Path = ROOT,
     handoff_path: Path = DEFAULT_HANDOFF,
 ) -> dict[str, Any]:
-    """Run only after the source-linkage and established single-node gates pass."""
+    """Run only after source linkage, single-node evidence and custody/calibration gates pass."""
     root = root.resolve()
     config_path = config_path.resolve()
     linkage_path = linkage_path.resolve()
@@ -540,7 +540,7 @@ def run_analysis(
         linkage_path.relative_to(root)
         handoff_path.relative_to(root)
     except ValueError as exc:
-        raise MeasurementAnalysisError("Analysis config and linkage manifest must be inside the repository root.") from exc
+        raise MeasurementAnalysisError("Analysis config, linkage manifest and handoff manifest must be inside the repository root.") from exc
     linkage = _load_json(linkage_path, "single-node linkage manifest")
     declared_linkage_hash = config.get("linkage_manifest_sha256")
     actual_linkage_hash = sha256_file(linkage_path)
@@ -695,7 +695,7 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--linkage", type=Path, default=DEFAULT_LINKAGE)
     parser.add_argument("--handoff", type=Path, default=DEFAULT_HANDOFF)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--expect-blocked", action="store_true")
     args = parser.parse_args()
     try:
