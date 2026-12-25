@@ -212,6 +212,12 @@ def fit_snv_spectrum(
 
 
 def fit_cavity_sweep(rows: list[dict[str, float | str]]) -> dict[str, Any]:
+    """Fit resonance sensitivity using centred weighted least squares.
+
+    Centring the optical-frequency ordinate avoids loss of slope precision
+    when a small measured shift is superimposed on a very large carrier.
+    The covariance is the known-standard-uncertainty WLS covariance.
+    """
     x = np.asarray([float(row["displacement_nm"]) for row in rows], dtype=float)
     y = np.asarray([float(row["cavity_resonance_Hz"]) for row in rows], dtype=float)
     sigma = np.asarray([float(row["frequency_std_Hz"]) for row in rows], dtype=float)
@@ -219,24 +225,33 @@ def fit_cavity_sweep(rows: list[dict[str, float | str]]) -> dict[str, Any]:
         raise MeasurementAnalysisError("Cavity frequency_std_Hz must be strictly positive.")
     if len(np.unique(x)) < 5:
         raise MeasurementAnalysisError("Cavity resonance sweep requires at least five distinct displacements.")
-    design = np.column_stack((np.ones_like(x), x))
     weights = 1.0 / np.square(sigma)
-    information = design.T @ (weights[:, None] * design)
-    try:
-        covariance = np.linalg.inv(information)
-    except np.linalg.LinAlgError as exc:
-        raise MeasurementAnalysisError("Cavity resonance fit design matrix is singular.") from exc
-    parameters = covariance @ (design.T @ (weights * y))
-    fitted = design @ parameters
+    weight_sum = float(np.sum(weights))
+    if not math.isfinite(weight_sum) or weight_sum <= 0:
+        raise MeasurementAnalysisError("Cavity resonance weights are invalid.")
+    x_bar = float(np.sum(weights * x) / weight_sum)
+    y_bar = float(np.sum(weights * y) / weight_sum)
+    centred_x = x - x_bar
+    sxx = float(np.sum(weights * np.square(centred_x)))
+    if not math.isfinite(sxx) or sxx <= 0:
+        raise MeasurementAnalysisError("Cavity resonance displacement span is singular.")
+    slope = float(np.sum(weights * centred_x * (y - y_bar)) / sxx)
+    intercept = float(y_bar - slope * x_bar)
+    covariance = np.asarray([
+        [1.0 / weight_sum + (x_bar * x_bar) / sxx, -x_bar / sxx],
+        [-x_bar / sxx, 1.0 / sxx],
+    ], dtype=float)
+    parameters = np.asarray([intercept, slope], dtype=float)
+    fitted = intercept + slope * x
     residual = y - fitted
     dof = len(x) - 2
     chi_square = float(np.sum(np.square(residual / sigma)))
-    prediction_design = np.column_stack((np.ones_like(x), x))
-    prediction_sigma = np.sqrt(np.einsum("ij,jk,ik->i", prediction_design, covariance, prediction_design))
-    slope_sigma = math.sqrt(max(float(covariance[1, 1]), 0.0))
-    intercept_sigma = math.sqrt(max(float(covariance[0, 0]), 0.0))
+    prediction_variance = 1.0 / weight_sum + np.square(x - x_bar) / sxx
+    prediction_sigma = np.sqrt(np.maximum(prediction_variance, 0.0))
+    slope_sigma = math.sqrt(1.0 / sxx)
+    intercept_sigma = math.sqrt(float(covariance[0, 0]))
     return {
-        "model": "weighted linear cavity resonance versus measured displacement",
+        "model": "centred weighted linear cavity resonance versus measured displacement",
         "observation_count": int(len(x)),
         "intercept_Hz": float(parameters[0]),
         "intercept_standard_uncertainty_Hz": intercept_sigma,
