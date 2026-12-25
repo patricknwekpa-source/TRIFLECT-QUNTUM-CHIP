@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DEFAULT_CONFIG = ROOT / "config" / "single_node_measurement_analysis_v0_1.json"
 DEFAULT_LINKAGE = ROOT / "config" / "single_node_evidence_linkage_v0_1.json"
+DEFAULT_HANDOFF = ROOT / "config" / "single_node_measurement_handoff_v0_1.json"
 DEFAULT_OUTPUT = ROOT / "results" / "single_node_measurement_analysis"
 SPECTRUM_COLUMNS = ("frequency_offset_MHz", "signal_counts", "signal_std_counts")
 
@@ -65,6 +66,31 @@ def _safe_repo_path(root: Path, relative: Any, label: str) -> Path:
     if not target.is_file():
         raise MeasurementAnalysisError(f"{label} file does not exist: {relative}")
     return target
+
+
+def _check_handoff_spectroscopy_binding(
+    handoff_report: dict[str, Any], *, root: Path, sample_id: str,
+    dataset_id: str, source_path: str, source_sha256: str,
+) -> None:
+    """Require the handoff's SnV record to identify the exact analyzed raw file."""
+    if handoff_report.get("status") != "PASS_HANDOFF_FOR_INDEPENDENT_REVIEW":
+        raise MeasurementAnalysisError("Sample-custody/calibration handoff gate did not pass.")
+    custody = handoff_report.get("sample_custody")
+    if not isinstance(custody, dict) or custody.get("sample_id") != sample_id:
+        raise MeasurementAnalysisError("Measurement handoff sample_id does not match the analysis sample.")
+    datasets = handoff_report.get("datasets")
+    if not isinstance(datasets, dict) or not isinstance(datasets.get("snv_spectroscopy"), dict):
+        raise MeasurementAnalysisError("Measurement handoff is missing the SnV spectroscopy dataset record.")
+    snv = datasets["snv_spectroscopy"]
+    if snv.get("dataset_id") != dataset_id:
+        raise MeasurementAnalysisError("Measurement handoff SnV dataset_id does not match the analysis dataset.")
+    handoff_source = _safe_repo_path(root, snv.get("source_path"), "handoff SnV spectroscopy source_path")
+    analysis_source = _safe_repo_path(root, source_path, "analysis SnV spectroscopy source_path")
+    if handoff_source != analysis_source:
+        raise MeasurementAnalysisError("Measurement handoff and analysis resolve to different SnV raw files.")
+    handoff_hash = snv.get("source_sha256")
+    if not isinstance(handoff_hash, str) or handoff_hash.lower() != source_sha256.lower():
+        raise MeasurementAnalysisError("Measurement handoff SnV source SHA-256 does not match the analyzed raw file.")
 
 
 def _read_numeric_csv(
@@ -491,11 +517,13 @@ def _write_metrics_csv(report: dict[str, Any], path: Path) -> None:
 def run_analysis(
     config_path: Path = DEFAULT_CONFIG, linkage_path: Path = DEFAULT_LINKAGE,
     output_dir: Path = DEFAULT_OUTPUT, root: Path = ROOT,
+    handoff_path: Path = DEFAULT_HANDOFF,
 ) -> dict[str, Any]:
-    """Run only after the source-linkage and established single-node gates pass."""
+    """Run only after source linkage, single-node evidence and custody/calibration gates pass."""
     root = root.resolve()
     config_path = config_path.resolve()
     linkage_path = linkage_path.resolve()
+    handoff_path = handoff_path.resolve()
     config = _load_json(config_path, "analysis config")
     if config.get("schema_version") != "TRIFLECT_SINGLE_NODE_MEASUREMENT_ANALYSIS_V0_1":
         raise MeasurementAnalysisError("Unsupported measurement-analysis schema_version.")
@@ -510,8 +538,9 @@ def run_analysis(
     try:
         config_path.relative_to(root)
         linkage_path.relative_to(root)
+        handoff_path.relative_to(root)
     except ValueError as exc:
-        raise MeasurementAnalysisError("Analysis config and linkage manifest must be inside the repository root.") from exc
+        raise MeasurementAnalysisError("Analysis config, linkage manifest and handoff manifest must be inside the repository root.") from exc
     linkage = _load_json(linkage_path, "single-node linkage manifest")
     declared_linkage_hash = config.get("linkage_manifest_sha256")
     actual_linkage_hash = sha256_file(linkage_path)
@@ -556,6 +585,19 @@ def run_analysis(
         raise MeasurementAnalysisError("SnV spectroscopy raw-data SHA-256 mismatch.")
     if config.get("snv_spectroscopy_sha256") != actual_spectrum_hash:
         raise MeasurementAnalysisError("snv_spectroscopy_sha256 does not match the linked raw dataset.")
+
+    try:
+        from tools.validate_single_node_measurement_handoff import validate_handoff
+        handoff_manifest = _load_json(handoff_path, "sample-custody/calibration handoff manifest")
+        handoff_report = validate_handoff(handoff_manifest, root)
+    except ImportError as exc:
+        raise MeasurementAnalysisError(f"Could not import the sample-custody/calibration handoff gate: {exc}") from exc
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        raise MeasurementAnalysisError(f"Sample-custody/calibration handoff gate is blocked: {exc}") from exc
+    _check_handoff_spectroscopy_binding(
+        handoff_report, root=root, sample_id=sample_id, dataset_id=dataset_id,
+        source_path=source["path"], source_sha256=actual_spectrum_hash,
+    )
 
     single_node_datasets = single_node.get("datasets", {})
     cavity_path = _safe_repo_path(root, single_node_datasets["cavity_resonance_sweep"]["path"], "cavity sweep path")
@@ -612,8 +654,14 @@ def run_analysis(
             "reviewer": spectroscopy_package.get("reviewer"),
             "reported_measurements": spectroscopy_package.get("measurements"),
         },
+        "measurement_handoff": {
+            "manifest_path": handoff_path.relative_to(root).as_posix(),
+            "manifest_sha256": sha256_file(handoff_path),
+            "validation_report": handoff_report,
+        },
         "source_sha256": {
             "linkage_manifest": actual_linkage_hash,
+            "measurement_handoff_manifest": sha256_file(handoff_path),
             "snv_spectroscopy": actual_spectrum_hash,
             "cavity_resonance_sweep": sha256_file(cavity_path),
             "spin_resolved_reflection": sha256_file(reflection_path),
@@ -634,6 +682,7 @@ def run_analysis(
             "It does not authorise device-specific solvers, layout release, mask generation, fabrication or two-node entanglement claims.",
             "The SnV spectral fit is a diagnostic single-line model and does not independently assign defect site class or dipole orientation.",
             "Unreported shared calibration covariance is not estimated by this analysis.",
+            "The custody and calibration handoff is structurally and cryptographically checked but facility records and credentials are not independently authenticated.",
         ],
     }
     (output_dir / "summary.json").write_text(json.dumps(analysis_report, indent=2), encoding="utf-8")
@@ -645,11 +694,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--linkage", type=Path, default=DEFAULT_LINKAGE)
+    parser.add_argument("--handoff", type=Path, default=DEFAULT_HANDOFF)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--expect-blocked", action="store_true")
     args = parser.parse_args()
     try:
-        report = run_analysis(args.config, args.linkage, args.output_dir, ROOT)
+        report = run_analysis(args.config, args.linkage, args.output_dir, ROOT, args.handoff)
     except (MeasurementAnalysisError, KeyError, TypeError, ValueError, OSError) as exc:
         if args.expect_blocked:
             print(json.dumps({
