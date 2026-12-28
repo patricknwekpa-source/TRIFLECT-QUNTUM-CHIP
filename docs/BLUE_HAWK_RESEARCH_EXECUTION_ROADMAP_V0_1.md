@@ -10,7 +10,7 @@ Build toward hardware for scalable, interconnected quantum systems. The immediat
 
 | When | Workstream | Deliverable and exit criterion |
 |---|---|---|
-| Days 1–14 | Reproducible demonstration | Narrated, labelled simulation video; synthetic fixed-calibration sensitivity and static-control ablation; source-linked report; regression tests reproduce the nominal benchmark and verify no evidence authorization changes. |
+| Days 1–14 | Reproducible demonstration | Narrated 3-D nominal materials/pulse-model film; synthetic fixed-calibration sensitivity, static-control ablation and time-domain 99% target screen; source-linked report; regression tests reproduce the nominal benchmark and verify no evidence authorization changes. |
 | Days 1–30 | Independent technical feedback | Seek feedback from qualified researchers on the specific hypothesis, motion coherence, integration and feasible sample choice. Record actual feedback, permission to quote and unanswered questions. A LinkedIn connection is not an endorsement or partnership. |
 | Days 15–45 | Model and experiment design | Prioritize uncertainties via calibrated-data requirements, motion-on/off controls, repeatability, thermal effects, phase referencing, and a frozen comparison protocol. Review with qualified facility staff. No physical runs until applicable inputs and review requirements are met. |
 | Days 30–60 | Market discovery | Seek 10–15 structured discovery conversations with relevant research labs, quantum-system developers and integrators. Record actual user needs, current alternatives, required specifications, constraints and willingness to pilot. Do not claim a customer or signed pilot without evidence. |
@@ -28,7 +28,7 @@ Build toward hardware for scalable, interconnected quantum systems. The immediat
 
 ## Next high-value software upgrades
 
-- Independent numerical cross-check of the weak-excitation model, including multi-level and finite-bandwidth pulse effects, without assuming measured parameter values.
+- [Time-domain finite-bandwidth synthetic screen implemented](TIME_DOMAIN_VIRTUAL_GATE_V0_1.md); next, independent multilevel/open-system cross-check, calibrated settling and detector treatment. Preserve both pass and fail cases against the 99% engineering target.
 - Fixed-calibration drift and noise sweeps with explicit provenance; move from a deterministic scenario grid to a statistical uncertainty model only when defensible distributions exist.
 - Convergence and energy-balance studies for the cavity and diamond-to-SiN transfer on approved inputs; compare numerical resolution effects separately from physical uncertainty.
 - Measurement-to-model residual plots, uncertainty budgets and stage-appropriate decision records once the [collaborator evidence package](SINGLE_NODE_COLLABORATOR_EVIDENCE_PACKAGE_V0_1.md) contains real records.

@@ -119,6 +119,18 @@ jobs:
           python -m py_compile simulations/virtual_motion_robustness.py tests/verify_virtual_motion_robustness.py media/render_triflect_demo.py
           python simulations/virtual_motion_robustness.py
           python tests/verify_virtual_motion_robustness.py
+      - name: Generate and verify time-domain virtual CZ target screen
+        run: |
+          python -m py_compile simulations/time_domain_virtual_gate.py tests/verify_time_domain_virtual_gate.py media/render_material_views.py media/render_triflect_investor_demo.py
+          python simulations/time_domain_virtual_gate.py
+          python tests/verify_time_domain_virtual_gate.py
+      - name: Upload time-domain virtual CZ report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: triflect-time-domain-virtual-gate-${{ github.sha }}
+          path: results/time_domain_virtual_gate/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload fixed-calibration robustness report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -1,0 +1,63 @@
+1
+00:00:00,250 --> 00:00:03,945
+Blue Hawk is building a research pathway toward integrated quantum hardware.
+
+2
+00:00:04,546 --> 00:00:10,424
+Its first initiative, Triflect, explores motion-controlled optical reflection
+as a spin-photon interface.
+
+3
+00:00:11,054 --> 00:00:16,374
+This is a proposed device architecture, with a transparent path
+from computational design to laboratory validation.
+
+4
+00:00:19,250 --> 00:00:23,886
+At the optical layer, a diamond nanobeam contains a tin-vacancy spin candidate.
+
+5
+00:00:24,634 --> 00:00:30,135
+A one hundred eighty-eight nanometer reference thickness
+and engineered holes form the proposed cavity.
+
+6
+00:00:30,829 --> 00:00:37,201
+A piezoelectric aluminum nitride cantilever provides a candidate route
+to controlling strain and cavity detuning.
+
+7
+00:00:38,250 --> 00:00:43,216
+An exposed silicon nitride guide and a twenty-one micrometer
+counter-taper transfer light between materials.
+
+8
+00:00:43,856 --> 00:00:46,280
+An oxide window supports the integration concept.
+
+9
+00:00:46,848 --> 00:00:52,171
+A separate twelve-pair dielectric reflector uses alternating silica
+and tantalum oxide layers.
+
+10
+00:00:52,775 --> 00:00:56,381
+All dimensions shown are nominal, not fabricated-device measurements.
+
+11
+00:00:57,250 --> 00:01:02,758
+Our new time-domain model follows each reflected optical pulse,
+including temporal mode mismatch and photon loss.
+
+12
+00:01:03,524 --> 00:01:07,550
+Ninety-nine percent plus is our engineering fidelity target,
+not measured performance.
+
+13
+00:01:08,370 --> 00:01:12,367
+The next milestone is independent review and sample-specific cryogenic validation.
+
+14
+00:01:13,235 --> 00:01:15,081
+Blue Hawk: building toward evidence.
