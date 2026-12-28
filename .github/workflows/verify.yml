@@ -114,6 +114,18 @@ jobs:
           python -m py_compile simulations/layer2_virtual_gate_benchmark.py tests/verify_layer2_virtual_gate_benchmark.py
           python simulations/layer2_virtual_gate_benchmark.py
           python tests/verify_layer2_virtual_gate_benchmark.py
+      - name: Verify synthetic motion ablation and fixed calibration robustness
+        run: |
+          python -m py_compile simulations/virtual_motion_robustness.py tests/verify_virtual_motion_robustness.py media/render_triflect_demo.py
+          python simulations/virtual_motion_robustness.py
+          python tests/verify_virtual_motion_robustness.py
+      - name: Upload fixed-calibration robustness report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: triflect-motion-robustness-${{ github.sha }}
+          path: results/virtual_motion_robustness/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload Layer 2 virtual gate benchmark report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

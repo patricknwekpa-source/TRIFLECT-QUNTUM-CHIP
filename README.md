@@ -6,9 +6,17 @@
 
 > **A three-subsystem spin–photon interconnect architecture** exploring motion-controlled cavity reflection for heralded spin–spin entanglement with SnV centres in diamond.
 
-![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
+![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Synthetic benchmark](https://img.shields.io/badge/simulation-synthetic%20only-lightgrey) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
 The repository includes a [tracked-file and workflow hygiene audit](tools/repository_hygiene.py) and [hygiene policy](docs/REPOSITORY_HYGIENE_POLICY.md). CI checks local-artifact exclusions and immutable GitHub Action references while preserving text-based result provenance.
+
+## BLUE HAWK — research introduction
+
+TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hardware venture. It explores motion-controlled cavity reflection as a spin–photon interconnect mechanism, not an experimentally validated chip.
+
+- [Narrated model animation (32 seconds)](media/blue_hawk_triflect_simulation.mp4) — schematic visualization and calculated synthetic reflection amplitudes.
+- [Motion ablation and fixed-calibration robustness screen](docs/VIRTUAL_MOTION_ROBUSTNESS_V0_1.md) — 168 paired-parameter scenarios; no measured performance.
+- [90-day research and venture execution roadmap](docs/BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) — proposed milestones, collaborator review and customer discovery.
 
 ## Controlled engineering baseline
 
