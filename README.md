@@ -15,6 +15,7 @@ The repository includes a [tracked-file and workflow hygiene audit](tools/reposi
 TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hardware venture. It explores motion-controlled cavity reflection as a spin–photon interconnect mechanism, not an experimentally validated chip.
 
 - [BLUE HAWK narrated material-stack and pulse-model film (76 seconds)](media/blue_hawk_triflect_investor_demo.mp4) — original 3-D design-intent illustrations, dimensions and synthetic model results; no fabricated-device footage. [Video guide](docs/BLUE_HAWK_TRIFLECT_VIDEO_V0_2.md).
+- [Stack compatibility, thermal fitting and leakage audit](docs/STACK_REVIEW.md)
 - [Predictive control and latency](docs/PREDICTIVE.md) · [Interactive BLUE HAWK comparison (download and open locally)](media/predictive_demo.html)
 - [Adaptive feedback and optical phase stabilization](docs/FEEDBACK.md) — paired control trials with sensor error, actuator mismatch and drift.
 - [Motion compensation under mismatch](docs/MOTION_COMPENSATION.md) — damped actuator response, paired node variations and phase sensitivity.

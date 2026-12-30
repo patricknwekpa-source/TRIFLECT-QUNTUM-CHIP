@@ -48,7 +48,7 @@ def generator(eta, phi, memory, mismatch, dark):
     return bmat([[zero,None,None],[plus,zero,None],[minus,None,zero]], format="csr"), full
 
 
-def sweep(eta=.75, phi=.001, memory=.0001, mismatch=.05, dark=1e-5, stray=.01):
+def sweep(eta=.75, phi=.001, memory=.0001, mismatch=.05, dark=1e-5, stray=.01, diagnostics=False):
     if not 0 <= stray <= 1:
         raise ValueError("Invalid excitation admixture")
     gen, full = generator(eta, phi, memory, mismatch, dark)
@@ -78,6 +78,13 @@ def sweep(eta=.75, phi=.001, memory=.0001, mismatch=.05, dark=1e-5, stray=.01):
         rows.append(dict(excitation=power, one_click=float(accepted),
                          bell_fidelity=float(overlap/accepted) if accepted>1e-14 else None,
                          multiple_clicks=float(max(0,1-sum(probs)))))
+        if diagnostics:
+            populations = np.diag(blocks[1]+blocks[2]).real
+            logical = float(sum(populations[[0,1,4,5]]))
+            odd = float(sum(populations[[1,4]]))
+            rows[-1].update(leakage_given_click=float((accepted-logical)/accepted) if accepted>1e-14 else None,
+                            odd_success=odd, even_error=logical-odd,
+                            ideal_parity_fidelity=float(overlap/odd) if odd>1e-14 else None)
     return rows
 
 
