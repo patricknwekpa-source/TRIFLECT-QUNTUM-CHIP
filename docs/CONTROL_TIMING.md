@@ -29,3 +29,11 @@ python tests/verify_control_timing.py
 [All 126 scenarios](../results/control_timing/synthetic_sweep.csv)
 
 Before selecting a hardware timing budget, obtain a sample-linked actuator step response, timing jitter and spin-resolved optical spectrum. Compare measured reflection with fixed-calibration predictions on held-out pulses. All experimental performance and fabrication decisions remain open.
+
+## Local phase and detector stress study
+
+Run `python simulations/phase_screen.py` then `python tests/verify_phase_screen.py`. The [324 synthetic rows](../results/control_timing/synthetic_phase.csv) compare the original calibration, a full local adjustment fitted on one strong-coupling case (8 ns, three widths of lead, ratio 0.5), and an exploratory 55% adjustment chosen after observing the full correction tradeoff. Both phase angles are frozen across the sweep. This is an in-sample design exploration.
+
+At 0.99 structural visibility with ideal detection, the full fit passes all six strong-coupling cases at 2 and 16 ns but fails all six weaker-coupling cases there. The 55% adjustment passes 17 of 18 across all three widths. The 2 ns, 2.5-width lead, ratio 0.5 case reaches only 98.978%. The 3 and 3.5 width leads clear the target for both tested couplings at each width.
+
+The click model assigns probability efficiency × acceptance to a true signal and a conditional false-click probability to remaining attempts. False events return a maximally mixed two-qubit state with mean target overlap 1/4. At 75% efficiency a 2% false-click probability per miss lowers the full-fit training case from 99.507% to 98.946%. Visibility 0.97 is a separate coherence stress test. All detector inputs are assumptions. The study omits detector timing, correlated noise and a full multilevel master equation. Hardware claims require independent measurements.
