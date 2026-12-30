@@ -144,6 +144,8 @@ jobs:
           python tests/verify_diamond_screen.py
           python simulations/shared_junction.py
           python tests/verify_shared_junction.py
+          OPENBLAS_NUM_THREADS=1 python simulations/extension_review.py
+          python tests/verify_extension_review.py
       - name: Upload time-domain virtual CZ report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -1,0 +1,68 @@
+{
+  "status": "REDUCED_MODELS_ONLY",
+  "fabrication_authorized": false,
+  "physical_solver_authorized": false,
+  "measured_transmission": null,
+  "simulated_port_transmission": null,
+  "mechanical": [
+    {
+      "elements": 40,
+      "frequency_ratio": 0.26454658305899414,
+      "compliance_ratio": 5.551694446239182
+    },
+    {
+      "elements": 80,
+      "frequency_ratio": 0.26451214173920323,
+      "compliance_ratio": 5.551760385161677
+    },
+    {
+      "elements": 160,
+      "frequency_ratio": 0.2645034595382433,
+      "compliance_ratio": 5.551778001235008
+    }
+  ],
+  "sections": [
+    {
+      "x_um": -2,
+      "neff": 1.9784065121178256,
+      "diamond_field_fraction": 0.8668417489049745,
+      "mesh_delta": 0.0014965137410851703,
+      "domain_delta": 4.5520254232656043e-11
+    },
+    {
+      "x_um": 0,
+      "neff": 1.979357841247975,
+      "diamond_field_fraction": 0.8639652711413055,
+      "mesh_delta": 0.0017441582636090747,
+      "domain_delta": 1.8650836430822437e-10
+    },
+    {
+      "x_um": 4,
+      "neff": 2.025837326312467,
+      "diamond_field_fraction": 0.7981151301191374,
+      "mesh_delta": 0.0021203547279795565,
+      "domain_delta": 3.6982417128683664e-10
+    },
+    {
+      "x_um": 12,
+      "neff": 2.025837326312467,
+      "diamond_field_fraction": 0.7981151301191374,
+      "mesh_delta": 0.0021203547279795565,
+      "domain_delta": 3.6982417128683664e-10
+    },
+    {
+      "x_um": 16.5,
+      "neff": 1.8577885859041057,
+      "diamond_field_fraction": 0.6627414027181251,
+      "mesh_delta": 0.0013934529533321527,
+      "domain_delta": 1.3686138666813008e-08
+    },
+    {
+      "x_um": 21,
+      "neff": 1.5391275804383024,
+      "diamond_field_fraction": 0.05103240551385642,
+      "mesh_delta": 0.0013612249205945393,
+      "domain_delta": 0.00016242424227752572
+    }
+  ]
+}
