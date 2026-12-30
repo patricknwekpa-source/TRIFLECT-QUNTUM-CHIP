@@ -1,0 +1,13 @@
+{
+  "status": "SCREENING_ONLY",
+  "reference": "design/nominal_integration_design_v0_2.json",
+  "wavelength_nm": 619,
+  "diamond_cavity_nm": 193,
+  "diamond_transfer_nm": 193,
+  "assumed_variation_nm": 2,
+  "sin_transfer_nm": 100,
+  "ideal_interface_gap_nm": 0,
+  "sample_verified": false,
+  "solver_authorized": false,
+  "fabrication_authorized": false
+}
