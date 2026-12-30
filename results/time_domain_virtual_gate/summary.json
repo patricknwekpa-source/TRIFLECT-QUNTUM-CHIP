@@ -6,7 +6,7 @@
   "physical_solver_authorized": false,
   "fabrication_authorized": false,
   "source_configuration_sha256": "2f09a503d522c67b73aba1284070907b01836782f5e2944b90c9caca5cb72b38",
-  "source_model_sha256": "14a59974510dc30f14e9708a15ac0111021bbb6a51197c0b18179f98c5feeee6",
+  "source_model_sha256": "0f6f3688736f0a7f0aa031a17e50dfef4c6424ca99ca85d6d79a8511560b9d7d",
   "target_success_weighted_fidelity": 0.99,
   "target_classification": "Engineering target only; not device specification or acceptance of hardware.",
   "nominal_detuning_rad_per_s": 2499320048.598118,

@@ -36,7 +36,7 @@ def solve_pulse(rates, detuning_rad_s, sigma_ns, trajectory="settled", controls=
     """
     if not np.isfinite(sigma_ns) or sigma_ns <= 0 or not np.isfinite(detuning_rad_s):
         raise ValueError("Positive finite pulse width and finite detuning required.")
-    if trajectory not in ("settled", "late_ramp", "ringing"):
+    if not callable(trajectory) and trajectory not in ("settled", "late_ramp", "ringing"):
         raise ValueError("Unknown prescribed trajectory.")
     dt, rtol, atol = controls
     kex = rates["kappa_external_rad_per_s"] * 1e-9
@@ -52,6 +52,8 @@ def solve_pulse(rates, detuning_rad_s, sigma_ns, trajectory="settled", controls=
     def drive(t):
         return norm*np.exp(-0.25*(t/sigma_ns)**2)
     def scale(t):
+        if callable(trajectory):
+            return trajectory(t)
         if trajectory == "late_ramp":
             return 0.5*(1+np.tanh((t+sigma_ns)/(0.5*sigma_ns)))
         if trajectory == "ringing":
