@@ -1,0 +1,13 @@
+{
+  "status": "GEOMETRY_ONLY",
+  "fabrication_authorized": false,
+  "solver_authorized": false,
+  "film_nm": 193,
+  "overlap_origin_beam_um": 1.308405,
+  "beam_extension_um": 14.0,
+  "blend_length_um": 2,
+  "taper_count": 1,
+  "peak_diamond_full_width_slope_nm_per_um": 35.0,
+  "sin_tip_nm": 10,
+  "optical_transmission": null
+}

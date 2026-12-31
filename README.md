@@ -6,9 +6,39 @@
 
 > **A three-subsystem spin–photon interconnect architecture** exploring motion-controlled cavity reflection for heralded spin–spin entanglement with SnV centres in diamond.
 
-![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Virtual benchmark](https://img.shields.io/badge/virtual%20CZ-99.60%25-success) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
+![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue) ![Synthetic benchmark](https://img.shields.io/badge/simulation-synthetic%20only-lightgrey) ![Physical validation](https://img.shields.io/badge/physical-validation%20pending-lightgrey)
 
 The repository includes a [tracked-file and workflow hygiene audit](tools/repository_hygiene.py) and [hygiene policy](docs/REPOSITORY_HYGIENE_POLICY.md). CI checks local-artifact exclusions and immutable GitHub Action references while preserving text-based result provenance.
+
+## BLUE HAWK — research introduction
+
+TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hardware venture. It explores motion-controlled cavity reflection as a spin–photon interconnect mechanism, not an experimentally validated chip.
+
+### Does optical contact restrict motion?
+
+[Download the interactive 3D study](results/twin/index.html) using GitHub’s download button and open the HTML locally. Rotate the junction, toggle components, inspect the deflection profile and compare the fixed-drive virtual CZ results with a separate Bell-state protocol.
+
+**Five of 27 synthetic conditions cleared the 99% virtual CZ target.** Changing the assumed support at the same drive reduced the nominal score from 99.55% to 95.08%. The 3D field study measures net plane flux numerically. Guided transmission, physical gate fidelity and fabrication readiness remain unverified.
+
+- [Technical white paper and limitations](docs/TRIFLECT_CONTACT_STUDY.md)
+- [Independent replay and checksums](docs/TWIN_REPRODUCTION.md)
+- [Founder introduction and commercialization decisions](docs/BLUE_HAWK_TRANSLATION.md)
+
+### Related studies
+
+- [Beam extension and optical mode review](docs/EXTENSION_REVIEW.md) — reduced-model findings and remaining experimental dependencies.
+- [Shared taper and engineering handoff](docs/SHARED_JUNCTION.md) — common coordinates, design changes and outstanding physical checks.
+- [Shared diamond thickness study](docs/DIAMOND_SCREEN.md) — 193 nm candidate for review, with both original references preserved.
+- [Stack compatibility, thermal fitting and leakage audit](docs/STACK_REVIEW.md)
+- [Predictive control and latency](docs/PREDICTIVE.md) · [Interactive BLUE HAWK comparison (download and open locally)](media/predictive_demo.html)
+- [Adaptive feedback and optical phase stabilization](docs/FEEDBACK.md) — paired control trials with sensor error, actuator mismatch and drift.
+- [Motion compensation under mismatch](docs/MOTION_COMPENSATION.md) — damped actuator response, paired node variations and phase sensitivity.
+- [Two-node cavity reflection](docs/REFLECTION_PAIR.md) — compare motion, zero detuning, delay and optical balancing.
+- [Two-node photon counting](docs/NODE_PAIR.md) — four-level synthetic emission model and conditional Bell fidelity.
+- [Control timing and second-transition study](docs/CONTROL_TIMING.md) — 126 synthetic cases with a fixed calibration and independent integration check.
+- [Time-domain virtual CZ target screen](docs/TIME_DOMAIN_VIRTUAL_GATE_V0_1.md) — 9/14 synthetic scenarios meet the 99% success-weighted target; late settling and short pulses fail. No deterministic or measured 99% claim.
+- [Motion ablation and fixed-calibration robustness screen](docs/VIRTUAL_MOTION_ROBUSTNESS_V0_1.md) — 168 paired-parameter scenarios; no measured performance.
+- [90-day research and venture execution roadmap](docs/BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) — proposed milestones, collaborator review and customer discovery.
 
 ## Controlled engineering baseline
 

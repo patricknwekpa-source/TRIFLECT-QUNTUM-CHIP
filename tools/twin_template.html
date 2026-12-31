@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIFLECT • Junction study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9f2fa;background:#08131e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:auto;padding:clamp(14px,4vw,50px)}header,.line,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,b,small,th{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header{padding-bottom:20px;border-bottom:1px solid #304353;color:#81d6f9}header span,.warn{color:#ffc873}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.06;letter-spacing:-.045em;margin:34px 0 14px}h2{font-size:23px;font-weight:550;letter-spacing:-.025em;margin:0}
+p,small,footer{color:#a7bed1}p{max-width:80ch;margin:10px 0 20px}section{background:#0e2030;border:1px solid #253b4d;padding:clamp(14px,2vw,24px);border-radius:16px;margin:18px 0}
+canvas{display:block;width:100%;height:clamp(265px,34vw,420px);touch-action:none;cursor:grab;background:radial-gradient(ellipse,#183653,transparent 72%)}
+.controls,.legend{justify-content:flex-start;font-size:14px}.legend{gap:20px}button,select{font:inherit;padding:8px 12px;color:#eaf4ff;background:#172e42;border:1px solid #456078;border-radius:7px;cursor:pointer}
+select{display:block;margin-top:6px}input{accent-color:#69dece;vertical-align:middle}button:hover,button:focus{background:#2a4d65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:22px 0}
+article{padding:17px;background:#081926;border-radius:9px}strong{display:block;font-size:clamp(18px,1.65vw,23px);font-weight:520;color:#78dfcf;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:10px;border-bottom:1px solid #2a3c4a}th:first-child,td:first-child{text-align:left}th{color:#a5bbcf}
+.scroll{overflow:auto}#matrix{display:grid;grid-template-columns:1fr repeat(3,minmax(0,1fr));align-items:center;gap:5px;font-size:14px}
+#matrix button{font-size:clamp(11px,2.8vw,14px);padding:8px 2px}#matrix .hit{color:#76f5da;background:#153e42}#matrix [aria-pressed=true]{outline:2px solid white}
+footer{margin:30px 0;font-size:14px}.legend label{font-weight:600}label{cursor:pointer}hr{border:0;border-bottom:1px solid #314456;margin:24px 0}
+</style>
+<main>
+<header>BLUE HAWK &nbsp; / &nbsp; TRIFLECT &nbsp; 01 <span>Simulation only · No physical validation</span></header>
+<h1>Can the diamond beam still move?</h1>
+<p>A proposed 21 µm optical overlap could also constrain the beam. Explore how support changes a virtual gate under the same drive.</p>
+<section>
+<div class="line"><h2>01 &nbsp; Junction anatomy</h2><button id="reset">Reset view</button></div>
+<div class="legend">
+<label style="color:#97daff"><input type="checkbox" id="diamond" checked> Diamond cavity</label>
+<label style="color:#62e5cf"><input type="checkbox" id="guide" checked> SiN guide</label>
+<label style="color:#f8c87c"><input type="checkbox" id="actuator" checked> AlN + electrodes</label>
+</div>
+<canvas id="view" aria-label="Rotatable three-dimensional schematic of perforated diamond, tapered nitride and an illustrative separate actuator"></canvas>
+<div class="controls">
+<label>Rotation <input type="range" id="yaw" min="-180" max="180" value="-24"></label>
+<label>Tilt <input type="range" id="tilt" min="8" max="90" value="32"></label>
+<label>Separate <input type="range" id="spread" min="0" max="100" value="48"></label>
+<label>Zoom <input type="range" id="zoom" min="70" max="250" value="100"></label>
+</div>
+<p id="geometry"></p>
+<small>Drag to orbit · Widths and heights exaggerated · Actuator placement illustrative · No approved stack</small>
+</section>
+<section>
+<div class="line"><h2>02 &nbsp; Contact and reflection</h2><b id="count"></b></div>
+<p>Choose a simulated condition. The actuator load and optical phase correction stay fixed. The two-node calculation uses a separate detector model.</p>
+<div class="controls">
+<label>Support stiffness<select id="support"><option value="0">Free</option><option value="1" selected>1× tip stiffness</option><option value="100">100× tip stiffness</option></select></label>
+<label>Diamond film<select id="bias"><option value="-10">183 nm</option><option value="0" selected>193 nm</option><option value="10">203 nm</option></select></label>
+<label>Tuning error<select id="drift"><option value="-50">−50 MHz</option><option value="0" selected>0 MHz</option><option value="50">+50 MHz</option></select></label>
+<label>Arm B power<select id="arm"><option value="1">100%</option><option value="0.5">50%</option></select></label>
+</div>
+<div id="metrics" class="grid" aria-live="polite"></div>
+<h2>Beam deflection under equal load</h2>
+<p>Vertical displacement in units of the nominal free tip response. The shaded area marks the overlap. Negative values indicate a reversal at the probe.</p>
+<svg id="curve" viewBox="0 0 640 155" role="img" aria-label="Selected beam profile and nominal free reference" style="width:100%;max-height:250px"></svg>
+<div class="legend"><span style="color:#77ddcd">━ Selected beam</span><span>┄ Free reference</span><span id="tip"></span></div><hr>
+<h2>Virtual CZ fidelity by support and tuning error</h2>
+<p>For the selected film thickness. A ✓ marks cases clearing 99% after subtracting the time refinement difference. Select a cell to inspect it.</p>
+<div id="matrix"></div>
+<p id="detail"></p>
+<small>Signed displacement and frequency relative to 193 nm free beam · Arm B affects Bell and click only</small>
+</section>
+<section><h2>03 &nbsp; Feedback under thermal drift</h2>
+<p>Eight paired simulation runs of 64 cycles with delayed control and detector recovery. This study follows the selected support, film and arm power. A changing thermal load replaces the fixed tuning error.</p>
+<div id="range" class="grid"></div>
+<small>Ranges span eight seeds. They are not experimental confidence intervals.</small></section>
+<section><h2>04 &nbsp; Power crossing the junction</h2>
+<p>3D field runs at 619 nm. These ratios include radiation and reflections. They cannot establish guided transmission or calibrate the gate.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Grid / nm</th><th>Output ÷ input</th><th>Time change / pp</th></tr></thead><tbody id="flux"></tbody></table></div>
+<p id="resolution"></p>
+<small class="warn">Unqualified · No modal decomposition · 10 nm tip unresolved</small></section>
+<section><h2>05 &nbsp; Leakage in the separate emission model</h2>
+<p>Residual excited population given one click. The ideal parity filter assumes a capability that has not been demonstrated.</p>
+<label>Excitation probability<select id="excite"></select></label><div class="grid" id="emission"></div>
+</section>
+<footer>TRIFLECT / Independent research · BLUE HAWK is a proposed venture. All conditions are synthetic. No sample data, fabrication approval or measured fidelity.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
+const pct=x=>(100*x).toFixed(2)+'%', pp=x=>(100*x).toFixed(3);
+const card=(title,n)=>'<article><small>'+title+'</small><strong>'+n+'</strong></article>';
+const canvas=el('view'),ctx=canvas.getContext('2d');
+function draw(){
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ canvas.width=W*dpr;canvas.height=H*dpr;ctx.scale(dpr,dpr);
+ const a=val('yaw')*Math.PI/180,t=val('tilt')*Math.PI/180;
+ const cos=Math.cos,sin=Math.sin,sep=val('spread')*.037;
+ const scale=Math.min(W/37,H/(10+31*Math.abs(sin(a)*sin(t))))*val('zoom')/100;
+ function point(x,y,z){
+  x-=5.7;const s=x*sin(a)+y*cos(a);
+  return [W/2+scale*(x*cos(a)-y*sin(a)),H/2-scale*(s*sin(t)+z*cos(t)),z*sin(t)-s*cos(t)];
+ }
+ const faces=[];let layer=0;
+ function face(points,color){
+  const p=points.map(q=>point(...q));faces.push([layer+p.reduce((v,q)=>v+q[2],0)/p.length,p,color]);
+ }
+ function slab(x,X,w,V,z,h,colors,center=0){
+  if(X-x>1){
+   const mid=(x+X)/2;
+   slab(x,mid,w,(w+V)/2,z,h,colors,center);
+   slab(mid,X,(w+V)/2,V,z,h,colors,center);return
+  }
+  const v=[[x,center-w/2,z],[X,center-V/2,z],[X,center+V/2,z],[x,center+w/2,z]];
+  const up=v.map(([i,j,k])=>[i,j,k+h]);
+  face(up,colors[0]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;face([v[i],v[j],up[j],up[i]],colors[1+i%2])}
+ }
+ const blue=['#9fdaff','#32678c','#568cb9'],green=['#58d7c6','#237f7f','#409699'];
+ if(el('actuator').checked){
+  const z=-1.8-sep;
+  slab(-9,21,5,5,z,.65,['#8e9db6','#495871','#687a99']);
+  layer=50;for(const y of [-1.7,1.7])slab(-8.8,20.8,1.35,1.35,z+.65,.14,['#efbe72','#815936','#c18b4e'],y);
+ }
+ layer=100;const h=(193+val('bias'))*.0034;
+ if(el('guide').checked)slab(21,23,2,2,-.34,.34,green);
+ layer=150;if(el('diamond').checked)slab(-9.61681,-2,1.045,1.045,sep,h,blue);
+ data.profile.slice(1).forEach(([x,d,s],i)=>{
+  const [x0,d0,s0]=data.profile[i];
+  layer=150;if(el('diamond').checked)slab(x0,x,d0*.004,d*.004,sep,h,blue);
+  layer=100;if(el('guide').checked&&x0>=0)slab(x0,x,s0*.002,s*.002,-.34,.34,green);
+ });
+ function paint(p,c){
+  ctx.beginPath();p.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();
+  ctx.lineWidth=.45;ctx.strokeStyle=c;ctx.stroke();
+ }
+ faces.sort((a,b)=>a[0]-b[0]).forEach(([,p,c])=>paint(p,c));
+ if(el('diamond').checked)for(const [x,r] of data.holes){
+  paint(Array.from({length:24},(_,i)=>point(x-1.308405+r*cos(i*Math.PI/12),r*4*sin(i*Math.PI/12),sep+h)),'#10324b');
+ }
+ el('geometry').textContent=(193+val('bias'))+' nm diamond hosts the proposed spin interface. A 100 nm silicon nitride guide routes light. The 30 × 5 µm aluminium nitride cantilever would apply strain.';
+}
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,val('yaw'),val('tilt')]};
+canvas.onpointermove=e=>{if(drag){el('yaw').value=drag[2]+.45*(e.clientX-drag[0]);el('tilt').value=drag[3]+.4*(e.clientY-drag[1]);draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+el('reset').onclick=()=>{for(const input of document.querySelectorAll('input')){input.value=input.defaultValue;input.checked=input.defaultChecked}draw()};
+window.onresize=draw;
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);
+const unique=data.coupled.filter(r=>r.arm_B===1);
+el('count').textContent=unique.filter(r=>r.target).length+' / '+unique.length+' at target';
+function refresh(){
+ const group=data.coupled.filter(r=>r.bias_nm===val('bias')&&r.arm_B===val('arm'));
+ const r=group.find(q=>q.stiffness===val('support')&&q.drift_MHz===val('drift'));
+ el('metrics').innerHTML=card('Defect motion',r.motion.toFixed(3)+'×')+card('First frequency',r.frequency.toFixed(3)+'×')+card('Weighted CZ',pct(r.cz))+card('Mean reflection',pct(r.accepted))+card('Conditional Bell',pct(r.bell))+card('One click',pct(r.click));
+ const series=data.deflections.find(q=>q.bias_nm===r.bias_nm&&q.stiffness===r.stiffness);
+ function curve(q){return q.curve.map((y,i)=>(40+7.25*i)+','+(121-y*87)).join(' ')}
+ const free=data.deflections.find(q=>q.bias_nm===0&&q.stiffness===0);
+ el('curve').innerHTML='<rect x="222.18" y="5" width="397.82" height="122" fill="#18394c"/><path stroke="#4d708b" d="M40 5V121H620"/><g fill="#94b3c8" font-size="13"><text x="8" y="37">1.0</text><text x="17" y="125">0</text><text x="40" y="147">Anchor</text><text x="222" y="147">Overlap begins</text><text x="565" y="147">Tip</text></g><polyline fill="none" stroke="#dde9f1" stroke-dasharray="5 5" points="'+curve(free)+'"/><polyline fill="none" stroke="#77ddcd" stroke-width="2" points="'+curve(series)+'"/>';
+ el('tip').textContent='Tip motion '+r.tip.toFixed(3)+'×';
+ const runs=data.dynamic.find(x=>x.bias_nm===r.bias_nm&&x.stiffness===r.stiffness&&x.arm_B===r.arm_B).trials;
+ function range(i){const xs=runs.map(x=>x[i]);return pct(Math.min(...xs))+' – '+pct(Math.max(...xs))}
+ el('range').innerHTML=card('Cycles ≥99% Bell',runs.reduce((s,x)=>s+x[2],0)+' / 512')+card('Click-weighted Bell',range(0))+card('Click per cycle',range(1));
+ const m=el('matrix');m.innerHTML='<small>Support</small><span>−50 MHz</span><span>0 MHz</span><span>+50 MHz</span>';
+ for(const q of group){
+  if(q.drift_MHz===-50)m.insertAdjacentHTML('beforeend','<span>'+(q.stiffness?q.stiffness+'×':'Free')+'</span>');
+  const b=document.createElement('button');b.textContent=pct(q.cz)+(q.target?' ✓':'');
+  b.className=q.target?'hit':'';b.setAttribute('aria-pressed',q===r);
+  b.onclick=()=>{el('support').value=q.stiffness;el('drift').value=q.drift_MHz;refresh()};m.append(b);
+ }
+ el('detail').textContent='CZ time refinement difference '+r.delta.toExponential(2)+'. Largest change in mechanical ratios from 80 to 160 elements '+r.mesh_delta.toExponential(2)+'. These are numerical checks, not confidence intervals.';
+ draw();
+}
+for(const id of ['support','bias','drift','arm'])el(id).onchange=refresh;
+for(const q of data.flux){
+ const label=q.straight?'Straight control':q.bias_nm?'Film '+(193+q.bias_nm)+' nm':q.offset_nm?'Offset 100 nm':q.gap_nm?'Gap 40 nm':q.pad_nm>1000?'Wider domain':'Nominal';
+ el('flux').insertAdjacentHTML('beforeend','<tr><td>'+label+'</td><td>'+q.mesh_nm.toFixed(1)+'</td><td>'+q.ratio.toFixed(5)+'</td><td>'+pp(q.window_delta)+'</td></tr>');
+}
+el('resolution').textContent='Adjacent grid changes in percentage points: '+data.diagnostics.mesh_steps.map(pp).join(' and ')+'. Wider domain change: '+pp(data.diagnostics.domain_step)+' points.';
+for(const r of data.emission)el('excite').add(new Option(pct(r.excitation)));
+el('excite').selectedIndex=2;
+el('excite').onchange=()=>{const q=data.emission[el('excite').selectedIndex];
+ el('emission').innerHTML=card('Leakage / click',q.leakage_given_click.toExponential(3))+card('Bell fidelity',pct(q.bell_fidelity))+card('Ideal filtered Bell',pct(q.ideal_parity_fidelity))+card('Joint acceptance',pct(q.odd_success))};
+el('excite').onchange();refresh();
+</script></html>

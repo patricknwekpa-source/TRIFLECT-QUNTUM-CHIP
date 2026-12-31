@@ -1,0 +1,69 @@
+{
+  "schema_version": "TRIFLECT_VIRTUAL_MOTION_ROBUSTNESS_V1",
+  "status": "SYNTHETIC_FIXED_CALIBRATION_SCREEN_NOT_DEVICE_PERFORMANCE",
+  "not_measured_device_data": true,
+  "not_calibrated_device_data": true,
+  "fabrication_authorized": false,
+  "physical_solver_authorized": false,
+  "source_configuration_sha256": "2f09a503d522c67b73aba1284070907b01836782f5e2944b90c9caca5cb72b38",
+  "source_kernel_sha256": "4121e30d89af435c855ba43fdd3f239a36f640c561c0cb0ad184073843e42e5a",
+  "source_benchmark_sha256": "6ca76dd15404096933f37466836bc59fb2006b4d92f21091689dbf0f707ea561",
+  "nominal_detuning_rad_per_s": 2499320048.598118,
+  "nominal_visibility": 0.99,
+  "nominal_loss_ratio": 0.02,
+  "fixed_local_correction_real_imag": [
+    [
+      0.9999999974106528,
+      -7.19631464308647e-05
+    ],
+    [
+      -7.19631464309854e-05,
+      -0.9999999974106528
+    ],
+    [
+      0.9999999974106528,
+      7.19631464308647e-05
+    ],
+    [
+      7.196314643066378e-05,
+      -0.9999999974106528
+    ]
+  ],
+  "motion_enabled_nominal": {
+    "nonlocal_phase_deg": 180.0,
+    "cz_phase_error_abs_deg": 0.0,
+    "conditional_choi_process_fidelity": 0.9949840571965464,
+    "success_weighted_average_gate_fidelity": 0.9959872457572371,
+    "mean_accepted_reflection_probability": 0.9685353151833735,
+    "min_basis_accepted_reflection_probability": 0.9607815475336879,
+    "max_basis_accepted_reflection_probability": 0.976289082833059,
+    "success_is_input_state_independent": false,
+    "conventional_cptp_average_gate_fidelity": null
+  },
+  "motion_removed_static_ablation": {
+    "nonlocal_phase_deg": 0.0,
+    "cz_phase_error_abs_deg": 180.0,
+    "conditional_choi_process_fidelity": 0.25692982928773517,
+    "success_weighted_average_gate_fidelity": 0.40554386343018817,
+    "mean_accepted_reflection_probability": 0.949697368776236,
+    "min_basis_accepted_reflection_probability": 0.9231064975009609,
+    "max_basis_accepted_reflection_probability": 0.9762882400515112,
+    "success_is_input_state_independent": false,
+    "conventional_cptp_average_gate_fidelity": null
+  },
+  "grid_points": 168,
+  "grid_summary": {
+    "min_success_weighted_fidelity": 0.9546708109421737,
+    "max_success_weighted_fidelity": 0.999987181665565,
+    "min_mean_accepted_reflection": 0.88911858137331,
+    "max_mean_accepted_reflection": 0.9881432243519401
+  },
+  "interpretation": [
+    "All rates, motion and branch coherence are synthetic; the nominal detuning is phase-matched, not mechanically calibrated.",
+    "Moving scenarios reuse the same nominal detuning and local phase correction; only listed parameters vary.",
+    "Static ablation gives both control branches the same zero detuning with its own local correction; it is not a full alternative architecture.",
+    "Grid extrema are scenario bounds, not confidence intervals, fabrication yield, or a guaranteed gate specification.",
+    "Mean accepted reflection is not end-to-end herald probability. State-dependent success invalidates an unconditional deterministic CPTP interpretation.",
+    "No physical solver, measurement, fabrication or independent-review gates are changed."
+  ]
+}
