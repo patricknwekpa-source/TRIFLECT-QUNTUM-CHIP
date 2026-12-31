@@ -20,6 +20,7 @@ TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hard
 
 **Five of 27 synthetic conditions cleared the 99% virtual CZ target.** Changing the assumed support at the same drive reduced the nominal score from 99.55% to 95.08%. The 3D field study measures net plane flux numerically. Guided transmission, physical gate fidelity and fabrication readiness remain unverified.
 
+- [Support placement and directional optical transfer](docs/SUPPORT_AND_PORT_REVIEW.md) — 61 layouts screened. A localized footprint clears the virtual target in 3 of 12 stress cases. Optical convergence remains open.
 - [Technical white paper and limitations](docs/TRIFLECT_CONTACT_STUDY.md)
 - [Independent replay and checksums](docs/TWIN_REPRODUCTION.md)
 - [Founder introduction and commercialization decisions](docs/BLUE_HAWK_TRANSLATION.md)

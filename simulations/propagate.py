@@ -19,13 +19,13 @@ CASES = [(50,1000,0,0,0),(40,1000,0,0,0),(40,1200,0,0,0),
          (40,1000,0,0,10),(100/3,1000,0,0,0)]
 
 
-def run(exe, case, straight=False):
+def run(exe, case, straight=False, *, planes=None, travel=110000):
     dx,pad,gap,offset,bias = case
     if W['sin_waveguide_thickness_nm'] != 100 or W['overlap_length_um'] != 21:
         raise ValueError('Revisit grid and monitor locations')
     n = math.ceil(27000/dx)
     indices = [N[k]['n_real'] for k in ('diamond','silicon_nitride','silica')]
-    rows = [[dx,pad,110000,*indices,WL,n]]
+    rows = [[dx,pad,travel,*indices,WL,n]]
     for i in range(n):
         x = (i+.5)*dx/1000-4
         wd,ws = widths(max(-2,min(x,21)))
@@ -35,7 +35,7 @@ def run(exe, case, straight=False):
             wd,ws = widths(-2)
         rows.append([wd,ws,FILM['diamond_cavity_nm']+bias,gap,offset])
     data = '\n'.join(' '.join(map(str,r)) for r in rows)
-    raw = subprocess.check_output([exe],input=data,text=True,
+    raw = subprocess.check_output([exe] if planes is None else [exe,planes],input=data,text=True,
           env={**os.environ,'OMP_NUM_THREADS':os.getenv('OMP_NUM_THREADS','4')})
     early_in,early_out,fin,fout = map(float,raw.split())
     if not (fin>0 and early_in>0 and all(map(math.isfinite,[fin,fout,early_in,early_out]))):

@@ -4,11 +4,12 @@
 #include <cmath>
 #include <complex>
 #include <iostream>
+#include <fstream>
 #include <vector>
 using namespace std;
 using Z=complex<double>;
 using Field=vector<float>;
-int main(){
+int main(int argc, char **argv){
     double dx,pad,travel,nd,ns,nb,lambda;
     int nx;
     if(!(cin>>dx>>pad>>travel>>nd>>ns>>nb>>lambda>>nx) ||
@@ -77,6 +78,18 @@ int main(){
             yH[r]+=h*double(hy[p]+hy[p-m]); zH[r]+=h*double(hz[p]+hz[p-m]);
         }
         if(t==steps*4/5 || t==steps){
+            if(argc==2){
+                ofstream file(string(argv[1])+(t==steps?".final":".early"));
+                file.precision(16);
+                for(int l=0;l<2;l++) for(int q=0;q<m;q++){
+                    int r=l*m+q;
+                    file<<S/b[planes[l]*m+q];
+                    for(auto v:{yE[r],zE[r],yH[r],zH[r]})
+                        file<<" "<<real(v)<<" "<<imag(v);
+                    file<<"\n";
+                }
+                if(!file) return 3;
+            }
             cout.precision(15);
             cout<<flux(0)<<" "<<flux(1)<<"\n";
         }

@@ -152,6 +152,7 @@ jobs:
           OMP_NUM_THREADS: "2"
         run: |
           python tests/check_contact_integral.py
+          python tests/verify_compatibility.py --replay --control
           python tests/verify_twin.py --replay
           node tests/twin_ui.cjs
           python simulations/propagate.py --control
