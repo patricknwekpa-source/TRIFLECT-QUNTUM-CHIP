@@ -57,7 +57,7 @@ def verify():
         q = support(160,0,b)
         # Uniform thickness scaling: bending stiffness ~ h^3 and mass ~ h.
         scale = (193+b)/193
-        assert abs(q['frequency']-scale)<1e-5
+        assert abs(q['frequency']-scale)<1e-7
         assert abs(q['motion']*scale**3-1)<1e-5
         chain = [support(160,k,b) for k in (0,1,100)]
         assert chain[0]['frequency']<chain[1]['frequency']<chain[2]['frequency']

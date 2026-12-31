@@ -32,11 +32,17 @@ def support(count, stiffness, bias, *, profile=False):
     # is expressed in units of nominal free tip stiffness.
     weights = np.diff(np.clip(np.r_[0,(x[1:]+x[:-1])/2,SPAN],SPAN-21,SPAN))/21
     scale = 1+bias/FILM['diamond_cavity_nm']
-    free = eigh(k,m,subset_by_index=[0,0],eigvals_only=True)[0]
+    # The smallest bending eigenvalue can lose relative accuracy against
+    # high grid modes. Solve Mv = (1/omega^2) Kv for the largest eigenvalue.
+    def lowest(stiffness_matrix, mass_matrix):
+        last = len(mass_matrix)-1
+        return 1/eigh(mass_matrix,stiffness_matrix,subset_by_index=[last,last],
+                      eigvals_only=True)[0]
+    free = lowest(k,m)
     k *= scale**3
     k[::2,::2] += np.diag(stiffness*weights/base[-2])
     disp = np.linalg.solve(k,load)
-    mode = eigh(k,m*scale,subset_by_index=[0,0],eigvals_only=True)[0]
+    mode = lowest(k,m*scale)
     if min(free,mode)<=0:
         raise ArithmeticError('unstable mode')
     # Displacement sampled at nominal defect, x=-origin shift on original beam.
