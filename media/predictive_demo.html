@@ -1,13 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLUE HAWK | TRIFLECT control study</title>
-<style>body{background:#081625;color:#edf6ff;font:18px/1.5 system-ui;margin:6% auto;padding:0 5%;max-width:900px}header{letter-spacing:.15em;color:#72d5ff;font-weight:700}h1{font-size:clamp(30px,5vw,56px);line-height:1.1}select{background:#12304a;color:white;padding:12px;border:1px solid #5983a0;border-radius:8px;font:inherit;max-width:100%}section{margin:32px 0}article{margin:20px 0}strong{float:right}div{background:#213950;height:14px;border-radius:6px;overflow:hidden}i{display:block;height:100%;background:#68bae9;transition:width .45s}article:nth-child(2) i{background:#50dfbe}small{color:#adc3d6}video{width:100%}footer{color:#ffd595;margin:30px 0}</style>
+<style>body{background:#081625;color:#edf6ff;font:18px/1.5 system-ui;margin:6% auto;padding:0 5%;max-width:900px}header{letter-spacing:.15em;color:#72d5ff;font-weight:700}h1{font-size:clamp(30px,5vw,56px);line-height:1.1}select{background:#12304a;color:white;padding:12px;border:1px solid #5983a0;border-radius:8px;font:inherit;max-width:100%}section{margin:32px 0}article{margin:20px 0}strong{float:right}div{background:#213950;height:14px;border-radius:6px;overflow:hidden}i{display:block;height:100%;background:#68bae9;transition:width .45s}article:nth-child(2) i{background:#50dfbe}small{color:#adc3d6}footer{color:#ffd595;margin:30px 0}</style>
 <header>BLUE HAWK / TRIFLECT</header><h1>How well does each controller handle delay?</h1>
 <p>Cycles reaching 99% conditional Bell fidelity across eight synthetic trials. Each controller sees the same disturbances.</p>
 <label>Test conditions <select id="case"><option>Slow drift · 300 ns delay</option><option selected>Slow drift · 900 ns delay</option><option>Fast drift + noise · 900 ns delay</option></select></label>
 <section id="chart" aria-live="polite"></section>
 <p>Fixed gain 0.25 matched or beat the predictor on target coverage in these tests. Under fast drift, every controller missed the target in some cycles.</p>
 <footer>Simulation only. The bars show counts of qualifying cycles. Physical gate fidelity remains unmeasured.</footer>
-<details><summary>Watch the original narrated architecture film (requires adjacent MP4)</summary><video controls preload="none" src="blue_hawk_triflect_investor_demo.mp4"></video></details>
 <script>
 const data=[[[512, 99.147, 26.342], [512, 99.147, 26.344], [512, 99.147, 26.341]], [[135, 29.712, 26.315], [512, 99.147, 26.344], [511, 98.967, 26.342]], [[164, 35.094, 26.263], [507, 98.803, 26.348], [492, 98.596, 26.349]]];
 const menu=document.getElementById("case"),chart=document.getElementById("chart");

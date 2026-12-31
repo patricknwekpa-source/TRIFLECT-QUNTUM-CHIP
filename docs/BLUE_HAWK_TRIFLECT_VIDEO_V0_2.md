@@ -1,6 +1,6 @@
 # BLUE HAWK — TRIFLECT narrated materials and pulse-model demonstration v0.2
 
-[Watch the 76-second HD film](../media/blue_hawk_triflect_investor_demo.mp4) · [Narration captions](../media/narration_v0_2.srt)
+Local rendering only. [Narration captions](../media/narration_v0_2.srt)
 
 Purpose: communicate the research hypothesis, nominal materials and quantitative simulation milestone to research collaborators and prospective investors. The footage is original computer-generated design-intent illustration combined with the actual synthetic time-domain numerical result. It is not a laboratory recording, SEM, as-built CAD, FDTD field animation, qualified mechanical drawing or manufactured chip. Material colors are illustrative, geometry and interface spacing are exaggerated, and the support/actuator and optical transfer modules are shown separately. Their actual integrated layout is not validated.
 
@@ -33,6 +33,6 @@ blender -b -t 4 --python media/render_material_views.py -- --out /tmp/triflect_v
 python media/render_triflect_investor_demo.py --views /tmp/triflect_views --narration segment1.wav segment2.wav segment3.wav segment4.wav
 ```
 
-Four 19-second original synthetic speech segments were generated in the established documentary voice and normalized in the compositor. The MP4 contains the original narration; separately provided source WAV files are required for reproduction (the private audio continuation state is not distributed). No backing music or laboratory recording is included.
+Four 19-second original synthetic speech segments were generated in the established documentary voice and normalized in the compositor. The rendered film is no longer distributed here. Reproduction requires separate source WAV files (the private audio continuation state is not distributed). No backing music or laboratory recording is included.
 
-Before external use, review the audio and captions, validate the claims against the numerical report, and seek scientific collaborator feedback. Investors should not interpret illustrations as physical validation, the 99% target as a achieved hardware specification, or research outreach as an endorsement.
+Before external use, review the audio and captions, validate the claims against the numerical report, and seek scientific collaborator feedback. Investors should not interpret illustrations as physical validation, the 99% target as an achieved hardware specification, or research outreach as an endorsement.

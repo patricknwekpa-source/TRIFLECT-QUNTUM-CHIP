@@ -38,17 +38,13 @@ python tests/verify_virtual_motion_robustness.py
 
 The regression checks nominal agreement with the pre-existing benchmark, local-only correction, zero static nonlocal phase, bounded metric values and evidence flags. The summary records the SHA-256 of the assumptions file, numerical kernel and benchmark. The physical configurations are unchanged.
 
-## Narrated demonstration
+## Reproduce the motion illustration locally
 
-[Watch/download the 32-second BLUE HAWK / TRIFLECT model animation](../media/blue_hawk_triflect_simulation.mp4). It uses the same model to draw the changing complex reflection amplitudes along an illustrative displacement sweep. The layer and network drawings are schematic, not actual dimensions, FDTD fields, fabricated devices, or physically resolved motion. The video carries a persistent synthetic-model label and AI-generated voiceover, with a [transcript](../media/narration.srt).
-
-Use the renderer with NumPy, Pillow and FFmpeg to make a silent copy or supply a 32-second narration file:
+The [renderer](../media/render_triflect_demo.py) uses NumPy, Pillow and FFmpeg. The drawing is schematic and uses synthetic reflection amplitudes. Supply your own 32-second narration with `--audio` if desired.
 
 ```bash
+mkdir -p build
 python media/render_triflect_demo.py --output build/triflect_demo.mp4
-# Optionally extract the existing narration and re-render:
-ffmpeg -i media/blue_hawk_triflect_simulation.mp4 -vn -acodec pcm_s16le build/narration.wav
-python media/render_triflect_demo.py --audio build/narration.wav --output build/triflect_demo_narrated.mp4
 ```
 
-The source figures and results remain accessible without the video. See [the execution roadmap](BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) for the next evidence milestones.
+See [the execution roadmap](BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) for the next evidence milestones.

@@ -1,6 +1,6 @@
 # Delayed two-node control
 
-[Download the interactive comparison](../media/predictive_demo.html) and open it locally. Its embedded data are a snapshot of [these synthetic trials](../results/predictive/synthetic.csv). Keep the earlier narrated MP4 beside it for video playback.
+[Download the interactive comparison](../media/predictive_demo.html) and open it locally. Its embedded data are a snapshot of [these synthetic trials](../results/predictive/synthetic.csv).
 
 | Cycles meeting 99% conditional singlet fidelity | Adaptive | Fixed 0.25 | Kalman |
 |---|---:|---:|---:|

@@ -14,8 +14,6 @@ The repository includes a [tracked-file and workflow hygiene audit](tools/reposi
 
 TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hardware venture. It explores motion-controlled cavity reflection as a spin–photon interconnect mechanism, not an experimentally validated chip.
 
-- [Current 60-second research film](media/TRIFLECT_research_cut.mp4) — shared taper candidate, free-beam tradeoff and simulated feedback. [Captions](media/research_cut.srt).
-- [BLUE HAWK narrated material-stack and pulse-model film (76 seconds)](media/blue_hawk_triflect_investor_demo.mp4) — original 3-D design-intent illustrations, dimensions and synthetic model results; no fabricated-device footage. [Video guide](docs/BLUE_HAWK_TRIFLECT_VIDEO_V0_2.md).
 - [Beam extension and optical mode review](docs/EXTENSION_REVIEW.md) — reduced-model findings and remaining experimental dependencies.
 - [Shared taper and engineering handoff](docs/SHARED_JUNCTION.md) — common coordinates, design changes and outstanding physical checks.
 - [Shared diamond thickness study](docs/DIAMOND_SCREEN.md) — 193 nm candidate for review, with both original references preserved.
@@ -27,7 +25,6 @@ TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hard
 - [Two-node photon counting](docs/NODE_PAIR.md) — four-level synthetic emission model and conditional Bell fidelity.
 - [Control timing and second-transition study](docs/CONTROL_TIMING.md) — 126 synthetic cases with a fixed calibration and independent integration check.
 - [Time-domain virtual CZ target screen](docs/TIME_DOMAIN_VIRTUAL_GATE_V0_1.md) — 9/14 synthetic scenarios meet the 99% success-weighted target; late settling and short pulses fail. No deterministic or measured 99% claim.
-- [Earlier schematic animation (32 seconds)](media/blue_hawk_triflect_simulation.mp4).
 - [Motion ablation and fixed-calibration robustness screen](docs/VIRTUAL_MOTION_ROBUSTNESS_V0_1.md) — 168 paired-parameter scenarios; no measured performance.
 - [90-day research and venture execution roadmap](docs/BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) — proposed milestones, collaborator review and customer discovery.
 
