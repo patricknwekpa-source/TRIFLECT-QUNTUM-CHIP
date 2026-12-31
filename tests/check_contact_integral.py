@@ -7,11 +7,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from simulations.twin import SPAN, L, LAYOUT, widths, support
 
 
-def integral(bias,k,n=400):
+def integral(bias,k,n=400,*,start=0,length=21):
     # G(x,y) = integral_0^min(x,y) (x-u)(y-u) / EI(u) du
     # E and common section constants cancel in the displacement ratio.
-    step = 21/n
-    nodes = SPAN-21+(np.arange(n)+.5)*step
+    step = length/n
+    nodes = SPAN-21+start+(np.arange(n)+.5)*step
     probe = L/2-LAYOUT['geometry_origin_shift_from_defect_centre_um']
     pts = np.r_[nodes,probe,SPAN]
     u = (np.arange(4096)+.5)*SPAN/4096
