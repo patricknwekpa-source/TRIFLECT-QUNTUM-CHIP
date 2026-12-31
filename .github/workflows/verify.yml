@@ -146,6 +146,25 @@ jobs:
           python tests/verify_shared_junction.py
           OPENBLAS_NUM_THREADS=1 python simulations/extension_review.py
           python tests/verify_extension_review.py
+      - name: Replay synthetic junction study and inspect dashboard
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "2"
+        run: |
+          python tests/check_contact_integral.py
+          python tests/verify_twin.py --replay
+          node tests/twin_ui.cjs
+          python simulations/propagate.py --control
+          python tools/package_twin.py
+          unzip -q build/triflect-replay.zip -d build/replay
+          (cd build/replay && sha256sum -c SHA256SUMS && python tests/verify_twin.py)
+      - name: Upload synthetic junction replay package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: triflect-replay-${{ github.sha }}
+          path: build/triflect-replay.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload time-domain virtual CZ report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

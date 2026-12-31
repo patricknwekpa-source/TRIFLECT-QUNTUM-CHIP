@@ -26,7 +26,10 @@ def kalman(state, cov, observed, variance, lag):
     return state, cov, state[:,0]+lag*state[:,1]
 
 
-def run(seed, case, policy, n=64):
+def run(seed, case, policy, n=64, *, motion_gain=1., arm_power=1.):
+    """Optional signed static gain and arm B transmission for support stress tests."""
+    if not np.isfinite(motion_gain) or not 0 <= arm_power <= 1:
+        raise ValueError("Invalid motion or power assumption")
     period, lag, noise = CASES[case]
     rng = np.random.default_rng(seed)
     sigma = noise*SIGMA
@@ -65,12 +68,12 @@ def run(seed, case, policy, n=64):
         motion = response[:i+1][::-1]@np.asarray(changes)
         applied = np.r_[motion,command[2]]
         detuning = initial[:2]+drift[i,:2]+heat*[.05,-.035]
-        residual = np.r_[detuning-gains*(1-.04*heat)*motion,
+        residual = np.r_[detuning-gains*(1-.04*heat)*motion*motion_gain,
                          initial[2]+drift[i,2]+.14*heat.mean()-command[2]]
         history.append((residual+errors[i+1] if i+1<n else residual,applied))
         a = pulse(residual[0],.95)
         b = pulse(residual[1],1.05)*np.exp(1j*residual[2])
-        result = herald(T,a,b,0,1,.75,.0001,.995)
+        result = herald(T,a,b,0,arm_power,.75,.0001,.995)
         # One skipped cycle following a registered click, averaged over histories.
         live = 1-busy
         busy = live*result["one_click"]

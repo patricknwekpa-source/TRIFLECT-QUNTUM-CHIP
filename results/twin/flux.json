@@ -1,0 +1,110 @@
+[
+  {
+    "mesh_nm": 50,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": true,
+    "input_flux": 331651.819152736,
+    "output_flux": 328202.865359209,
+    "ratio": 0.989600678801226,
+    "window_delta": 0.04545246338772102
+  },
+  {
+    "mesh_nm": 50,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 331660.272282965,
+    "output_flux": 303800.683000226,
+    "ratio": 0.9159996188540488,
+    "window_delta": 0.00011213982915514453
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 747972.679813144,
+    "output_flux": 694478.477788485,
+    "ratio": 0.9284810749531349,
+    "window_delta": 8.984599642947178e-05
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1200,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 752867.607222199,
+    "output_flux": 720489.234547331,
+    "ratio": 0.9569932716399738,
+    "window_delta": 9.968907913504577e-05
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1000,
+    "gap_nm": 40,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 689709.36335153,
+    "output_flux": 586269.85569578,
+    "ratio": 0.8500244985031048,
+    "window_delta": 1.94381786243758e-05
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 100,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 747974.629463039,
+    "output_flux": 699809.533708754,
+    "ratio": 0.9356059766507561,
+    "window_delta": 8.654423616316631e-05
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": -10,
+    "straight": false,
+    "input_flux": 709529.618271701,
+    "output_flux": 659347.764744333,
+    "ratio": 0.9292744767306502,
+    "window_delta": 2.8196283956005708e-05
+  },
+  {
+    "mesh_nm": 40,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 10,
+    "straight": false,
+    "input_flux": 787099.937267429,
+    "output_flux": 730013.168019639,
+    "ratio": 0.9274720190602761,
+    "window_delta": 2.740472883344669e-05
+  },
+  {
+    "mesh_nm": 33.333333333333336,
+    "pad_nm": 1000,
+    "gap_nm": 0,
+    "offset_nm": 0,
+    "bias_nm": 0,
+    "straight": false,
+    "input_flux": 1480151.08630777,
+    "output_flux": 1376526.20361279,
+    "ratio": 0.9299903343289961,
+    "window_delta": 6.107265540622464e-06
+  }
+]

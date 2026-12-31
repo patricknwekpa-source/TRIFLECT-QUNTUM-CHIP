@@ -18,7 +18,7 @@ H = D["cavity"]["geometry_nm"]["diamond_thickness"]
 EXT = W["access_length_um"]+W["overlap_length_um"]-C["length_um"]
 
 
-def beam(kind, count):
+def matrices(kind, count):
     """Out-of-plane Euler-Bernoulli, common E and density set to one."""
     length = L + (EXT if kind=="shared" else 0)
     h = (FILM["diamond_cavity_nm"] if kind=="shared" else H)/1000
@@ -38,7 +38,11 @@ def beam(kind, count):
             [12,6,-12,6],[6,4,-6,2],[-12,-6,12,-6],[6,2,-6,4]])
         M[s,s] += w*h*dx/420*np.array([
             [156,22,54,-13],[22,4,13,-3],[54,13,156,-22],[-13,-3,-22,4]])
-    k,m = K[2:,2:],M[2:,2:]
+    return K[2:,2:], M[2:,2:]
+
+
+def beam(kind, count):
+    k,m = matrices(kind, count)
     frequency = np.sqrt(eigh(k,m,subset_by_index=[0,0],eigvals_only=True)[0])
     compliance = np.linalg.solve(k,np.eye(len(k))[:,-2])[-2]
     return float(frequency),float(compliance)

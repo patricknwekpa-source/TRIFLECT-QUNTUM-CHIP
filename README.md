@@ -14,6 +14,18 @@ The repository includes a [tracked-file and workflow hygiene audit](tools/reposi
 
 TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hardware venture. It explores motion-controlled cavity reflection as a spin–photon interconnect mechanism, not an experimentally validated chip.
 
+### Does optical contact restrict motion?
+
+[Download the interactive 3D study](results/twin/index.html) using GitHub’s download button and open the HTML locally. Rotate the junction, toggle components, inspect the deflection profile and compare the fixed-drive virtual CZ results with a separate Bell-state protocol.
+
+**Five of 27 synthetic conditions cleared the 99% virtual CZ target.** Changing the assumed support at the same drive reduced the nominal score from 99.55% to 95.08%. The 3D field study measures net plane flux numerically. Guided transmission, physical gate fidelity and fabrication readiness remain unverified.
+
+- [Technical white paper and limitations](docs/TRIFLECT_CONTACT_STUDY.md)
+- [Independent replay and checksums](docs/TWIN_REPRODUCTION.md)
+- [Founder introduction and commercialization decisions](docs/BLUE_HAWK_TRANSLATION.md)
+
+### Related studies
+
 - [Beam extension and optical mode review](docs/EXTENSION_REVIEW.md) — reduced-model findings and remaining experimental dependencies.
 - [Shared taper and engineering handoff](docs/SHARED_JUNCTION.md) — common coordinates, design changes and outstanding physical checks.
 - [Shared diamond thickness study](docs/DIAMOND_SCREEN.md) — 193 nm candidate for review, with both original references preserved.
