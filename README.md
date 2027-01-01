@@ -27,6 +27,7 @@ TRIFLECT is the first research initiative of the proposed BLUE HAWK quantum-hard
 
 ### Related studies
 
+- [Original component dimensions and static views](docs/MATERIAL_REFERENCE_V0_2.md)
 - [Beam extension and optical mode review](docs/EXTENSION_REVIEW.md) — reduced-model findings and remaining experimental dependencies.
 - [Shared taper and engineering handoff](docs/SHARED_JUNCTION.md) — common coordinates, design changes and outstanding physical checks.
 - [Shared diamond thickness study](docs/DIAMOND_SCREEN.md) — 193 nm candidate for review, with both original references preserved.

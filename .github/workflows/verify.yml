@@ -116,12 +116,12 @@ jobs:
           python tests/verify_layer2_virtual_gate_benchmark.py
       - name: Verify synthetic motion ablation and fixed calibration robustness
         run: |
-          python -m py_compile simulations/virtual_motion_robustness.py tests/verify_virtual_motion_robustness.py media/render_triflect_demo.py
+          python -m py_compile simulations/virtual_motion_robustness.py tests/verify_virtual_motion_robustness.py
           python simulations/virtual_motion_robustness.py
           python tests/verify_virtual_motion_robustness.py
       - name: Generate and verify time-domain virtual CZ target screen
         run: |
-          python -m py_compile simulations/time_domain_virtual_gate.py tests/verify_time_domain_virtual_gate.py media/render_material_views.py media/render_triflect_investor_demo.py
+          python -m py_compile simulations/time_domain_virtual_gate.py tests/verify_time_domain_virtual_gate.py media/render_material_views.py
           python simulations/time_domain_virtual_gate.py
           python tests/verify_time_domain_virtual_gate.py
           python simulations/control_timing.py

@@ -38,13 +38,4 @@ python tests/verify_virtual_motion_robustness.py
 
 The regression checks nominal agreement with the pre-existing benchmark, local-only correction, zero static nonlocal phase, bounded metric values and evidence flags. The summary records the SHA-256 of the assumptions file, numerical kernel and benchmark. The physical configurations are unchanged.
 
-## Reproduce the motion illustration locally
-
-The [renderer](../media/render_triflect_demo.py) uses NumPy, Pillow and FFmpeg. The drawing is schematic and uses synthetic reflection amplitudes. Supply your own 32-second narration with `--audio` if desired.
-
-```bash
-mkdir -p build
-python media/render_triflect_demo.py --output build/triflect_demo.mp4
-```
-
 See [the execution roadmap](BLUE_HAWK_RESEARCH_EXECUTION_ROADMAP_V0_1.md) for the next evidence milestones.
